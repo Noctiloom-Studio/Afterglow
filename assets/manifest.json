@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "status": "reference-crops",
+  "version": "0.2.0",
+  "status": "base-sprites-approved",
   "assets": [
     {
       "id": "esteban",
@@ -206,6 +206,48 @@
   "constraints": {
     "mobile": "no horizontal or vertical page scroll",
     "fit": "cover or contain without stretching",
-    "finalSprites": "separate transparent PNG or WebP, pending"
-  }
+    "finalSprites": "Base sprites integrated; expressions and outfit variants pending."
+  },
+  "sprites": [
+    {
+      "id": "esteban",
+      "path": "assets/characters/sprites/esteban-valdes.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "transparent": true,
+      "status": "approved-base",
+      "gitBlob": "c76422242b2ef420f20be178d377d4ec87f15f1b"
+    },
+    {
+      "id": "raven",
+      "path": "assets/characters/sprites/raven-moreau.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "transparent": true,
+      "status": "approved-base",
+      "gitBlob": "ec7c569c440b68beddd3d8629c3ca9286e23c8b9"
+    },
+    {
+      "id": "noah",
+      "path": "assets/characters/sprites/noah-bennett.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "transparent": true,
+      "status": "approved-base",
+      "gitBlob": "11cca3eba4b58f5552f5d216f63e33c74cc727a7"
+    },
+    {
+      "id": "lily",
+      "path": "assets/characters/sprites/lily-andersen.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG RGBA",
+      "transparent": true,
+      "status": "approved-base",
+      "gitBlob": "bcfe3cc5607f78821ff0bb859a5c28834ed9bb15"
+    }
+  ]
 }
