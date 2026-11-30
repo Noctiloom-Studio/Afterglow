@@ -1,0 +1,211 @@
+{
+  "version": "0.1.0",
+  "status": "reference-crops",
+  "assets": [
+    {
+      "id": "esteban",
+      "path": "assets/characters/esteban.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "raven",
+      "path": "assets/characters/raven.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "noah",
+      "path": "assets/characters/noah.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "lily",
+      "path": "assets/characters/lily.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "cafe",
+      "path": "assets/scenes/cafe.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "apartment",
+      "path": "assets/scenes/apartment.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "roof",
+      "path": "assets/scenes/roof.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "beach",
+      "path": "assets/scenes/beach.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "books",
+      "path": "assets/scenes/books.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "restaurant",
+      "path": "assets/scenes/restaurant.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "city",
+      "path": "assets/scenes/city.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "avatarM",
+      "path": "assets/characters/avatar-m.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "avatarF",
+      "path": "assets/characters/avatar-f.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "romance",
+      "path": "assets/scenes/romance.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    },
+    {
+      "id": "room",
+      "path": "assets/scenes/room.webp",
+      "status": "provisional",
+      "origin": "prototype-v2",
+      "transparent": false
+    }
+  ],
+  "icons": [
+    {
+      "id": "heart",
+      "path": "assets/icons/heart.svg"
+    },
+    {
+      "id": "users",
+      "path": "assets/icons/users.svg"
+    },
+    {
+      "id": "phone",
+      "path": "assets/icons/phone.svg"
+    },
+    {
+      "id": "image",
+      "path": "assets/icons/image.svg"
+    },
+    {
+      "id": "user",
+      "path": "assets/icons/user.svg"
+    },
+    {
+      "id": "message",
+      "path": "assets/icons/message.svg"
+    },
+    {
+      "id": "calendar",
+      "path": "assets/icons/calendar.svg"
+    },
+    {
+      "id": "gift",
+      "path": "assets/icons/gift.svg"
+    },
+    {
+      "id": "spark",
+      "path": "assets/icons/spark.svg"
+    },
+    {
+      "id": "arrow",
+      "path": "assets/icons/arrow.svg"
+    },
+    {
+      "id": "back",
+      "path": "assets/icons/back.svg"
+    },
+    {
+      "id": "home",
+      "path": "assets/icons/home.svg"
+    },
+    {
+      "id": "shirt",
+      "path": "assets/icons/shirt.svg"
+    },
+    {
+      "id": "camera",
+      "path": "assets/icons/camera.svg"
+    },
+    {
+      "id": "settings",
+      "path": "assets/icons/settings.svg"
+    },
+    {
+      "id": "lock",
+      "path": "assets/icons/lock.svg"
+    },
+    {
+      "id": "call",
+      "path": "assets/icons/call.svg"
+    },
+    {
+      "id": "video",
+      "path": "assets/icons/video.svg"
+    },
+    {
+      "id": "moon",
+      "path": "assets/icons/moon.svg"
+    },
+    {
+      "id": "check",
+      "path": "assets/icons/check.svg"
+    },
+    {
+      "id": "book",
+      "path": "assets/icons/book.svg"
+    },
+    {
+      "id": "coin",
+      "path": "assets/icons/coin.svg"
+    },
+    {
+      "id": "film",
+      "path": "assets/icons/film.svg"
+    }
+  ],
+  "tokens": "assets/ui/tokens.css",
+  "constraints": {
+    "mobile": "no horizontal or vertical page scroll",
+    "fit": "cover or contain without stretching",
+    "finalSprites": "separate transparent PNG or WebP, pending"
+  }
+}
