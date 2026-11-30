@@ -97,6 +97,135 @@ nav button.active:before{background:#e7bc8c}
  .modal .panel{overflow:auto;max-height:100%}
 }
 
+
+/* Chantier 05.2 — three signature screens; authored layouts, not scaled desktop pages. */
+main.screen-title{padding:0;display:block}
+.title-screen.midnight-title{height:100%;min-height:0;padding:clamp(12px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;text-align:left;gap:0;isolation:isolate;overflow:hidden}
+.midnight-title:before{inset:0;background:linear-gradient(90deg,#160f20ef 0%,#1d122bd9 36%,#21162e44 72%,#140d1e22),linear-gradient(0deg,#160f20dd,transparent 55%),var(--bgimg) center/cover}
+.midnight-title:after{content:'';position:absolute;inset:12px;border:1px solid #e7bc8c66;pointer-events:none;z-index:-1}
+.midnight-title .title-copy{min-width:0;display:grid;justify-items:start;gap:8px;align-content:center;max-width:510px;margin-left:clamp(0px,3vw,44px)}
+.midnight-title .studio{display:flex;align-items:center;gap:8px;color:#edc8a9;letter-spacing:.23em;font-size:10px}
+.midnight-title .studio:before{content:'✦';font-size:15px;color:#e7bc8c}
+.midnight-title .logo{font-size:clamp(50px,7vw,110px);line-height:1;margin:7px 0 0}
+.midnight-title .subtitle{font-size:clamp(16px,2.4vw,26px);letter-spacing:.13em;text-transform:uppercase}
+.midnight-title .title-rule{width:min(230px,80%);height:1px;background:linear-gradient(90deg,#efc4a0,transparent);margin:7px 0}
+.midnight-title .tagline{font:italic 17px/1.35 Georgia,serif;color:#f6d9cd}
+.midnight-title .menu{width:min(330px,100%);margin:14px 0 0;gap:9px}
+.midnight-title .menu .btn{justify-content:flex-start;padding-inline:15px;border-radius:4px;position:relative}
+.midnight-title .menu .btn:after{content:'›';margin-left:auto;color:#e7bc8c}
+.midnight-title .title-edition{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.midnight-title .title-scene-note{align-self:end;justify-self:end;text-align:right;padding:0 12px 12px;color:#f1d0bb;text-shadow:0 2px 6px #000;letter-spacing:.13em;font-size:11px}
+.midnight-title .title-scene-note strong{display:block;font:italic 26px Georgia,serif;letter-spacing:.02em}
+main.screen-companion,main.screen-encounters{display:flex;flex-direction:column;min-width:0;min-height:0}
+.screen-companion .heading,.screen-encounters .heading{flex:none}
+.hub-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:'hero relation' 'hero day' 'actions day';grid-template-rows:minmax(0,1fr) auto auto;gap:12px;min-height:0;flex:1}
+.hub-layout>.hub-portrait{grid-area:hero}
+.hub-layout>.hub-actions{grid-area:actions}
+.hub-layout>.hub-relation{grid-area:relation}
+.hub-layout>.hub-day{grid-area:day}
+.hub-portrait.hero{height:auto!important;min-height:0;isolation:isolate;border-color:var(--cast,#e7bc8c)}
+.hub-portrait .hero-stage .cast-sprite{object-position:center bottom;padding:5px 0 0}
+.hub-portrait.sprite-hero:after{background:linear-gradient(0deg,#171120f5 0%,#17112077 23%,transparent 55%)}
+.hub-portrait .location-ribbon{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 6px #000}
+.location-ribbon span{background:#211729c9;border:1px solid #d5ab8e75;padding:5px 8px;border-radius:3px}
+.hub-portrait .hero-info{bottom:12px;left:12px;right:12px;border-color:var(--cast,#e7bc8c)}
+.hub-portrait .hero-info h1{font-size:clamp(26px,4vw,46px)}
+.hub-portrait .hero-info p{font-size:12px}
+.hub-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hub-actions .btn{min-width:0;padding:8px 4px;flex-direction:column;gap:4px;font-size:12px;white-space:normal;line-height:1.15}
+.hub-actions .btn svg{width:22px;height:22px}
+.hub-relation,.hub-day{display:grid;align-content:start;gap:9px;min-width:0}
+.hub-section-head{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+.hub-section-head h2{border:0;padding:0;font-size:21px}
+.hub-section-head .btn{min-height:36px;font-size:12px}
+.hub-relation .meter-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hub-relation .meter span{background:linear-gradient(90deg,#8f4e76,var(--cast,#e7bc8c))}
+.hub-relation .stat{min-width:0;font-size:12px}
+.hub-relation .stat .sub{font-size:10px}
+.hub-day-actions{display:grid;gap:7px}
+.hub-day .daystrip span{padding:8px 2px}
+.encounter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.encounter-card.character{display:flex;flex-direction:column;min-height:0;min-width:0;border-color:color-mix(in srgb,var(--cast) 70%,#2d2035);position:relative;isolation:isolate}
+.encounter-card .encounter-stage{flex:1;min-height:0;height:auto;position:relative}
+.encounter-card .cast-sprite{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+.encounter-card .encounter-stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#241a2c90,transparent 35%);z-index:1}
+.encounter-card .info{display:grid;gap:4px;flex:none;padding:10px;position:relative;border-top:2px solid var(--cast);background:linear-gradient(130deg,#37283b,#21192b)}
+.encounter-card .info strong{font-size:clamp(16px,1.7vw,24px);line-height:1.15}
+.encounter-card .cast-tag{color:var(--cast);font-size:11px;line-height:1.2}
+.encounter-card .encounter-status{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px}
+.encounter-card .encounter-status .pill{font-size:10px;padding:3px 5px}
+.encounter-card .cast-label{position:absolute;top:8px;left:8px;padding:4px 6px;color:#fff0df;background:#1f1725c9;border:1px solid var(--cast);font-size:10px;z-index:2}
+.encounter-card .cast-label.current{background:#4a3045}
+@media(min-width:761px) and (max-width:1050px) and (min-height:501px){
+ .encounter-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .title-screen.midnight-title{grid-template-columns:1fr;justify-items:center;align-content:end;text-align:center;padding:clamp(17px,5vw,28px);grid-template-rows:minmax(0,1fr)}
+ .midnight-title:before{background:linear-gradient(0deg,#170f20fa 0%,#1d1429d9 42%,#1c142a33 77%),var(--bgimg) center/cover}
+ .midnight-title .title-copy{justify-items:center;align-self:end;margin:0;width:min(100%,360px);gap:6px}
+ .midnight-title .logo{font-size:clamp(48px,15vw,80px)}
+ .midnight-title .subtitle{font-size:16px}
+ .midnight-title .tagline{font-size:14px}
+ .midnight-title .menu{margin-top:8px;gap:6px;width:100%}
+ .midnight-title .menu .btn{min-height:44px}
+ .midnight-title .title-scene-note{display:none}
+ .midnight-title .title-edition{margin:4px 0 0}
+ .midnight-title:after{inset:7px}
+ .hub-layout{grid-template-columns:1fr;grid-template-areas:'hero' 'actions' 'relation' 'day';grid-template-rows:minmax(115px,1fr) auto auto auto;gap:6px}
+ .screen-companion .heading h1{font-size:clamp(19px,5.5vw,26px);overflow-wrap:anywhere}
+ .hub-portrait .location-ribbon{top:6px;left:6px;right:6px;font-size:9px}
+ .hub-portrait .location-ribbon span{padding:3px 5px}
+ .hub-portrait .hero-info{bottom:6px;left:7px;right:7px;padding:5px 8px}
+ .hub-portrait .hero-info h1{font-size:25px}
+ .hub-portrait .hero-info p{font-size:11px}
+ .hub-portrait .hero-info .pill{font-size:10px;padding:2px 6px}
+ .hub-actions{gap:5px}
+ .hub-actions .btn{min-height:47px;font-size:10px;gap:2px;padding:4px 2px}
+ .hub-actions .btn svg{width:19px;height:19px}
+ .hub-relation,.hub-day{padding:7px;gap:5px}
+ .hub-section-head h2{font-size:16px}
+ .hub-section-head .btn{min-height:36px;font-size:11px;padding:3px 7px}
+ .hub-section-head .pill{font-size:10px;padding:2px 6px}
+ .hub-relation .meter-group{gap:7px}
+ .hub-relation .stat{font-size:11px;gap:2px}
+ .hub-day .daystrip span{font-size:10px;padding:3px 1px}
+ .hub-day-actions{grid-template-columns:1fr 1fr;gap:5px}
+ .hub-day-actions .btn{min-height:38px;font-size:11px;padding:4px 5px;line-height:1.15}
+ .encounter-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+ .encounter-card .info{padding:5px 7px;gap:3px}
+ .encounter-card .info strong{font-size:15px}
+ .encounter-card .cast-tag{font-size:10px}
+ .encounter-card .encounter-status{font-size:10px}
+ .encounter-card .cast-label{top:4px;left:4px;font-size:9px;padding:2px 4px}
+}
+@media(max-width:1000px) and (max-height:500px){
+ .title-screen.midnight-title{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;align-content:center;justify-items:stretch;text-align:left;padding:12px 24px}
+ .midnight-title .title-copy{display:grid;grid-template-columns:1fr 1fr;grid-column:1/-1;align-self:center;align-items:center;justify-items:start;gap:5px 20px;max-width:none;width:100%}
+ .midnight-title .title-copy>*{grid-column:1;margin:0!important}
+ .midnight-title .title-copy .menu{grid-column:2;grid-row:1/8;justify-self:center;max-width:310px;gap:5px}
+ .midnight-title .menu .btn{min-height:36px}
+ .midnight-title .logo{font-size:clamp(40px,7vw,70px)}
+ .midnight-title .subtitle{font-size:14px}.midnight-title .tagline{font-size:12px}.midnight-title .title-edition{font-size:9px}
+ .midnight-title .title-scene-note{display:none}
+ .hub-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:'hero relation' 'hero day' 'actions day';grid-template-rows:minmax(0,1fr) auto auto;gap:5px}
+ .hub-portrait.hero{height:auto!important}
+ .hub-portrait .hero-info h1{font-size:20px}
+ .hub-actions .btn{min-height:36px;flex-direction:row;font-size:10px;padding:3px}
+ .hub-actions .btn svg{width:14px;height:14px}
+ .hub-relation,.hub-day{padding:5px;gap:4px}
+ .hub-section-head h2{font-size:15px}
+ .hub-section-head .btn{min-height:31px}
+ .hub-day-actions .btn{min-height:33px;font-size:11px}
+ .hub-day .daystrip span{padding:3px 1px}
+ .encounter-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:6px}
+ .encounter-card .info{padding:4px 5px;gap:2px}.encounter-card .info strong{font-size:14px}.encounter-card .cast-tag{font-size:10px}
+}
+/* An overflow fallback restores measurable natural heights for the existing paginator. */
+.screen-companion.is-paginated .hub-portrait.hero{height:clamp(140px,30dvh,250px)!important;min-height:0}
+.screen-companion.is-paginated .hub-relation,.screen-companion.is-paginated .hub-day{display:grid}
+.screen-encounters.is-paginated .encounter-grid{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+.screen-encounters.is-paginated .encounter-card .encounter-stage{height:clamp(75px,18dvh,150px);flex:none}
+
 </style></head><body><div id="app"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status"></div><div id="modal" class="modal hidden"></div></div><script>
 const SPRITES={"esteban":"assets/characters/sprites/esteban-valdes.png","raven":"assets/characters/sprites/raven-moreau.png","noah":"assets/characters/sprites/noah-bennett.png","lily":"assets/characters/sprites/lily-andersen.png"};
 const A={"esteban":"assets/characters/esteban.webp","raven":"assets/characters/raven.webp","noah":"assets/characters/noah.webp","lily":"assets/characters/lily.webp","cafe":"assets/scenes/cafe.webp","apartment":"assets/scenes/apartment.webp","roof":"assets/scenes/roof.webp","beach":"assets/scenes/beach.webp","books":"assets/scenes/books.webp","restaurant":"assets/scenes/restaurant.webp","city":"assets/scenes/city.webp","avatarM":"assets/characters/avatar-m.webp","avatarF":"assets/characters/avatar-f.webp","romance":"assets/scenes/romance.webp","room":"assets/scenes/room.webp"};
@@ -150,11 +279,11 @@ function mobilePaginate(){
 
 function render(){const p=person();const bare=['title','create','custom','dialog','scene','call','video'].includes(route);$('header').classList.toggle('hidden',route==='title');$('header').innerHTML=`<button class="back" data-act="${s.started?'nav:companion':'go:title'}" aria-label="Accueil">☾</button><span class="brand">Afterglow</span><div class="meta">${s.started?`<span>Jour ${s.day}</span><span class="period">${periods[s.period]}</span><span>◈ ${s.coins}</span>`:'<span>Nouvelle histoire</span>'}</div>`;$('nav').classList.toggle('hidden',bare||!s.started);let active=phoneRoutes.includes(route)?'phone':memoryRoutes.includes(route)?'memories':meRoutes.includes(route)?'me':route==='encounters'?'encounters':'companion';$('nav').innerHTML=navs.map(([r,t,i])=>`<button class="${active===r?'active':''}" data-act="nav:${r}" ${active===r?'aria-current="page"':''}>${ico(i)}<span>${t}</span></button>`).join('');let html='';
  switch(route){
- case 'title':html=`<div class="title-screen" style="--bgimg:url('${A.beach}')"><span class="studio">☾ NOCTILOOM STUDIO</span><div class="logo">Afterglow</div><div class="subtitle">— Beyond Midnight —</div><p style="margin-top:18px;color:#f6d9cd">Chaque rencontre laisse une lumière.</p><div class="menu">${btn('Continuer','continue','primary','heart')}${btn('Nouvelle partie','new','','spark')}${btn('Charger une sauvegarde','import','','book')}${btn('Options','go:settings','','settings')}</div><span class="sub" style="margin-top:23px">Prototype UX · V2 · Public visé 16+</span></div>`;break;
+ case 'title':html=`<div class="title-screen midnight-title" style="--bgimg:url('${A.city}')"><div class="title-copy"><span class="studio">Noctiloom Studio</span><div class="logo">Afterglow</div><div class="subtitle">Beyond Midnight</div><div class="title-rule" aria-hidden="true"></div><p class="tagline">Chaque rencontre laisse une lumière.</p><div class="menu">${btn('Continuer','continue','primary','heart')}${btn('Nouvelle partie','new','','spark')}${btn('Charger une sauvegarde','import','','book')}${btn('Options','go:settings','','settings')}</div><span class="sub title-edition">Prototype · Midnight · 16+</span></div><div class="title-scene-note" aria-hidden="true"><strong>Lunéa</strong>AU-DELÀ DE MINUIT</div></div>`;break;
  case 'create':html=title('Une nouvelle histoire','Choisissez votre personnage. Les quatre romances restent accessibles.')+`<div class="grid">${['m','f'].map((g,i)=>`<button class="character ${draft.gender===g?'selected':''}" data-act="gender:${g}">${img(i?'avatarF':'avatarM','',i?'Avatar femme':'Avatar homme')}<div class="info"><strong>${i?'Jouer une femme':'Jouer un homme'}</strong></div></button>`).join('')}</div><div class="stack" style="margin-top:18px">${btn('Continuer','go:custom','primary')}</div>`;break;
  case 'custom':html=title('À votre image','Personnalisation du profil · aperçu simplifié')+`<div class="cols"><div class="hero" style="height:260px">${img(draft.gender==='m'?'avatarM':'avatarF','', 'Aperçu de l’avatar')}<div class="hero-info"><h2>${esc(draft.name||'Camille')}</h2><p>Votre arrivée à Lunéa</p></div></div>${panel('Votre profil',`<label>Prénom<input id="name" maxlength="24" value="${esc(draft.name||'Camille')}"></label><label>Cheveux<select id="hair">${['Brun','Noir','Blond','Roux'].map(x=>`<option ${draft.hair===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Yeux<select id="eye">${['Noisette','Bleu','Vert','Marron'].map(x=>`<option ${draft.eye===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Teint<div class="swatches">${['#f5d4bd','#dcb092','#b98265','#8a5942','#5a382c'].map((c,i)=>`<button type="button" class="swatch ${draft.tone===i?'selected':''}" aria-label="Teint ${i+1}" style="background:${c}" data-act="tone:${i}"></button>`).join('')}</div></label><label>Préférences de rencontre<select id="pref">${['Tous','Hommes','Femmes'].map(x=>`<option ${draft.preference===x?'selected':''}>${x}</option>`).join('')}</select></label>${btn('Commencer à Lunéa','start','primary','spark')}`)}</div>`;break;
- case 'companion':html=`<div class="heading"><div><div class="eyebrow">Lunéa · ${periods[s.period]}</div><h1>${s.period<2?'Bonjour':'Bonsoir'}, ${esc(s.name)}</h1><p>Une nouvelle page s’écrit.</p></div><span class="pill">Jour ${s.day}</span></div><div class="cols"><div class="stack">${personHero()}<div class="grid">${btn('Discuter','dialog','primary','message')}${btn('Inviter','go:dates','','calendar')}${btn('Offrir','gift','','gift')}${btn('Souvenirs','nav:memories','','image')}</div></div><div class="stack">${panel('Votre relation',`<div class="row between"><span class="pill">${status(s.focus)}</span><span class="sub">${esc(p.short)}</span></div>${bars(2)}${btn('Profil complet','go:profile','small')}`)}${panel('Votre journée',`<div class="daystrip">${periods.map((t,i)=>`<span class="${s.period===i?'on':''}">${t}</span>`).join('')}</div>${tile('Moments à deux','Partagez une activité','go:moments','heart')}${btn('Passer au moment suivant','tick','small ghost','moon')}`)}</div></div>`;break;
- case 'encounters':html=title('Rencontres','Quatre histoires, quatre manières d’aimer.',false)+`<div class="grid">${keys.map(k=>`<button class="character" data-act="choose:${k}">${stage(k,'encounter-stage')}<div class="info"><strong>${P[k].short} · ${P[k].age} ans</strong><span class="sub">${P[k].tag}</span><span class="pill">${status(k)}</span></div></button>`).join('')}</div>`;break;
+ case 'companion':html=`<div class="heading"><div><div class="eyebrow">Lunéa · ${periods[s.period]}</div><h1>${s.period<2?'Bonjour':'Bonsoir'}, ${esc(s.name)}</h1></div><span class="pill">Jour ${s.day}</span></div><div class="hub-layout cols" style="--cast:${p.color}"><div class="hero sprite-hero hub-portrait">${stage(s.focus,'hero-stage')}<div class="location-ribbon"><span>${esc(p.place)}</span><span>${periods[s.period]}</span></div><div class="hero-info"><span class="pill">${esc(p.tag)}</span><h1>${esc(p.name)}</h1><p>${esc(p.job)} · ${p.age} ans</p></div></div><div class="hub-actions">${btn('Discuter','dialog','primary','message')}${btn('Inviter','go:dates','','calendar')}${btn('Offrir','gift','','gift')}${btn('Souvenirs','nav:memories','','image')}</div><section class="panel hub-relation"><div class="hub-section-head"><h2>Votre relation</h2><span class="pill">${status(s.focus)}</span></div><div class="meter-group">${bars(2)}</div>${btn('Profil complet','go:profile','small ghost','user')}</section><section class="panel hub-day"><div class="hub-section-head"><h2>Votre journée</h2><span class="sub">Jour ${s.day}</span></div><div class="daystrip">${periods.map((t,i)=>`<span class="${s.period===i?'on':''}">${t}</span>`).join('')}</div><div class="hub-day-actions">${btn('Moments à deux','go:moments','','heart')}${btn('Moment suivant','tick','ghost','moon')}</div></section></div>`;break;
+ case 'encounters':html=title('Rencontres','Quatre histoires, quatre manières d’aimer.',false)+`<div class="grid encounter-grid">${keys.map(k=>`<button class="character encounter-card" style="--cast:${P[k].color}" data-act="choose:${k}"><span class="cast-label ${s.focus===k?'current':''}">${s.focus===k?'Compagnon actuel':esc(P[k].place)}</span>${stage(k,'encounter-stage')}<div class="info"><strong>${esc(P[k].name)}</strong><span class="cast-tag">${esc(P[k].tag)}</span><div class="encounter-status"><span class="pill">${status(k)}</span><span aria-hidden="true">›</span></div></div></button>`).join('')}</div>`;break;
  case 'profile':html=title(p.name,p.tag)+`<div class="cols">${personHero()}<div class="stack">${panel('À propos',`<p>${esc(p.desc)}</p><span class="sub">${esc(p.place)}</span><p>« ${esc(p.quote)} »</p>`)}${panel('Votre relation',`<span class="pill">${status(s.focus)}</span>${bars()}${btn('Discuter','dialog','primary','message')}`)}</div></div>`;break;
  case 'dialog':html=title(p.short,'Conversation privée')+`<div class="cols"><div class="dialogue">${stage(s.focus,'dialog-stage')}<div class="speech"><span class="pill">${p.short}</span><p>${esc(dialogStep?dialogText:s.flags[s.focus+':firstDialogue']?'Je repensais à ce que tu m’avais dit : « '+s.flags[s.focus+':firstDialogue']+' » Et si on reprenait notre conversation ?':p.question)}</p></div></div><div class="stack">${dialogStep?`${panel('Un instant partagé','<p>Votre réponse est mémorisée. Les futures conversations pourront y faire référence.</p>')}${btn('Terminer la conversation','dialogEnd','primary')}`:p.reply.map((x,i)=>btn(x,'answer:'+i,'choice','message')).join('')+btn('Pas maintenant','back','ghost')}</div></div>`;break;
  case 'dates':html=title('Rendez-vous','Choisissez une invitation. Aucun déplacement libre.')+`<div class="cols"><div class="stack">${panel(p.date,`${img(p.loc,'cover-photo',p.place)}<p>Un moment privilégié avec ${p.short}.</p>${btn('Proposer ce rendez-vous','schedule:'+p.loc,'primary','calendar')}`)}</div><div class="stack">${panel('Autres lieux',`<div class="grid">${scene('cafe','Café','schedule:cafe')}${scene('roof','Rooftop','schedule:roof')}${scene('beach','Plage de nuit','schedule:beach')}${scene('restaurant','Restaurant','schedule:restaurant')}</div>`)}${btn('Voir mon agenda','go:agenda','','calendar')}</div></div>`;break;
@@ -174,7 +303,14 @@ function render(){const p=person();const bare=['title','create','custom','dialog
  case 'moments':html=title('Moments à deux','Du temps partagé avec '+p.short)+`<div class="cols"><div class="hero" style="height:260px">${img(s.focus,'',p.short)}<div class="hero-info"><h2>${p.short}</h2><p>Choisir une activité</p></div></div>${panel('Activités', [['Regarder un film','film'],['Cuisiner ensemble','home'],['Lire ensemble','book'],['Admirer les étoiles','moon'],['Boire un café','heart'],['Discuter tranquillement','message']].map(([t,i])=>tile(t,'Un instant partagé','moment:'+t,i)).join(''))}</div>`;break;
  case 'settings':html=title('Paramètres','Prototype local · pas de serveur')+`<div class="cols">${panel('Préférences', ['music','sound','skip'].map((k,i)=>`<button class="tile" data-act="setting:${k}"><span>${['Musique (préférence)','Bruitages (préférence)','Passer les scènes intimes'][i]}</span><span class="tail">${s.settings[k]?'Activé':'Désactivé'}</span></button>`).join('')+'<p class="hint">Le prototype ne contient pas encore de pistes audio ni de scènes intimes explicites.</p>')}${panel('Sauvegardes',`${btn('Exporter la sauvegarde','export','','book')}${btn('Importer une sauvegarde','import','','book')}${btn('Retour à l’écran titre','go:title','','home')}${btn('Réinitialiser la démo','reset','ghost')}`)}</div>`;break;
  default:html=title('Écran indisponible')+btn('Accueil','nav:companion');
- } if(mobileMQ.matches&&route==='messages'){const msgs=messageList();const chunks=[];for(let j=0;j<msgs.length;j+=3)chunks.push(msgs.slice(j,j+3));html=title('Messages','Conversation avec '+p.short)+`<div class="row between mobile-chat-header">${img(s.focus,'face',p.short)}<strong>${p.short}</strong>${btn('Contacts','go:contacts','small','users')}</div>`+chunks.map((chunk,j)=>panel('Messages · '+(j+1)+'/'+chunks.length,`<div class="chat">${chunk.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}</div>`)).join('')+`<div class="stack">${btn('Avec plaisir !','reply:0','choice primary')}${btn('On se retrouve plus tard ?','reply:1','choice')}${btn('Merci d’avoir pensé à moi.','reply:2','choice')}</div>`;} $('main').className=route==='companion'?'hub':'';$('main').innerHTML=html;$('main').scrollTop=0;mobilePaginate();document.title='Afterglow — '+route;}
+ } if(mobileMQ.matches&&route==='messages'){const msgs=messageList();const chunks=[];for(let j=0;j<msgs.length;j+=3)chunks.push(msgs.slice(j,j+3));html=title('Messages','Conversation avec '+p.short)+`<div class="row between mobile-chat-header">${img(s.focus,'face',p.short)}<strong>${p.short}</strong>${btn('Contacts','go:contacts','small','users')}</div>`+chunks.map((chunk,j)=>panel('Messages · '+(j+1)+'/'+chunks.length,`<div class="chat">${chunk.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}</div>`)).join('')+`<div class="stack">${btn('Avec plaisir !','reply:0','choice primary')}${btn('On se retrouve plus tard ?','reply:1','choice')}${btn('Merci d’avoir pensé à moi.','reply:2','choice')}</div>`;} $('main').className=route==='companion'?'hub screen-companion':route==='encounters'?'screen-encounters':route==='title'?'screen-title':'';$('main').innerHTML=html;$('main').scrollTop=0;
+ const main=$('main'),signature=route==='companion'||route==='encounters';
+ if(signature&&mobileMQ.matches){
+  const area=main.querySelector('.hub-layout,.encounter-grid'),rect=main.getBoundingClientRect();
+  const bounds=[...area.querySelectorAll('button,.panel,.hero,.character,.info,.hub-section-head,.daystrip,.stat')].filter(e=>e.getClientRects().length);
+  const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2});
+  if(clipped){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
+ }else mobilePaginate();document.title='Afterglow — '+route;}
 function captureDraft(){if(route==='custom')for(const [id,k] of [['name','name'],['hair','hair'],['eye','eye'],['pref','preference']])if($(id))draft[k]=$(id).value}function confirmBox(title,description,action){$('modal').innerHTML=`<div class="panel stack" role="dialog" aria-modal="true"><h2>${esc(title)}</h2><p>${esc(description)}</p>${btn('Confirmer',action,'primary')}${btn('Annuler','closeModal','ghost')}</div>`;$('modal').classList.remove('hidden')}function closeModal(){$('modal').classList.add('hidden');$('modal').innerHTML=''}
 function act(action){captureDraft();if(action.startsWith('page:')){$('main').mobileTurn?.(Number(action.slice(5)));return}if(action.startsWith('reply:'))mobileLastReply=true;;const [a,...rest]=action.split(':'),v=rest.join(':');let i=Number(v),p=person();switch(a){
 case 'go':if(v==='call'||v==='video')activeCall=false;go(v);break;case 'nav':go(v,true);break;case 'back':if(route==='dialog'||route==='scene'){dialogStep=0}back();break;
