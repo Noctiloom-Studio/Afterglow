@@ -1,4 +1,6 @@
-<!-- La bannière officielle sera ajoutée après validation de son illustration. -->
+<p align="center">
+  <img src="docs/banniere.jpg" alt="Afterglow, Beyond Midnight : quatre personnages sur une terrasse de Lunéa, au bord de la mer sous la pleine lune" width="100%">
+</p>
 
 <h1 align="center">☾ AFTERGLOW ☽</h1>
 
