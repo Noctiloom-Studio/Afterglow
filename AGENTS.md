@@ -1,0 +1,28 @@
+# Afterglow — Beyond Midnight | Guide de travail
+## Règles de collaboration
+- Travailler sur dev, ne pas fusionner main sans accord. Conserver les mécaniques, les sauvegardes et les 5 onglets du prototype.
+- Les rôles suivants sont des responsabilités de revue, pas des agents autonomes installés : direction artistique, UI/UX gaming, character design, pixel art, intégration web, QA.
+## Direction artistique proposée : Midnight
+Pixel art HD urbain et romantique, lumière nocturne chaude, silhouettes adultes, prune profond, cuivre, or champagne, rose poudré et crème. Pas de rendu photo, pas de lissage excessif ni de texte incrusté dans les décors.
+## Personnages et pipeline
+Les quatre PNG existants sous assets/characters/sprites/ sont les bases à préserver. Respecter les fiches validées : Esteban (cheveux noirs mi-longs, imberbe, bijoux dorés), Raven (noir/bordeaux, rose tatouée), Noah (châtain cuivré, barbe légère, crème/olive), Lily (blond cendré, lunettes rondes, lavande/crème).
+- Expressions et tenues : même silhouette, proportions, palette, cadrage et point d'ancrage que le sprite de référence. Ne pas remplacer un original sans validation.
+- Master PNG RGBA, sans arrière-plan ni texte ; dérivé WebP avec alpha si la qualité est suffisante. Contrôler bords, transparence, taille et cadrage.
+- Décors indépendants des sprites, déclinaisons portrait/paysage si nécessaire ; zones libres pour personnages et dialogues. Aucune déformation.
+- Icônes : même grille, silhouette lisible et états actif/inactif. Boutons et textes restent interactifs en HTML.
+## Responsive
+- Mobile portrait et paysage : aucune zone de jeu à défilement vertical ou horizontal ; préférer pagination, navigation explicite, panneaux dédiés et choix accessibles. Ne pas simplement masquer les débordements.
+- Tablette : composition adaptée, portraits et informations côte à côte quand la place le permet. PC : espace exploité sans agrandir disproportionnellement les textes et boutons.
+- Préserver les safe areas, taille tactile, focus clavier, contraste, préférence de réduction des animations, et ratio des images.
+## Critères QA avant validation
+- Tester en navigateur réel 320x568, 360x640, 390x844, 430x932, 844x390, 768x1024, 1024x768, 1366x768, 1920x1080 (pixels CSS).
+- Explorer tous les écrans, toutes les pages et modales ; confirmer aucun contrôle masqué ou inaccessible, aucune exception JS, aucun asset manquant, aucune régression sauvegarde.
+- Sur mobile, vérifier scrollWidth/clientWidth et scrollHeight/clientHeight des pages visibles, ainsi que l'absence de data-overflow. La présence d'overflow:hidden ne suffit pas. Tester textes longs et clavier virtuel.
+- Documenter les résultats et les limites ; ne jamais annoncer un test navigateur non exécuté.
+## Ordre de réalisation
+1. Socle graphique et responsive.
+2. Écrans titre, compagnon et rencontres.
+3. Dialogues, rendez-vous et téléphone.
+4. Album, appartement, avatar et paramètres.
+5. Décors HD et kit UI, puis expressions, tenues et animations.
+6. QA complète, validation utilisateur avant fusion.
