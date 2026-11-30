@@ -1,0 +1,78 @@
+// Run from the repository root: npm install --no-save playwright && npx playwright install chromium && node tests/midnight-signature.mjs
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+const root = resolve('.');
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.js':'text/javascript' };
+const server = createServer(async (req,res)=>{
+ try {
+  const name=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  const path=name===root?resolve(root,'index.html'):name;
+  if(!path.startsWith(root+sep)) {res.writeHead(403).end();return}
+  const data=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream'}).end(data);
+ } catch {res.writeHead(404).end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true});
+const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
+const issues=[];
+try {
+ for(const [width,height] of sizes){
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+  const label=width+'x'+height, errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url())});
+  async function check(route,actions){
+   await page.waitForFunction(r=>document.title==='Afterglow — '+r,route);
+   await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));await document.fonts.ready});
+   const seen=new Set();
+   let index=0;
+   while(true){
+    const data=await page.evaluate(()=>{
+     const main=document.querySelector('main'), app=document.querySelector('#app');
+     const area=main.querySelector('.mobile-page:not([hidden])')||main;
+     const a=area.getBoundingClientRect();
+     const visible=[...area.querySelectorAll('button[data-act]')].filter(el=>el.getClientRects().length);
+     return {
+      actions:visible.map(el=>el.dataset.act),
+      overflow:[app,main,area].filter(el=>el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2||el.dataset.overflow).map(el=>el.className||el.id),
+      clipped:visible.filter(el=>{const b=el.getBoundingClientRect();return b.top<a.top-2||b.bottom>a.bottom+2||b.left<a.left-2||b.right>a.right+2}).map(el=>el.dataset.act),
+      broken:[...area.querySelectorAll('img')].filter(el=>!el.complete||!el.naturalWidth).map(el=>el.getAttribute('src'))
+     }
+    });
+    data.actions.forEach(x=>seen.add(x));
+    if(data.overflow.length||data.clipped.length||data.broken.length)issues.push({label,route,index,...data});
+    const next=page.locator('.mobile-pager:not([hidden]) [data-act="page:1"]');
+    if(!(await next.count())||!(await next.isEnabled()))break;
+    await next.click();if(++index>30)throw Error('Pagination loop');
+   }
+   for(const action of actions)if(!seen.has(action))issues.push({label,route,missing:action});
+   const prev=page.locator('.mobile-pager:not([hidden]) [data-act="page:-1"]');
+   while(await prev.count()&&await prev.isEnabled())await prev.click();
+  }
+  try{
+   await page.goto(url);
+   await check('title',['continue','new','import','go:settings']);
+   // Load a valid started state without relying on unrelated onboarding layout.
+   await page.evaluate(()=>{
+    const keys=['esteban','raven','noah','lily'];
+    localStorage.setItem('afterglow-ux-v1',JSON.stringify({version:1,started:true,name:'Camille',focus:'esteban',day:1,period:0,coins:1200,stats:Object.fromEntries(keys.map(k=>[k,[12,8,6,8,0]]))}));
+   });
+   await page.reload();await page.locator('[data-act="continue"]').click();
+   await check('companion',['dialog','go:dates','gift','nav:memories','go:profile','go:moments','tick']);
+   await page.locator('nav [data-act="nav:encounters"]').click();
+   await check('encounters',['choose:esteban','choose:raven','choose:noah','choose:lily']);
+   // Select the first visible encounter and confirm the companion transition.
+   await page.locator('[data-act="choose:esteban"]:visible').click();
+   await page.waitForFunction(()=>document.title==='Afterglow — companion');
+   if(errors.length)issues.push({label,errors});
+   console.log(label,'checked');
+  }catch(e){issues.push({label,error:String(e),errors})}
+  finally{await page.close()}
+ }
+ console.log(JSON.stringify(issues,null,2));
+ assert.equal(issues.length,0,'Midnight viewport checks failed');
+}finally{await browser.close();await new Promise(r=>server.close(r))}
