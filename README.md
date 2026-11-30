@@ -15,5 +15,8 @@ Sur téléphone, chaque écran doit tenir dans la zone visible sans défilement 
 ## Documentation
 
 - [Chantier 03 — architecture UX et navigation](docs/CHANTIER-03-UX.md)
+- [Bible narrative — Volume II : Les âmes de Lunéa (canon validé, spoilers)](docs/BIBLE-NARRATIVE-02-PERSONNAGES.md)
+
+Toute écriture de scénario doit s'appuyer sur la bible narrative canonique et respecter les biographies, les liens préexistants et la chronologie des personnages.
 
 Les quatre protagonistes sont Esteban Valdés, Raven Moreau, Noah Bennett et Lily Andersen.
