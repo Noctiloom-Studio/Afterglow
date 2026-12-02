@@ -29,7 +29,7 @@ export function civilDate(day){
  return {year,dayOfYear,month,monthName:MONTHS[month-1],dayOfMonth,weekdayIndex,weekday:WEEKDAYS[weekdayIndex],season,dayOfSeason};
 }
 export function formatCivilDate(day,{capitalize=false}={}){
- const d=civilDate(day),text=d.weekday+" "+d.dayOfMonth+" "+d.monthName+" — année "+d.year;
+ const d=civilDate(day),text=d.weekday+" "+(d.dayOfMonth===1?"1er":d.dayOfMonth)+" "+d.monthName+" — année "+d.year;
  return capitalize?text[0].toUpperCase()+text.slice(1):text;
 }
 export function formatCivilTime(day,period,{capitalize=false}={}){
