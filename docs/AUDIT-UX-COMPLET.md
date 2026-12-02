@@ -11,3 +11,6 @@ Commit 078f9c1 (dev). Portrait smoke, Midnight UI viewport checks et Pages réus
 Ajout de tests/full-ux-audit.mjs : les 22 routes sur les neuf tailles de la charte (198 combinaisons nominales), inspection des pages, actions hors cadre, débordements y compris desktop, erreurs JS/HTTP, absence de requêtes vers assets de lieux/personnages, dimensions, captures tablette/PC/portrait. Test réel export via téléchargement Chromium, sélection de fichier via filechooser, confirmation et reprise après rechargement. Le contrôle utilise des données de test ; il ne touche pas à une partie du joueur.
 ## Statut
 Corrections intégrées à dev ; le nouveau workflow doit établir leurs résultats. Pas de validation finale anticipée. Les éventuels défauts desktop, clavier virtuel, Safari iOS et appareils physiques restent à examiner. Aucun fichier artistique ni main modifié. Ne pas réactiver les illustrations avant validation utilisateur.
+
+## Résultats de l'audit initial
+Le workflow 46875866931 a inspecté 251 pages ; l'import/export réel a réussi. Trois débordements ont été détectés (844×390 garde-robe, 1024×768 et 1366×768 messages). Voir [AUDIT-NETTOYAGE-CADRAGE.md](AUDIT-NETTOYAGE-CADRAGE.md) pour le nettoyage des 22 routes et la recette renforcée.
