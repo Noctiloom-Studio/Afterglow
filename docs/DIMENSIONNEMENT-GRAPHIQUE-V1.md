@@ -57,3 +57,12 @@ Le fond du téléphone n'est pas mesuré à 320×568 parce que la pagination dé
 Les pourcentages suivants sont des consignes de travail, à confirmer sur les vraies captures : titre dégager le haut pour le logo et les 30–40 % inférieurs pour les commandes ; compagnon conserver le visage et le buste dans la zone centrale supérieure, éviter la barre latérale et le panneau relation en bas ; dialogue ne pas intégrer de parole au décor, prévoir le sprite indépendant ; portrait préserver yeux/visage dans le tiers supérieur et garder le bas compatible avec les cartouches. Aucune typographie ni commande incrustée dans les images. Pour chaque famille, contrôler cover/contain sur les trois tailles historiques et sur les tailles supplémentaires.
 ## Lot 08
 Corrections : avatars de création en 2:3 contain sur portrait mobile, garde-robe compacte avec tentative de disposition sur une page, fallback de pagination conservé. Ajout du format 360×640 à Portrait smoke ; toasts transitoires retirés des captures de revue. Les dimensions ci-dessus seront à actualiser après le nouveau workflow. La validation définitive des cadres et l'audit tablette/PC restent ouverts. ARTWORK_ENABLED=false ; icônes conservées ; main intacte.
+
+## Relevé lot 08 — mesures confirmées
+Source : [Portrait smoke 46868071880](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/46868071880), commit 078f9c1. 115 pages : 41 (320×568), 27 (360×640), 24 (390×844), 23 (430×932). 24 captures 390×844 inspectées. Deux suites et Pages réussies.
+| Cadre | 320×568 | 360×640 | 390×844 | 430×932 |
+|---|---|---|---|---|
+| Avatar création (contain) | 145×217 | 165×247 | 180×269 | 200×299 |
+| Dialogue décor/sprite | 300×84 | 340×166 | 370×361 | 410×447 |
+| Garde-robe (contain) | 300×197 | 340×138 | 370×332 | 410×417 |
+Les corrections de création et de garde-robe ont été confirmées à 390×844. Le dialogue de 84 px et les paramètres en deux pages à 390×844 font l'objet du lot audit. Les mesures précédentes des autres cadres restent identiques à cette résolution. Les propositions de masters restent soumises à validation.

@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'assets/**'
       - 'tests/portrait-smoke.mjs'
+      - 'tests/full-ux-audit.mjs'
       - '.github/workflows/portrait-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,10 +27,23 @@ jobs:
           python3 -m http.server 8080 > /tmp/afterglow-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
           node tests/portrait-smoke.mjs http://127.0.0.1:8080/
+      - name: Complete cross-platform audit and file round-trip
+        if: always()
+        run: |
+          python3 -m http.server 8081 > /tmp/afterglow-audit-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8081/ >/dev/null && break; sleep 1; done
+          node tests/full-ux-audit.mjs http://127.0.0.1:8081/
       - name: Archive wireframe screenshots and slot dimensions
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: afterglow-wireframe
           path: qa-wireframe/
+          if-no-files-found: warn
+      - name: Archive full audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: afterglow-full-ux-audit
+          path: qa-audit/
           if-no-files-found: warn

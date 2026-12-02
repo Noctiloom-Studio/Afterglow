@@ -1,0 +1,74 @@
+// Audit all 22 screens at the nine charter sizes, plus real save file round-trip.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+const url=process.argv[2]||'http://127.0.0.1:8080';
+const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
+const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
+const browser=await chromium.launch();
+const failures=[],screens=[];let saveRoundTrip='not-run';
+await mkdir('qa-audit',{recursive:true});
+try{
+ for(const [width,height] of sizes){
+  const label=width+'x'+height,page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,acceptDownloads:true});
+  page.on('pageerror',e=>failures.push({label,error:e.message}));
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))failures.push({label,artwork:r.url()})});
+  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))failures.push({label,http:r.status(),url:r.url()})});
+  try{
+   await page.goto(url);
+   await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('schedule:'+dateKeys()[0]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');act('go:photo');act('photoSave');});
+   const expected=await page.evaluate(()=>JSON.stringify(s));
+   if(label==='390x844'){
+    await page.evaluate(()=>act('go:settings'));
+    const button=page.locator('[data-act="export"]');
+    for(let i=0;i<15&&!(await button.isVisible());i++)await page.evaluate(()=>$('main').mobileTurn?.(1));
+    const [download]=await Promise.all([page.waitForEvent('download'),button.click()]);
+    const path=await download.path(),raw=await readFile(path,'utf8');
+    assert.deepEqual(JSON.parse(raw),JSON.parse(expected));
+    await page.evaluate(()=>act('go:title'));
+    const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('[data-act="import"]').click()]);
+    const imported={...JSON.parse(raw),name:'Recette import'};
+    await chooser.setFiles({name:'afterglow-save.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(imported))});
+    await page.locator('#modal [data-act="importConfirm"]').waitFor();
+    assert.equal(await page.evaluate(()=>JSON.stringify(s)),expected);
+    await page.locator('#modal [data-act="importConfirm"]').click();
+    assert.equal(await page.evaluate(()=>s.name),'Recette import');
+    await page.reload();await page.locator('[data-act="continue"]').click();
+    assert.equal(await page.evaluate(()=>s.name),'Recette import');
+    await page.evaluate(raw=>{previewImport(raw);act('importConfirm')},raw);
+    saveRoundTrip='passed';
+   }
+   for(const route of routes){
+    await page.evaluate(r=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');trail=[];route=r;mobileRoute='';mobileIndex=0;render()},route);
+    await page.evaluate(()=>document.fonts.ready);
+    await page.evaluate(()=>$('main').mobileTurn?.(-999));
+    const pages=await page.locator('.mobile-page').count()||1;
+    for(let index=0;index<pages;index++){
+     if(index)await page.evaluate(()=>$('main').mobileTurn?.(1));
+     const data=await page.evaluate(()=>{
+      const main=$('main'),app=$('app'),area=main.querySelector('.mobile-page:not([hidden])')||main;
+      const visible=e=>e.getClientRects().length>0&&!e.closest('[hidden],.hidden');
+      const issues=[];
+      for(const e of [document.documentElement,app,main,area])if(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2||e.dataset.overflow==='true')issues.push('overflow: '+(e.id||e.className||e.tagName));
+      for(const e of document.querySelectorAll('button[data-act],input,select')){
+       if(!visible(e))continue;const r=e.getBoundingClientRect();
+       if(r.top< -2||r.left< -2||r.bottom>innerHeight+2||r.right>innerWidth+2)issues.push('outside: '+(e.dataset.act||e.id));
+       for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+        if(!visible(p))continue;const st=getComputedStyle(p),b=p.getBoundingClientRect();
+        if(/hidden|clip|auto|scroll/.test(st.overflowY+' '+st.overflowX)&&(r.top<b.top-2||r.bottom>b.bottom+2||r.left<b.left-2||r.right>b.right+2)){issues.push('clipped: '+(e.dataset.act||e.id));break}
+       }
+      }
+      const slots=[...main.querySelectorAll('[data-media-slot]')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {kind:e.dataset.mediaSlot,key:e.dataset.mediaKey,asset:e.dataset.mediaAsset,width:Math.round(r.width),height:Math.round(r.height),fit:e.tagName==='IMG'?getComputedStyle(e).objectFit:'cover'}});
+      return {issues:[...new Set(issues)],slots,actions:[...area.querySelectorAll('[data-act]')].filter(visible).map(e=>e.dataset.act)};
+     });
+     screens.push({label,route,page:index+1,...data});
+     if(data.issues.length)failures.push({label,route,page:index+1,issues:data.issues});
+     if(label==='390x844'||label==='1366x768'||label==='768x1024')await page.screenshot({path:'qa-audit/'+label+'-'+route+'-'+(index+1)+'.png'});
+    }
+   }
+  }catch(e){failures.push({label,error:String(e)})}finally{await page.close()}
+ }
+}finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2))}
+console.log(JSON.stringify({screens:screens.length,saveRoundTrip,failures},null,2));
+assert.equal(saveRoundTrip,'passed');
+assert.equal(failures.length,0,'Complete UX audit detected defects');
