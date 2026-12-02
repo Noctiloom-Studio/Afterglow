@@ -51,7 +51,8 @@ assert.ok(introduced.met.includes("raven"));
 assert.ok(W.worldCandidates(C,introduced,visit("cafe",3,1)).some(x=>x.scene.partner==="noah"&&x.scene.kind==="talk"));
 assert.equal(W.scheduleAt("raven",1,1).access,"busy");
 assert.ok(!W.availableAt("restaurant",1,1).includes("raven"));
-assert.equal(W.worldCandidates(C,introduced,visit("restaurant",3,2)).filter(x=>x.scene.partner==="raven").length,0);
+assert.equal(W.worldCandidates(C,introduced,visit("restaurant",3,2)).filter(x=>x.scene.partner==="raven"&&x.scene.kind==="talk").length,0);
+assert.ok(W.worldCandidates(C,introduced,visit("restaurant",3,2)).some(x=>x.scene.id==="intro.raven.esteban"));
 assert.throws(()=>W.beginWorldScene(C,started,visit("atelier",4,1)));
 assert.equal(W.worldCandidates(C,started,visit("atelier",3,1)).length,0);
 // Every authored opening scene has at least one actual schedule slot.
