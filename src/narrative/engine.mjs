@@ -4,7 +4,7 @@ import {createRelations,validateRelationRequirement,relationMatches,validateRela
 // Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
 // Validate the full authored catalog once before calling selection functions.
 export function createNarrativeState() {
-  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations(),emotionalMemory:createMemory(),social:createSocial(),appointments:{nextId:1,items:[]}};
+  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations(),emotionalMemory:createMemory(),social:createSocial(),appointments:{nextId:1,items:[]},messaging:{nextId:1,threads:{esteban:[],raven:[],noah:[],lily:[]},pending:[],used:[],notified:[],lastTick:-1}};
 }
 
 function assertNarrative(ok,message) {

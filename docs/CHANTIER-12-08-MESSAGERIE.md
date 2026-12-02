@@ -1,0 +1,15 @@
+# Chantier 12-08 — Messagerie narrative
+
+Statut : moteur local sur dev ; pas de raccordement à l'interface historique. Aucune IA externe, aucun SMS réel, pas d'appel, image ou emoji spécifique.
+
+## Fonctionnement
+Quatre fils privés, identifiants stables, messages lus/non lus, auteur et créneau fictif, file de réponses, historique des sujets, rappels dédupliqués. Contact obtenu explicitement avant tout échange. Deux sujets écrits par personnage : nouvelles ordinaires et rappel d'une préférence réellement connue. Choix de réponse ou fermeture sans pénalité. Le joueur peut aussi envoyer un bonjour (délai de 8 périodes entre relances). Les PNJ ne répondent pas pendant un service, une préparation, un déplacement, un repos ou une activité privée d'écriture. Recherche du prochain créneau autorisé dans les 28 périodes, au moins une période après l'envoi. La réponse est délivrée uniquement lors de tickMessaging, sur l'horloge du jeu, jamais via le temps réel. Pas d'augmentation automatique de statistiques. Un intérêt confirmé sur un rappel est mémorisé par le seul interlocuteur.
+
+## Invitations
+inviteByText, npcInviteByText, replyToInvitation, cancelByText encapsulent le système 12-07. Un identifiant de rendez-vous relie les messages au registre unique. Réponse PNJ différée ; acceptation/refus/contre-proposition selon disponibilité. Si aucun créneau de réponse avant la date, la proposition expire. Rappel au plus tôt une période avant la sortie, seulement si le PNJ est disponible pour écrire, une fois par rendez-vous/créneau. Pas de duplication au rechargement. L'adaptateur doit utiliser ces commandes et non modifier les registres directement. tickMessaging traite les réponses dues, puis settleAppointments, puis rappels, puis éventuellement une initiative. L'option spontaneous autorise au plus un nouveau message ou une invitation par créneau, sans écraser un échange en cours. Les initiatives textuelles sont amicales dans ce lot. Les messages ne font pas avancer seuls l'horloge.
+
+## API
+thread, unreadCount, markRead, incomingTopics, openIncoming, replyOptions, reply, closeExchange, sendGreeting, commandes d'invitations, tickMessaging. État sérialisable dans le sous-module narratif. Les contenus sont dans message-content.mjs ; huit sujets à choix, distincts des 53 scènes physiques du catalogue. Pas de texte libre ni de génération de dialogues par IA. Les réponses et invitations sont des textes proposés à validation. Le vouvoiement est conservé dans ce lot ; tutoiement et intimité progressive seront traités avec les arcs relationnels. Les messages arrivés lors d'un saut de temps sont traités à leur créneau prévu ; rappels intermédiaires non rejoués. La validation de sauvegarde et la chronologie globale relèvent du 12-11. Aucun changement de CSS, index.html, SW ou sauvegardes historiques.
+
+## QA
+node tests/narrative-messaging.mjs : contacts, isolation, horaires, réponses différées, lecture, mémoire, fermeture sans sanction, invitations, rappels, annulation, expiration, idempotence. Les suites précédentes restent actives. Prochain : 12-09 arcs personnels et progression relationnelle.
