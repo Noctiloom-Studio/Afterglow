@@ -476,3 +476,6 @@ html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;background:#1813
  .screen-messages .message-history{padding:3px 0;gap:4px}
  .screen-messages .message-history .bubble{font-size:13px;line-height:1.35;padding:6px 8px}
 }
+
+/* Keep the new fullscreen control inside the three settings panels on desktop. */
+@media(min-width:1001px) and (min-height:501px){.screen-settings .settings-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}.screen-settings .settings-layout .panel{min-width:0}.screen-settings .preference-row{flex-wrap:wrap}.screen-settings .preference-row>span:first-child{flex-basis:100%}.screen-settings .setting-state{margin-left:auto}}
