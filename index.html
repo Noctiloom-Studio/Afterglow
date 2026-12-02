@@ -53,7 +53,7 @@ const mobileMQ={get matches(){const w=document.getElementById('app').clientWidth
 function mobilePaginate(){
  const main=$('main');main.mobileTurn=null;if((!mobileMQ.matches&&route!=='messages')||route==='title')return;
  const head=main.querySelector(':scope > .heading');if(head)head.remove();
- const dock=main.querySelector(':scope > .reply-dock');if(dock)dock.remove();
+ const dock=null;
  const chatHeader=main.querySelector(':scope > .mobile-chat-header');if(chatHeader)chatHeader.remove();
  const journalHeader=main.querySelector(':scope > .journal-filter');if(journalHeader)journalHeader.remove();
  const albumHeader=main.querySelector(':scope > .album-toolbar');if(albumHeader)albumHeader.remove();
@@ -68,7 +68,7 @@ function mobilePaginate(){
  function put(el){
   current.append(el);if(fits())return;el.remove();
   if(current.children.length){newPage();current.append(el);if(fits())return;el.remove()}
-  const split=el.matches('.panel,.gallery,.grid,.list,.chat,.apps,.stack,.date-destinations,.date-controls,.date-thumbs,.me-menu,.profile-body,.life-menu,.contact-list')&&el.children.length>1;
+  const split=el.matches('.panel,.gallery,.grid,.list,.chat,.apps,.stack,.date-destinations,.date-controls,.date-thumbs,.me-menu,.profile-body,.life-menu,.contact-list,.reply-dock,.story-choices')&&el.children.length>1;
   if(split){
    const kids=[...el.children],h=el.matches('.panel')&&kids[0]?.matches('h2')?kids.shift():null;
    const cols=el.matches('.grid,.gallery,.me-menu,.life-menu')?2:el.matches('.apps,.date-thumbs')?3:1;
@@ -321,7 +321,7 @@ function dateHTML(){
 }
 function messagesHTML(){
  const list=keys.filter(contact),k=s.focus;
- const picker=list.map(x=>'<button class="btn '+(x===k?'primary':'ghost')+'" data-act="msg:'+x+'">'+esc(P[x].short)+'</button>').join('');
+ const picker=list.map(x=>'<button class="btn '+(x===k?'primary':'ghost')+'" data-act="msg:'+x+'" aria-pressed="'+(x===k)+'">'+esc(P[x].short)+'</button>').join('');
  if(!list.includes(k))return title('Messages')+'<div class="chat-contact-picker">'+picker+'</div>'+panel('Contacts','<p>Les coordonnées se débloquent lors des rencontres.</p>');
  const messages=messageList(),last=messages.findLast(x=>x.awaiting),opts=last?N.M.replyOptions(s.narrative,k,last.id):[];
  const ap=N.A.appointmentList(s.narrative).filter(x=>x.partner===k&&x.status==='proposed'&&x.responder==='player');

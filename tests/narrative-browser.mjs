@@ -14,6 +14,8 @@ try{
  await page.locator('[data-act="new"]').waitFor();
  async function click(action){
   const button=page.locator('[data-act="'+action+'"]:visible').first();
+  await page.waitForFunction(()=>N!==null);
+  await page.evaluate(()=>$("main").mobileTurn?.(-999));
   for(let i=0;i<30;i++){
    if(await button.count()){await button.click();return}
    const next=page.locator('.mobile-pager:not([hidden]) [data-act="page:1"]');
@@ -27,7 +29,7 @@ try{
  assert.match(await page.locator(".civil-date").textContent(),/Lundi 1er janvier/);
  await click("nNext");
  const node=await page.evaluate(()=>s.narrative.active.node);
- await page.reload();await click("continue");
+ await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>s.narrative.active.node),node);
  async function complete(choice){
   for(let i=0;i<30;i++){
@@ -70,7 +72,7 @@ try{
  await click("nav:phone");await click("go:agenda");await click("nAttend:"+id);await complete("talk");
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
  const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
- await page.reload();await click("continue");
+ await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
  assert.deepEqual(errors,[]);
  console.log("Browser: actual onboarding, active scene reload, first meeting, contact gate, invitation, attendance, save reload passed");

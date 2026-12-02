@@ -37,9 +37,9 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v19'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v19');return (await cache.keys()).map(x=>x.url)});
- for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v20'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v20');return (await cache.keys()).map(x=>x.url)});
+ for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
  // Guide Urbain: all four approved WebP files, interaction, and offline cache.
@@ -81,9 +81,7 @@ try{
  await page.evaluate(()=>{destinationPartner='lily';act('destinationDate:beach')});
  assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),'beach');
  assert.equal(await page.evaluate(()=>s.focus),'lily');
- const dateSlot=await page.evaluate(()=>nextDateSlot('beach'));
- await page.evaluate(()=>act('schedule:beach'));
- assert.deepEqual(await page.evaluate(()=>({day:s.appointments.at(-1).day,period:s.appointments.at(-1).period})),dateSlot);
+ assert.equal(await page.locator('[data-act^="nInvite:"]').count(),0,'unknown actor cannot be invited');
  await page.evaluate(()=>{go('guide');guList=false;render()});
  for(let i=0;i<4;i++){await page.evaluate(i=>{s.period=i;render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
  await context.setOffline(true);
@@ -107,6 +105,7 @@ try{
  assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
  assert.equal(await page.evaluate(()=>owned('urban')),0);
  await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
+ await page.evaluate(()=>{s={...s,narrative:{...s.narrative,met:['lily']}};s.focus='lily';save()});
  const giftBefore=await page.evaluate(()=>s.coins);
  await page.evaluate(()=>{act('gift');act('giftPick:flowers');act('giftStockConfirm:flowers:'+s.focus)});
  assert.equal(await page.evaluate(()=>owned('flowers')),0);
@@ -139,12 +138,10 @@ try{
  assert.equal(await page.evaluate(()=>owned('wall-morning')),1);
  assert.equal(await page.evaluate(()=>{const x={...s,outfit:'Velours des Lanternes',room:'Atelier bohème',wallpaper:'wall-day'};const n=parseSave(JSON.stringify(x));return n.outfit==='Quotidien'&&n.room==='Cuivre'&&n.wallpaper==='default'}),true);
 
- // A previous date location must never leak into an independent moment.
- await page.evaluate(()=>{s.focus='raven';s.flags['raven:dateLoc']='atelier';go('apartment',true);go('moments');act('moment:Discuter tranquillement')});
- assert.equal(await page.evaluate(()=>sceneContext.loc),'apartment');
- assert.equal(await page.locator('.story-place').textContent(),'Appartement');
- await page.evaluate(()=>act('sceneEnd'));
- assert.equal(await page.evaluate(()=>sceneContext),null);
+ // Legacy instant moments must not bypass narrative state.
+ await page.evaluate(()=>{go('moments');act('moment:Discuter tranquillement')});
+ assert.equal(await page.evaluate(()=>s.narrative.active),null);
+ assert.equal(await page.locator('[data-act="go:dates"]').count(),1);
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
 }finally{await browser.close()}

@@ -1,5 +1,6 @@
 // Audit all 27 screens at the nine charter sizes, plus real save file round-trip.
 import {chromium} from 'playwright';
+import {seedNarrative} from './narrative-browser-fixture.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
@@ -16,7 +17,7 @@ try{
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))failures.push({label,http:r.status(),url:r.url()})});
   try{
    await page.goto(url);
-   await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('schedule:'+dateKeys()[0]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');act('go:photo');act('photoSave');});
+   await seedNarrative(page);
    const expected=await page.evaluate(()=>JSON.stringify(s));
    if(label==='390x844'){
     await page.evaluate(()=>act('go:settings'));
