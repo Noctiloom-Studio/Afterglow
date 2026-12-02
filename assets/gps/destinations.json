@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "status": "runtime-dev-review",
+  "version": 2,
+  "status": "runtime-dev-destinations-08",
   "map": {
     "region": "lunea",
     "orientation": "portrait",
@@ -50,7 +50,15 @@
         0,
         1
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Un café chaleureux face à la mer, le refuge quotidien de Noah.",
+      "activity": {
+        "label": "Prendre un moment pour soi",
+        "result": "Le bruit des tasses se mêle au murmure de la mer.",
+        "periodCost": 1
+      },
+      "visitMode": "companion",
+      "dateEnabled": true
     },
     {
       "id": "restaurant",
@@ -67,7 +75,15 @@
         2,
         3
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Un bar intimiste où les Lanternes prennent vie après le coucher du soleil.",
+      "activity": {
+        "label": "Profiter de l'ambiance",
+        "result": "Les lumières du quartier donnent à la soirée une douceur particulière.",
+        "periodCost": 1
+      },
+      "visitMode": "companion",
+      "dateEnabled": true
     },
     {
       "id": "atelier",
@@ -85,7 +101,15 @@
         1,
         2
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Les anciens entrepôts du port abritent l'espace de création d'Esteban.",
+      "activity": {
+        "label": "Observer le quartier",
+        "result": "Les façades des ateliers racontent une ville qui se réinvente.",
+        "periodCost": 1
+      },
+      "visitMode": "companion",
+      "dateEnabled": true
     },
     {
       "id": "books",
@@ -103,7 +127,15 @@
         1,
         2
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Une librairie indépendante au cœur des ruelles historiques.",
+      "activity": {
+        "label": "Flâner près de la librairie",
+        "result": "Quelques titres en vitrine donnent envie de s'attarder.",
+        "periodCost": 1
+      },
+      "visitMode": "companion",
+      "dateEnabled": true
     },
     {
       "id": "beach",
@@ -115,14 +147,22 @@
         "yPercent": 69
       },
       "companion": null,
-      "proposedAction": "date:beach",
+      "proposedAction": "visit:beach",
       "recommendedPeriods": [
         0,
         1,
         2,
         3
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Une plage paisible au bord de la promenade maritime.",
+      "activity": {
+        "label": "Se promener sur la plage",
+        "result": "Les vagues effacent doucement les traces de pas.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": true
     },
     {
       "id": "roof",
@@ -134,12 +174,20 @@
         "yPercent": 41
       },
       "companion": null,
-      "proposedAction": "date:roof",
+      "proposedAction": "visit:roof",
       "recommendedPeriods": [
         2,
         3
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Un point de vue sur les toits et les lumières de Lunéa.",
+      "activity": {
+        "label": "Admirer la ville",
+        "result": "La baie s'étend à l'horizon, loin du rythme quotidien.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": true
     },
     {
       "id": "apartment",
@@ -151,14 +199,18 @@
         "yPercent": 59
       },
       "companion": null,
-      "proposedAction": "go:apartment",
+      "proposedAction": "visit:apartment",
       "recommendedPeriods": [
         0,
         1,
         2,
         3
       ],
-      "status": "existing"
+      "status": "existing",
+      "description": "Votre espace personnel, à la lisière du Littoral et de la Vieille Ville.",
+      "activity": null,
+      "visitMode": "home",
+      "dateEnabled": false
     },
     {
       "id": "market",
@@ -170,12 +222,20 @@
         "yPercent": 36
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:market",
       "recommendedPeriods": [
         0,
         1
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "Le marché couvert rassemble les commerçants indépendants de Lunéa.",
+      "activity": {
+        "label": "Flâner autour du marché",
+        "result": "Les étals et les façades animent la place historique.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "garden",
@@ -187,13 +247,21 @@
         "yPercent": 17
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:garden",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "Un jardin discret dans les hauteurs résidentielles.",
+      "activity": {
+        "label": "Se promener dans le jardin",
+        "result": "Les camélias et les allées invitent à ralentir.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "belvedere",
@@ -205,14 +273,22 @@
         "yPercent": 12
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:belvedere",
       "recommendedPeriods": [
         0,
         1,
         2,
         3
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "Un panorama sur les collines et la baie.",
+      "activity": {
+        "label": "Contempler la baie",
+        "result": "La vue plongeante donne une autre perspective sur Lunéa.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "lighthouse",
@@ -224,14 +300,22 @@
         "yPercent": 10
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:lighthouse",
       "recommendedPeriods": [
         0,
         1,
         2,
         3
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "L'ancien phare domine les falaises de la Pointe des Veilleurs.",
+      "activity": {
+        "label": "Observer le phare",
+        "result": "Au bout du sentier, le phare rappelle les anciennes histoires de marins.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "jetty",
@@ -243,14 +327,22 @@
         "yPercent": 49
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:jetty",
       "recommendedPeriods": [
         0,
         1,
         2,
         3
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "Une jetée de l'ancien port, propice aux souvenirs.",
+      "activity": {
+        "label": "Marcher sur la jetée",
+        "result": "Le clapotis de l'eau accompagne chaque pas.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "gallery",
@@ -262,13 +354,21 @@
         "yPercent": 30
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:gallery",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "description": "Un espace d'exposition au cœur du quartier artistique.",
+      "activity": {
+        "label": "Découvrir les vitrines",
+        "result": "Les créations exposées témoignent du renouveau des Ateliers.",
+        "periodCost": 1
+      },
+      "visitMode": "public",
+      "dateEnabled": false
     },
     {
       "id": "fashion",

@@ -58,3 +58,6 @@ Septième application du téléphone approuvée ; route guide sur dev. Voir [ré
 
 ## Fond extérieur temporel — 02/12/2026
 Le fond latéral du format portrait suit la période de jeu via le même data-gh-period que Signature : matin bleu brumeux, après-midi bleu maritime, soirée prune cuivrée, nuit bleu profond. Dégradé discret, transition 400 ms désactivée si mouvement réduit. Titre/création conservent la nuit comme Signature. Aucun changement de géométrie ou de sauvegarde. Cache v14, tests temporels complétés.
+
+## Chantier 08 — Destinations et déplacements
+V1 sur dev : 13 visites, trajet instantané gratuit, activités solo avec confirmation et coût d'une période, dialogue et rendez-vous via les flux existants. Voir [référentiel](docs/CHANTIER-08-DESTINATIONS.md). Horaires indicatifs, commerces et gare futurs. Attendre validation du responsable avant promotion main.

@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v14'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v14');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v15'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v15');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -57,9 +57,25 @@ try{
  await page.locator('#gu-category').selectOption('rdv');
  await page.locator('[data-act="guSelect:beach"]').click();
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
- await page.locator('[data-act="guDate:beach"]').click();
- assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),'beach');
+ await page.locator('[data-act="guVisit:beach"]').click();
+ assert.equal(await page.evaluate(()=>route),'destination');
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+ // Visit the public beach without changing time/coins; cancel an activity.
+ await page.evaluate(()=>act('destinationActivity:beach'));
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+ await page.evaluate(()=>{act('destinationActivity:beach');act('destinationActivityConfirm:beach')});
+ const afterActivity=await page.evaluate(()=>({day:s.day,period:s.period,coins:s.coins,stats:JSON.stringify(s.stats)}));
+ const beforeActivity=JSON.parse(snapshot);
+ assert.equal(afterActivity.day*4+afterActivity.period,beforeActivity.day*4+beforeActivity.period+1);
+ assert.equal(afterActivity.coins,beforeActivity.coins);
+ assert.equal(afterActivity.stats,JSON.stringify(beforeActivity.stats));
+ await page.evaluate(()=>{destinationPartner='lily';act('destinationDate:beach')});
+ assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),'beach');
+ assert.equal(await page.evaluate(()=>s.focus),'lily');
+ const dateSlot=await page.evaluate(()=>nextDateSlot('beach'));
+ await page.evaluate(()=>act('schedule:beach'));
+ assert.deepEqual(await page.evaluate(()=>({day:s.appointments.at(-1).day,period:s.appointments.at(-1).period})),dateSlot);
  await page.evaluate(()=>{go('guide');guList=false;render()});
  for(let i=0;i<4;i++){await page.evaluate(i=>{s.period=i;render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
  await context.setOffline(true);
