@@ -32,6 +32,20 @@ try{
  await page.locator('[data-act="new"]').click();
  assert.equal(await page.evaluate(()=>window.fullscreenCalls),1);
  assert.equal(await page.evaluate(()=>route),'create');
+ // Verify alpha bounds of all 27 normalized glyphs and their real UI placement.
+ const glyphs=await page.evaluate(async()=>{
+  const bitmap=await createImageBitmap(await(await fetch('assets/ui/copper-midnight/runtime/glyph-atlas.png')).blob());
+  const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();const issues=[];
+  for(let i=0;i<27;i++){const pixels=ctx.getImageData(i%7*136,Math.floor(i/7)*136,136,136).data;let x0=136,y0=136,x1=-1,y1=-1;
+   for(let y=0;y<136;y++)for(let x=0;x<136;x++)if(pixels[(y*136+x)*4+3]>20){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+   if(x1<0||Math.abs((x0+x1)/2-67.5)>2||Math.abs((y0+y1)/2-69.5)>2||Math.max(x1-x0+1,y1-y0+1)>54)issues.push({i,x0,y0,x1,y1});
+  }return issues;
+ });assert.deepEqual(glyphs,[]);
+ await page.evaluate(()=>{s.started=true;go('companion')});
+ const iconsOnScreen=async()=>page.evaluate(()=>Array.from(document.querySelectorAll('nav:not(.hidden) button svg, .orb svg, .phone-launcher .appicon svg')).filter(el=>el.getClientRects().length&&el.getBoundingClientRect().width>0).map(el=>{const style=getComputedStyle(el),b=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {name:el.dataset.cmIcon,active:el.parentElement.matches('.active,.primary,[aria-pressed=true]'),image:style.backgroundImage,offset:Math.abs((b.left+b.right-p.left-p.right)/2),position:style.getPropertyValue('--cm-glyph-pos').trim()}}));
+ const hub=await iconsOnScreen();assert.equal(hub.filter(x=>x.name==='gift').length,1);assert.ok(hub.length>=11);
+ for(const x of hub){assert.ok(x.image.includes('glyph-atlas.png')&&x.image.includes(x.active?'medallion-active.png':'medallion-normal.png'),JSON.stringify(x));assert.ok(x.position&&x.offset<=2,JSON.stringify(x));}
+ await page.evaluate(()=>go('phone'));const phone=await iconsOnScreen();assert.ok(phone.length>=11);for(const x of phone){assert.ok(x.position&&x.image.includes('glyph-atlas.png')&&x.offset<=2,JSON.stringify(x));}
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
 }finally{await browser.close()}

@@ -10,7 +10,7 @@ CSS='assets/ui/copper-midnight-assets.css'
 OLD_LINK='<link rel="stylesheet" href="assets/ui/copper-midnight.css">'
 NEW_LINK=f'<link rel="stylesheet" href="{CSS}">'
 OLD_ICO='const ico=n=>`<svg viewBox="0 0 24 24"'
-NEW_ICO='const ico=n=>`<svg data-cm-icon="${n}" ${[\'heart\',\'user\',\'message\',\'calendar\',\'book\',\'settings\',\'home\',\'bookmark\',\'bell\',\'places\',\'users\',\'phone\',\'image\'].includes(n)?\'data-cm-sprite\':\'\'} viewBox="0 0 24 24"'
+NEW_ICO='const ico=n=>`<svg data-cm-icon="${n}" ${[\'heart\',\'users\',\'phone\',\'image\',\'user\',\'message\',\'calendar\',\'gift\',\'spark\',\'arrow\',\'back\',\'home\',\'shirt\',\'camera\',\'settings\',\'lock\',\'call\',\'video\',\'moon\',\'check\',\'book\',\'coin\',\'film\',\'fullscreen\',\'bookmark\',\'bell\',\'places\'].includes(n)?\'data-cm-sprite\':\'\'} viewBox="0 0 24 24"'
 
 def plan(root):
     root=root.resolve(); index=root/'index.html'; sw=root/'sw.js'

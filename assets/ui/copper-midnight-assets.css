@@ -16,22 +16,6 @@
 #app .panel, #app .hub-dock {border-image:var(--cm-panel) 64 / 10px / 0 stretch;}
 #app .story-art .speech {border-image:url('copper-midnight/runtime/dialogue-frame.png') 64 / 10px / 0 stretch;}
 #app .profile-tabs .btn, #app .album-tabs .btn {border-image-width:6px;}
-/* Use sprite-backed SVG in existing icon slots: sizing and accessible labels stay unchanged. */
-
-#app svg[data-cm-icon="heart"] {--cm-icon:url("copper-midnight/runtime/heart.png");--cm-icon-active:url("copper-midnight/runtime/heart-active.png");}
-#app svg[data-cm-icon="user"] {--cm-icon:url("copper-midnight/runtime/user.png");--cm-icon-active:url("copper-midnight/runtime/user-active.png");}
-#app svg[data-cm-icon="message"] {--cm-icon:url("copper-midnight/runtime/message.png");--cm-icon-active:url("copper-midnight/runtime/message-active.png");}
-#app svg[data-cm-icon="calendar"] {--cm-icon:url("copper-midnight/runtime/calendar.png");--cm-icon-active:url("copper-midnight/runtime/calendar-active.png");}
-#app svg[data-cm-icon="book"] {--cm-icon:url("copper-midnight/runtime/book.png");--cm-icon-active:url("copper-midnight/runtime/book-active.png");}
-#app svg[data-cm-icon="settings"] {--cm-icon:url("copper-midnight/runtime/settings.png");--cm-icon-active:url("copper-midnight/runtime/settings-active.png");}
-#app svg[data-cm-icon="home"] {--cm-icon:url("copper-midnight/runtime/home.png");--cm-icon-active:url("copper-midnight/runtime/home-active.png");}
-#app svg[data-cm-icon="bookmark"] {--cm-icon:url("copper-midnight/runtime/bookmark.png");--cm-icon-active:url("copper-midnight/runtime/bookmark-active.png");}
-#app svg[data-cm-icon="bell"] {--cm-icon:url("copper-midnight/runtime/bell.png");--cm-icon-active:url("copper-midnight/runtime/bell-active.png");}
-#app svg[data-cm-icon="places"] {--cm-icon:url("copper-midnight/runtime/places.png");--cm-icon-active:url("copper-midnight/runtime/places-active.png");}
-#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] {background:var(--cm-icon) center/contain no-repeat; border-color:transparent; box-shadow:none; filter:none;}
-#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-sprite] {background-image:var(--cm-icon-active);}
-#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path {stroke:transparent;}
-/* Preserve original SVG for other glyphs not in the runtime set. */
 #app .setting-switch {background:url('copper-midnight/micro/toggle-off.png') center/contain no-repeat;border-color:transparent;}
 #app .setting-switch.on {background:url('copper-midnight/micro/toggle-on.png') center/contain no-repeat;}
 #app .setting-switch:before {visibility:hidden;}
@@ -39,32 +23,57 @@
 #app .meter {border-color:#ad7958;background:#18131a;}
 #app .meter span {background:linear-gradient(90deg,#a9653a,#f3c082);}
 #app button:focus-visible {outline:2px solid #f3c082;outline-offset:2px;}
-@media (forced-colors:active) {#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] {background:none;} #app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path {stroke:currentColor;} #app .setting-switch:before{visibility:visible;} }
 
-#app svg[data-cm-icon="users"] {--cm-icon:url("copper-midnight/runtime/users.png");--cm-icon-active:url("copper-midnight/runtime/users-active.png");}
-#app svg[data-cm-icon="phone"] {--cm-icon:url("copper-midnight/runtime/phone.png");--cm-icon-active:url("copper-midnight/runtime/phone-active.png");}
-#app svg[data-cm-icon="image"] {--cm-icon:url("copper-midnight/runtime/image.png");--cm-icon-active:url("copper-midnight/runtime/image-active.png");}
-
-/* Hotfix — center icon medallions and give uncovered glyphs a visible fallback. */
+/* Copper Midnight V3 — one shared pixel-art ring, separate normalized glyph atlas.
+   Each atlas tile is 136x136; 7 columns, 4 rows; glyph center (68,70).
+   The original SVG remains available outside medallions and in forced colors. */
 #app :is(nav button,.orb,.appicon) svg[data-cm-icon]{
  display:block;flex:none;align-self:center;margin:0 auto;box-sizing:border-box;transform:none;
 }
 #app nav button svg[data-cm-icon]{width:42px;height:42px;}
 #app :is(.orb,.appicon) svg[data-cm-icon]{width:46px;height:46px;}
+#app :is(nav button,.orb,.appicon) svg[data-cm-sprite]{
+ padding:0;border:0;border-radius:0;box-shadow:none;filter:none;
+ background-image:url('copper-midnight/runtime/glyph-atlas.png'),url('copper-midnight/runtime/medallion-normal.png');
+ background-position:var(--cm-glyph-pos,0% 0%),center;
+ background-size:700% 400%,100% 100%;
+ background-origin:border-box;background-clip:border-box;background-repeat:no-repeat;
+}
+#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-sprite]{
+ background-image:url('copper-midnight/runtime/glyph-atlas.png'),url('copper-midnight/runtime/medallion-active.png');
+}
+#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path{stroke:transparent;}
 #app :is(nav button,.orb,.appicon) svg[data-cm-icon]:not([data-cm-sprite]){
  padding:9px;border-radius:50%;border:1px solid #a9785b77;
- background:linear-gradient(180deg,#3f2c2f,#241a24);
- box-shadow:inset 0 1px rgba(255,240,220,.16),0 0 0 1px rgba(28,18,24,.48);color:#f1ddca;
+ background:linear-gradient(180deg,#3f2c2f,#241a24);color:#f1ddca;
 }
-#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-icon]:not([data-cm-sprite]){
- border-color:#f5bfac;background:linear-gradient(135deg,#a37356,#644437);box-shadow:0 0 15px #b7826344;color:#fff1df;
-}
-#app :is(nav button,.orb,.appicon) svg[data-cm-sprite]{
- padding:0;background:var(--cm-icon) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;filter:none;
-}
-#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-sprite]{background-image:var(--cm-icon-active);}
-#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path{stroke:transparent;}
-/* Keep the compact layouts within their original height budget. */
+#app svg[data-cm-icon="heart"]{--cm-glyph-pos:0.000000% 0.000000%;}
+#app svg[data-cm-icon="users"]{--cm-glyph-pos:16.666667% 0.000000%;}
+#app svg[data-cm-icon="phone"]{--cm-glyph-pos:33.333333% 0.000000%;}
+#app svg[data-cm-icon="image"]{--cm-glyph-pos:50.000000% 0.000000%;}
+#app svg[data-cm-icon="user"]{--cm-glyph-pos:66.666667% 0.000000%;}
+#app svg[data-cm-icon="message"]{--cm-glyph-pos:83.333333% 0.000000%;}
+#app svg[data-cm-icon="calendar"]{--cm-glyph-pos:100.000000% 0.000000%;}
+#app svg[data-cm-icon="gift"]{--cm-glyph-pos:0.000000% 33.333333%;}
+#app svg[data-cm-icon="spark"]{--cm-glyph-pos:16.666667% 33.333333%;}
+#app svg[data-cm-icon="arrow"]{--cm-glyph-pos:33.333333% 33.333333%;}
+#app svg[data-cm-icon="back"]{--cm-glyph-pos:50.000000% 33.333333%;}
+#app svg[data-cm-icon="home"]{--cm-glyph-pos:66.666667% 33.333333%;}
+#app svg[data-cm-icon="shirt"]{--cm-glyph-pos:83.333333% 33.333333%;}
+#app svg[data-cm-icon="camera"]{--cm-glyph-pos:100.000000% 33.333333%;}
+#app svg[data-cm-icon="settings"]{--cm-glyph-pos:0.000000% 66.666667%;}
+#app svg[data-cm-icon="lock"]{--cm-glyph-pos:16.666667% 66.666667%;}
+#app svg[data-cm-icon="call"]{--cm-glyph-pos:33.333333% 66.666667%;}
+#app svg[data-cm-icon="video"]{--cm-glyph-pos:50.000000% 66.666667%;}
+#app svg[data-cm-icon="moon"]{--cm-glyph-pos:66.666667% 66.666667%;}
+#app svg[data-cm-icon="check"]{--cm-glyph-pos:83.333333% 66.666667%;}
+#app svg[data-cm-icon="book"]{--cm-glyph-pos:100.000000% 66.666667%;}
+#app svg[data-cm-icon="coin"]{--cm-glyph-pos:0.000000% 100.000000%;}
+#app svg[data-cm-icon="film"]{--cm-glyph-pos:16.666667% 100.000000%;}
+#app svg[data-cm-icon="fullscreen"]{--cm-glyph-pos:33.333333% 100.000000%;}
+#app svg[data-cm-icon="bookmark"]{--cm-glyph-pos:50.000000% 100.000000%;}
+#app svg[data-cm-icon="bell"]{--cm-glyph-pos:66.666667% 100.000000%;}
+#app svg[data-cm-icon="places"]{--cm-glyph-pos:83.333333% 100.000000%;}
 @media(max-height:640px){
  #app nav button svg[data-cm-icon]{width:30px;height:30px;}
  #app :is(.orb,.appicon) svg[data-cm-icon]{width:36px;height:36px;}
@@ -80,4 +89,6 @@
  #app :is(nav button,.orb,.appicon) svg[data-cm-sprite]{padding:6px;}
  #app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path{stroke:currentColor;}
  #app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-icon]{background:none;color:ButtonText;border-color:ButtonText;box-shadow:none;}
+ #app .setting-switch{background:ButtonFace;border:1px solid ButtonText;}
+ #app .setting-switch:before{visibility:visible;background:ButtonText;}
 }

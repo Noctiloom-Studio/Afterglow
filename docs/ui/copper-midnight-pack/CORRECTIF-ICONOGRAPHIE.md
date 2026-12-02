@@ -1,0 +1,5 @@
+# Correctif iconographie Copper Midnight V3
+
+Le problème était double : les PNG complets avaient des axes variables, et plusieurs actions n'avaient pas de sprite. Le rendu utilise désormais une seule géométrie de médaillon (normal et actif) et un atlas de 27 glyphes distincts, alignés sur le centre du cercle à (68,70) dans chaque cellule 136×136. Les pictogrammes existants ont été extraits des PNG de référence ; les autres ont été dérivés des tracés SVG du jeu en pixel art. Les PNG originaux restent archivés. Les icônes de boutons en ligne gardent leurs SVG ; les médaillons de navigation, actions et téléphone utilisent l'atlas. Aucun changement de route, de règle, de sauvegarde ou de décor. Les tracés SVG restent disponibles en mode couleurs forcées. Cache PWA v5.
+
+Les tests PWA vérifient le décodage des ressources, les limites et le centre des 27 glyphes, ainsi que l'affichage des médaillons du compagnon et du téléphone. La QA complète GitHub doit passer avant promotion de dev vers main.
