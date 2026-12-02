@@ -1,0 +1,76 @@
+{
+  "theme": "Glass Horizon — Signature Edition",
+  "pack": 6,
+  "version": "1.0",
+  "status": "staged-runtime-dev",
+  "runtimeEnabled": true,
+  "browserQA": "pending",
+  "dependsOn": [
+    "../iconography/manifest.json",
+    "../controls/manifest.json",
+    "../surfaces/manifest.json",
+    "../navigation/manifest.json",
+    "../romance/manifest.json"
+  ],
+  "files": [
+    "signature.css",
+    "preview.html",
+    "README.md"
+  ],
+  "periods": [
+    {
+      "id": "morning",
+      "label": "Matin",
+      "ambiance": "Lumière de l’aube",
+      "bg": "#202B39",
+      "panel": "#304252",
+      "accent": "#E4C1AD",
+      "muted": "#C0D0DB",
+      "edge": "#AEC3D4",
+      "hover": "#405568",
+      "pressed": "#4A6173",
+      "scene": "beach-morning.webp"
+    },
+    {
+      "id": "afternoon",
+      "label": "Après-midi",
+      "ambiance": "Horizon lumineux",
+      "bg": "#1E3039",
+      "panel": "#2D4652",
+      "accent": "#E7D1A8",
+      "muted": "#C1D5DD",
+      "edge": "#9EBFCD",
+      "hover": "#3B5966",
+      "pressed": "#476675",
+      "scene": "beach-afternoon.webp"
+    },
+    {
+      "id": "evening",
+      "label": "Soirée",
+      "ambiance": "Reflets du crépuscule",
+      "bg": "#29283A",
+      "panel": "#3B3B50",
+      "accent": "#E9BC9D",
+      "muted": "#D2CDD9",
+      "edge": "#B8B4CA",
+      "hover": "#4D4B63",
+      "pressed": "#59576E",
+      "scene": "beach-evening.webp"
+    },
+    {
+      "id": "night",
+      "label": "Nuit",
+      "ambiance": "Bleu nocturne",
+      "bg": "#151E2B",
+      "panel": "#25364B",
+      "accent": "#E7C49B",
+      "muted": "#B8CBD9",
+      "edge": "#91ACBF",
+      "hover": "#354A62",
+      "pressed": "#40536B",
+      "scene": "beach-night.webp"
+    }
+  ],
+  "transitionMs": 180,
+  "changesGameLogic": false
+}

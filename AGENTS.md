@@ -43,3 +43,6 @@ Packs 01–04 raccordés via assets/ui/glass-horizon/runtime.css sur autorisatio
 
 ## Validation des packs 01–04 et calendrier des finitions — 02/12/2026
 Le responsable du projet confirme avoir testé les quatre packs sur main et valide ces chantiers. Les peaufinages sont regroupés après production de tous les packs, immédiatement avant l'audit général. Pack 05 Romance raccordé sur dev pour validation ; voir [son référentiel](assets/ui/glass-horizon/romance/README.md).
+
+## Pack 06 Signature — 02/12/2026
+Dernier pack graphique raccordé sur dev : quatre ambiances pilotées par s.period, transitions discrètes et sans changement de règles. Voir [Signature](assets/ui/glass-horizon/signature/README.md). Packs 05 et 06 à valider avant promotion ; peaufinages groupés puis audit général.

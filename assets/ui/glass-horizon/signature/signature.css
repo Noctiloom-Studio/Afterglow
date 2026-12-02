@@ -1,0 +1,53 @@
+/* Glass Horizon Signature — 06. Four quiet temporal palettes, no layout changes. */
+.gh-signature {
+ --gh-sig-bg:#151E2B;--gh-sig-panel:#25364B;--gh-sig-accent:#E7C49B;--gh-sig-muted:#B8CBD9;--gh-sig-edge:#91ACBF;
+ --gh-sig-hover:#354A62;--gh-sig-pressed:#40536B;
+}
+.gh-signature[data-gh-period="morning"]:not([data-gh-theme="light"]) {
+ --gh-sig-bg:#202B39;--gh-sig-panel:#304252;--gh-sig-accent:#E4C1AD;--gh-sig-muted:#C0D0DB;--gh-sig-edge:#AEC3D4;--gh-sig-hover:#405568;--gh-sig-pressed:#4A6173;
+}
+.gh-signature[data-gh-period="afternoon"]:not([data-gh-theme="light"]) {
+ --gh-sig-bg:#1E3039;--gh-sig-panel:#2D4652;--gh-sig-accent:#E7D1A8;--gh-sig-muted:#C1D5DD;--gh-sig-edge:#9EBFCD;--gh-sig-hover:#3B5966;--gh-sig-pressed:#476675;
+}
+.gh-signature[data-gh-period="evening"]:not([data-gh-theme="light"]) {
+ --gh-sig-bg:#29283A;--gh-sig-panel:#3B3B50;--gh-sig-accent:#E9BC9D;--gh-sig-muted:#D2CDD9;--gh-sig-edge:#B8B4CA;--gh-sig-hover:#4D4B63;--gh-sig-pressed:#59576E;
+}
+.gh-signature[data-gh-period="night"]:not([data-gh-theme="light"]) {
+ --gh-sig-bg:#151E2B;--gh-sig-panel:#25364B;--gh-sig-accent:#E7C49B;--gh-sig-muted:#B8CBD9;--gh-sig-edge:#91ACBF;--gh-sig-hover:#354A62;--gh-sig-pressed:#40536B;
+}
+/* Keep reading text and primary button ink stable. No filters on artwork. */
+.gh-signature:not([data-gh-theme="light"]) {
+ --gh-bg:var(--gh-sig-bg);--gh-champagne:var(--gh-sig-accent);--gh-muted:var(--gh-sig-muted);
+ --gh-surface:var(--gh-sig-panel);--gh-hover:var(--gh-sig-hover);--gh-active:var(--gh-sig-pressed);
+ --gh-primary:var(--gh-sig-accent);--gh-primary-hover:color-mix(in srgb,var(--gh-sig-accent),#fff 12%);
+ --gh-primary-pressed:color-mix(in srgb,var(--gh-sig-accent),#151E2B 10%);
+ --gh-focus:var(--gh-sig-accent);--gh-stroke:color-mix(in srgb,var(--gh-sig-edge) 50%,transparent);
+ --gh-surface-bg:var(--gh-sig-bg);--gh-surface-base:var(--gh-sig-panel);--gh-surface-muted:var(--gh-sig-muted);--gh-surface-accent:var(--gh-sig-accent);
+ --gh-surface-edge:color-mix(in srgb,var(--gh-sig-edge) 32%,transparent);
+ --gh-surface-glass:color-mix(in srgb,var(--gh-sig-bg) 86%,transparent);
+ --gh-surface-reading:color-mix(in srgb,var(--gh-sig-bg) 96%,transparent);
+ --gh-nav-bg:var(--gh-sig-bg);--gh-nav-surface:var(--gh-sig-panel);--gh-nav-active:var(--gh-sig-accent);--gh-nav-muted:var(--gh-sig-muted);
+ --gh-nav-edge:color-mix(in srgb,var(--gh-sig-edge) 25%,transparent);
+ --gh-nav-hover:color-mix(in srgb,var(--gh-sig-edge) 9%,transparent);
+ --gh-nav-selected:color-mix(in srgb,var(--gh-sig-edge) 14%,transparent);
+ --gh-rom-bg:var(--gh-sig-bg);--gh-rom-panel:var(--gh-sig-panel);--gh-rom-muted:var(--gh-sig-muted);--gh-rom-accent:var(--gh-sig-accent);
+ --gh-rom-incoming:var(--gh-sig-panel);--gh-rom-outgoing:var(--gh-sig-pressed);
+ --gh-rom-edge:color-mix(in srgb,var(--gh-sig-edge) 33%,transparent);--gh-rom-track:var(--gh-sig-pressed);
+}
+/* Stable fallback for browsers lacking color-mix. */
+@supports not (color:color-mix(in srgb,red,blue)) {
+ .gh-signature:not([data-gh-theme="light"]) {
+  --gh-primary-hover:#F2D5B5;--gh-primary-pressed:#D6B38D;--gh-stroke:#91ACBF80;
+  --gh-surface-edge:#91ACBF52;--gh-surface-glass:#151E2BDC;--gh-surface-reading:#151E2BF5;
+  --gh-nav-edge:#91ACBF40;--gh-nav-hover:#91ACBF16;--gh-nav-selected:#91ACBF22;--gh-rom-edge:#91ACBF55;
+ }
+}
+#app.gh-signature {--copper:var(--gh-sig-accent);--amber:var(--gh-sig-accent);--muted:var(--gh-sig-muted);--quiet:var(--gh-sig-muted);transition:background-color 180ms ease;}
+#app.gh-signature header .period {color:var(--gh-sig-accent);}
+#app.gh-signature :is(header,nav.gh-nav-bar,.hub-dock,.identity-chip) {transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease;}
+/* No fade of content on navigation, no moving background, no animation loops. */
+.gh-signature .gh-sig-period {color:var(--gh-sig-accent);display:inline-flex;align-items:center;gap:6px;}
+.gh-signature .gh-sig-period svg {width:18px;height:18px;flex:none;}
+.gh-signature .gh-sig-rule {height:1px;border:0;background:var(--gh-sig-edge);opacity:.28;margin:0;}
+@media(prefers-reduced-motion:reduce){#app.gh-signature,#app.gh-signature *,.gh-signature .gh-sig-period{transition:none!important;animation:none!important;}}
+@media(forced-colors:active){#app.gh-signature header .period,.gh-signature .gh-sig-period{color:CanvasText;}.gh-signature .gh-sig-rule{background:CanvasText;}}
