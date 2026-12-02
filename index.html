@@ -582,6 +582,79 @@ main.screen-companion,main.screen-profile,main.screen-phone,main.screen-dates,ma
 .mobile-page .phone-launcher{display:flex;flex-direction:column;min-height:0}
 .mobile-page .hub-dock{width:100%}
 
+
+/* Midnight V2 — daily life, onboarding and phone subpages. */
+.agenda-day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.agenda-day span{padding:9px 3px;border:1px solid #805d76;border-radius:10px;text-align:center;color:#d1b3c5;font-size:11px;background:#25192e}
+.agenda-day span.on{background:linear-gradient(145deg,#ad6485,#753d60);border-color:#f2b9ae;color:#fff4ea}
+.agenda-day strong{display:block;font:normal 20px Georgia,serif;margin-bottom:3px}
+.schedule-event{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:center}
+.schedule-event .time-chip{font:normal 19px Georgia,serif;color:#f8d3bd;text-align:center;padding:8px 2px;background:#24192f;border-radius:10px;border:1px solid #a87b8c80}
+.schedule-event .time-chip small{display:block;font:10px system-ui;color:#c9a9be}
+.schedule-event .tile{min-height:64px;border-left:3px solid var(--cast)}
+.empty-note{padding:14px;text-align:center;border:1px dashed #956e85;border-radius:12px;color:#d0adbf}
+.empty-note svg{display:block;margin:0 auto 6px;width:26px;height:26px;color:#e5b291}
+.life-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid #c3959b;border-radius:16px;min-height:200px;background:#34263c;display:flex;align-items:flex-end}
+.life-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.life-scene:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#211729f7,transparent 58%)}
+.life-scene .life-caption{padding:14px;width:100%}
+.life-caption h2{color:#ffe0c2}
+.life-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.life-menu .tile{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px;min-height:73px}
+.life-menu .tile .tail{display:none}
+.life-menu .tile .icon svg{width:24px;height:24px}
+.wardrobe-preview{min-height:240px}
+.wardrobe-preview>img{object-fit:contain;object-position:center bottom}
+.style-card{min-height:64px;display:grid;place-items:center;gap:3px;padding:8px 4px;border:1px solid #b68b9a;border-radius:12px;background:linear-gradient(145deg,#463048,#281c33);font-size:12px}
+.style-card[aria-pressed=true]{border:2px solid #f4c2aa;background:linear-gradient(145deg,#80516e,#4d314d)}
+.style-card svg{width:25px;height:25px;color:#f2c5ad}
+.contact-list .tile{border-left:3px solid var(--cast);min-height:65px}
+.contact-list .face{border-radius:50%;width:48px;height:48px}
+.note-entry{border-left:2px solid var(--cast,#e7bc8c);padding:10px 12px;background:#302238;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+.note-entry strong{display:block;color:var(--cast,#e7bc8c);font-size:12px;margin-bottom:4px}
+.call-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;min-height:0;flex:1}
+.call-portrait{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:14px}
+.call-portrait h2{color:#ffe4c5;font-size:32px;text-shadow:0 2px 6px #000}
+.call-portrait .pill{margin-bottom:5px}
+.call-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.call-actions .orb svg{padding:15px;width:27px;height:27px}
+.call-actions .orb.primary svg{background:linear-gradient(145deg,#a46586,#7a4467)}
+.screen-call,.screen-video{display:flex;flex-direction:column;min-height:0}
+.screen-create .character{border-radius:17px;border-color:#b18698}
+.screen-create .character.selected{outline:2px solid #efb69c;outline-offset:1px}
+.screen-create .character .info{text-align:center}
+.screen-custom input,.screen-custom select{border-radius:12px}
+.screen-custom .swatch{box-shadow:0 3px 8px #110a1b66}
+.screen-settings .tile{min-height:48px}
+.screen-settings .tile>span:first-child{flex:1}
+.screen-messages .mobile-chat-header{border-radius:15px}
+.screen-messages .bubble{border-color:#966d8780}
+.screen-messages .bubble.mine{background:linear-gradient(145deg,#a75f80,#7d4166)}
+.screen-messages .reply-dock .btn{border-radius:22px}
+@media(max-width:760px) and (min-height:501px){
+ .life-scene{min-height:clamp(130px,29dvh,230px)}
+ .wardrobe-preview{min-height:clamp(145px,35dvh,300px)}
+ .life-caption{padding:8px!important}
+ .life-menu .tile{min-height:65px}
+ .schedule-event{grid-template-columns:57px minmax(0,1fr)}
+ .schedule-event .time-chip{font-size:16px}
+ .schedule-event .tile{min-height:58px}
+ .call-layout{grid-template-columns:1fr;grid-template-rows:minmax(130px,1fr) auto;gap:7px}
+ .call-portrait{padding:8px}
+ .call-portrait h2{font-size:26px}
+ .call-actions{gap:7px;padding:9px}
+ .call-actions .orb svg{padding:11px;width:23px;height:23px}
+ .contact-list .tile{min-height:62px}
+}
+.mobile-page .call-portrait{min-height:190px}
+@media(max-width:360px) and (min-height:501px){
+ .hub-time .daystrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hub-dock .row.between .pill{max-width:95px;text-align:center;line-height:1.15;font-size:10px}
+ .date-thumbs .date-thumb img{height:39px}
+ .date-controls .btn{min-height:42px}
+ .rail{flex-direction:row;align-self:flex-end}
+}
+
 </style></head><body><div id="app"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status"></div><div id="modal" class="modal hidden"></div></div><script>
 const SPRITES={"esteban":"assets/characters/sprites/esteban-valdes.png","raven":"assets/characters/sprites/raven-moreau.png","noah":"assets/characters/sprites/noah-bennett.png","lily":"assets/characters/sprites/lily-andersen.png"};
 const A={"esteban":"assets/characters/esteban.webp","raven":"assets/characters/raven.webp","noah":"assets/characters/noah.webp","lily":"assets/characters/lily.webp","cafe":"assets/scenes/cafe.webp","apartment":"assets/scenes/apartment.webp","atelier":"assets/scenes/atelier-afternoon.webp","roof":"assets/scenes/roof.webp","beach":"assets/scenes/beach.webp","books":"assets/scenes/books.webp","restaurant":"assets/scenes/restaurant.webp","city":"assets/scenes/city.webp","avatarM":"assets/characters/avatar-m.webp","avatarF":"assets/characters/avatar-f.webp","romance":"assets/scenes/romance.webp","room":"assets/scenes/room.webp"};
@@ -602,7 +675,7 @@ function mobilePaginate(){
  const dock=main.querySelector(':scope > .reply-dock');if(dock)dock.remove();
  const chatHeader=main.querySelector(':scope > .mobile-chat-header');if(chatHeader)chatHeader.remove();
  const units=[];const add=(e,cast)=>{const own=e.style.getPropertyValue('--cast')||cast;if(own)e.style.setProperty('--cast',own);
-  if(e.matches('div.cols,div.stack,div.list,.date-selector,.profile-layout,.profile-body,.photo-layout,.phone-launcher')&&!e.matches('.story-choices,.date-destinations,.hub-actions'))[...e.children].forEach(child=>add(child,own));else units.push(e)};
+  if(e.matches('div.cols,div.stack,div.list,.date-selector,.profile-layout,.profile-body,.photo-layout,.phone-launcher,.call-layout')&&!e.matches('.story-choices,.date-destinations,.hub-actions'))[...e.children].forEach(child=>add(child,own));else units.push(e)};
  [...main.children].forEach(e=>add(e,''));main.replaceChildren();if(head)main.append(head);if(chatHeader)main.append(chatHeader);
  const holder=document.createElement('div');holder.className='mobile-pages';main.append(holder);
  const pager=document.createElement('div');pager.className='mobile-pager';pager.innerHTML='<button class="btn ghost" data-act="page:-1">‹ Précédent</button><span class="count" tabindex="-1" aria-live="polite"></span><button class="btn ghost" data-act="page:1">Suivant ›</button>';main.append(pager);if(dock)main.append(dock);
@@ -612,10 +685,10 @@ function mobilePaginate(){
  function put(el){
   current.append(el);if(fits())return;el.remove();
   if(current.children.length){newPage();current.append(el);if(fits())return;el.remove()}
-  const split=el.matches('.panel,.gallery,.grid,.list,.chat,.apps,.stack,.date-destinations,.date-controls,.date-thumbs,.me-menu,.profile-body')&&el.children.length>1;
+  const split=el.matches('.panel,.gallery,.grid,.list,.chat,.apps,.stack,.date-destinations,.date-controls,.date-thumbs,.me-menu,.profile-body,.life-menu,.contact-list')&&el.children.length>1;
   if(split){
    const kids=[...el.children],h=el.matches('.panel')&&kids[0]?.matches('h2')?kids.shift():null;
-   const cols=el.matches('.grid,.gallery,.me-menu')?2:el.matches('.apps,.date-thumbs')?3:1;
+   const cols=el.matches('.grid,.gallery,.me-menu,.life-menu')?2:el.matches('.apps,.date-thumbs')?3:1;
    let box=null;
    function part(){box=el.cloneNode(false);if(h)box.append(h.cloneNode(true));current.append(box)}
    for(let i=0;i<kids.length;i+=cols){
@@ -656,23 +729,23 @@ function render(){const p=person();const bare=['title','create','custom','dialog
  case 'scene':{const chosen=s.flags[s.focus+':dateLoc'],loc=Object.hasOwn(locations,chosen)?chosen:p.loc;html=title('Un moment à deux',locations[loc])+`<div class="cols story-layout" style="--cast:${p.color}">${storyArt(dialogStep?dialogText:'Je suis content'+(s.focus==='raven'||s.focus==='lily'?'e':'')+' de partager ce moment avec toi. On devrait prendre le temps d’en profiter.',loc,locations[loc])}<div class="stack story-choices"><div class="choice-label">${dialogStep?'Un souvenir de plus':'Comment vivre cet instant ?'}</div>${dialogStep?btn('Terminer le rendez-vous','sceneEnd','primary','check'):btn('Lui dire que ce moment compte','sceneChoice:0','primary choice','heart')+btn('Partager une confidence','sceneChoice:1','choice','message')+btn('Profiter tranquillement du moment','sceneChoice:2','choice','moon')}</div></div>`;break;}
  case 'phone':html=title('Téléphone','',false)+`<div class="phone-launcher" style="--wallpaper:url('${A.city}')"><div class="phone-clock"><strong>${['08:30','14:15','20:45','23:40'][s.period]}</strong><small>LUNÉA · JOUR ${s.day}</small></div><div class="apps">${[['Messages','messages','message'],['Appels','call','call'],['Visio','video','video'],['Agenda','agenda','calendar'],['Galerie','memories','image'],['Rencontres','encounters','heart'],['Contacts','contacts','users'],['Notes','notes','book'],['Réglages','settings','settings']].map(([t,r,i])=>`<button class="appicon" data-act="go:${r}">${ico(i)}<span>${t}</span></button>`).join('')}</div>${panel('Derniers échanges',keys.map(k=>`<button class="tile" data-act="msg:${k}">${img(k,'face',P[k].short)}<span><strong>${P[k].short}</strong><span class="desc">${esc((s.messages[k]||[{text:P[k].opening}]).at(-1).text)}</span></span><span class="tail">›</span></button>`).join(''))}</div>`;break;
  case 'messages':html=title('Messages','Conversation avec '+p.short)+`<div class="cols"><div class="panel stack"><div class="row">${img(s.focus,'face',p.short)}<div><h2>${p.short}</h2><span class="sub">Conversation scénarisée</span></div></div><div class="chat">${messageList().map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}</div><div class="sep"></div>${btn('Avec plaisir !','reply:0','choice primary')}${btn('On se retrouve plus tard ?','reply:1','choice')}${btn('Merci d’avoir pensé à moi.','reply:2','choice')}</div>${panel('Contacts',keys.map(k=>`<button class="tile" data-act="msg:${k}">${img(k,'face',P[k].short)}<strong>${P[k].short}</strong><span class="tail">›</span></button>`).join(''))}</div>`;break;
- case 'call':case 'video':html=title(route==='call'?'Appel vocal':'Visio','Simulation narrative, sans caméra ni micro')+`<div class="cols">${personHero()}${panel(activeCall?'Conversation en cours':'Appeler '+p.short,`<p>${activeCall?esc(p.quote):'Une conversation illustrée, accessible sans permission du téléphone.'}</p>${btn(activeCall?'Raccrocher':'Démarrer '+(route==='call'?'l’appel':'la visio'),activeCall?'hangup':'callStart','primary',route==='call'?'call':'video')}${activeCall?btn('Je suis ravi de te parler.','callReply','choice','heart'):''}`)}</div>`;break;
- case 'agenda':html=title('Agenda','Vos activités et rendez-vous')+`<div class="cols">${panel('Aujourd’hui · Jour '+s.day,`<div class="daystrip">${periods.map((t,i)=>`<span class="${s.period===i?'on':''}">${t}</span>`).join('')}</div>${s.appointments.length?s.appointments.map((a,i)=>tile(P[a.k].short+' · '+a.label,'Jour '+a.day+' · '+periods[a.period],'attend:'+i,'calendar')).join(''):'<p>Aucun rendez-vous prévu. Invitez un personnage pour remplir votre agenda.</p>'}${btn('Nouveau rendez-vous','go:dates','primary','calendar')}`)}${panel('Organisation',`${tile('Activité professionnelle','Gagner 100 ◈ · avance le temps','work','coin')}${tile('Passer le temps','Avance une période fictive','tick','moon')}`)}</div>`;break;
- case 'contacts':html=title('Contacts')+`<div class="list">${keys.map(k=>`<button class="tile" data-act="profile:${k}">${img(k,'face',P[k].short)}<span><strong>${P[k].name}</strong><span class="desc">${P[k].job}</span></span><span class="tail">›</span></button>`).join('')}</div>`;break;
- case 'notes':html=title('Notes','Mémoire émotionnelle — événements retenus')+panel('Vos souvenirs relationnels',Object.keys(s.flags).length?Object.entries(s.flags).map(([k,v])=>`<div class="tile"><span>${esc(P[k.split(':')[0]]?.short||'Journal')} · ${esc(String(v))}</span></div>`).join(''):'<p>Vos premières conversations viendront enrichir ce journal.</p>');break;
+ case 'call':case 'video':html=title(route==='call'?'Appel vocal':'Visio')+`<div class="call-layout" style="--cast:${p.color}"><div class="cinematic call-portrait">${stage(s.focus,'call-visual')}<span class="pill">${activeCall?'Conversation en cours':'Appel simulé'}</span><h2>${esc(p.name)}</h2></div><div class="panel call-actions"><p>${activeCall?esc(p.quote):'Un instant ensemble, sans caméra ni microphone.'}</p>${orb(activeCall?'Raccrocher':'Appeler',activeCall?'hangup':'callStart',route==='call'?'call':'video',true)}${activeCall?btn('Je suis ravi de te parler.','callReply','choice','heart'):''}</div></div>`;break;
+ case 'agenda':html=title('Agenda','Jour '+s.day)+`<div class="cols">${panel('Votre journée',`<div class="agenda-day">${periods.map((t,i)=>`<span class="${s.period===i?'on':''}"><strong>${['☀','◐','☾','✦'][i]}</strong>${t}</span>`).join('')}</div>`+btn('Avancer dans la journée','tick','ghost','moon'))}${panel('Rendez-vous',s.appointments.map((a,i)=>`<div class="schedule-event" style="--cast:${P[a.k].color}"><div class="time-chip">J ${a.day}<small>${periods[a.period]}</small></div>${tile(P[a.k].short,a.label,'attend:'+i,'calendar')}</div>`).join('')||`<div class="empty-note">${ico('calendar')}Aucun rendez-vous prévu.</div>`)}${btn('Planifier un rendez-vous','go:dates','primary','calendar')}${tile('Activité professionnelle','Gagner 100 ◈ · avance le temps','work','coin')}</div>`;break;
+ case 'contacts':html=title('Contacts')+`<div class="list contact-list">${keys.map(k=>`<button class="tile" data-act="profile:${k}" style="--cast:${P[k].color}">${img(k,'face',P[k].short)}<span><strong>${P[k].name}</strong><span class="desc">${P[k].job}</span></span><span class="tail">›</span></button>`).join('')}</div>`;break;
+ case 'notes':html=title('Journal','Vos instants et confidences')+`<div class="list">${Object.keys(s.flags).length?Object.entries(s.flags).map(([k,v])=>`<div class="note-entry" style="--cast:${P[k.split(':')[0]]?.color||'#e7bc8c'}"><strong>${esc(P[k.split(':')[0]]?.short||'Journal')}</strong>${esc(String(v))}</div>`).join(''):`<div class="empty-note">${ico('book')}Vos premières conversations enrichiront ce journal.</div>`}</div>`;break;
  case 'memories':html=title('Souvenirs','',false)+`<div class="album-header"><span class="pill">${s.memories.length} souvenirs découverts</span>${btn('Photomaton','go:photo','small primary','camera')}</div><div class="album-tabs">${[['all','Tous'],['open','Découverts'],['locked','À découvrir']].map(([k,t])=>btn(t,'albumFilter:'+k,albumFilter===k?'primary':'ghost')).join('')}</div><div class="gallery" style="margin-top:8px">${albumFilter!=='locked'?s.memories.map((m,i)=>`<button class="memory" data-act="memory:${i}">${img(m.key,'',m.name)}<span>${esc(m.name)}</span></button>`).join(''):''}${albumFilter!=='open'?keys.filter(k=>!s.memories.some(m=>m.key===k)).map(k=>`<div class="memory"><div class="locked" style="--lock-bg:url('${A[k]}')">${ico('lock')}</div><span>${P[k].short} · À découvrir</span></div>`).join(''):''}</div>${albumFilter==='open'&&!s.memories.length?'<p class="hint">Aucun souvenir découvert pour le moment.</p>':''}`;break;
  case 'memory':{const m=s.memories[frame];html=title(m?.name||'Souvenir','Illustration de référence')+`<div class="cols"><div class="hero">${img(m?.key||s.focus,'',m?.name)}<div class="hero-info"><h2>${esc(m?.name)}</h2><p>Jour ${m?.day||s.day}</p></div></div>${panel('Album personnel','<p>Un instant à retrouver à tout moment. Illustration provisoire du prototype.</p>'+btn('Revenir aux souvenirs','nav:memories','primary'))}</div>`;break}
  case 'photo':html=title('Photomaton')+`<div class="photo-layout"><div class="photo-print" style="--paper:${['#f5d6d5','#e3d5f3','#f5d4ac'][frame%3]}"><div class="grid">${[s.focus,s.gender==='m'?'avatarM':'avatarF',s.gender==='m'?'avatarM':'avatarF',s.focus].map(k=>img(k,'',k===s.focus?p.short:s.name)).join('')}</div><p class="photo-label">${esc(p.short)} & ${esc(s.name)} ♡</p></div><div class="photo-controls">${orb('Autre cadre','frame','image')}${orb('Conserver','photoSave','camera',true)}<span class="pill">Cadre ${frame%3+1}/3</span></div></div>`;break;
  case 'me':html=title('Moi','',false)+`<div class="stack"><div class="me-card" style="--wallpaper:url('${A.room}')">${img(s.gender==='m'?'avatarM':'avatarF','face',s.name)}<div><span class="eyebrow">Mon histoire</span><h2>${esc(s.name)}</h2><p>Jour ${s.day} · ${s.coins} ◈</p></div></div><div class="me-menu">${tile('Appartement','Mon espace','go:apartment','home')}${tile('Garde-robe','Mes tenues','go:wardrobe','shirt')}${tile('Photomaton','Mes photos','go:photo','camera')}${tile('Travail','Gagner 100 ◈','work','coin')}${tile('Agenda','Mon quotidien','go:agenda','calendar')}${tile('Paramètres','Mes préférences','go:settings','settings')}</div></div>`;break;
- case 'apartment':html=title('Appartement','Un espace personnel, sans déplacement libre')+`<div class="cols"><div class="panel stack">${img('room','cover-photo','Appartement de référence')}<span class="pill">Ambiance : ${esc(s.room)}</span></div>${panel('Ambiance',`<p>Choisissez une ambiance visuelle. Achat simulé : 80 ◈.</p>${['Cuivre','Lavande','Minuit'].map(x=>btn(x,'room:'+x,s.room===x?'primary':'')).join('')}${btn('Inviter '+p.short,'go:moments','','heart')}`)}</div>`;break;
- case 'wardrobe':html=title('Garde-robe','Personnalisation simplifiée')+`<div class="cols"><div class="hero" style="height:300px">${img(s.gender==='m'?'avatarM':'avatarF','',s.name)}<div class="hero-info"><h2>${esc(s.outfit)}</h2><p>Tenue sélectionnée</p></div></div>${panel('Vos tenues',`<div class="grid">${['Quotidien','Élégant','Décontracté','Soirée','Sport','Nuit'].map(x=>btn(x,'outfit:'+x,s.outfit===x?'primary':'','shirt')).join('')}</div><p class="hint">Aperçu graphique fixe ; les vrais sprites seront réalisés au chantier 04.</p>`)}</div>`;break;
- case 'moments':html=title('Moments à deux','Du temps partagé avec '+p.short)+`<div class="cols"><div class="hero" style="height:260px">${img(s.focus,'',p.short)}<div class="hero-info"><h2>${p.short}</h2><p>Choisir une activité</p></div></div>${panel('Activités', [['Regarder un film','film'],['Cuisiner ensemble','home'],['Lire ensemble','book'],['Admirer les étoiles','moon'],['Boire un café','heart'],['Discuter tranquillement','message']].map(([t,i])=>tile(t,'Un instant partagé','moment:'+t,i)).join(''))}</div>`;break;
+ case 'apartment':html=title('Appartement')+`<div class="cols"><div class="life-scene">${img('room','','Appartement')}<div class="life-caption"><span class="pill">Ambiance actuelle</span><h2>${esc(s.room)}</h2></div></div>${panel('Choisir une ambiance',`<p>Chaque changement coûte 80 ◈.</p><div class="grid">${['Cuivre','Lavande','Minuit'].map(x=>`<button class="style-card" data-act="room:${x}" aria-pressed="${s.room===x}">${ico('home')}${x}</button>`).join('')}</div>${btn('Inviter '+p.short,'go:moments','primary','heart')}`)}</div>`;break;
+ case 'wardrobe':html=title('Garde-robe')+`<div class="cols"><div class="life-scene wardrobe-preview">${img(s.gender==='m'?'avatarM':'avatarF','',s.name)}<div class="life-caption"><span class="pill">Tenue sélectionnée</span><h2>${esc(s.outfit)}</h2></div></div>${panel('Mes tenues',`<div class="grid">${['Quotidien','Élégant','Décontracté','Soirée','Sport','Nuit'].map(x=>`<button class="style-card" data-act="outfit:${x}" aria-pressed="${s.outfit===x}">${ico('shirt')}${x}</button>`).join('')}</div><p class="hint">Aperçu fixe : les sprites de tenues ne sont pas encore disponibles.</p>`)}</div>`;break;
+ case 'moments':html=title('Moments à deux','Avec '+p.short)+`<div class="cols"><div class="life-scene">${img(p.loc,'',p.place)}<div class="life-caption"><h2>${esc(p.short)}</h2><p>Un instant à partager</p></div></div><div class="life-menu">${[['Regarder un film','film'],['Cuisiner ensemble','home'],['Lire ensemble','book'],['Admirer les étoiles','moon'],['Boire un café','heart'],['Discuter tranquillement','message']].map(([t,i])=>tile(t,'','moment:'+t,i)).join('')}</div></div>`;break;
  case 'settings':html=title('Paramètres','Prototype local · pas de serveur')+`<div class="cols">${panel('Préférences', ['music','sound','skip'].map((k,i)=>`<button class="tile" data-act="setting:${k}"><span>${['Musique (préférence)','Bruitages (préférence)','Passer les scènes intimes'][i]}</span><span class="tail setting-switch ${s.settings[k]?'on':''}" role="img" aria-label="${s.settings[k]?'Activé':'Désactivé'}"></span></button>`).join('')+'<p class="hint">Le prototype ne contient pas encore de pistes audio ni de scènes intimes explicites.</p>')}${panel('Sauvegardes',`${btn('Exporter la sauvegarde','export','','book')}${btn('Importer une sauvegarde','import','','book')}${btn('Retour à l’écran titre','go:title','','home')}${btn('Réinitialiser la démo','reset','ghost')}`)}</div>`;break;
  default:html=title('Écran indisponible')+btn('Accueil','nav:companion');
  } if(mobileMQ.matches&&route==='messages'){const msgs=messageList();const chunks=[];for(let j=0;j<msgs.length;j+=2)chunks.push(msgs.slice(j,j+2));html=title('Messages','Conversation avec '+p.short)+`<div class="row between mobile-chat-header">${img(s.focus,'face',p.short)}<strong>${p.short}</strong>${btn('Contacts','go:contacts','small','users')}</div>`+chunks.map((chunk,j)=>panel('Messages · '+(j+1)+'/'+chunks.length,`<div class="chat">${chunk.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}</div>`).join('')}</div>`)).join('')+`<div class="reply-dock" aria-label="Réponses disponibles">${btn('Avec plaisir !','reply:0','choice primary')}${btn('On se retrouve plus tard ?','reply:1','choice')}${btn('Merci d’avoir pensé à moi.','reply:2','choice')}</div>`;} $('main').className=route==='companion'?'hub screen-companion':route==='dialog'||route==='scene'?'screen-story screen-'+route:'screen-'+route;$('main').innerHTML=html;$('main').scrollTop=0;
- const main=$('main'),signature=['companion','encounters','dialog','scene','dates','profile','phone','photo'].includes(route);
+ const main=$('main'),signature=['companion','encounters','dialog','scene','dates','profile','phone','photo','call','video'].includes(route);
  if(signature&&mobileMQ.matches){
-  const area=main.querySelector('.hub-layout,.encounter-grid,.story-layout,.date-selector,.profile-layout,.phone-launcher,.photo-layout'),rect=main.getBoundingClientRect();
+  const area=main.querySelector('.hub-layout,.encounter-grid,.story-layout,.date-selector,.profile-layout,.phone-launcher,.photo-layout,.call-layout'),rect=main.getBoundingClientRect();
   const bounds=[...area.querySelectorAll('button,.panel,.hero,.character,.info,.hub-dock,.daystrip,.stat,.story-art,.speech,.date-controls,.date-showcase,.profile-body,.photo-print')].filter(e=>e.getClientRects().length);
   const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2||b.top<rect.top-1});
   if(clipped){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
