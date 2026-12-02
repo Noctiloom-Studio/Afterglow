@@ -1,7 +1,7 @@
 # Afterglow — Beyond Midnight
 ## Charte UI/UX V3 · Copper Midnight
 Noctiloom Studio — 2 décembre 2026  
-Statut : direction générale approuvée ; spécifications détaillées de référence, à éprouver par les maquettes et les tests.  
+Statut : charte et planche du kit graphique V3 validées par le responsable du projet le 2 décembre 2026 ; intégration et recette des écrans à poursuivre.  
 Branche de travail : `dev`. Ce document remplace la dominante rose de Midnight V2, sans modifier la bible narrative ni les règles du jeu.
 
 ### 1. Intention artistique
@@ -111,7 +111,7 @@ Ne pas inventer d'écran de gacha, d'exploration libre, de nouvelle devise ni de
 
 ### 7. Ordre de réalisation
 
-1. Maquette du kit graphique : palette, boutons, cadres, navigation, cartes, dialogues, états.
+1. Maquette du kit graphique : palette, boutons, cadres, navigation, cartes, dialogues, états. **Validée le 02/12/2026.**
 2. Planche de maquettes : titre, compagnon, rencontres, profil, dialogues, rendez-vous, téléphone, souvenirs, photomaton, moi, agenda, paramètres. Vérifier le casting et les décors réels avant validation.
 3. Déclinaisons des douze autres routes ; validation des écrans petits formats.
 4. Centraliser les tokens dans assets/ui/tokens.css et les composants dans un fichier CSS dédié ; supprimer les couleurs dupliquées et overrides incompatibles, sans casser les styles propres aux assets. Aucun remplacement de l'illustration par une maquette aplatie.
@@ -132,3 +132,9 @@ Ne pas inventer d'écran de gacha, d'exploration libre, de nouvelle devise ni de
 ### 9. Gouvernance
 
 Cette charte prévaut sur la palette Midnight V2 pour les prochains travaux UI. Les valeurs techniques proposées (rayons, tailles, durées) sont ajustables par les tests sans dénaturer l'identité. Toute modification des personnages, des décors validés, de la narration, des règles de progression ou du périmètre de jeu nécessite une décision distincte. Tenir à jour les références de maquettes, les commits et les résultats de recette.
+
+### 10. Validation et archivage
+
+Charte et planche Copper Midnight V3 validées le 02/12/2026. Toute nouvelle étape validée doit être enregistrée sur `dev`, avec retrait ou remplacement des références UI obsolètes après vérification de leurs usages. Les ressources officielles de personnages et décors ne sont pas concernées.
+
+La référence graphique validée est le fichier `KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png` (1536 × 1024, PNG original, SHA-256 `5f78ef495153247c88d6af86f3c39282946690ac8768a2a558f24d5437828124`). Destination prévue : `docs/ui/KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png`. Le fichier binaire reste à transférer ; ne pas considérer la présence de cette mention comme une preuve d'upload. La planche est un guide artistique, non un atlas découpé ni une spécification de nouvelles mécaniques : les exemples de chiffres et libellés n'altèrent pas la bible du jeu. L'ancienne planche rose n'est pas une référence active.
