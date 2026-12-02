@@ -1,7 +1,7 @@
 {
   "version": 1,
   "theme": "Glass Horizon — Signature Edition",
-  "status": "staged",
+  "status": "approved-design",
   "viewBox": "0 0 24 24",
   "strokeWidth": 1.65,
   "palette": {
@@ -198,5 +198,8 @@
       "group": "Cycle temporel",
       "file": "icons/moon.svg"
     }
-  ]
+  ],
+  "approvedDate": "2026-12-02",
+  "runtimeEnabled": false,
+  "browserQA": "pending"
 }

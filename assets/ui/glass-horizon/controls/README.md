@@ -1,6 +1,6 @@
 # Glass Horizon — Pack 02 · Controls
 
-Statut : produit sur dev, en attente de validation graphique. Non activé dans le jeu.
+Statut : pack validé graphiquement par le responsable du projet le 02/12/2026. Non activé dans le jeu ; recette navigateur et intégration au prototype à effectuer.
 
 Le kit utilise CSS + HTML sémantique, sans images de boutons, dépendance ni bibliothèque. Scope obligatoire : ancêtre .gh-controls, option data-gh-theme="light". Palette officielle du pack Iconography. Les éléments du jeu existant ne sont pas ciblés.
 

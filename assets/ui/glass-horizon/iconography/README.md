@@ -1,6 +1,6 @@
 # Glass Horizon — Signature Edition | Pack 01 Iconography
 
-Statut : proposition d'assets à valider, non branchée au jeu. Direction Glass Horizon validée le 02/12/2026.
+Statut : pack validé graphiquement par le responsable du projet le 02/12/2026. Non activé dans le jeu ; recette navigateur et intégration au prototype à effectuer.
 
 31 fichiers SVG individuels, grille 24 × 24, trait uniforme 1,65, extrémités et jonctions arrondies, currentColor, sans cadre, sans fond, sans ombre. Taille visible 20–24 CSS px, zone interactive 44 × 44 px minimum. Inactif Horizon #91ACBF sur Obsidienne #151E2B ; actif Champagne #E7C49B avec soulignement ou libellé. Sur clair : Ardoise #40536B, actif #79502B. Pour une intégration avec currentColor utiliser SVG inline ou symbole interne (pas un img externe pour hériter de la couleur). Le bouton parent porte le nom accessible et le focus. Ne pas modifier le logo ni l'icône PWA.
 

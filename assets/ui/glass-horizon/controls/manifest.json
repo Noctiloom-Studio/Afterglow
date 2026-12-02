@@ -2,7 +2,7 @@
   "theme": "Glass Horizon — Signature Edition",
   "pack": 2,
   "version": "1.0",
-  "status": "staged",
+  "status": "approved-design",
   "dependsOn": "../iconography/manifest.json",
   "files": [
     "controls.css",
@@ -30,5 +30,8 @@
     "light"
   ],
   "minimumTouchTarget": 44,
-  "choiceMinHeight": 48
+  "choiceMinHeight": 48,
+  "approvedDate": "2026-12-02",
+  "runtimeEnabled": false,
+  "browserQA": "pending"
 }
