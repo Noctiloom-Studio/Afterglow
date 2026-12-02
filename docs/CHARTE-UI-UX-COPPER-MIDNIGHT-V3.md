@@ -73,12 +73,12 @@ Référence de maquette 390 × 844 CSS px. Vérifier 320 × 568, 360 × 640, 390
 - Haut : barre compacte 44–52 px + safe area, jour/période/solde lorsqu'utiles.
 - Centre : zone flexible, décor ou contenu principal ; actions prioritaires visibles.
 - Bas : navigation 56–64 px + safe area ; cinq entrées Compagnon, Rencontres, Téléphone, Souvenirs, Moi. Sous-écrans contextuels avec retour.
-- Exceptions de la bible : titre, création, dialogue, scène, appel et visio peuvent masquer le menu inférieur pour l'immersion ; retour/fin toujours disponibles.
+- Exceptions de la bible : titre, création, dialogue et scène peuvent masquer le menu inférieur pour l'immersion ; retour/fin toujours disponibles.
 - Aucun défilement global horizontal ou vertical. Si contenu long, le répartir en pages explicites sans supprimer de commandes ni tronquer de dialogue. Le clavier virtuel et le zoom accessible doivent permettre de retrouver les champs ; une exception de scroll local est préférable à une action inaccessible, mais doit être détectée comme défaut de recette normale.
 - Tablette/PC : composition adaptative en deux colonnes lorsque pertinent, sans étirement ni bandes de vide disproportionnées.
 - Animations 120–240 ms, fondu/translation légère, respecter prefers-reduced-motion. Aucun geste obligatoire : carrousels utilisables aussi par boutons et clavier.
 
-### 6. Spécification des 24 écrans
+### 6. Spécification des 22 écrans
 
 | Route | Composition et priorité | Action principale / secondaire |
 |---|---|---|
@@ -91,10 +91,8 @@ Référence de maquette 390 × 844 CSS px. Vérifier 320 × 568, 360 × 640, 390
 | dialog | sprite + décor, cartouche de parole, choix bas | répondre, terminer ou retour |
 | dates | lieu sélectionné en grand, carrousel + miniatures | planifier, agenda |
 | scene | décor correspondant au rendez-vous, dialogue et choix | répondre, terminer |
-| phone | fond urbain, horloge fictive, grille 3×3 | choisir une application |
+| phone | fond urbain, horloge fictive, grille de six applications (3 colonnes × 2 rangées) | choisir une application |
 | messages | contact compact, bulles, réponses accessibles en bas | répondre, changer de contact |
-| call | portrait et statut d'appel simulé, commandes rondes | appeler/raccrocher |
-| video | portrait sur décor, statut, commandes rondes | appeler/raccrocher |
 | agenda | quatre périodes du jour, cartes de rendez-vous | planifier/participer, avancer, travailler |
 | contacts | liste des quatre portraits, nom, métier | ouvrir profil |
 | notes | journal en cartes paginées, accent par personnage | consulter |
@@ -107,13 +105,13 @@ Référence de maquette 390 × 844 CSS px. Vérifier 320 × 568, 360 × 640, 390
 | moments | décor et activités en tuiles compactes | choisir une activité |
 | settings | sections préférences et sauvegardes, états explicites | régler, exporter/importer, retour titre, reset confirmé |
 
-Ne pas inventer d'écran de gacha, d'exploration libre, de nouvelle devise ni de fonction payante. Les appels et tenues restent au niveau de simulation déjà implémenté ; le design ne doit pas faire croire à une fonctionnalité inexistante.
+Ne pas inventer d'écran de gacha, d'exploration libre, de nouvelle devise ni de fonction payante. Les appels et la visio sont supprimés du périmètre. Les tenues restent au niveau de simulation déjà implémenté ; le design ne doit pas faire croire à une fonctionnalité inexistante. Le téléphone regroupe Messages, Agenda, Contacts, Galerie, Journal et Réglages. Les futures pièces jointes de photomaton et émoticônes spécifiques sont documentées dans [la feuille de route messagerie](MESSAGERIE-LOCALE.md).
 
 ### 7. Ordre de réalisation
 
 1. Maquette du kit graphique : palette, boutons, cadres, navigation, cartes, dialogues, états. **Validée le 02/12/2026.**
 2. Planche de maquettes : titre, compagnon, rencontres, profil, dialogues, rendez-vous, téléphone, souvenirs, photomaton, moi, agenda, paramètres. Vérifier le casting et les décors réels avant validation.
-3. Déclinaisons des douze autres routes ; validation des écrans petits formats.
+3. Déclinaisons des dix autres routes ; validation des écrans petits formats.
 4. Centraliser les tokens dans assets/ui/tokens.css et les composants dans un fichier CSS dédié ; supprimer les couleurs dupliquées et overrides incompatibles, sans casser les styles propres aux assets. Aucun remplacement de l'illustration par une maquette aplatie.
 5. Intégrer de vrais composants HTML/CSS/JS sur dev. Conserver data-act, arborescence et sauvegarde afterglow-ux-v1. Réutiliser les ressources HD approuvées.
 6. Recette Chromium, appareils Android/iOS si disponibles ; comparer captures réelles aux maquettes ; corriger avant validation.
@@ -121,9 +119,9 @@ Ne pas inventer d'écran de gacha, d'exploration libre, de nouvelle devise ni de
 
 ### 8. Critères d'acceptation
 
-- 24 routes accessibles, aucune erreur JavaScript, tous les boutons visibles/atteignables sur les pages testées.
+- 22 routes accessibles, aucune erreur JavaScript, tous les boutons visibles/atteignables sur les pages testées.
 - Aucun débordement horizontal/vertical global, aucune page de secours scrollable en recette nominale. Vérification des pages longues, noms longs, messages, notes, clavier et rotation.
-- Tous les parcours existants conservés : création, quatre romances, dialogue, rendez-vous et souvenir, messages/appels, temps, cadeaux, travail, personnalisation, import/export et reprise de sauvegarde.
+- Tous les parcours existants conservés : création, quatre romances, dialogue, rendez-vous et souvenir, messages, temps, cadeaux, travail, personnalisation, import/export et reprise de sauvegarde.
 - Contrastes et cibles tactiles vérifiés ; texte jamais dépendant uniquement de la couleur ; focus clavier et modales utilisables.
 - Aucun asset officiel modifié, aucune image déformée, aucune régression de la sauvegarde ; jeu statique et gratuit.
 - Le test tests/portrait-smoke.mjs et son workflow existant sont une base à compléter ; une réussite syntaxique ou simulation DOM ne vaut pas validation visuelle.

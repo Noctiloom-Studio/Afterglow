@@ -221,3 +221,25 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .screen-messages .mobile-chat-header{grid-template-columns:minmax(100px,1fr) minmax(0,2fr);align-items:center}
  .chat-contact-picker .btn{min-height:34px}
 }
+
+/* Phone revision: six text-first applications. Keep the existing icon family. */
+.phone-launcher .phone-apps{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:12px}
+.phone-launcher .phone-apps .appicon{min-height:84px;gap:6px;align-content:center}
+.phone-launcher .phone-apps .appicon svg{border-radius:14px}
+.phone-launcher .panel .tile{min-width:0}
+.phone-launcher .panel .tile>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px) and (min-height:501px){
+ .phone-launcher .phone-apps,.mobile-page .phone-apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .phone-launcher .phone-apps .appicon{min-height:65px;gap:3px}
+ .phone-launcher .phone-apps .appicon svg{padding:9px;width:23px;height:23px}
+ .phone-launcher .phone-clock{padding:4px 0}
+ .phone-launcher .panel .tile .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+}
+@media(max-width:360px) and (min-height:501px){
+ .phone-launcher .phone-apps .appicon{min-height:55px}
+ .phone-launcher .phone-apps .appicon svg{padding:6px;width:21px;height:21px}
+}
+@media(max-height:500px){
+ .phone-launcher .phone-apps{gap:5px}
+ .phone-launcher .phone-apps .appicon{min-height:44px;gap:3px}
+}

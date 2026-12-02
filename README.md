@@ -4,7 +4,7 @@ Dating sim narratif de Noctiloom Studio, en pixel art HD. Jeu navigateur gratuit
 
 ## État du projet
 
-Prototype UX V2 — chantier 03, avant production des ressources graphiques définitives et des scénarios complets.
+Prototype Copper Midnight V3 — revue UX sans illustrations sur dev. Téléphone à six applications, messagerie narrative textuelle ; aucun appel vocal ni visio.
 
 ## Lancer le prototype
 
@@ -14,6 +14,8 @@ Sur téléphone, chaque écran doit tenir dans la zone visible sans défilement 
 
 ## Documentation
 
-- [Chantier 03 — architecture UX et navigation](docs/CHANTIER-03-UX.md)
+- [Architecture UX et navigation](docs/CHANTIER-03-UX.md)
+- [Charte Copper Midnight V3](docs/CHARTE-UI-UX-COPPER-MIDNIGHT-V3.md)
+- [Feuille de route messagerie](docs/MESSAGERIE-LOCALE.md)
 
 Les quatre protagonistes sont Esteban Valdés, Raven Moreau, Noah Bennett et Lily Andersen.

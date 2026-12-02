@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
-const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','call','video','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
+const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
 const sizes=[[320,568],[390,844],[430,932]];
 const browser=await chromium.launch({headless:true});
 const failures=[], slots=[];
@@ -17,6 +17,11 @@ try {
   page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
   await page.goto(url);
   await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('dateShift:1');act('schedule:'+dateKeys()[dateIndex]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');});
+  await page.evaluate(()=>act('go:phone'));
+  assert.deepEqual(await page.locator('.phone-apps button').evaluateAll(nodes=>nodes.map(n=>n.dataset.act)),['go:messages','go:agenda','go:contacts','go:memories','go:notes','go:settings']);
+  assert.equal(await page.locator('[data-act="go:call"],[data-act="go:video"]').count(),0);
+  await page.evaluate(()=>act('go:call'));
+  assert.equal(await page.evaluate(()=>route),'messages');
   await page.evaluate(()=>{act('go:messages');act('msg:raven')});
   assert.equal(await page.evaluate(()=>s.focus),'raven');
   assert.equal(await page.locator('.chat-contact-picker [data-act="msg:raven"]').getAttribute('aria-pressed'),'true');
@@ -73,4 +78,4 @@ try {
 }finally{await browser.close()}
 await writeFile('qa-wireframe/dimensions.json',JSON.stringify({units:'CSS px',note:'Rendered slot bounds, not source asset sizes. Background and contained sprite may share bounds; object-fit remains in effect.',screens:slots},null,2));
 assert.equal(failures.length,0,failures.join('\n'));
-console.log('Midnight V2: 24 routes x 3 portrait viewports passed');
+console.log('Copper Midnight: 22 routes x 3 portrait viewports passed');
