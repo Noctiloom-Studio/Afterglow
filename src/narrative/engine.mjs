@@ -1,3 +1,4 @@
+import {validateArcRequirement,arcMatches} from "./arcs.mjs";
 import {createSocial,validateSocialRequirement,socialMatches,validateSocialEffect,applySocialEffect} from "./social.mjs";
 import {createMemory,validateMemoryRequirement,memoryMatches,validateMemoryEffect,applyMemoryEffect} from "./memory.mjs";
 import {createRelations,validateRelationRequirement,relationMatches,validateRelationEffect,applyRelationEffect,interactionAllowed} from "./relations.mjs";
@@ -36,6 +37,7 @@ export function validateCatalog(catalog) {
     assertNarrative(validId(scene.id)&&!ids.has(scene.id),"duplicate or invalid scene id: "+scene.id);
     ids.add(scene.id);
     assertNarrative(typeof scene.title==="string"&&scene.title.trim(),"missing title: "+scene.id);
+    assertNarrative(scene.manual==null||typeof scene.manual==="boolean","invalid manual scene flag");
     assertNarrative(["first","talk","date","moment","group","message","event","prologue"].includes(scene.kind),"invalid kind: "+scene.id);
     assertNarrative(Array.isArray(scene.participants)&&scene.participants.every(isCharacter)&&new Set(scene.participants).size===scene.participants.length,"invalid cast: "+scene.id);
     assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
@@ -55,10 +57,12 @@ export function validateCatalog(catalog) {
     if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
     assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
     for(const r of scene.requires??[]) {
-      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social"].includes(r.type),"unknown requirement");
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social","arc","after"].includes(r.type),"unknown requirement");
       if(r.type==="relation")validateRelationRequirement(r);
       if(r.type==="memory")validateMemoryRequirement(r);
       if(r.type==="social")validateSocialRequirement(r);
+      if(r.type==="arc")validateArcRequirement(r);
+      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -102,7 +106,7 @@ export function validateCatalog(catalog) {
     visit(scene.start);
     assertNarrative(visited.size===Object.keys(scene.nodes).length,"unreachable node in "+scene.id);
   }
-  for(const scene of catalog)for(const r of scene.requires??[])if(["completed","notCompleted"].includes(r.type))assertNarrative(ids.has(r.scene)&&r.scene!==scene.id,"invalid scene dependency: "+r.scene);
+  for(const scene of catalog)for(const r of scene.requires??[])if(["completed","notCompleted","after"].includes(r.type))assertNarrative(ids.has(r.scene)&&r.scene!==scene.id,"invalid scene dependency: "+r.scene);
   return true;
 }
 
@@ -116,6 +120,8 @@ export function eligibleScenes(catalog,state,context) {
       case "relation":return relationMatches(state,r);
       case "memory":return memoryMatches(state,r,slot);
       case "social":return socialMatches(state,r);
+      case "arc":return arcMatches(r,context.day);
+      case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
       case "knows":return state.knowledge[r.actor].includes(r.fact);
@@ -146,7 +152,7 @@ export function eligibleScenes(catalog,state,context) {
 
 export function beginScene(catalog,state,context,sceneId=null) {
   const candidates=eligibleScenes(catalog,state,context);
-  const scene=sceneId==null?candidates[0]:candidates.find(s=>s.id===sceneId);
+  const scene=sceneId==null?candidates.find(s=>!s.manual):candidates.find(s=>s.id===sceneId);
   assertNarrative(scene,"no eligible scene");
   return {...state,active:{scene:scene.id,node:scene.start,context:{kind:context.kind,loc:context.loc,day:context.day,period:context.period,partner:context.partner??null,participants:[...context.participants],...(scene.host?{host:scene.host}:{}),...(context.appointmentId?{appointmentId:context.appointmentId,activity:context.activity,purpose:context.purpose}:{})},choices:[]}};
 }
