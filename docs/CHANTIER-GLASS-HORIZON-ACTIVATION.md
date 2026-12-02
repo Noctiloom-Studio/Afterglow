@@ -1,0 +1,3 @@
+# Activation Glass Horizon — lots 01 à 04
+
+Autorisation utilisateur du 02/12/2026 : synchroniser Navigation et brancher les quatre packs sur main. Adaptateur runtime CSS à la géométrie existante, 31 SVG intégrés en ligne pour currentColor et fonctionnement hors ligne. Copper Midnight reste comme socle de disposition historique ; ornements PNG non chargés. Mode ARTWORK_ENABLED=false conservé, sans modification des actions, routes, sauvegardes, règles ou icône PWA. Cache shell v7. Packs Romance et Signature à venir. Recette navigateur et contrôles responsive en attente ; aucun résultat de test navigateur affirmé.

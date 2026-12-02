@@ -2,8 +2,8 @@
   "theme": "Glass Horizon — Signature Edition",
   "pack": 4,
   "version": "1.0",
-  "status": "staged",
-  "runtimeEnabled": false,
+  "status": "authorized-runtime",
+  "runtimeEnabled": true,
   "browserQA": "pending",
   "dependsOn": [
     "../iconography/manifest.json",
@@ -57,5 +57,6 @@
     "light"
   ],
   "minimumTouchHeight": 44,
-  "transitionMs": 140
+  "transitionMs": 140,
+  "activatedDate": "2026-12-02"
 }

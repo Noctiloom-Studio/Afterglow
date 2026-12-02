@@ -37,3 +37,6 @@ Le mode ARTWORK_ENABLED=false reste actif. Consulter [le registre des cadres V2]
 
 ## Décision UI du 02/12/2026 — retour à la sobriété
 Le pack décoratif Copper Midnight (médaillons PNG, cadres et boutons ornés) est retiré de l'interface active à la demande utilisateur. Conserver le socle CSS et les pictogrammes SVG simples antérieurs. Les fichiers du pack sont archivés dans le dépôt, sans chargement ni précache par le jeu. Ne pas réactiver l'overlay ou lancer son installateur sans validation explicite. L'icône PWA reste inchangée.
+
+## Activation Glass Horizon — 02/12/2026
+Packs 01–04 raccordés via assets/ui/glass-horizon/runtime.css sur autorisation utilisateur. Conserver le mode wireframe et les mécaniques ; voir [activation](docs/CHANTIER-GLASS-HORIZON-ACTIVATION.md). Recette navigateur requise, packs Romance et Signature à venir.

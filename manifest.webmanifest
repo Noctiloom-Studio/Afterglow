@@ -11,8 +11,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#18131A",
-  "theme_color": "#18131A",
+  "background_color": "#151E2B",
+  "theme_color": "#151E2B",
   "icons": [
     {
       "src": "assets/app-icons/icon-192.png",

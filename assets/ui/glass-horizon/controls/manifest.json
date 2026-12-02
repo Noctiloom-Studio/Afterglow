@@ -32,6 +32,7 @@
   "minimumTouchTarget": 44,
   "choiceMinHeight": 48,
   "approvedDate": "2026-12-02",
-  "runtimeEnabled": false,
-  "browserQA": "pending"
+  "runtimeEnabled": true,
+  "browserQA": "pending",
+  "activatedDate": "2026-12-02"
 }

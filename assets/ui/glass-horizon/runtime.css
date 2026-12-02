@@ -1,0 +1,52 @@
+/* Glass Horizon runtime bridge: use approved tokens, preserve existing layout and actions. */
+body{background:#101722;color:#F3F0EA}
+#app.gh-controls{--bg:var(--gh-bg);--surface:var(--gh-surface-bg);--surface-raised:var(--gh-surface-base);--copper-dark:#40536B;--bronze:#91ACBF;--copper-mid:#91ACBF;--copper:#E7C49B;--amber:#E7C49B;--ivory:#F3F0EA;--text:#F3F0EA;--muted:#B8CBD9;--quiet:#91ACBF;--disabled:#7C8C9B;--danger:#F5AAA2;--radius:12px;--glass:var(--gh-surface-glass);--edge:var(--gh-surface-edge);background:var(--gh-bg);border-color:var(--gh-surface-edge)}
+#app header{background:var(--gh-nav-bg);border-color:var(--gh-nav-edge);box-shadow:none}
+#app :is(.panel,.tile,.appicon,.style-card,.memory,.character,.scene,.dialogue,.life-scene,.date-showcase,.cinematic,.me-card,.phone-launcher,.date-thumb,.note-entry,.appointment-card,.contact-entry,.date-card){background-color:var(--gh-surface-base);border-color:var(--gh-surface-edge);box-shadow:none}
+#app :is(.panel,.tile,.appicon,.style-card,.character .info,.avatar-grid .character .info,.screen-memories .memory span,.date-thumb,.note-entry,.schedule-event .time-chip,.profile-tabs,.album-tabs,.chat-contact-picker,.appointment-card,.contact-entry){background:var(--gh-surface-base);color:var(--gh-surface-text);border-color:var(--gh-surface-edge);box-shadow:none}
+#app :is(.panel h2,.tile,.character .info,.screen-memories .memory span){border-color:var(--gh-surface-edge)}
+#app :is(.character .info strong,.screen-memories .memory span,.portrait-caption,.life-caption){color:var(--gh-surface-text)}
+#app :is(.btn,.screen-story .story-choices .choice,.screen-messages .reply-dock .btn){background:var(--gh-surface);border:1px solid var(--gh-stroke);color:var(--gh-text);box-shadow:none;text-shadow:none;border-image:none;border-radius:10px;filter:none}
+#app .btn.primary:not(.choice){background:var(--gh-primary);color:var(--gh-primary-text);border-color:transparent;font-weight:650}
+#app .btn.ghost{background:transparent;color:var(--gh-muted);border-color:var(--gh-stroke)}
+#app .btn.danger-action{color:var(--gh-error);border-color:var(--gh-error)}
+#app .btn[aria-pressed=true]:not(.choice){border-color:var(--gh-focus)}
+#app :is(.profile-tabs,.album-tabs) .btn[aria-pressed=true]{background:var(--gh-nav-selected);color:var(--gh-nav-active);border-color:var(--gh-nav-active);box-shadow:inset 0 -2px currentColor}
+#app .btn:disabled{background:transparent;color:var(--gh-disabled);border-color:var(--gh-stroke);box-shadow:none;opacity:.65}
+@media(hover:hover){#app .btn:not(:disabled):hover{background:var(--gh-hover);filter:none}#app .btn.primary:not(.choice):not(:disabled):hover{background:var(--gh-primary-hover)}}
+#app .btn:not(:disabled):active{background:var(--gh-active)}#app .btn.primary:not(.choice):not(:disabled):active{background:var(--gh-primary-pressed)}
+#app :is(button,input,select):focus-visible{outline:2px solid var(--gh-focus);outline-offset:2px}
+#app :is(input,select){background:var(--gh-surface);color:var(--gh-text);border-color:var(--gh-stroke)}
+#app .setting-switch{background:var(--gh-surface);border-color:var(--gh-stroke)}
+#app .setting-switch.on{background:var(--gh-primary);border-color:transparent}
+#app .setting-switch:before{background:var(--gh-muted)}#app .setting-switch.on:before{background:var(--gh-primary-text)}
+#app :is(.orb,.appicon,.tile) svg{background:none;border:0;border-radius:0;box-shadow:none;filter:none;padding:0;color:var(--gh-horizon)}
+#app .orb.primary svg{background:none;color:var(--gh-champagne);border:0}
+#app nav.gh-nav-bar{background:var(--gh-nav-bg);border-top:1px solid var(--gh-nav-edge);box-shadow:none;gap:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#app nav.gh-nav-bar button{background:transparent;border:0;box-shadow:none;color:var(--gh-nav-muted);padding-inline:0;white-space:normal}
+#app nav.gh-nav-bar button.active{color:var(--gh-nav-active);background:transparent}
+#app nav.gh-nav-bar button:before{display:none}
+#app nav.gh-nav-bar button svg{background:none;border:0;border-radius:0;padding:0;box-shadow:none;filter:none;color:inherit}
+#app nav.gh-nav-bar button.active:after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:16px;height:2px;border-radius:2px;background:currentColor}
+#app :is(.hub-dock,.portrait-caption,.story-art .speech,.screen-story .story-art .speech,.life-layout .life-caption,.identity-chip,.pill,.encounter-card .cast-label){background:var(--gh-surface-reading);color:var(--gh-surface-text);border-color:var(--gh-surface-edge);box-shadow:none}
+#app :is(.hub-dock,.identity-chip){background:var(--gh-surface-bg)}
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){#app .identity-chip{background:var(--gh-surface-glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+#app .story-art .speech .speaker{background:transparent;color:var(--gh-surface-accent);border-color:transparent}
+#app .modal{background:var(--gh-surface-scrim)}#app .modal .panel{background:var(--gh-surface-bg)}
+#app .meter{height:5px;border:0;background:#40536B;box-shadow:none}#app .meter span{background:var(--gh-champagne)}
+#app .toast{background:var(--gh-nacre);color:var(--gh-bg)}
+#app .midnight-title .logo{color:var(--gh-nacre);text-shadow:0 2px 6px #101722}
+#app .midnight-title .menu .btn:not(.primary){background:var(--gh-surface-reading);color:var(--gh-text)}
+#app .midnight-title:after{border-color:transparent}
+#app .cinematic:after{background:linear-gradient(0deg,#151E2BE8 0%,#151E2B55 24%,transparent 57%)}
+#app .midnight-title:before{background:linear-gradient(0deg,#151E2BE8 0%,#151E2B22 44%,transparent 65%,#151E2B88 100%),var(--bgimg) center/cover}
+body.wireframe-art #app .midnight-title:before{background:repeating-linear-gradient(45deg,#302E31 0 22px,#343135 22px 23px)}
+#app .encounter-card.character{border-color:var(--gh-surface-edge)}
+#app .avatar-grid .character.selected{border-color:var(--gh-focus);box-shadow:none}
+#app .mobile-pager .count{color:var(--gh-nav-text);font-variant-numeric:tabular-nums}
+#app .mobile-pager .btn{background:transparent;border-color:transparent;color:var(--gh-nav-muted)}
+#app .mobile-pager .btn:disabled{opacity:.45}
+@media(max-height:500px) and (orientation:landscape){#app nav.gh-nav-bar .gh-nav-item{flex-direction:row;gap:4px;min-height:44px}#app nav.gh-nav-bar .gh-nav-item svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){#app *{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){#app .identity-chip{background:var(--gh-surface-bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){#app :is(.btn,.panel,.tile,.appicon){background:Canvas;color:CanvasText;border:1px solid CanvasText}#app nav.gh-nav-bar button.active{color:Highlight}#app :is(.orb,.appicon,.tile) svg{color:ButtonText}}

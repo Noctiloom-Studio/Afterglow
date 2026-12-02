@@ -3,7 +3,7 @@
   "pack": 3,
   "version": "1.0",
   "status": "approved-design",
-  "runtimeEnabled": false,
+  "runtimeEnabled": true,
   "browserQA": "pending",
   "dependsOn": [
     "../iconography/manifest.json",
@@ -33,5 +33,6 @@
   "maxBackdropBlurPx": 8,
   "defaultRadiusPx": 14,
   "usesExistingArtwork": true,
-  "approvedDate": "2026-12-02"
+  "approvedDate": "2026-12-02",
+  "activatedDate": "2026-12-02"
 }
