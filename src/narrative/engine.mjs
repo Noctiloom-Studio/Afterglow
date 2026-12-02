@@ -1,0 +1,161 @@
+// Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
+// Validate the full authored catalog once before calling selection functions.
+export function createNarrativeState() {
+  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null};
+}
+
+function assertNarrative(ok,message) {
+  if(!ok) throw new Error("Narrative: "+message);
+}
+
+function isCharacter(id) {
+  return ["esteban","raven","noah","lily"].includes(id);
+}
+
+function validId(id) {
+  return typeof id==="string" && /^[a-z][a-z0-9._-]{0,95}$/.test(id) && !["constructor","prototype","__proto__"].includes(id);
+}
+
+function validateContext(ctx) {
+  assertNarrative(ctx && ["first","talk","date","moment","group","message","event","prologue"].includes(ctx.kind),"invalid context kind");
+  assertNarrative(validId(ctx.loc),"invalid location");
+  assertNarrative(Number.isSafeInteger(ctx.day)&&ctx.day>=1&&ctx.day<=1000000,"invalid day");
+  assertNarrative(Number.isInteger(ctx.period)&&ctx.period>=0&&ctx.period<=3,"invalid period");
+  assertNarrative(Array.isArray(ctx.participants)&&ctx.participants.every(isCharacter)&&new Set(ctx.participants).size===ctx.participants.length,"invalid participants");
+  assertNarrative(ctx.partner==null||ctx.participants.includes(ctx.partner),"partner must be present");
+  return ctx;
+}
+
+export function validateCatalog(catalog) {
+  assertNarrative(Array.isArray(catalog),"catalog must be an array");
+  const ids=new Set();
+  for(const scene of catalog) {
+    assertNarrative(validId(scene.id)&&!ids.has(scene.id),"duplicate or invalid scene id: "+scene.id);
+    ids.add(scene.id);
+    assertNarrative(typeof scene.title==="string"&&scene.title.trim(),"missing title: "+scene.id);
+    assertNarrative(["first","talk","date","moment","group","message","event","prologue"].includes(scene.kind),"invalid kind: "+scene.id);
+    assertNarrative(Array.isArray(scene.participants)&&scene.participants.every(isCharacter)&&new Set(scene.participants).size===scene.participants.length,"invalid cast: "+scene.id);
+    assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
+    assertNarrative(Array.isArray(scene.periods)&&scene.periods.length&&scene.periods.every(p=>Number.isInteger(p)&&p>=0&&p<=3),"invalid periods: "+scene.id);
+    assertNarrative(scene.partner==null||scene.participants.includes(scene.partner),"invalid partner: "+scene.id);
+    assertNarrative(Number.isSafeInteger(scene.priority??0),"invalid priority");
+    assertNarrative(scene.repeat==null||scene.repeat==="once"||scene.repeat==="cooldown","invalid repeat");
+    if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
+    assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
+    for(const r of scene.requires??[]) {
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted"].includes(r.type),"unknown requirement");
+      if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
+      if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
+      if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
+    }
+    assertNarrative(scene.nodes&&typeof scene.nodes==="object"&&!Array.isArray(scene.nodes)&&validId(scene.start)&&Object.hasOwn(scene.nodes,scene.start),"missing start node: "+scene.id);
+    const visited=new Set(),visiting=new Set();
+    function visit(id) {
+      assertNarrative(validId(id)&&Object.hasOwn(scene.nodes,id),"missing node: "+id);
+      assertNarrative(!visiting.has(id),"cycle in "+scene.id+" at "+id);
+      if(visited.has(id))return;
+      visiting.add(id);
+      const n=scene.nodes[id];
+      assertNarrative(n&&typeof n.text==="string"&&n.text.trim(),"missing node text: "+id);
+      assertNarrative(["narrator","player",...scene.participants].includes(n.speaker),"absent speaker: "+id);
+      const forms=Number(n.end===true)+Number(n.next!=null)+Number(n.choices!=null);
+      assertNarrative(forms===1,"exactly one transition required: "+id);
+      if(n.end===true) {
+        assertNarrative(Array.isArray(n.effects??[]),"invalid effects");
+        for(const e of n.effects??[]) {
+          assertNarrative(["meet","learn"].includes(e.type),"unknown effect");
+          if(e.type==="meet")assertNarrative(scene.participants.includes(e.actor),"cannot meet absent actor");
+          if(e.type==="learn")assertNarrative(["player",...scene.participants].includes(e.actor)&&validId(e.fact),"cannot teach absent actor");
+        }
+      } else {
+        assertNarrative(n.effects==null,"effects only at terminal nodes");
+        if(n.next!=null)visit(n.next);
+        else {
+          assertNarrative(Array.isArray(n.choices)&&n.choices.length>=2&&n.choices.length<=3,"two or three choices required");
+          const choices=new Set();
+          for(const c of n.choices) {
+            assertNarrative(validId(c.id)&&!choices.has(c.id)&&typeof c.text==="string"&&c.text.trim(),"invalid choice: "+id);
+            choices.add(c.id);visit(c.next);
+          }
+        }
+      }
+      visiting.delete(id);visited.add(id);
+    }
+    visit(scene.start);
+    assertNarrative(visited.size===Object.keys(scene.nodes).length,"unreachable node in "+scene.id);
+  }
+  for(const scene of catalog)for(const r of scene.requires??[])if(["completed","notCompleted"].includes(r.type))assertNarrative(ids.has(r.scene)&&r.scene!==scene.id,"invalid scene dependency: "+r.scene);
+  return true;
+}
+
+export function eligibleScenes(catalog,state,context) {
+  validateContext(context);
+  if(state.active)return [];
+  const slot=(context.day-1)*4+context.period;
+  const done=id=>state.history.some(h=>h.scene===id);
+  const condition=r=>{
+    switch(r.type) {
+      case "met":return state.met.includes(r.actor);
+      case "notMet":return !state.met.includes(r.actor);
+      case "knows":return state.knowledge[r.actor].includes(r.fact);
+      case "notKnows":return !state.knowledge[r.actor].includes(r.fact);
+      case "completed":return done(r.scene);
+      case "notCompleted":return !done(r.scene);
+      default:return false;
+    }
+  };
+  return catalog.filter(scene=>{
+    if(scene.kind!==context.kind||!scene.locations.includes(context.loc)||!scene.periods.includes(context.period))return false;
+    if((scene.partner??null)!==(context.partner??null))return false;
+    if(scene.participants.length!==context.participants.length||!scene.participants.every(k=>context.participants.includes(k)))return false;
+    // Baseline safeguard: non-intro personal scenes cannot bypass an introduction.
+    if(["talk","date","moment","message"].includes(scene.kind)&&!state.met.includes(scene.partner))return false;
+    const previous=state.history.filter(h=>h.scene===scene.id);
+    if(previous.length&&(scene.repeat!=="cooldown"||slot-Math.max(...previous.map(h=>h.slot))<scene.cooldown))return false;
+    return (scene.requires??[]).every(condition);
+  }).sort((a,b)=>(b.priority??0)-(a.priority??0)||(a.id<b.id?-1:a.id>b.id?1:0));
+}
+
+export function beginScene(catalog,state,context,sceneId=null) {
+  const candidates=eligibleScenes(catalog,state,context);
+  const scene=sceneId==null?candidates[0]:candidates.find(s=>s.id===sceneId);
+  assertNarrative(scene,"no eligible scene");
+  return {...state,active:{scene:scene.id,node:scene.start,context:{kind:context.kind,loc:context.loc,day:context.day,period:context.period,partner:context.partner??null,participants:[...context.participants]},choices:[]}};
+}
+
+export function currentBeat(catalog,state) {
+  assertNarrative(state.active,"no active scene");
+  const scene=catalog.find(s=>s.id===state.active.scene);
+  assertNarrative(scene&&Object.hasOwn(scene.nodes,state.active.node),"active scene missing");
+  const n=scene.nodes[state.active.node];
+  return {scene:scene.id,title:scene.title,speaker:n.speaker,text:n.text,choices:(n.choices??[]).map(c=>({id:c.id,text:c.text})),terminal:n.end===true};
+}
+
+export function advanceScene(catalog,state,choiceId=null) {
+  assertNarrative(state.active,"no active scene");
+  const scene=catalog.find(s=>s.id===state.active.scene);
+  assertNarrative(scene&&Object.hasOwn(scene.nodes,state.active.node),"active scene missing");
+  const n=scene.nodes[state.active.node];
+  assertNarrative(n.end!==true,"terminal beat must be finished explicitly");
+  let next=n.next,choices=state.active.choices;
+  if(n.choices) {
+    const c=n.choices.find(c=>c.id===choiceId);
+    assertNarrative(c,"invalid choice");
+    next=c.next;choices=[...choices,{node:state.active.node,id:c.id}];
+  } else assertNarrative(choiceId==null,"unexpected choice");
+  return {...state,active:{...state.active,node:next,choices}};
+}
+
+export function finishScene(catalog,state) {
+  const beat=currentBeat(catalog,state);
+  assertNarrative(beat.terminal,"scene not finished");
+  const scene=catalog.find(s=>s.id===state.active.scene),n=scene.nodes[state.active.node],ctx=state.active.context;
+  const met=new Set(state.met),knowledge=Object.fromEntries(Object.entries(state.knowledge).map(([k,v])=>[k,[...v]]));
+  for(const e of n.effects??[]) {
+    if(e.type==="meet")met.add(e.actor);
+    if(e.type==="learn"&&!knowledge[e.actor].includes(e.fact))knowledge[e.actor].push(e.fact);
+  }
+  return {...state,met:[...met],knowledge,history:[...state.history,{scene:scene.id,slot:(ctx.day-1)*4+ctx.period,context:{...ctx,participants:[...ctx.participants]},choices:state.active.choices.map(c=>({...c})),ending:state.active.node}],active:null};
+}
+
+export function cancelScene(state) {return {...state,active:null};}
