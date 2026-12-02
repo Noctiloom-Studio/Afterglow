@@ -856,6 +856,13 @@ export const socialScenes = [
         "actor": "esteban",
         "test": "contact",
         "value": true
+      },
+      {
+        "type": "memory",
+        "actor": "esteban",
+        "key": "atelier-visit",
+        "test": "remembered",
+        "value": false
       }
     ],
     "start": "hello",
@@ -928,8 +935,8 @@ export const socialScenes = [
         "type": "memory",
         "actor": "esteban",
         "key": "atelier-visit",
-        "test": "value",
-        "value": "time-with-raven"
+        "test": "remembered",
+        "value": true
       },
       {
         "type": "memory",
@@ -943,7 +950,7 @@ export const socialScenes = [
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "L'autre jour, on n'a pas vraiment eu le temps de parler des tirages. Est-ce que ça vous intéresse toujours ?",
+        "text": "L'autre jour, nous n'avons pas vraiment eu l'occasion de regarder les tirages tous les deux. Est-ce que ça vous intéresse toujours ?",
         "choices": [
           {
             "id": "keep",
@@ -992,7 +999,8 @@ export const socialScenes = [
           }
         ]
       }
-    }
+    },
+    "family": "atelier.review"
   },
   {
     "id": "social.cafe.raven-noah",
@@ -1377,6 +1385,363 @@ export const socialScenes = [
             "value": "quiet-reading",
             "tone": "neutral",
             "source": "observed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "social.esteban.review",
+    "title": "Reprendre la conversation",
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 17,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "met",
+        "actor": "esteban"
+      },
+      {
+        "type": "memory",
+        "actor": "esteban",
+        "key": "review-together",
+        "test": "promise",
+        "value": "pending"
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "esteban",
+        "text": "Vous vous souvenez de notre discussion sur les tirages ? Si vous avez un peu de temps, on peut les regarder ensemble.",
+        "choices": [
+          {
+            "id": "keep",
+            "text": "Oui, regardons-les maintenant, si vous avez le temps.",
+            "next": "keep"
+          },
+          {
+            "id": "release",
+            "text": "Je préfère ne pas maintenir cette promesse. Désolé.",
+            "next": "release"
+          }
+        ]
+      },
+      "keep": {
+        "speaker": "narrator",
+        "text": "Vous examinez ensemble les photographies. Esteban écoute vos remarques et en note quelques-unes.",
+        "next": "done"
+      },
+      "done": {
+        "speaker": "esteban",
+        "text": "Merci d'avoir pris le temps. Ça m'aide à voir cette série autrement.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "resolve",
+            "key": "review-together",
+            "from": "player",
+            "to": "esteban",
+            "value": "kept"
+          }
+        ]
+      },
+      "release": {
+        "speaker": "esteban",
+        "text": "D'accord. Merci de me l'avoir dit. On laisse tomber, alors.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "resolve",
+            "key": "review-together",
+            "from": "player",
+            "to": "esteban",
+            "value": "released"
+          }
+        ]
+      }
+    },
+    "family": "atelier.review"
+  },
+  {
+    "kind": "group",
+    "partner": "esteban",
+    "host": "raven",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2
+    ],
+    "start": "raven",
+    "id": "social.bar.deadline",
+    "title": "Deux calendriers",
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "met",
+        "actor": "esteban"
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      }
+    ],
+    "nodes": {
+      "raven": {
+        "speaker": "raven",
+        "text": "Esteban, j'aurais besoin d'une photo pour l'affiche de samedi. Tu aurais le temps ?",
+        "next": "esteban"
+      },
+      "esteban": {
+        "speaker": "esteban",
+        "text": "Samedi ? Je termine une commande. J'aurais préféré que tu me préviennes plus tôt.",
+        "next": "reply"
+      },
+      "reply": {
+        "speaker": "raven",
+        "text": "Je te demande justement si c'est possible. Je ne t'ai encore rien imposé.",
+        "choices": [
+          {
+            "id": "option",
+            "text": "Il y a peut-être une photo déjà disponible que vous pourriez utiliser.",
+            "next": "option"
+          },
+          {
+            "id": "space",
+            "text": "Je vous laisse en discuter. Je ne connais pas vos contraintes.",
+            "next": "space"
+          }
+        ]
+      },
+      "option": {
+        "speaker": "esteban",
+        "text": "J'ai des tirages dont les droits sont disponibles. On peut les regarder, si ça te va.",
+        "next": "ok"
+      },
+      "ok": {
+        "speaker": "raven",
+        "text": "Ça me va. Et si rien ne convient, je trouverai une autre idée.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "bar-deadline",
+            "category": "observation",
+            "value": "alternative-proposed",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "bar-deadline",
+            "category": "observation",
+            "value": "alternative-proposed",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "raven",
+            "to": "esteban",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "deadline-alternative"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "esteban",
+            "to": "raven",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "deadline-alternative"
+          }
+        ]
+      },
+      "space": {
+        "speaker": "esteban",
+        "text": "Je préfère dire non plutôt que te livrer quelque chose qui ne me plaît pas.",
+        "next": "unresolved"
+      },
+      "unresolved": {
+        "speaker": "raven",
+        "text": "D'accord. J'aurais simplement aimé qu'on puisse en parler sans que tu te braques. On verra plus tard.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "bar-deadline",
+            "category": "observation",
+            "value": "discussion-unresolved",
+            "tone": "mixed",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "bar-deadline",
+            "category": "observation",
+            "value": "discussion-unresolved",
+            "tone": "mixed",
+            "source": "observed"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "raven",
+            "to": "esteban",
+            "dimension": "tension",
+            "delta": 4,
+            "reason": "deadline-disagreement"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "esteban",
+            "to": "raven",
+            "dimension": "tension",
+            "delta": 2,
+            "reason": "deadline-disagreement"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "group",
+    "partner": "esteban",
+    "host": "raven",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2
+    ],
+    "start": "raven",
+    "id": "social.bar.repair",
+    "title": "Une autre manière de travailler",
+    "priority": 16,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "met",
+        "actor": "esteban"
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      },
+      {
+        "type": "completed",
+        "scene": "social.bar.deadline"
+      },
+      {
+        "type": "social",
+        "from": "raven",
+        "to": "esteban",
+        "test": "tensionAtLeast",
+        "value": 4
+      }
+    ],
+    "nodes": {
+      "raven": {
+        "speaker": "raven",
+        "text": "Au fait, pour cette histoire d'affiche… J'ai trouvé une autre solution. Je ne veux pas qu'on reste sur une mauvaise discussion.",
+        "next": "esteban"
+      },
+      "esteban": {
+        "speaker": "esteban",
+        "text": "Moi non plus. J'aurais pu t'expliquer mon planning sans prendre les choses de travers.",
+        "choices": [
+          {
+            "id": "listen",
+            "text": "Je vous écoute.",
+            "next": "listen"
+          },
+          {
+            "id": "space",
+            "text": "Je vous laisse régler ça tranquillement.",
+            "next": "space"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "raven",
+        "text": "La prochaine fois, je te demanderai plus tôt. Et tu me diras simplement si c'est possible.",
+        "next": "end"
+      },
+      "space": {
+        "speaker": "raven",
+        "text": "Merci. On a surtout besoin de se mettre d'accord sur nos disponibilités.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "esteban",
+        "text": "Entendu. Ça me paraît raisonnable.",
+        "end": true,
+        "effects": [
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "raven",
+            "to": "esteban",
+            "dimension": "tension",
+            "delta": -4,
+            "reason": "deadline-repair"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "esteban",
+            "to": "raven",
+            "dimension": "tension",
+            "delta": -2,
+            "reason": "deadline-repair"
           }
         ]
       }
