@@ -78,19 +78,22 @@ try{
  assert.equal(afterActivity.day*4+afterActivity.period,beforeActivity.day*4+beforeActivity.period+1);
  assert.equal(afterActivity.coins,beforeActivity.coins);
  assert.equal(afterActivity.stats,JSON.stringify(beforeActivity.stats));
+ // Rewinding the clock after a real tick must still be rejected by the save validator.
+ assert.equal(await page.evaluate(()=>{const rewind={...s,day:1,period:0};try{parseSave(JSON.stringify(rewind));return false}catch{return true}}),true);
+ assert.equal(await page.evaluate(()=>parseSave(JSON.stringify(s)).narrative.messaging.lastTick),await page.evaluate(()=>N.W.worldSlot(s.day,s.period)));
  await page.evaluate(()=>{destinationPartner='lily';act('destinationDate:beach')});
  assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),'beach');
  assert.equal(await page.evaluate(()=>s.focus),'lily');
  assert.equal(await page.locator('[data-act^="nInvite:"]').count(),0,'unknown actor cannot be invited');
  await page.evaluate(()=>{go('guide');guList=false;render()});
- for(let i=0;i<4;i++){await page.evaluate(i=>{s.period=i;render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
+ for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick();render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
  await context.setOffline(true);
- await page.evaluate(()=>{s.period=0;render()});
+ await page.evaluate(()=>{while(s.period!==0)tick();render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
  await context.setOffline(false);
 
- // Commerce: cancel, purchase, one-time ownership, night closure and old-save compatibility.
- await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
+ // Commerce: cancel, purchase, one-time ownership, night closure and inventory normalization in v2.
+ await page.evaluate(()=>{while(s.period!==0)tick();go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
  const purchaseBefore=await page.evaluate(()=>({coins:s.coins,period:s.period,stock:owned('linen')}));
  await page.evaluate(()=>act('shopBuy:linen'));
  await page.locator('#modal [data-act="closeModal"]').click();
@@ -101,10 +104,10 @@ try{
  assert.equal(await page.evaluate(()=>s.period),purchaseBefore.period);
  await page.evaluate(()=>{act('shopBuy:linen');act('shopBuyConfirm:linen')});
  assert.equal(await page.evaluate(()=>s.coins),purchaseBefore.coins-140);
- await page.evaluate(()=>{s.period=3;render();act('shopBuy:urban')});
+ await page.evaluate(()=>{while(s.period!==3)tick();render();act('shopBuy:urban')});
  assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
  assert.equal(await page.evaluate(()=>owned('urban')),0);
- await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
+ await page.evaluate(()=>{while(s.period!==0)tick();go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
  await page.evaluate(()=>{s={...s,narrative:{...s.narrative,met:['lily']}};s.focus='lily';save()});
  const giftBefore=await page.evaluate(()=>s.coins);
  await page.evaluate(()=>{act('gift');act('giftPick:flowers');act('giftStockConfirm:flowers:'+s.focus)});
@@ -113,7 +116,7 @@ try{
  assert.equal(await page.evaluate(()=>s.flags[s.focus+':gift']),'Bouquet de fleurs');
  assert.equal(await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(s));delete old.inventory;old.room='Lavande';return parseSave(JSON.stringify(old)).inventory['room-lavender']}),1);
 
- // Personalization: permanent equipment, stock, old-save import and approved wallpaper.
+ // Personalization: permanent equipment, stock, v2 import and approved wallpaper.
  await page.evaluate(()=>{go('inventory');inventoryFilter='fashion';render()});
  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:me');
  const equipBefore=await page.evaluate(()=>({coins:s.coins,period:s.period,day:s.day}));
@@ -124,12 +127,13 @@ try{
  await page.evaluate(()=>{act('go:wardrobe');act('outfit:Quotidien')});
  assert.equal(await page.evaluate(()=>s.outfit),'Quotidien');
  assert.deepEqual(await page.evaluate(()=>({coins:s.coins,period:s.period,day:s.day})),equipBefore);
- await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
+ await page.evaluate(()=>{while(s.period!==0)tick();go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
  assert.equal(await page.evaluate(()=>s.room),'Maison du littoral');
  await page.evaluate(()=>{go('guide');act('guVisit:digital');act('shopEnter:digital');act('shopBuy:wall-morning');act('shopBuyConfirm:wall-morning');act('go:wallpapers');act('equipItem:wall-morning');go('phone',true)});
  assert.equal(await page.locator('.phone-launcher').getAttribute('data-media-asset'),'assets/gps/maps/lunea-morning.webp');
  assert.equal(await page.locator('.phone-launcher.has-custom-wallpaper').count(),1);
  const persistedCustomization=await page.evaluate(()=>({room:s.room,outfit:s.outfit,wallpaper:s.wallpaper,inventory:s.inventory}));
+ assert.ok(await page.evaluate(()=>{parseSave(JSON.stringify(s));return true}),'PWA state must be valid before reload');
  await page.reload();
  await page.locator('[data-act="continue"]').click();
  assert.deepEqual(await page.evaluate(()=>({room:s.room,outfit:s.outfit,wallpaper:s.wallpaper,inventory:s.inventory})),persistedCustomization);
