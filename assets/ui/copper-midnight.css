@@ -89,3 +89,70 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .encounter-card .cast-label{max-width:calc(100% - 8px);overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Lot 02 — onboarding and character profile, using original artwork. */
+.screen-create,.screen-custom{display:flex;flex-direction:column;min-height:0}
+.avatar-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);gap:12px}
+.avatar-grid .character{min-height:0;display:flex;flex-direction:column;position:relative;background:var(--surface);border:1px solid var(--copper-mid);border-radius:16px;box-shadow:0 6px 20px #100D1240}
+.avatar-grid .character>img{flex:1;min-height:0;height:0;width:100%;object-fit:cover;object-position:center 25%}
+.avatar-grid .character .info{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;background:var(--surface-raised);border-top:1px solid var(--copper-dark)}
+.avatar-grid .character .info strong{font-size:clamp(15px,3.8vw,22px);line-height:1.15}
+.avatar-choice-mark{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--copper-mid);border-radius:50%;color:var(--muted)}
+.avatar-choice-mark svg{width:15px;height:15px}
+.avatar-grid .character.selected{outline:none;border:2px solid var(--amber);box-shadow:0 0 0 1px var(--copper)}
+.avatar-grid .selected .avatar-choice-mark{background:var(--amber);color:var(--bg);border-color:var(--amber)}
+.onboarding-footer{flex:none;padding-top:8px}
+.onboarding-footer .btn{width:100%;min-height:44px}
+.custom-layout{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.custom-layout .avatar-preview{height:auto;min-height:0;align-self:stretch}
+.custom-layout .avatar-preview>img{object-fit:cover;object-position:center 25%}
+.custom-layout .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-self:stretch;gap:10px}
+.custom-layout .panel h2{grid-column:1/-1}
+.custom-layout .panel label{min-width:0}
+.custom-layout .panel input,.custom-layout .panel select{font-size:16px;min-width:0;min-height:44px;padding:7px}
+.custom-layout .onboarding-footer{padding-top:0}
+.swatches .swatch{width:42px;height:42px;border-color:var(--copper-dark)}
+.swatches .swatch.selected{outline:2px solid var(--amber);outline-offset:1px}
+.profile-portrait>.profile-official{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.profile-portrait .portrait-caption{background:linear-gradient(90deg,#18131AF0,#18131A55);border-left:2px solid var(--copper);padding:8px 10px}
+.profile-body .panel{border-color:var(--copper-mid)}
+.profile-body .stat .row{font-size:14px;color:var(--text);gap:5px}
+.profile-body .stat .sub{font-variant-numeric:tabular-nums;color:var(--muted)}
+.profile-body .stat .meter{height:8px}
+.profile-body .relation-caption{font-size:11px;color:var(--muted)}
+.profile-body .profile-tabs .btn[aria-pressed=true]{border:1px solid var(--amber)}
+@media(max-width:760px) and (min-height:501px){
+ .avatar-grid{gap:9px}
+ .avatar-grid .character .info{min-height:45px;padding:6px 4px;gap:4px}
+ .avatar-choice-mark{width:19px;height:19px}
+ .avatar-choice-mark svg{width:12px;height:12px}
+ .custom-layout{grid-template-columns:1fr;grid-template-rows:minmax(90px,1fr) auto;gap:8px}
+ .custom-layout .avatar-preview{height:auto!important;min-height:90px}
+ .custom-layout .panel{padding:9px;gap:6px}
+ .custom-layout .panel h2{font-size:18px}
+ .custom-layout label{font-size:12px;gap:3px}
+ .custom-layout .avatar-preview .hero-info{bottom:6px}
+ .custom-layout .avatar-preview .hero-info h2{font-size:19px}
+ .custom-layout .avatar-preview .hero-info p{font-size:11px}
+ .swatches{gap:8px}
+ .swatches .swatch{width:40px;height:40px}
+ .profile-body .stat .row{font-size:13px}
+ .profile-portrait .portrait-caption h2{font-size:23px}
+ .profile-portrait .portrait-caption p{font-size:12px}
+}
+@media(max-width:360px) and (min-height:501px){
+ .custom-layout .panel{gap:5px;padding:7px}
+ .custom-layout .panel h2{font-size:16px}
+ .custom-layout .panel label{font-size:11px}
+ .swatches .swatch{width:36px;height:36px}
+ .profile-body .stat .row{font-size:12px}
+}
+@media(max-height:500px){
+ .avatar-grid .character .info{min-height:36px;padding:4px}
+ .custom-layout .panel{gap:5px;padding:7px}
+ .custom-layout .panel input,.custom-layout .panel select{min-height:36px}
+ .swatches .swatch{width:33px;height:33px}
+}
+.screen-create.is-paginated .avatar-grid{flex:none;grid-template-rows:auto}
+.screen-create.is-paginated .avatar-grid .character>img{height:clamp(100px,28dvh,230px);flex:none}
+.screen-custom.is-paginated .avatar-preview{height:clamp(110px,25dvh,230px)!important}

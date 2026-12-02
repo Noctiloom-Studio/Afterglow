@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve('.');
 const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.js':'text/javascript' };
@@ -19,6 +19,7 @@ const url='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});
 const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
 const issues=[];
+const captureDir=resolve('qa-captures');await mkdir(captureDir,{recursive:true});
 try {
  for(const [width,height] of sizes){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -44,6 +45,7 @@ try {
      }
     });
     data.actions.forEach(x=>seen.add(x));
+    if(label==='390x844')await page.screenshot({path:resolve(captureDir,route+'-'+index+'.png')});
     const navActions=await page.locator('nav:not(.hidden) button[data-act]').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>e.dataset.act));
     navActions.forEach(x=>seen.add(x));
     if(data.overflow.length||data.clipped.length||data.broken.length)issues.push({label,route,index,...data});
@@ -58,6 +60,15 @@ try {
   try{
    await page.goto(url);
    await check('title',['continue','new','import','go:settings']);
+   await page.locator('[data-act="new"]').click();
+   await check('create',['gender:m','gender:f','go:custom']);
+   await page.locator('[data-act="gender:f"]:visible').click();
+   await page.locator('[data-act="go:custom"]:visible').click();
+   await check('custom',['tone:0','tone:4','start']);
+   assert.equal(await page.locator('#name').count(),1);
+   assert.equal(await page.locator('#hair').count(),1);
+   assert.equal(await page.locator('#eye').count(),1);
+   assert.equal(await page.locator('#pref').count(),1);
    // Load a valid started state without relying on unrelated onboarding layout.
    await page.evaluate(()=>{
     const keys=['esteban','raven','noah','lily'];
@@ -70,6 +81,14 @@ try {
    // Select the first visible encounter and confirm the companion transition.
    await page.locator('[data-act="choose:esteban"]:visible').click();
    await page.waitForFunction(()=>document.querySelector('main')?.classList.contains('screen-companion'));
+   await page.evaluate(()=>act('profile:raven'));
+   await check('profile',['profileTab:relation','profileTab:about','profileTab:memories','dialog']);
+   assert.equal(await page.locator('.profile-official').getAttribute('src'),'assets/characters/raven.webp');
+   assert.equal(await page.locator('.profile-body .stat, .mobile-page .stat').count(),5);
+   await page.evaluate(()=>act('profile:esteban'));
+   assert.equal(await page.locator('.profile-official').getAttribute('src'),'assets/characters/esteban.webp');
+   await page.evaluate(()=>act('profileTab:about'));
+   await check('profile',['go:dates']);
    if(errors.length)issues.push({label,errors});
    console.log(label,'checked');
   }catch(e){issues.push({label,error:String(e),errors})}

@@ -17,3 +17,10 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/midnight-signature.mjs
+      - name: Archive real portrait screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: copper-midnight-portrait
+          path: qa-captures/
+          if-no-files-found: warn
