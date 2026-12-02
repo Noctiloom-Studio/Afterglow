@@ -36,6 +36,22 @@ try {
   await page.evaluate(()=>{act('dialog');act('answer:0')});
   assert.equal(await page.evaluate(()=>dialogStep),1);
   await page.evaluate(()=>act('dialogEnd'));
+  await page.evaluate(()=>act('go:contacts'));
+  assert.equal(await page.locator('.contact-entry').count(),4);
+  assert.equal(await page.locator('.contact-message').count(),4);
+  await page.locator('.contact-message[data-act="msg:esteban"]').click();
+  assert.equal(await page.evaluate(()=>route),'messages');
+  await page.evaluate(()=>{act('go:dates');act('schedule:'+dateKeys()[0]);act('go:notes')});
+  assert.equal(await page.locator('.journal-filter button').count(),5);
+  await page.locator('[data-act="journalFilter:noah"]').click();
+  assert.equal(await page.locator('[data-act="journalFilter:noah"]').getAttribute('aria-pressed'),'true');
+  assert.ok(await page.locator('.journal-entries .note-entry').count()>0);
+  assert.ok((await page.locator('.journal-entries .note-entry strong').allTextContents()).every(t=>t.startsWith('Noah · ')));
+  assert.equal(await page.locator('.journal-entries .note-entry p').getByText('true',{exact:true}).count(),0);
+  await page.evaluate(()=>act('go:agenda'));
+  assert.equal(await page.locator('.agenda-day [aria-current="time"]').count(),1);
+  assert.equal(await page.locator('.appointment-card').count(),1);
+  assert.equal(await page.locator('.appointment-card').getAttribute('data-act'),'attend:0');
   for(const name of routes){
    await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
    await page.evaluate(()=>document.fonts.ready);
