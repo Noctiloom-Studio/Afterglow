@@ -10,6 +10,8 @@ Prototype Copper Midnight V3 — revue UX sans illustrations sur dev. Téléphon
 
 Ouvrir `index.html` dans un navigateur moderne, ou servir le dépôt avec un serveur HTTP statique. Aucun serveur applicatif ni dépendance externe nécessaire.
 
+Afterglow peut être installé depuis le menu d'un navigateur compatible (Installer l'application / Ajouter à l'écran d'accueil). Le plein écran est demandé lors du premier appui sur Continuer ou Nouvelle partie, si le navigateur l'autorise. L'application installée utilise le mode plein écran ou autonome selon la plateforme. Une fois le cache initial créé, l'interface reste accessible hors ligne. Les sauvegardes restent locales.
+
 Sur téléphone, chaque écran doit tenir dans la zone visible sans défilement horizontal ou vertical. Les contenus longs sont paginés.
 
 ## Documentation

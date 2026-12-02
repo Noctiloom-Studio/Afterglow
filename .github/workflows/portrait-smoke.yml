@@ -4,6 +4,9 @@ on:
     branches: [dev]
     paths:
       - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'tests/pwa.mjs'
       - 'assets/**'
       - 'tests/portrait-smoke.mjs'
       - 'tests/full-ux-audit.mjs'
@@ -47,3 +50,9 @@ jobs:
           name: afterglow-full-ux-audit
           path: qa-audit/
           if-no-files-found: warn
+      - name: PWA manifest, install icons, offline and fullscreen fallback
+        if: always()
+        run: |
+          python3 -m http.server 8082 > /tmp/afterglow-pwa-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8082/ >/dev/null && break; sleep 1; done
+          node tests/pwa.mjs http://127.0.0.1:8082/
