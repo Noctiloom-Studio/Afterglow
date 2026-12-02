@@ -336,6 +336,7 @@ export function worldCandidates(catalog,state,{loc,day,period}){
  // A completed physical scene consumes the narrative opportunity in this slot.
  // UI adapter must advance time only after successful completion; no real-world clock.
  const slot=worldSlot(day,period);
+ if(state.appointments?.items.some(a=>a.status==="accepted"&&a.slot===slot))return [];
  if(state.history.some(h=>h.slot===slot&&["first","talk","group","date","moment","event"].includes(h.context.kind)))return [];
  const available=availableAt(loc,day,period);
  const result=[];

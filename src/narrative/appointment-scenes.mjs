@@ -1,0 +1,1083 @@
+// 12-07 — authored appointment scenes, assembled with previous catalogues.
+export const appointmentScenes = [
+  {
+    "id": "date.photo-walk.friendly",
+    "title": "Photographier le littoral",
+    "kind": "date",
+    "activity": "photo-walk",
+    "purpose": "friendly",
+    "interaction": "neutral",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Esteban range son appareil pour marcher à votre rythme.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "esteban",
+        "text": "La lumière est belle aujourd'hui. Vous préférez regarder les détails ou simplement profiter de la promenade ?",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "esteban",
+        "text": "J'aime bien ce que vous avez remarqué. Je n'aurais pas regardé cet endroit de la même façon.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "esteban",
+        "text": "Alors laissons l'appareil dans le sac un moment.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.photo-walk.romantic",
+    "title": "Photographier le littoral",
+    "kind": "date",
+    "activity": "photo-walk",
+    "purpose": "romantic",
+    "interaction": "romantic",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Esteban range son appareil pour marcher à votre rythme.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "esteban",
+        "text": "J'apprécie de passer ce moment avec vous, sans avoir à produire une image.",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "esteban",
+        "text": "J'aime bien ce que vous avez remarqué. Je n'aurais pas regardé cet endroit de la même façon.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "esteban",
+        "text": "Alors laissons l'appareil dans le sac un moment.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.seaside-break.friendly",
+    "title": "Une pause au bord de l'eau",
+    "kind": "date",
+    "activity": "seaside-break",
+    "purpose": "friendly",
+    "interaction": "neutral",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Noah arrive sans tablier, les mains libres.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "noah",
+        "text": "Ça fait du bien de ne pas entendre la machine à café. On marche un peu ?",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "noah",
+        "text": "C'est agréable de parler d'autre chose que du travail.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "noah",
+        "text": "On peut aussi marcher sans parler. Ça me convient.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.seaside-break.romantic",
+    "title": "Une pause au bord de l'eau",
+    "kind": "date",
+    "activity": "seaside-break",
+    "purpose": "romantic",
+    "interaction": "romantic",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Noah arrive sans tablier, les mains libres.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "noah",
+        "text": "Merci pour cette parenthèse. J'avais besoin de ralentir.",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "noah",
+        "text": "C'est agréable de parler d'autre chose que du travail.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "noah",
+        "text": "On peut aussi marcher sans parler. Ça me convient.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.reading-walk.friendly",
+    "title": "Une promenade littéraire",
+    "kind": "date",
+    "activity": "reading-walk",
+    "purpose": "friendly",
+    "interaction": "neutral",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Lily tient un livre sous le bras mais le garde fermé.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "lily",
+        "text": "Vous trouvez aussi que certains endroits donnent envie d'inventer une histoire ?",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "lily",
+        "text": "J'aime cette façon de voir les choses. On pourrait imaginer la suite.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "lily",
+        "text": "Oui, le bruit des vagues suffit parfois.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.reading-walk.romantic",
+    "title": "Une promenade littéraire",
+    "kind": "date",
+    "activity": "reading-walk",
+    "purpose": "romantic",
+    "interaction": "romantic",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Lily tient un livre sous le bras mais le garde fermé.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "lily",
+        "text": "J'aime pouvoir partager ce silence avec vous.",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "lily",
+        "text": "J'aime cette façon de voir les choses. On pourrait imaginer la suite.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "lily",
+        "text": "Oui, le bruit des vagues suffit parfois.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.sunset-raven.friendly",
+    "title": "Une promenade loin du bar",
+    "kind": "date",
+    "activity": "sunset-raven",
+    "purpose": "friendly",
+    "interaction": "neutral",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven arrive sans avoir à surveiller le comptoir.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "raven",
+        "text": "Pas de commandes, pas de verres à ranger. Ça change. Vous voulez marcher ou vous poser ?",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "raven",
+        "text": "Ça me plaît. On change d'air un peu.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "Bonne idée. Pas besoin de remplir chaque minute.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.sunset-raven.romantic",
+    "title": "Une promenade loin du bar",
+    "kind": "date",
+    "activity": "sunset-raven",
+    "purpose": "romantic",
+    "interaction": "romantic",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "beach"
+    ],
+    "periods": [
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven arrive sans avoir à surveiller le comptoir.",
+        "next": "hello"
+      },
+      "hello": {
+        "speaker": "raven",
+        "text": "J'avais envie de passer du temps avec vous, tout simplement.",
+        "choices": [
+          {
+            "id": "talk",
+            "text": "Parlons un peu de ce qui nous entoure.",
+            "next": "talk"
+          },
+          {
+            "id": "quiet",
+            "text": "Profitons simplement de ce moment.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "talk": {
+        "speaker": "raven",
+        "text": "Ça me plaît. On change d'air un peu.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "Bonne idée. Pas besoin de remplir chaque minute.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.quiet-coffee.first",
+    "title": "Un café hors du service",
+    "kind": "date",
+    "activity": "quiet-coffee",
+    "purpose": "friendly",
+    "partner": "raven",
+    "host": "noah",
+    "participants": [
+      "raven",
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "repeat": "once",
+    "requires": [
+      {
+        "type": "notMet",
+        "actor": "noah"
+      }
+    ],
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven vous retrouve devant le café. Noah vous accueille au comptoir.",
+        "next": "host"
+      },
+      "host": {
+        "speaker": "noah",
+        "text": "Raven, bonjour ! Et bienvenue au Café Littoral. Je suis Noah.",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "Une pause café, sans parler boulot. Ça vous va ?",
+        "choices": [
+          {
+            "id": "share",
+            "text": "Prenons un café ensemble si Noah est libre.",
+            "next": "share"
+          },
+          {
+            "id": "quiet",
+            "text": "Je préfère un moment tranquille avec toi.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "share": {
+        "speaker": "noah",
+        "text": "Je vous installe. Je passerai vous saluer si le service me le permet.",
+        "end": true,
+        "effects": [
+          {
+            "type": "meet",
+            "actor": "noah"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "D'accord, on s'installe près de la fenêtre.",
+        "end": true,
+        "effects": [
+          {
+            "type": "meet",
+            "actor": "noah"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.quiet-coffee.known",
+    "title": "Un café hors du service",
+    "kind": "date",
+    "activity": "quiet-coffee",
+    "purpose": "friendly",
+    "partner": "raven",
+    "host": "noah",
+    "participants": [
+      "raven",
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "requires": [
+      {
+        "type": "met",
+        "actor": "noah"
+      }
+    ],
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven vous retrouve devant le café. Noah vous accueille au comptoir.",
+        "next": "host"
+      },
+      "host": {
+        "speaker": "noah",
+        "text": "Raven ! Bonjour à tous les deux. Je vous laisse choisir une table.",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "Une pause café, sans parler boulot. Ça vous va ?",
+        "choices": [
+          {
+            "id": "share",
+            "text": "Prenons un café ensemble si Noah est libre.",
+            "next": "share"
+          },
+          {
+            "id": "quiet",
+            "text": "Je préfère un moment tranquille avec toi.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "share": {
+        "speaker": "noah",
+        "text": "Je vous installe. Je passerai vous saluer si le service me le permet.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "D'accord, on s'installe près de la fenêtre.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-quiet-coffee",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.studio-visit.first",
+    "title": "Découvrir les tirages de l'atelier",
+    "kind": "date",
+    "activity": "studio-visit",
+    "purpose": "friendly",
+    "partner": "raven",
+    "host": "esteban",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "repeat": "once",
+    "requires": [
+      {
+        "type": "notMet",
+        "actor": "esteban"
+      }
+    ],
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven s'arrête devant les tirages. Esteban vient vous accueillir.",
+        "next": "host"
+      },
+      "host": {
+        "speaker": "esteban",
+        "text": "Raven ! Et qui t'accompagne ? Moi, c'est Esteban. Bienvenue à l'atelier.",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "On peut prendre le temps de regarder, ou juste discuter un peu.",
+        "choices": [
+          {
+            "id": "share",
+            "text": "Regardons les tirages ensemble.",
+            "next": "share"
+          },
+          {
+            "id": "quiet",
+            "text": "Je préfère un moment tranquille avec toi.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "share": {
+        "speaker": "esteban",
+        "text": "Avec plaisir. Je vous montre les tirages près de la porte.",
+        "end": true,
+        "effects": [
+          {
+            "type": "meet",
+            "actor": "esteban"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "D'accord. On pourra revenir voir les photos une autre fois.",
+        "end": true,
+        "effects": [
+          {
+            "type": "meet",
+            "actor": "esteban"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "date.studio-visit.known",
+    "title": "Découvrir les tirages de l'atelier",
+    "kind": "date",
+    "activity": "studio-visit",
+    "purpose": "friendly",
+    "partner": "raven",
+    "host": "esteban",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "repeat": "cooldown",
+    "cooldown": 1,
+    "requires": [
+      {
+        "type": "met",
+        "actor": "esteban"
+      }
+    ],
+    "start": "arrival",
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven s'arrête devant les tirages. Esteban vient vous accueillir.",
+        "next": "host"
+      },
+      "host": {
+        "speaker": "esteban",
+        "text": "Raven, bonjour ! Et vous voilà aussi. Vous voulez regarder les tirages ?",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "On peut prendre le temps de regarder, ou juste discuter un peu.",
+        "choices": [
+          {
+            "id": "share",
+            "text": "Regardons les tirages ensemble.",
+            "next": "share"
+          },
+          {
+            "id": "quiet",
+            "text": "Je préfère un moment tranquille avec toi.",
+            "next": "quiet"
+          }
+        ]
+      },
+      "share": {
+        "speaker": "esteban",
+        "text": "Avec plaisir. Je vous montre les tirages près de la porte.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "quiet": {
+        "speaker": "raven",
+        "text": "D'accord. On pourra revenir voir les photos une autre fois.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-studio-visit",
+            "category": "moment",
+            "value": "shared-quiet",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      }
+    }
+  }
+];
