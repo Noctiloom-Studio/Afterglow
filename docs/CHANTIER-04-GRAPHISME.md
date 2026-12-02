@@ -5,7 +5,7 @@
 Extraction sans réencodage des 15 WebP intégrés au prototype V2, 23 icônes SVG et palette CSS partagée. Les illustrations issues de planches restent provisoires ; aucune n'est déclarée sprite détouré final. `index.html` consomme les fichiers locaux du dépôt. Pas de modification des règles narratives ni du système de sauvegarde. La branche main reste stable.
 
 ## Référence visuelle
-Pixel art HD, prune, cuivre, rose poudré, crème ; éclairage chaud et nocturne. Esteban : brun noir mi-long, imberbe ; Raven : femme aux cheveux noirs, noir/bordeaux ; Noah : cuivré, vert olive ; Lily : blond cendré, lunettes, lavande. Les quatre fiches individuelles approuvées priment sur toute nouvelle planche.
+Pixel art HD, cuivre patiné, bronze, nuit profonde, ambre et ivoire ; éclairage chaud et nocturne. Pour l'interface, la [charte Copper Midnight V3](CHARTE-UI-UX-COPPER-MIDNIGHT-V3.md) validée le 02/12/2026 remplace la dominante rose historique. Les ressources des personnages et décors restent inchangées. Esteban : brun noir mi-long, imberbe ; Raven : femme aux cheveux noirs, noir/bordeaux ; Noah : cuivré, vert olive ; Lily : blond cendré, lunettes, lavande. Les quatre fiches individuelles approuvées priment sur toute nouvelle planche.
 
 ## Lots suivants
 - 04.2 : quatre silhouettes détourées à résolution homogène, portraits, neuf expressions par personnage ; contrôler identité, alpha, marges et absence de texte.
