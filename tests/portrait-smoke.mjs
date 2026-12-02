@@ -1,0 +1,50 @@
+// Real browser checks for Midnight V2. Serve the repository before running.
+// npm install --no-save playwright && npx playwright install chromium
+// node tests/portrait-smoke.mjs http://127.0.0.1:8080
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const url=process.argv[2]||'http://127.0.0.1:8080';
+const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','call','video','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
+const sizes=[[320,568],[390,844],[430,932]];
+const browser=await chromium.launch({headless:true});
+const failures=[];
+try {
+ for(const [width,height] of sizes){
+  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  page.on('pageerror',e=>failures.push(width+'x'+height+' JS: '+e.message));
+  await page.goto(url);
+  await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('dateShift:1');act('schedule:'+dateKeys()[dateIndex]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');});
+  for(const name of routes){
+   await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
+   await page.evaluate(()=>document.fonts.ready);
+   await page.waitForTimeout(80);
+   let count=await page.locator('.mobile-page').count()||1;
+   for(let p=0;p<count;p++){
+    if(p)await page.evaluate(()=>$('main').mobileTurn?.(1));
+    const issues=await page.evaluate(()=>{
+     const bad=[],main=document.getElementById('main'),nav=document.getElementById('nav');
+     const viewport={width:window.innerWidth,height:window.innerHeight};
+     const shown=e=>e.getClientRects().length>0&&!e.closest('[hidden],.hidden');
+     for(const e of document.querySelectorAll('button[data-act],input,select')){
+      if(!shown(e))continue;
+      const b=e.getBoundingClientRect();
+      if(b.left< -2||b.top< -2||b.right>viewport.width+2||b.bottom>viewport.height+2)bad.push('outside viewport: '+(e.dataset.act||e.id));
+      for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){
+       if(!shown(a))continue;
+       const st=getComputedStyle(a);if(!['hidden','clip','auto','scroll'].includes(st.overflowY)&&!['hidden','clip','auto','scroll'].includes(st.overflowX))continue;
+       const r=a.getBoundingClientRect();if(b.bottom>r.bottom+2||b.top<r.top-2||b.right>r.right+2||b.left<r.left-2){bad.push('clipped: '+(e.dataset.act||e.id)+' in '+a.className);break}
+      }
+     }
+     if(document.documentElement.scrollHeight>viewport.height+2||document.documentElement.scrollWidth>viewport.width+2)bad.push('document overflow');
+     if(main.scrollHeight>main.clientHeight+2&&getComputedStyle(main).overflowY!=='visible')bad.push('main overflow');
+     if(main.querySelector('.mobile-page:not([hidden])[data-overflow=true]'))bad.push('fallback scroll used');
+     return [...new Set(bad)];
+    });
+    if(issues.length)failures.push(width+'x'+height+' '+name+' page '+(p+1)+': '+issues.join('; '));
+   }
+  }
+  await page.close();
+ }
+}finally{await browser.close()}
+assert.equal(failures.length,0,failures.join('\n'));
+console.log('Midnight V2: 24 routes x 3 portrait viewports passed');
