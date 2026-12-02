@@ -38,8 +38,9 @@ try{
     await page.evaluate(raw=>{previewImport(raw);act('importConfirm')},raw);
     saveRoundTrip='passed';
    }
-   for(const route of routes){
-    await page.evaluate(r=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');trail=[];route=r;mobileRoute='';mobileIndex=0;render()},route);
+   for(const scenario of [...routes.map(route=>({route,variant:''})),{route:'profile',variant:'about'},{route:'profile',variant:'memories'},{route:'memory',variant:'photo'}]){
+    const {route,variant}=scenario;
+    await page.evaluate(({route:r,variant:v})=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');trail=[];route=r;mobileRoute='';mobileIndex=0;if(r==='profile')profileTab=v||'relation';if(r==='memory'){memoryIndex=v==='photo'?s.memories.findIndex(m=>photoData(m)):s.memories.findIndex(m=>!photoData(m));if(memoryIndex<0)throw Error('Missing audit memory '+v)}render()},scenario);
     await page.evaluate(async()=>{await Promise.all([...document.images].map(e=>e.decode().catch(()=>{})));await document.fonts.ready});
     await page.evaluate(()=>$('main').mobileTurn?.(-999));
     const pages=await page.locator('.mobile-page').count()||1;
@@ -61,7 +62,7 @@ try{
       const slots=[...main.querySelectorAll('[data-media-slot]')].filter(visible).map(e=>{
        const r=e.getBoundingClientRect(),st=getComputedStyle(e),isImage=e.tagName==='IMG';
        if(isImage&&e.matches('.avatar-grid .character>img,.official-portrait,.profile-official')&&st.objectFit!=='contain')issues.push('portrait must preserve entire image: '+e.dataset.mediaKey);
-       if(isImage&&e.matches('.profile-official')&&innerWidth<=760&&innerHeight>=501&&r.height<100)issues.push('portrait too short: '+e.dataset.mediaKey);
+       if(isImage&&e.matches('.profile-official')&&(innerWidth<=760||innerWidth<=1000&&innerHeight<=500)&&r.height<100)issues.push('portrait too short: '+e.dataset.mediaKey);
 
        if(r.width<=0||r.height<=0)issues.push('zero-size media: '+e.dataset.mediaKey);
        if(isImage){
@@ -81,14 +82,14 @@ try{
       for(const act of new Set(duplicateActions))if(duplicateActions.filter(x=>x===act).length>1)issues.push('duplicate action: '+act);
       return {issues:[...new Set(issues)],slots,actions:[...area.querySelectorAll('[data-act]')].filter(visible).map(e=>e.dataset.act)};
      });
-     screens.push({label,route,page:index+1,...data});
-     if(data.issues.length)failures.push({label,route,page:index+1,issues:data.issues});
-     if(label==='390x844'||label==='1366x768'||label==='768x1024')await page.screenshot({path:'qa-audit/'+label+'-'+route+'-'+(index+1)+'.png'});
+     screens.push({label,route,variant,page:index+1,...data});
+     if(data.issues.length)failures.push({label,route,variant,page:index+1,issues:data.issues});
+     if(label==='390x844'||label==='1366x768'||label==='768x1024')await page.screenshot({path:'qa-audit/'+label+'-'+route+(variant?'-'+variant:'')+'-'+(index+1)+'.png'});
     }
    }
   }catch(e){failures.push({label,error:String(e)})}finally{await page.close()}
  }
-}finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2));const rows=['resolution;route;page;kind;key;asset;width_css;height_css;fit;position',...screens.flatMap(s=>s.slots.map(x=>[s.label,s.route,s.page,x.kind,x.key,x.asset,x.width,x.height,x.fit,x.position].join(';')))];await writeFile('qa-audit/registre-cadres.csv',rows.join('\n')+'\n')}
+}finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2));const rows=['resolution;route;variant;page;kind;key;asset;width_css;height_css;fit;position',...screens.flatMap(s=>s.slots.map(x=>[s.label,s.route,s.variant,s.page,x.kind,x.key,x.asset,x.width,x.height,x.fit,x.position].join(';')))];await writeFile('qa-audit/registre-cadres.csv',rows.join('\n')+'\n')}
 console.log(JSON.stringify({screens:screens.length,saveRoundTrip,failures},null,2));
 assert.equal(saveRoundTrip,'passed');
 assert.equal(failures.length,0,'Complete UX audit detected defects');
