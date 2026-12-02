@@ -44,3 +44,18 @@
 .destination-invite select{width:100%;min-height:40px;padding:6px;border-radius:8px}
 .destination-actions .btn,.destination-invite .btn,.screen-destination [data-act="destinationReturn"]{min-height:44px;font-size:13px}
 @media(max-height:500px){.destination-scene{height:85px}.destination-summary{padding:5px;font-size:12px}.destination-invite{padding:5px}.destination-actions .btn,.destination-invite .btn,.screen-destination [data-act="destinationReturn"]{min-height:36px}}
+
+/* Commerce: compact list with explicit pagination; no scrolling game surface. */
+#app .screen-shop{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.shop-layout{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px}
+.shop-wallet{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px;gap:2px;font-size:12px}
+.shop-wallet strong{font-size:18px;color:var(--gh-sig-accent,#E7C49B)}.shop-wallet small{grid-column:1/-1;color:#B8CBD9}
+.shop-items{display:grid;grid-auto-rows:minmax(0,1fr);gap:5px;min-height:0}
+.shop-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:0;padding:7px}
+.shop-item-icon{color:var(--gh-sig-accent,#E7C49B);display:grid;place-items:center}.shop-item-icon svg{width:24px;height:24px}
+.shop-item-info{min-width:0}.shop-item-info h2{font-size:14px;line-height:1.15;margin:0 0 3px;overflow-wrap:anywhere}.shop-item-info p{font-size:11px;line-height:1.25;margin:0}.shop-item-info small{color:#B8CBD9;font-size:11px}
+.shop-item .btn{min-height:44px;min-width:56px;padding:4px 7px;font-size:12px;white-space:nowrap}
+.shop-pager{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}.shop-pager .btn{min-width:44px;min-height:40px}
+.shop-note{font-size:11px;color:#B8CBD9;line-height:1.2}
+#modal .shop-gift-menu{max-height:calc(100% - 24px);overflow:auto}
+@media(max-height:500px){.shop-layout{gap:3px}.shop-wallet{padding:4px}.shop-wallet strong{font-size:14px}.shop-item{padding:4px;gap:4px}.shop-item-info p{display:none}.shop-item .btn,.shop-pager .btn{min-height:34px}.shop-note{display:none}}

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "currency": "◈",
+  "shops": {
+    "fashion": {
+      "name": "Boutique de mode",
+      "desc": "Des pièces pour toutes les occasions.",
+      "icon": "shirt"
+    },
+    "gifts": {
+      "name": "Boutique de cadeaux",
+      "desc": "De petites attentions à choisir avec soin.",
+      "icon": "gift"
+    },
+    "decor": {
+      "name": "Boutique de décoration",
+      "desc": "Des ambiances pour se sentir chez soi.",
+      "icon": "home"
+    },
+    "digital": {
+      "name": "Boutique numérique",
+      "desc": "Des couleurs et paysages pour votre téléphone.",
+      "icon": "phone"
+    }
+  },
+  "items": [
+    {
+      "id": "linen",
+      "shop": "fashion",
+      "name": "Lin du littoral",
+      "price": 140,
+      "description": "Une tenue légère aux nuances de sable.",
+      "consumable": false
+    },
+    {
+      "id": "urban",
+      "shop": "fashion",
+      "name": "Escapade urbaine",
+      "price": 180,
+      "description": "Une silhouette moderne et décontractée.",
+      "consumable": false
+    },
+    {
+      "id": "velvet",
+      "shop": "fashion",
+      "name": "Velours des Lanternes",
+      "price": 260,
+      "description": "Une tenue habillée aux nuances profondes.",
+      "consumable": false
+    },
+    {
+      "id": "artist",
+      "shop": "fashion",
+      "name": "Atelier créatif",
+      "price": 160,
+      "description": "Un ensemble inspiré des artistes du port.",
+      "consumable": false
+    },
+    {
+      "id": "winter",
+      "shop": "fashion",
+      "name": "Maille douce",
+      "price": 200,
+      "description": "Une tenue confortable pour les soirées fraîches.",
+      "consumable": false
+    },
+    {
+      "id": "flowers",
+      "shop": "gifts",
+      "name": "Bouquet de fleurs",
+      "price": 60,
+      "description": "Une attention délicate.",
+      "consumable": true
+    },
+    {
+      "id": "chocolate",
+      "shop": "gifts",
+      "name": "Chocolats artisanaux",
+      "price": 50,
+      "description": "Une petite douceur à partager.",
+      "consumable": true
+    },
+    {
+      "id": "novel",
+      "shop": "gifts",
+      "name": "Roman de poche",
+      "price": 80,
+      "description": "Une histoire à découvrir.",
+      "consumable": true
+    },
+    {
+      "id": "vinyl",
+      "shop": "gifts",
+      "name": "Disque vinyle",
+      "price": 120,
+      "description": "Une parenthèse musicale.",
+      "consumable": true
+    },
+    {
+      "id": "photo-book",
+      "shop": "gifts",
+      "name": "Carnet photographique",
+      "price": 100,
+      "description": "Un recueil d'images inspirantes.",
+      "consumable": true
+    },
+    {
+      "id": "tea",
+      "shop": "gifts",
+      "name": "Thé du littoral",
+      "price": 70,
+      "description": "Une invitation à prendre son temps.",
+      "consumable": true
+    },
+    {
+      "id": "room-copper",
+      "shop": "decor",
+      "name": "Cuivre",
+      "price": 80,
+      "description": "Ambiance chaleureuse existante.",
+      "consumable": false,
+      "room": "Cuivre"
+    },
+    {
+      "id": "room-lavender",
+      "shop": "decor",
+      "name": "Lavande",
+      "price": 80,
+      "description": "Ambiance douce existante.",
+      "consumable": false,
+      "room": "Lavande"
+    },
+    {
+      "id": "room-midnight",
+      "shop": "decor",
+      "name": "Minuit",
+      "price": 80,
+      "description": "Ambiance nocturne existante.",
+      "consumable": false,
+      "room": "Minuit"
+    },
+    {
+      "id": "room-coast",
+      "shop": "decor",
+      "name": "Maison du littoral",
+      "price": 220,
+      "description": "Une future ambiance inspirée de la baie.",
+      "consumable": false
+    },
+    {
+      "id": "room-studio",
+      "shop": "decor",
+      "name": "Atelier bohème",
+      "price": 240,
+      "description": "Une future ambiance créative.",
+      "consumable": false
+    },
+    {
+      "id": "wall-morning",
+      "shop": "digital",
+      "name": "Lunéa · Matin",
+      "price": 60,
+      "description": "La carte de Lunéa aux premières lueurs.",
+      "consumable": false,
+      "asset": "assets/gps/maps/lunea-morning.webp"
+    },
+    {
+      "id": "wall-day",
+      "shop": "digital",
+      "name": "Lunéa · Après-midi",
+      "price": 60,
+      "description": "La carte de Lunéa en pleine lumière.",
+      "consumable": false,
+      "asset": "assets/gps/maps/lunea-afternoon.webp"
+    },
+    {
+      "id": "wall-evening",
+      "shop": "digital",
+      "name": "Lunéa · Soirée",
+      "price": 60,
+      "description": "La carte de Lunéa au crépuscule.",
+      "consumable": false,
+      "asset": "assets/gps/maps/lunea-evening.webp"
+    },
+    {
+      "id": "wall-night",
+      "shop": "digital",
+      "name": "Lunéa · Nuit",
+      "price": 60,
+      "description": "La carte de Lunéa sous les étoiles.",
+      "consumable": false,
+      "asset": "assets/gps/maps/lunea-night.webp"
+    }
+  ]
+}

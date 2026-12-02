@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v15'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v15');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v16'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v16');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -53,7 +53,7 @@ try{
  assert.equal(await page.evaluate(()=>guZoom),1);
  await page.locator('#gu-category').selectOption('commerce');
  await page.locator('[data-act="guView"]').click();
- assert.equal(await page.locator('.gu-card .btn').count(),0);
+ assert.equal(await page.locator('.gu-card .btn').count(),1);
  await page.locator('#gu-category').selectOption('rdv');
  await page.locator('[data-act="guSelect:beach"]').click();
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
@@ -82,6 +82,29 @@ try{
  await page.evaluate(()=>{s.period=0;render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
  await context.setOffline(false);
+
+ // Commerce: cancel, purchase, one-time ownership, night closure and old-save compatibility.
+ await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
+ const purchaseBefore=await page.evaluate(()=>({coins:s.coins,period:s.period,stock:owned('linen')}));
+ await page.evaluate(()=>act('shopBuy:linen'));
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>s.coins),purchaseBefore.coins);
+ await page.evaluate(()=>{act('shopBuy:linen');act('shopBuyConfirm:linen')});
+ assert.equal(await page.evaluate(()=>owned('linen')),1);
+ assert.equal(await page.evaluate(()=>s.coins),purchaseBefore.coins-140);
+ assert.equal(await page.evaluate(()=>s.period),purchaseBefore.period);
+ await page.evaluate(()=>{act('shopBuy:linen');act('shopBuyConfirm:linen')});
+ assert.equal(await page.evaluate(()=>s.coins),purchaseBefore.coins-140);
+ await page.evaluate(()=>{s.period=3;render();act('shopBuy:urban')});
+ assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
+ assert.equal(await page.evaluate(()=>owned('urban')),0);
+ await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
+ const giftBefore=await page.evaluate(()=>s.coins);
+ await page.evaluate(()=>{act('gift');act('giftPick:flowers');act('giftStockConfirm:flowers:'+s.focus)});
+ assert.equal(await page.evaluate(()=>owned('flowers')),0);
+ assert.equal(await page.evaluate(()=>s.coins),giftBefore);
+ assert.equal(await page.evaluate(()=>s.flags[s.focus+':gift']),'Bouquet de fleurs');
+ assert.equal(await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(s));delete old.inventory;old.room='Lavande';return parseSave(JSON.stringify(old)).inventory['room-lavender']}),1);
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
 }finally{await browser.close()}

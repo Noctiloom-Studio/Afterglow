@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "status": "runtime-dev-destinations-08",
+  "version": 3,
+  "status": "runtime-dev-commerce-09",
   "map": {
     "region": "lunea",
     "orientation": "portrait",
@@ -380,13 +380,16 @@
         "yPercent": 44
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:fashion",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "visitMode": "shop",
+      "description": "Des pièces pour toutes les occasions.",
+      "dateEnabled": false
     },
     {
       "id": "gifts",
@@ -398,13 +401,16 @@
         "yPercent": 39
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:gifts",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "visitMode": "shop",
+      "description": "De petites attentions à choisir avec soin.",
+      "dateEnabled": false
     },
     {
       "id": "decor",
@@ -416,13 +422,16 @@
         "yPercent": 51
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:decor",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "visitMode": "shop",
+      "description": "Des ambiances pour se sentir chez soi.",
+      "dateEnabled": false
     },
     {
       "id": "digital",
@@ -434,13 +443,16 @@
         "yPercent": 44
       },
       "companion": null,
-      "proposedAction": null,
+      "proposedAction": "visit:digital",
       "recommendedPeriods": [
         0,
         1,
         2
       ],
-      "status": "future"
+      "status": "existing",
+      "visitMode": "shop",
+      "description": "Des couleurs et paysages pour votre téléphone.",
+      "dateEnabled": false
     },
     {
       "id": "station",

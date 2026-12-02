@@ -61,3 +61,6 @@ Le fond latéral du format portrait suit la période de jeu via le même data-gh
 
 ## Chantier 08 — Destinations et déplacements
 V1 sur dev : 13 visites, trajet instantané gratuit, activités solo avec confirmation et coût d'une période, dialogue et rendez-vous via les flux existants. Voir [référentiel](docs/CHANTIER-08-DESTINATIONS.md). Horaires indicatifs, commerces et gare futurs. Attendre validation du responsable avant promotion main.
+
+## Chantier 09 — Commerces
+Quatre boutiques et 20 références sur dev. Achats permanents/consommables, monnaie unique, fermeture nocturne, inventaire v1 rétrocompatible. Équipement des nouvelles références au chantier 10. Voir [référentiel](docs/CHANTIER-09-COMMERCES.md). Tarifs et recette à valider.
