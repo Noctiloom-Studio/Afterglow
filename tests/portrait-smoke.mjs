@@ -92,6 +92,27 @@ try {
   await page.reload();await page.evaluate(()=>act('continue'));
   assert.equal(await page.evaluate(()=>s.room),'Minuit');
   assert.equal(await page.evaluate(()=>s.outfit),'Soirée');
+  await page.evaluate(()=>{act('nav:phone');act('go:settings')});
+  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:phone');
+  const pref=await page.evaluate(()=>s.settings.music);
+  await page.evaluate(()=>act('setting:music'));
+  assert.equal(await page.locator('[data-act="setting:music"]').getAttribute('aria-checked'),String(!pref));
+  const snapshot=await page.evaluate(()=>JSON.stringify(s));
+  assert.equal(await page.evaluate(()=>{try{parseSave('{"version":2}');return false}catch{return true}}),true);
+  await page.evaluate(raw=>{const x=JSON.parse(raw);x.name='Partie importée';previewImport(JSON.stringify(x))},snapshot);
+  assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+  assert.equal(await page.locator('#main').evaluate(el=>el.inert),true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+  assert.equal(await page.locator('#main').evaluate(el=>el.inert),false);
+  await page.evaluate(raw=>{const x=JSON.parse(raw);x.name='Partie importée';previewImport(JSON.stringify(x));act('importConfirm')},snapshot);
+  assert.equal(await page.evaluate(()=>s.name),'Partie importée');
+  await page.evaluate(()=>{previewImport(JSON.stringify({...s,name:'Camille'}));act('importConfirm');act('nav:me');act('go:settings')});
+  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:me');
+  await page.evaluate(()=>act('reset'));
+  assert.equal(await page.locator('#modal [data-act="resetConfirm"]').count(),1);
+  await page.evaluate(()=>act('closeModal'));
+  assert.equal(await page.evaluate(()=>s.started),true);
   for(const name of routes){
    await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
    await page.evaluate(()=>document.fonts.ready);
