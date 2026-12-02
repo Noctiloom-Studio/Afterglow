@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile} from "node:fs/promises";
+import {resolve,sep,extname} from "node:path";
+import {chromium} from "playwright";
+const root=resolve("."),mime={".html":"text/html",".css":"text/css",".mjs":"text/javascript",".js":"text/javascript",".json":"application/json",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
+const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname)),f=p===root?resolve(root,"index.html"):p;if(!f.startsWith(root+sep)){res.writeHead(403).end();return}res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"}).end(await readFile(f))}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const url="http://127.0.0.1:"+server.address().port+"/",browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"}),errors=[];
+ page.on("pageerror",e=>errors.push(String(e)));
+ await page.goto(url);
+ await page.locator('[data-act="new"]').waitFor();
+ async function click(action){
+  const button=page.locator('[data-act="'+action+'"]:visible').first();
+  for(let i=0;i<30;i++){
+   if(await button.count()){await button.click();return}
+   const next=page.locator('.mobile-pager:not([hidden]) [data-act="page:1"]');
+   if(!(await next.count())||!(await next.isEnabled()))break;
+   await next.click();
+  }
+  throw Error("Unavailable UI action "+action+" on "+await page.evaluate(()=>route));
+ }
+ await click("new");await click("gender:f");await click("go:custom");await click("start");
+ assert.equal(await page.evaluate(()=>s.narrative.active.scene),"prologue.arrival");
+ assert.match(await page.locator(".civil-date").textContent(),/Lundi 1er janvier/);
+ await click("nNext");
+ const node=await page.evaluate(()=>s.narrative.active.node);
+ await page.reload();await click("continue");
+ assert.equal(await page.evaluate(()=>s.narrative.active.node),node);
+ async function complete(choice){
+  for(let i=0;i<30;i++){
+   const b=await page.evaluate(()=>N.E.currentBeat(N.catalog,s.narrative));
+   if(b.terminal){await click("nFinish");return}
+   await click(b.choices.length?"nChoice:"+choice:"nNext");
+  }throw Error("scene did not end");
+ }
+ await complete("coffee");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+ await click("nVisit:cafe:first.noah.morning");
+ await complete("coffee");
+ assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);
+ assert.equal(await page.evaluate(()=>s.narrative.relations.noah.contact),false);
+ assert.equal(await page.evaluate(()=>s.period),1);
+ await click("nav:phone");await click("go:contacts");
+ assert.equal(await page.locator(".contact-entry").count(),0);
+ await click("nav:companion");
+ while(await page.evaluate(()=>s.day)<2)await click("tick");
+ await click("dialog");await click("nVisit:cafe:return.noah.contact");await complete("contact");
+ assert.equal(await page.evaluate(()=>s.narrative.relations.noah.contact),true);
+ await click("nav:phone");await click("go:contacts");
+ assert.equal(await page.locator(".contact-entry").count(),1);
+ await click("msg:noah");
+ assert.equal(await page.locator(".chat-contact-picker [data-act='msg:esteban']").count(),0);
+ await click("nav:companion");await click("go:dates");
+ const action=await page.locator('[data-act^="nInvite:"]').first().getAttribute("data-act");
+ await click(action);
+ assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).status),"proposed");
+ const id=await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).id);
+ await click("nav:companion");
+ for(let i=0;i<28;i++){
+  const a=await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id),id);
+  if(a.status==="accepted"&&await page.evaluate(()=>N.W.worldSlot(s.day,s.period))===a.slot)break;
+  assert.ok(["proposed","accepted"].includes(a.status),"appointment "+a.status);
+  await click("tick");
+ }
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"accepted");
+ await click("nav:phone");await click("go:agenda");await click("nAttend:"+id);await complete("talk");
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
+ const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
+ await page.reload();await click("continue");
+ assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
+ assert.deepEqual(errors,[]);
+ console.log("Browser: actual onboarding, active scene reload, first meeting, contact gate, invitation, attendance, save reload passed");
+}finally{await browser.close();await new Promise(r=>server.close(r))}

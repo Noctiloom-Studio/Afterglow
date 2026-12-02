@@ -15,7 +15,7 @@ export const openingScenes = [
     "nodes": {
       "arrival": {
         "speaker": "narrator",
-        "text": "Jour 1. Le train a laissé derrière lui les collines et les dernières maisons de la vallée. En arrivant à Lunéa, vous avez senti l'air de la mer avant même d'apercevoir la baie.",
+        "text": "Le train a laissé derrière lui les collines et les dernières maisons de la vallée. En arrivant à Lunéa, vous avez senti l'air de la mer avant même d'apercevoir la baie.",
         "next": "home"
       },
       "home": {

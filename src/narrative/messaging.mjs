@@ -22,6 +22,7 @@ const nextReply=(a,slot)=>{
  for(let i=1;i<=28&&slot+i<4000000;i++)if(canText(a,slot+i))return slot+i;
  return null;
 };
+export function canReceiveInvitationReply(actor,now,target){const due=nextReply(actor,slotOf(now));return due!==null&&due<slotOf(target)}
 function append(s,a,message){
  const m=box(s),id="sms-"+m.nextId;
  const entry={id,read:message.from==="player",...message};
