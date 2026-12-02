@@ -1,10 +1,10 @@
-// Audit all 25 screens at the nine charter sizes, plus real save file round-trip.
+// Audit all 27 screens at the nine charter sizes, plus real save file round-trip.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
 const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
-const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','guide','destination','shop','messages','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
+const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','guide','destination','shop','messages','agenda','contacts','notes','memories','memory','photo','me','inventory','apartment','wardrobe','wallpapers','moments','settings'];
 const browser=await chromium.launch();
 const failures=[],screens=[];let saveRoundTrip='not-run';
 await mkdir('qa-audit',{recursive:true});

@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v16'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v16');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v17'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v17');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -105,6 +105,31 @@ try{
  assert.equal(await page.evaluate(()=>s.coins),giftBefore);
  assert.equal(await page.evaluate(()=>s.flags[s.focus+':gift']),'Bouquet de fleurs');
  assert.equal(await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(s));delete old.inventory;old.room='Lavande';return parseSave(JSON.stringify(old)).inventory['room-lavender']}),1);
+
+ // Personalization: permanent equipment, stock, old-save import and approved wallpaper.
+ await page.evaluate(()=>{go('inventory');inventoryFilter='fashion';render()});
+ assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:me');
+ const equipBefore=await page.evaluate(()=>({coins:s.coins,period:s.period,day:s.day}));
+ await page.evaluate(()=>act('equipItem:linen'));
+ assert.equal(await page.evaluate(()=>s.outfit),'Lin du littoral');
+ await page.evaluate(()=>act('equipItem:urban')); // not owned
+ assert.equal(await page.evaluate(()=>s.outfit),'Lin du littoral');
+ await page.evaluate(()=>{act('go:wardrobe');act('outfit:Quotidien')});
+ assert.equal(await page.evaluate(()=>s.outfit),'Quotidien');
+ assert.deepEqual(await page.evaluate(()=>({coins:s.coins,period:s.period,day:s.day})),equipBefore);
+ await page.evaluate(()=>{s.period=0;go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
+ assert.equal(await page.evaluate(()=>s.room),'Maison du littoral');
+ await page.evaluate(()=>{go('guide');act('guVisit:digital');act('shopEnter:digital');act('shopBuy:wall-morning');act('shopBuyConfirm:wall-morning');act('go:wallpapers');act('equipItem:wall-morning');go('phone',true)});
+ assert.equal(await page.locator('.phone-launcher').getAttribute('data-media-asset'),'assets/gps/maps/lunea-morning.webp');
+ assert.equal(await page.locator('.phone-launcher.has-custom-wallpaper').count(),1);
+ const persistedCustomization=await page.evaluate(()=>({room:s.room,outfit:s.outfit,wallpaper:s.wallpaper,inventory:s.inventory}));
+ await page.reload();
+ await page.locator('[data-act="continue"]').click();
+ assert.deepEqual(await page.evaluate(()=>({room:s.room,outfit:s.outfit,wallpaper:s.wallpaper,inventory:s.inventory})),persistedCustomization);
+ await page.evaluate(()=>{go('wallpapers');act('wallpaperDefault')});
+ assert.equal(await page.evaluate(()=>s.wallpaper),'default');
+ assert.equal(await page.evaluate(()=>owned('wall-morning')),1);
+ assert.equal(await page.evaluate(()=>{const x={...s,outfit:'Velours des Lanternes',room:'Atelier bohème',wallpaper:'wall-day'};const n=parseSave(JSON.stringify(x));return n.outfit==='Quotidien'&&n.room==='Cuivre'&&n.wallpaper==='default'}),true);
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
 }finally{await browser.close()}

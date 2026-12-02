@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "currency": "◈",
   "shops": {
     "fashion": {
@@ -30,7 +30,10 @@
       "name": "Lin du littoral",
       "price": 140,
       "description": "Une tenue légère aux nuances de sable.",
-      "consumable": false
+      "consumable": false,
+      "outfit": "Lin du littoral",
+      "previewColor": "#c9b797",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "urban",
@@ -38,7 +41,10 @@
       "name": "Escapade urbaine",
       "price": 180,
       "description": "Une silhouette moderne et décontractée.",
-      "consumable": false
+      "consumable": false,
+      "outfit": "Escapade urbaine",
+      "previewColor": "#728394",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "velvet",
@@ -46,7 +52,10 @@
       "name": "Velours des Lanternes",
       "price": 260,
       "description": "Une tenue habillée aux nuances profondes.",
-      "consumable": false
+      "consumable": false,
+      "outfit": "Velours des Lanternes",
+      "previewColor": "#765269",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "artist",
@@ -54,7 +63,10 @@
       "name": "Atelier créatif",
       "price": 160,
       "description": "Un ensemble inspiré des artistes du port.",
-      "consumable": false
+      "consumable": false,
+      "outfit": "Atelier créatif",
+      "previewColor": "#a37d64",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "winter",
@@ -62,7 +74,10 @@
       "name": "Maille douce",
       "price": 200,
       "description": "Une tenue confortable pour les soirées fraîches.",
-      "consumable": false
+      "consumable": false,
+      "outfit": "Maille douce",
+      "previewColor": "#b3a5aa",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "flowers",
@@ -119,7 +134,9 @@
       "price": 80,
       "description": "Ambiance chaleureuse existante.",
       "consumable": false,
-      "room": "Cuivre"
+      "room": "Cuivre",
+      "previewColor": "#9A7059",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "room-lavender",
@@ -128,7 +145,9 @@
       "price": 80,
       "description": "Ambiance douce existante.",
       "consumable": false,
-      "room": "Lavande"
+      "room": "Lavande",
+      "previewColor": "#9482B0",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "room-midnight",
@@ -137,23 +156,31 @@
       "price": 80,
       "description": "Ambiance nocturne existante.",
       "consumable": false,
-      "room": "Minuit"
+      "room": "Minuit",
+      "previewColor": "#526987",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "room-coast",
       "shop": "decor",
       "name": "Maison du littoral",
       "price": 220,
-      "description": "Une future ambiance inspirée de la baie.",
-      "consumable": false
+      "description": "Une ambiance inspirée de la baie.",
+      "consumable": false,
+      "room": "Maison du littoral",
+      "previewColor": "#699EAD",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "room-studio",
       "shop": "decor",
       "name": "Atelier bohème",
       "price": 240,
-      "description": "Une future ambiance créative.",
-      "consumable": false
+      "description": "Une ambiance créative.",
+      "consumable": false,
+      "room": "Atelier bohème",
+      "previewColor": "#9C8468",
+      "visualStatus": "palette-preview"
     },
     {
       "id": "wall-morning",
@@ -162,7 +189,8 @@
       "price": 60,
       "description": "La carte de Lunéa aux premières lueurs.",
       "consumable": false,
-      "asset": "assets/gps/maps/lunea-morning.webp"
+      "asset": "assets/gps/maps/lunea-morning.webp",
+      "visualStatus": "approved-map"
     },
     {
       "id": "wall-day",
@@ -171,7 +199,8 @@
       "price": 60,
       "description": "La carte de Lunéa en pleine lumière.",
       "consumable": false,
-      "asset": "assets/gps/maps/lunea-afternoon.webp"
+      "asset": "assets/gps/maps/lunea-afternoon.webp",
+      "visualStatus": "approved-map"
     },
     {
       "id": "wall-evening",
@@ -180,7 +209,8 @@
       "price": 60,
       "description": "La carte de Lunéa au crépuscule.",
       "consumable": false,
-      "asset": "assets/gps/maps/lunea-evening.webp"
+      "asset": "assets/gps/maps/lunea-evening.webp",
+      "visualStatus": "approved-map"
     },
     {
       "id": "wall-night",
@@ -189,7 +219,8 @@
       "price": 60,
       "description": "La carte de Lunéa sous les étoiles.",
       "consumable": false,
-      "asset": "assets/gps/maps/lunea-night.webp"
+      "asset": "assets/gps/maps/lunea-night.webp",
+      "visualStatus": "approved-map"
     }
   ]
 }

@@ -64,3 +64,6 @@ V1 sur dev : 13 visites, trajet instantané gratuit, activités solo avec confir
 
 ## Chantier 09 — Commerces
 Quatre boutiques et 20 références sur dev. Achats permanents/consommables, monnaie unique, fermeture nocturne, inventaire v1 rétrocompatible. Équipement des nouvelles références au chantier 10. Voir [référentiel](docs/CHANTIER-09-COMMERCES.md). Tarifs et recette à valider.
+
+## Chantier 10 — Inventaire et personnalisation
+V1 sur dev. Inventaire sous Moi, choix persistants sans second paiement, vrais fonds d’écran à partir des quatre cartes approuvées. Tenues et ambiances : sélection et aperçu de palette, nouveaux visuels dédiés à produire. Voir [référentiel](docs/CHANTIER-10-INVENTAIRE.md). Recette et validation avant promotion.
