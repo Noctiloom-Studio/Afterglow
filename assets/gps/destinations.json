@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "status": "runtime-dev-assets-pending",
+  "status": "runtime-dev-review",
   "map": {
     "region": "lunea",
     "orientation": "portrait",
     "reference": "Carte isométrique validée en conversation le 02/12/2026",
-    "imageTransfer": "pending",
-    "anchorStatus": "provisional",
+    "imageTransfer": "verified",
+    "anchorStatus": "reviewed-proposed",
     "periods": [
       "morning",
       "afternoon",
@@ -22,7 +22,17 @@
       "assets/gps/maps/lunea-night.webp"
     ],
     "width": 1086,
-    "height": 1448
+    "height": 1448,
+    "zoom": {
+      "min": 1,
+      "max": 4
+    },
+    "checksums": {
+      "morning": "78ee93d3f5e531000047f452ea72bda648b1cea3",
+      "afternoon": "cf0520309ebdcbd61e9b0ac88a317ed960e6c5b4",
+      "evening": "dbbfe18fd1cb7656288e7ad36c416729a9b62d35",
+      "night": "9a8ba5802145a1047df53e8f3b51c500578ae99a"
+    }
   },
   "destinations": [
     {
@@ -65,7 +75,7 @@
       "district": "ateliers",
       "category": "rencontre",
       "anchor": {
-        "xPercent": 20,
+        "xPercent": 19,
         "yPercent": 29
       },
       "companion": "esteban",
@@ -83,8 +93,8 @@
       "district": "vieille-ville",
       "category": "rencontre",
       "anchor": {
-        "xPercent": 46,
-        "yPercent": 28
+        "xPercent": 44,
+        "yPercent": 32
       },
       "companion": "lily",
       "proposedAction": "visit:books",
@@ -101,8 +111,8 @@
       "district": "littoral",
       "category": "rdv",
       "anchor": {
-        "xPercent": 66,
-        "yPercent": 73
+        "xPercent": 57,
+        "yPercent": 69
       },
       "companion": null,
       "proposedAction": "date:beach",
@@ -120,8 +130,8 @@
       "district": "lanternes",
       "category": "rdv",
       "anchor": {
-        "xPercent": 88,
-        "yPercent": 40
+        "xPercent": 85,
+        "yPercent": 41
       },
       "companion": null,
       "proposedAction": "date:roof",

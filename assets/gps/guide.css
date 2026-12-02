@@ -15,3 +15,18 @@
 @media(min-width:700px){.gu-body{grid-template-columns:minmax(0,1fr) minmax(190px,32%);grid-template-rows:minmax(0,1fr);align-items:stretch}.gu-card{align-self:center}.gu-list{align-self:stretch}}
 @media(max-height:500px) and (orientation:landscape){.gu-layout{gap:3px}.gu-top .btn{min-height:36px}.gu-filters .btn{min-height:30px}.gu-card .btn{min-height:36px}.gu-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gu-pages{grid-column:1/-1}}
 @media(max-width:350px){.gu-filters .btn{font-size:10px;padding:3px 4px}.gu-card{padding:5px}.gu-top .btn{font-size:11px}.gu-list .btn{min-height:30px}}
+
+/* Actual map viewport: preserve image proportions; markers stay constant-size. */
+#app .screen-guide .gu-layout{flex:1;min-height:0;height:auto}
+.gu-filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;font-size:12px}
+.gu-filters label{color:#B8CBD9;white-space:nowrap}.gu-filters select{flex:1;min-width:0;min-height:34px;background:#25364B;color:#F3F0EA;border:1px solid #91ACBF66;border-radius:8px;padding:4px 8px;font:inherit}
+.gu-map-area{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:stretch;container-type:normal;gap:3px;min-height:0}
+.gu-map{width:100%;height:100%;aspect-ratio:auto;min-height:0;max-height:none;touch-action:none;user-select:none;cursor:grab;background:var(--gh-sig-bg,#151E2B)}
+.gu-map:active{cursor:grabbing}.gu-plane,.gu-pins{position:absolute;pointer-events:none}.gu-plane{overflow:hidden;border-radius:5px}.gu-pins{inset:0}.gu-pin{pointer-events:auto}.gu-raster{object-fit:contain;pointer-events:none}
+#app .gu-pin{font-size:12px;font-weight:650;line-height:1}.gu-cluster:before{inset:5px;background:#25364B}
+.gu-map-controls{display:flex;align-items:center;justify-content:center;gap:4px}.gu-map-controls .btn{min-width:44px;min-height:44px;padding:3px 8px;font-size:13px}.gu-map-controls .btn[data-act=guReset]{min-width:75px;font-variant-numeric:tabular-nums}
+.gu-status{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.gu-card{background:var(--gh-sig-panel,#25364B)}.gu-name h2{line-height:1.2}.gu-card .btn{min-height:44px}
+.gu-list .btn{min-height:44px}.gu-pages .btn{min-height:44px}
+@media(max-height:650px){.gu-layout,.gu-body{gap:4px}.gu-top .btn{min-height:38px}.gu-card{padding:5px}.gu-card .btn{min-height:40px}.gu-map-controls .btn{min-height:38px}.gu-list .btn{min-height:38px}}
+@media(max-height:500px) and (orientation:landscape){.gu-layout{grid-template-rows:auto minmax(0,1fr);grid-template-columns: minmax(0,1fr) auto}.gu-top{grid-column:1}.gu-filters{grid-column:2;grid-row:1;min-width:130px}.gu-filters label{display:none}.gu-body{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(155px,36%);grid-template-rows:minmax(0,1fr)}.gu-map-area{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}.gu-map-controls{flex-direction:column;gap:2px}.gu-map-controls .btn{min-height:34px;min-width:40px}.gu-map-controls .btn[data-act=guReset]{min-width:58px}.gu-card{align-self:center}.gu-list{grid-template-columns:1fr;gap:2px}.gu-pages{grid-column:auto}.gu-pages .btn{min-height:34px}.gu-list .btn{min-height:34px}}
