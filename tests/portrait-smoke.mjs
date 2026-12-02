@@ -17,6 +17,20 @@ try {
   page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
   await page.goto(url);
   await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('dateShift:1');act('schedule:'+dateKeys()[dateIndex]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');});
+  await page.evaluate(()=>{act('go:messages');act('msg:raven')});
+  assert.equal(await page.evaluate(()=>s.focus),'raven');
+  assert.equal(await page.locator('.chat-contact-picker [data-act="msg:raven"]').getAttribute('aria-pressed'),'true');
+  await page.locator('.chat-contact-picker [data-act="msg:esteban"]').click();
+  assert.equal(await page.evaluate(()=>s.focus),'esteban');
+  assert.equal(await page.locator('.chat-contact-picker [data-act="msg:esteban"]').getAttribute('aria-pressed'),'true');
+  await page.evaluate(()=>{act('go:dates');act('dateShift:1')});
+  assert.equal(await page.evaluate(()=>dateIndex),1);
+  assert.equal(await page.locator('[data-act="datePick:1"]').getAttribute('aria-pressed'),'true');
+  await page.evaluate(()=>{act('datePick:4')});
+  assert.equal(await page.evaluate(()=>dateIndex),4);
+  await page.evaluate(()=>{act('dialog');act('answer:0')});
+  assert.equal(await page.evaluate(()=>dialogStep),1);
+  await page.evaluate(()=>act('dialogEnd'));
   for(const name of routes){
    await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
    await page.evaluate(()=>document.fonts.ready);

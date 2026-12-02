@@ -168,3 +168,56 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .wireframe-art .screen-memories .locked{background:repeating-linear-gradient(45deg,#302E31 0 15px,#39363A 15px 16px)}
 .wireframe-art img[data-media-slot]{background-color:transparent}
 .wireframe-art .face[data-media-slot]{background-color:#302E31}
+
+/* UX wireframe — lot 03: narrative screens, destinations and conversations.
+   Keep the existing artwork slots; maximize readable, reachable actions. */
+.screen-story{display:flex;flex-direction:column;min-height:0}
+.screen-story .story-layout{min-width:0;align-items:stretch}
+.screen-story .story-art.dialogue{border-color:var(--copper-mid);border-radius:14px}
+.screen-story .story-art .speech{border-top:1px solid var(--copper-mid);border-radius:0;background:var(--surface)}
+.screen-story .story-art .speech .speaker{color:var(--ivory);border-color:var(--copper-mid);font-size:12px}
+.screen-story .story-art .speech p{color:var(--text);font-size:16px;line-height:1.4}
+.screen-story .story-choices .choice-label{font:normal 13px/1.3 system-ui;text-align:left;color:var(--muted);padding:0 3px}
+.screen-story .story-choices .choice{justify-content:flex-start;text-align:left;min-height:48px;line-height:1.35;padding:9px 12px}
+.screen-story .story-choices .btn.ghost{min-height:44px}
+.date-position{font-variant-numeric:tabular-nums}
+.date-position strong{color:var(--ivory)}
+.date-thumbs .date-thumb{border:1px solid var(--copper-dark);position:relative}
+.date-thumbs .date-thumb[aria-pressed=true]{border:2px solid var(--amber);box-shadow:none}
+.date-thumb[aria-pressed=true] span{color:var(--ivory);font-weight:650}
+.date-thumb span{overflow-wrap:anywhere;line-height:1.15}
+.date-controls>.btn{min-height:44px}
+.screen-messages .mobile-chat-header{display:grid;grid-template-columns:1fr;gap:6px;border-color:var(--copper-dark);background:var(--surface);padding:6px 8px}
+.chat-identity{min-width:0;gap:8px}
+.chat-identity strong{overflow-wrap:anywhere}
+.chat-contact-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.chat-contact-picker .btn{min-height:44px;min-width:0;font-size:12px;line-height:1.15;padding:4px 2px}
+.screen-messages .reply-dock .btn{border-radius:10px;line-height:1.25}
+@media(max-width:760px) and (min-height:501px){
+ .screen-story .story-layout{grid-template-rows:minmax(0,1fr) auto;gap:8px}
+ .screen-story .story-art .speech{padding:9px 11px}
+ .screen-story .story-art .speech p{font-size:15px;line-height:1.35}
+ .screen-story .story-choices{gap:5px}
+ .screen-story .story-choices .choice{min-height:44px;padding:6px 10px;font-size:13px}
+ .screen-story .story-choices .btn.ghost{font-size:12px}
+ .date-controls{gap:5px}
+ .date-thumbs{gap:5px}
+ .date-thumb img{height:clamp(35px,6dvh,60px)}
+ .date-thumb span{min-height:30px;font-size:11px;padding:3px}
+ .screen-messages .mobile-chat-header .face{width:32px;height:32px}
+ .screen-messages .mobile-chat-header .btn{min-height:44px}
+ .screen-messages .reply-dock{gap:4px;padding-top:4px}
+}
+@media(max-width:360px) and (min-height:501px){
+ .screen-story .story-art .speech p{font-size:14px}
+ .screen-story .story-art .speech{padding:7px 8px}
+ .date-thumb img{height:34px}
+ .date-thumb span{font-size:10px}
+ .chat-contact-picker .btn{font-size:11px}
+}
+@media(max-height:500px){
+ .screen-story .story-choices .choice,.screen-story .story-choices .btn.ghost{min-height:36px;font-size:12px;padding:5px 8px}
+ .screen-story .story-art .speech p{font-size:13px}
+ .screen-messages .mobile-chat-header{grid-template-columns:minmax(100px,1fr) minmax(0,2fr);align-items:center}
+ .chat-contact-picker .btn{min-height:34px}
+}
