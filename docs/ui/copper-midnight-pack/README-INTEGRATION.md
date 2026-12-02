@@ -1,3 +1,5 @@
+> **ARCHIVÉ — 02/12/2026.** Le pack décoratif a été retiré du jeu à la demande utilisateur. Les instructions ci-dessous sont historiques ; ne pas exécuter l'installateur sans nouvelle validation. L'interface active utilise le socle CSS et les pictogrammes SVG simples.
+
 # Afterglow — Copper Midnight V3 : intégration candidate
 
 Le pack contient les 115 PNG de référence et 33 dérivés runtime. Les boutons, panneaux et dialogues utilisent des bordures 9-slice, les cinq icônes de navigation ont des états normal/actif, les interrupteurs utilisent les PNG. Les trois pictogrammes manquants (contacts, téléphone, galerie) reprennent les tracés SVG existants sur le médaillon de la planche. Les petites icônes non couvertes restent en SVG. Les jauges gardent leurs valeurs continues. Les variantes PWA restent des propositions, sans remplacement de l'icône actuelle. Tous les masters ne sont pas utilisés par le CSS candidat.

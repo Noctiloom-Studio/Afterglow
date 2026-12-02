@@ -34,3 +34,6 @@ Les quatre PNG existants sous assets/characters/sprites/ sont les bases à prés
 
 ## Revue graphique sans illustrations
 Le mode ARTWORK_ENABLED=false reste actif. Consulter [le registre des cadres V2](docs/REGISTRE-CADRES-V2.md) et les derniers artefacts Portrait smoke avant toute génération. Ne pas confondre pixels CSS et dimensions de masters ; les formats proposés ne sont pas validés définitivement.
+
+## Décision UI du 02/12/2026 — retour à la sobriété
+Le pack décoratif Copper Midnight (médaillons PNG, cadres et boutons ornés) est retiré de l'interface active à la demande utilisateur. Conserver le socle CSS et les pictogrammes SVG simples antérieurs. Les fichiers du pack sont archivés dans le dépôt, sans chargement ni précache par le jeu. Ne pas réactiver l'overlay ou lancer son installateur sans validation explicite. L'icône PWA reste inchangée.
