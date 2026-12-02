@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "status": "design-review",
+  "map": {
+    "region": "lunea",
+    "orientation": "portrait",
+    "reference": "Carte isométrique validée en conversation le 02/12/2026",
+    "imageTransfer": "pending",
+    "anchorStatus": "provisional",
+    "periods": [
+      "morning",
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "sameGeometry": true
+  },
+  "destinations": [
+    {
+      "id": "cafe",
+      "label": "Café Littoral",
+      "district": "littoral",
+      "category": "rencontre",
+      "anchor": {
+        "xPercent": 72,
+        "yPercent": 55
+      },
+      "companion": "noah",
+      "proposedAction": "visit:cafe",
+      "recommendedPeriods": [
+        0,
+        1
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "restaurant",
+      "label": "The Raven",
+      "district": "lanternes",
+      "category": "rencontre",
+      "anchor": {
+        "xPercent": 67,
+        "yPercent": 32
+      },
+      "companion": "raven",
+      "proposedAction": "visit:restaurant",
+      "recommendedPeriods": [
+        2,
+        3
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "atelier",
+      "label": "L’Atelier Valdés",
+      "district": "ateliers",
+      "category": "rencontre",
+      "anchor": {
+        "xPercent": 21,
+        "yPercent": 30
+      },
+      "companion": "esteban",
+      "proposedAction": "visit:atelier",
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "books",
+      "label": "L’Encre de Lune",
+      "district": "vieille-ville",
+      "category": "rencontre",
+      "anchor": {
+        "xPercent": 46,
+        "yPercent": 29
+      },
+      "companion": "lily",
+      "proposedAction": "visit:books",
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "beach",
+      "label": "Plage des Silences",
+      "district": "littoral",
+      "category": "rdv",
+      "anchor": {
+        "xPercent": 74,
+        "yPercent": 74
+      },
+      "companion": null,
+      "proposedAction": "date:beach",
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "roof",
+      "label": "Rooftop de Lunéa",
+      "district": "lanternes",
+      "category": "rdv",
+      "anchor": {
+        "xPercent": 84,
+        "yPercent": 43
+      },
+      "companion": null,
+      "proposedAction": "date:roof",
+      "recommendedPeriods": [
+        2,
+        3
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "apartment",
+      "label": "Appartement",
+      "district": "littoral",
+      "category": "personnel",
+      "anchor": {
+        "xPercent": 31,
+        "yPercent": 59
+      },
+      "companion": null,
+      "proposedAction": "go:apartment",
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "existing"
+    },
+    {
+      "id": "market",
+      "label": "Marché couvert",
+      "district": "vieille-ville",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 82,
+        "yPercent": 36
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1
+      ],
+      "status": "future"
+    },
+    {
+      "id": "garden",
+      "label": "Jardin des Camélias",
+      "district": "hauts",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 18,
+        "yPercent": 16
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "belvedere",
+      "label": "Belvédère des Étoiles",
+      "district": "hauts",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 39,
+        "yPercent": 13
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "future"
+    },
+    {
+      "id": "lighthouse",
+      "label": "Vieux phare",
+      "district": "pointe",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 89,
+        "yPercent": 11
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "future"
+    },
+    {
+      "id": "jetty",
+      "label": "Jetée des Souvenirs",
+      "district": "ateliers",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 17,
+        "yPercent": 49
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "future"
+    },
+    {
+      "id": "gallery",
+      "label": "Galerie Horizon",
+      "district": "ateliers",
+      "category": "decouverte",
+      "anchor": {
+        "xPercent": 34,
+        "yPercent": 33
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "fashion",
+      "label": "Boutique de mode",
+      "district": "vieille-ville",
+      "category": "commerce",
+      "anchor": {
+        "xPercent": 41,
+        "yPercent": 45
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "gifts",
+      "label": "Boutique de cadeaux",
+      "district": "vieille-ville",
+      "category": "commerce",
+      "anchor": {
+        "xPercent": 54,
+        "yPercent": 39
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "decor",
+      "label": "Boutique de décoration",
+      "district": "vieille-ville",
+      "category": "commerce",
+      "anchor": {
+        "xPercent": 49,
+        "yPercent": 51
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "digital",
+      "label": "Boutique numérique",
+      "district": "vieille-ville",
+      "category": "commerce",
+      "anchor": {
+        "xPercent": 60,
+        "yPercent": 43
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2
+      ],
+      "status": "future"
+    },
+    {
+      "id": "station",
+      "label": "Gare de Lunéa",
+      "district": "gare",
+      "category": "voyage",
+      "anchor": {
+        "xPercent": 18,
+        "yPercent": 78
+      },
+      "companion": null,
+      "proposedAction": null,
+      "recommendedPeriods": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "status": "future"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Chantier 07 — GPS de Lunéa : référentiel fonctionnel (07B)
+
+Statut : conception fonctionnelle, proposée pour validation ; aucune activation du GPS dans le jeu à ce stade. Référence canonique : [Bible narrative, volume I](BIBLE-NARRATIVE-01-LUNEA.md). La carte de base a été approuvée en conversation ; les positions exactes et les horaires indicatifs restent à valider.
+
+## Géographie
+Ville en baie, Hauts au nord-ouest, Pointe des Veilleurs au nord-est, Ateliers et vieux port à l'ouest, Vieille Ville au centre, Lanternes au centre-est, Littoral au sud-est, gare au sud-ouest. Appartement à la lisière Vieille Ville/Littoral. Conserver les six quartiers du canon ; la gare est un point de transport, pas un septième quartier canonique. Les lieux secondaires de la bible restent disponibles pour de futures extensions. Le nom Plage des Silences sera affiché dans le GPS ; l'identifiant de sauvegarde beach et les anciens libellés historiques sont conservés.
+
+## Interface
+Septième application du téléphone : GPS. Navigation principale inchangée (5 onglets). Une carte portrait, marqueurs HTML accessibles indépendants du raster, filtres Tous (lieux existants uniquement par défaut), Rencontres, Rendez-vous, Commerces, Personnel, Découvertes et Voyages. Les catégories futures peuvent être consultées sans actions fictives, via un filtre dédié. Une fiche compacte sous la carte indique nom, quartier, disponibilité, action unique ou information « À venir ». Aucune exploration libre. Aucun scroll global ; liste paginée de remplacement accessible au clavier. Coordonnées relatives au rectangle effectif de l'image (object-fit:contain), pas au conteneur. Pas de recadrage des variantes temporelles. Si marqueurs trop proches, filtre par catégorie ou liste ; cibles 44 px, pas de superposition de cibles.
+
+## Temporalité
+Lire s.period (0 matin, 1 après-midi, 2 soirée, 3 nuit), jamais l'heure réelle. Une même composition, quatre éclairages ; la carte garde les mêmes proportions et marqueurs. Le filtre horaire est une recommandation de visite, pas une interdiction. Ouverture/fermeture réelle et emploi du temps des protagonistes nécessitent validation séparée ; les rendez-vous déjà programmés ne doivent jamais être bloqués. Consulter et filtrer n'avance pas le temps et ne dépense aucune monnaie.
+
+## Actions
+Les données proposées sont dans assets/gps/destinations.json. Les identifiants atelier/cafe/roof/beach/restaurant/books sont ceux du jeu. restaurant représente actuellement The Raven, pas un restaurant indépendant. visit: et date: dans le référentiel sont des contrats proposés, pas des actions existantes : au chantier 08, les relier aux écrans Compagnon/Dialogue ou Rendez-vous (préselection du lieu, choix explicite du compagnon, aucun rendez-vous créé automatiquement), avec retour au GPS. Appartement peut réutiliser go:apartment. Agenda reste la seule gestion des rendez-vous ; une visite ne change pas automatiquement le compagnon actif ou l'état relationnel. Commerces, lieux secondaires et gare : pas de bouton de déplacement tant qu'aucune fonctionnalité n'existe.
+
+## Commerces et extensions
+Monnaie unique existante. Les achats futurs devront distinguer achat, possession et équipement ; conserver les tenues/ambiances déjà accessibles et les sauvegardes antérieures. L'espace Moi sert à équiper ou utiliser les achats ; les cadeaux passent par un flux de confirmation, pas un achat automatique en ouvrant GPS. Fonds d'écran : uniquement le téléphone. Gare : future sélection de région, sans promesse de destination disponible. Nouveaux catalogues, tarifs, inventaire et migrations sont hors périmètre de 07B.
+
+## Livrables et QA
+Carte raster validée en conversation ; transfert des quatre variantes à réaliser avant intégration. Coordonnées proposées, à confirmer sur masters. Contrôler 320×568, 360×640, 390×844, 430×932, 844×390, 768×1024, 1024×768, 1366×768, 1920×1080 ; pas de débordement, pas de marqueur hors cadre, retour téléphone/GPS, sauvegardes anciennes, navigation et période. Le GPS fera passer le total de 22 à au moins 23 routes quand il sera intégré. Tests téléphone existants à mettre à jour alors, sans régression de leurs six applications. Pas de changement du runtime dans ce commit. Les peaufinages et l'audit général sont reportés après les chantiers d'extension validés.
