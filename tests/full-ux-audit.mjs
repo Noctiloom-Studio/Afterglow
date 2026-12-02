@@ -60,6 +60,9 @@ try{
       }
       const slots=[...main.querySelectorAll('[data-media-slot]')].filter(visible).map(e=>{
        const r=e.getBoundingClientRect(),st=getComputedStyle(e),isImage=e.tagName==='IMG';
+       if(isImage&&e.matches('.avatar-grid .character>img,.official-portrait,.profile-official')&&st.objectFit!=='contain')issues.push('portrait must preserve entire image: '+e.dataset.mediaKey);
+       if(isImage&&e.matches('.profile-official')&&innerWidth<=760&&innerHeight>=501&&r.height<100)issues.push('portrait too short: '+e.dataset.mediaKey);
+
        if(r.width<=0||r.height<=0)issues.push('zero-size media: '+e.dataset.mediaKey);
        if(isImage){
         if(!e.complete||!e.naturalWidth)issues.push('broken media: '+e.dataset.mediaKey);
@@ -85,7 +88,7 @@ try{
    }
   }catch(e){failures.push({label,error:String(e)})}finally{await page.close()}
  }
-}finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2))}
+}finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2));const rows=['resolution;route;page;kind;key;asset;width_css;height_css;fit;position',...screens.flatMap(s=>s.slots.map(x=>[s.label,s.route,s.page,x.kind,x.key,x.asset,x.width,x.height,x.fit,x.position].join(';')))];await writeFile('qa-audit/registre-cadres.csv',rows.join('\n')+'\n')}
 console.log(JSON.stringify({screens:screens.length,saveRoundTrip,failures},null,2));
 assert.equal(saveRoundTrip,'passed');
 assert.equal(failures.length,0,'Complete UX audit detected defects');

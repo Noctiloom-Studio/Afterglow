@@ -1,7 +1,7 @@
 name: Portrait smoke
 on:
   push:
-    branches: [dev]
+    branches: [main, dev]
     paths:
       - 'index.html'
       - 'manifest.webmanifest'

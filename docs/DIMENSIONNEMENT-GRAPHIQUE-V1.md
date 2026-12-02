@@ -1,4 +1,6 @@
-# Afterglow — Référentiel de dimensionnement graphique V1
+# Afterglow — Référentiel de dimensionnement graphique V1 (historique)
+
+**Référence courante : [REGISTRE-CADRES-V2.md](REGISTRE-CADRES-V2.md).** Les anciennes mesures ci-dessous sont conservées pour retracer les corrections.
 ## Statut et provenance
 Mesures réelles extraites de dimensions.json dans l'artefact afterglow-wireframe du workflow [Portrait smoke 46867530213](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/46867530213), commit 461d27672cec2675a2e71a992288fe6a23c94e78. Les deux tests Chromium et Pages ont réussi pour ce commit. 89 pages mesurées (41 en 320×568, 25 en 390×844, 23 en 430×932), 25 captures de référence 390×844. [Artefact source](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/46867530213/artifacts/15595587994).
 Les nombres ci-dessous sont les boîtes DOM arrondies en pixels CSS, non les dimensions de fichiers ni la surface effectivement occupée par un sprite contain. Les données décrivent la version avant les corrections du lot 08. Aucun master n'est autorisé en production avant revue des nouvelles captures et validation utilisateur.

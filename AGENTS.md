@@ -33,4 +33,4 @@ Les quatre PNG existants sous assets/characters/sprites/ sont les bases à prés
 6. QA complète, validation des étapes puis synchronisation des deux branches.
 
 ## Revue graphique sans illustrations
-Le mode ARTWORK_ENABLED=false reste actif. Consulter [le référentiel des dimensions](docs/DIMENSIONNEMENT-GRAPHIQUE-V1.md) et les derniers artefacts Portrait smoke avant toute génération. Ne pas confondre pixels CSS et dimensions de masters ; les formats proposés ne sont pas validés définitivement.
+Le mode ARTWORK_ENABLED=false reste actif. Consulter [le registre des cadres V2](docs/REGISTRE-CADRES-V2.md) et les derniers artefacts Portrait smoke avant toute génération. Ne pas confondre pixels CSS et dimensions de masters ; les formats proposés ne sont pas validés définitivement.

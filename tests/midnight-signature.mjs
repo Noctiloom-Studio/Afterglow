@@ -101,9 +101,9 @@ try {
      const geometry=await page.locator('.profile-portrait').evaluate(card=>{
       const image=card.querySelector('.profile-official'),caption=card.querySelector('.portrait-caption');
       const b=card.getBoundingClientRect(),r=image.getBoundingClientRect(),c=caption.getBoundingClientRect();
-      return {card:b.width,image:r.width,caption:c.width,inner:card.clientWidth,offset:Math.abs((b.left+b.right-r.left-r.right)/2),captionOffset:Math.abs((b.left+b.right-c.left-c.right)/2),inside:r.top>=b.top-1&&r.bottom<=c.top+1&&c.bottom<=b.bottom+1,visible:r.height>0};
+      return {card:b.width,image:r.width,caption:c.width,inner:card.clientWidth,offset:Math.abs((b.left+b.right-r.left-r.right)/2),captionOffset:Math.abs((b.left+b.right-c.left-c.right)/2),inside:r.top>=b.top-1&&r.bottom<=c.top+1&&c.bottom<=b.bottom+1,visible:r.height>0,height:r.height,fit:getComputedStyle(image).objectFit};
      });
-     if(Math.abs(geometry.inner-geometry.image)>2||Math.abs(geometry.inner-geometry.caption)>2||geometry.offset>2||geometry.captionOffset>2||!geometry.inside||!geometry.visible)issues.push({label,route:'profile',key,tab,geometry});
+     if(Math.abs(geometry.inner-geometry.image)>2||Math.abs(geometry.inner-geometry.caption)>2||geometry.offset>2||geometry.captionOffset>2||!geometry.inside||!geometry.visible||geometry.fit!=='contain')issues.push({label,route:'profile',key,tab,geometry});
      if(label==='390x844'&&key==='raven')await page.screenshot({path:resolve(captureDir,'profile-raven-'+tab+'.png')});
     }
    }

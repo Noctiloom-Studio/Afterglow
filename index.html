@@ -151,7 +151,7 @@ function render(){const p=person();const bare=['title','create','custom','dialog
   const area=main.querySelector('.avatar-grid,.custom-layout,.hub-layout,.encounter-grid,.story-layout,.date-selector,.profile-layout,.phone-launcher,.photo-layout,.wardrobe-layout'),rect=main.getBoundingClientRect();
   const bounds=[...main.querySelectorAll('button,.panel,.hero,.character,.info,.hub-dock,.daystrip,.stat,.story-art,.speech,.date-controls,.date-showcase,.profile-body,.photo-print')].filter(e=>e.getClientRects().length);
   const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2||b.top<rect.top-1});
-  if(clipped||((route==='dialog'||route==='scene')&&main.querySelector('.dialog-stage')?.getBoundingClientRect().height<130)){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
+  if(clipped||((route==='dialog'||route==='scene')&&main.querySelector('.dialog-stage')?.getBoundingClientRect().height<130)||(route==='profile'&&innerHeight>=501&&main.querySelector('.profile-official')?.getBoundingClientRect().height<130)){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
  }else mobilePaginate();document.title='Afterglow — Beyond Midnight';}
 function captureDraft(){if(route==='custom')for(const [id,k] of [['name','name'],['hair','hair'],['eye','eye'],['pref','preference']])if($(id))draft[k]=$(id).value}let modalReturn=null,pendingImport=null;
 function confirmBox(title,description,action){

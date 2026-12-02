@@ -1,7 +1,7 @@
 name: Midnight UI viewport checks
 on:
   push:
-    branches: [dev]
+    branches: [main, dev]
   workflow_dispatch:
 permissions:
   contents: read
