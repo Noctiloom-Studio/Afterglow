@@ -3,15 +3,18 @@
 // node tests/portrait-smoke.mjs http://127.0.0.1:8080
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
 const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','call','video','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
 const sizes=[[320,568],[390,844],[430,932]];
 const browser=await chromium.launch({headless:true});
-const failures=[];
+const failures=[], slots=[];
+await mkdir('qa-wireframe',{recursive:true});
 try {
  for(const [width,height] of sizes){
   const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   page.on('pageerror',e=>failures.push(width+'x'+height+' JS: '+e.message));
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
   await page.goto(url);
   await page.evaluate(()=>{act('new');act('gender:f');act('go:custom');act('start');act('choose:noah');act('dialog');act('answer:0');act('dialogEnd');act('go:dates');act('dateShift:1');act('schedule:'+dateKeys()[dateIndex]);act('attend:0');act('sceneChoice:0');act('sceneEnd');act('go:messages');act('reply:0');});
   for(const name of routes){
@@ -42,10 +45,18 @@ try {
      return [...new Set(bad)];
     });
     if(issues.length)failures.push(width+'x'+height+' '+name+' page '+(p+1)+': '+issues.join('; '));
+    const measured=await page.evaluate(()=>[...document.querySelectorAll('main [data-media-slot]')].filter(el=>el.getClientRects().length&&!el.closest('[hidden],.hidden')).map(el=>{
+     const r=el.getBoundingClientRect(),st=getComputedStyle(el);
+     return {kind:el.dataset.mediaSlot,key:el.dataset.mediaKey,asset:el.dataset.mediaAsset,width:Math.round(r.width),height:Math.round(r.height),ratio:r.height?Number((r.width/r.height).toFixed(3)):null,fit:el.tagName==='IMG'?st.objectFit:'cover'};
+    }));
+    slots.push({viewport:{width,height},route:name,page:p+1,slots:measured});
+    if(width===390&&height===844)await page.screenshot({path:'qa-wireframe/'+name+'-'+(p+1)+'.png'});
+
    }
   }
   await page.close();
  }
 }finally{await browser.close()}
+await writeFile('qa-wireframe/dimensions.json',JSON.stringify({units:'CSS px',note:'Rendered slot bounds, not source asset sizes. Background and contained sprite may share bounds; object-fit remains in effect.',screens:slots},null,2));
 assert.equal(failures.length,0,failures.join('\n'));
 console.log('Midnight V2: 24 routes x 3 portrait viewports passed');

@@ -25,6 +25,7 @@ try {
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const label=width+'x'+height, errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))errors.push('Artwork requested during wireframe: '+r.url())});
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url())});
   async function check(route,actions){
    await page.waitForFunction(r=>document.querySelector('main')?.classList.contains('screen-'+r),route);
@@ -83,10 +84,12 @@ try {
    await page.waitForFunction(()=>document.querySelector('main')?.classList.contains('screen-companion'));
    await page.evaluate(()=>act('profile:raven'));
    await check('profile',['profileTab:relation','profileTab:about','profileTab:memories','dialog']);
-   assert.equal(await page.locator('.profile-official').getAttribute('src'),'assets/characters/raven.webp');
+   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/characters/raven.webp');
+   assert.match(await page.locator('.profile-official').getAttribute('src'),/^data:image\/svg\+xml,/);
    assert.equal(await page.locator('.profile-body .stat, .mobile-page .stat').count(),5);
    await page.evaluate(()=>act('profile:esteban'));
-   assert.equal(await page.locator('.profile-official').getAttribute('src'),'assets/characters/esteban.webp');
+   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/characters/esteban.webp');
+   assert.match(await page.locator('.profile-official').getAttribute('src'),/^data:image\/svg\+xml,/);
    await page.evaluate(()=>act('profileTab:about'));
    await check('profile',['go:dates']);
    if(errors.length)issues.push({label,errors});

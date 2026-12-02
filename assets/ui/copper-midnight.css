@@ -156,3 +156,15 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .screen-create.is-paginated .avatar-grid{flex:none;grid-template-rows:auto}
 .screen-create.is-paginated .avatar-grid .character>img{height:clamp(100px,28dvh,230px);flex:none}
 .screen-custom.is-paginated .avatar-preview{height:clamp(110px,25dvh,230px)!important}
+
+/* Dev layout review — no location or character illustrations.
+   The original elements, display dimensions and object-fit remain in place. */
+.wireframe-art [data-media-slot]:not(img){background-color:#302E31}
+.wireframe-art .sprite-stage[data-media-slot]{background-color:#302E31;background-image:none!important;outline:1px dashed #817B76;outline-offset:-1px}
+.wireframe-art .sprite-stage[data-media-slot]:before{inset:0;background:repeating-linear-gradient(45deg,transparent 0 15px,#ffffff07 15px 16px);z-index:-1}
+.wireframe-art .sprite-stage[data-media-slot]:after{content:"DÉCOR · " attr(data-media-key);position:absolute;top:7px;left:8px;max-width:calc(100% - 16px);padding:3px 6px;border:1px dashed #817B76;border-radius:4px;background:#242225;color:#D8D2CC;font:10px/1.2 system-ui;z-index:1;pointer-events:none}
+.wireframe-art .midnight-title:before,.wireframe-art .phone-launcher:before,.wireframe-art .me-card:before{background:repeating-linear-gradient(45deg,#302E31 0 22px,#343135 22px 23px)}
+.wireframe-art .midnight-title:after{content:"DÉCOR · CITY";font:10px system-ui;color:#D8D2CC;padding:7px;border:1px dashed #817B76}
+.wireframe-art .screen-memories .locked{background:repeating-linear-gradient(45deg,#302E31 0 15px,#39363A 15px 16px)}
+.wireframe-art img[data-media-slot]{background-color:transparent}
+.wireframe-art .face[data-media-slot]{background-color:#302E31}
