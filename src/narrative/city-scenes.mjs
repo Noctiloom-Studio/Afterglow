@@ -25,7 +25,7 @@ export const cityScenes = [
     ],
     "priority": 5,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -100,7 +100,7 @@ export const cityScenes = [
     ],
     "priority": 5,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -175,7 +175,7 @@ export const cityScenes = [
     ],
     "priority": 5,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -250,7 +250,7 @@ export const cityScenes = [
     ],
     "priority": 5,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -336,7 +336,7 @@ export const cityScenes = [
     ],
     "priority": 20,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -454,7 +454,7 @@ export const cityScenes = [
     ],
     "priority": 20,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -582,7 +582,7 @@ export const cityScenes = [
     ],
     "priority": 20,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {
@@ -732,7 +732,7 @@ export const cityScenes = [
     ],
     "priority": 20,
     "repeat": "cooldown",
-    "cooldown": 448,
+    "cooldown": 1460,
     "start": "arrival",
     "nodes": {
       "arrival": {

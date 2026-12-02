@@ -1,11 +1,11 @@
-// 12-10 — fictional calendar. Pure, independent of engine and real date.
-export const YEAR_DAYS=112;
-const SEASONS=["spring","summer","autumn","winter"];
+// 12-10.1 — civil calendar events, independent of real time.
+import {civilDate,civilDay,YEAR_DAYS} from "./civil-calendar.mjs";
+export {YEAR_DAYS} from "./civil-calendar.mjs";
 const EVENTS=[
   {
     "id": "first-flowers",
     "title": "Fête des Premières Fleurs",
-    "day": 21,
+    "day": 80,
     "period": 1,
     "loc": "garden",
     "annual": true,
@@ -14,7 +14,9 @@ const EVENTS=[
     "cast": [
       "noah",
       "lily"
-    ]
+    ],
+    "month": 3,
+    "dayOfMonth": 21
   },
   {
     "id": "portraits-opening",
@@ -43,7 +45,7 @@ const EVENTS=[
   {
     "id": "thousand-lanterns",
     "title": "Nuit des Mille Lanternes",
-    "day": 49,
+    "day": 172,
     "period": 2,
     "loc": "jetty",
     "annual": true,
@@ -52,12 +54,14 @@ const EVENTS=[
     "cast": [
       "esteban",
       "noah"
-    ]
+    ],
+    "month": 6,
+    "dayOfMonth": 21
   },
   {
     "id": "horizon-meetings",
     "title": "Rencontres d'Horizon",
-    "day": 77,
+    "day": 264,
     "period": 1,
     "loc": "gallery",
     "annual": true,
@@ -68,12 +72,14 @@ const EVENTS=[
       "raven",
       "noah",
       "lily"
-    ]
+    ],
+    "month": 9,
+    "dayOfMonth": 21
   },
   {
     "id": "night-promises",
     "title": "Nuit des Promesses",
-    "day": 112,
+    "day": 365,
     "period": 3,
     "loc": "belvedere",
     "annual": true,
@@ -82,20 +88,22 @@ const EVENTS=[
     "cast": [
       "raven",
       "lily"
-    ]
+    ],
+    "month": 12,
+    "dayOfMonth": 31
   }
 ];
 const assert=(ok,msg)=>{if(!ok)throw Error("City: "+msg)};
 function check(day,period=null){assert(Number.isSafeInteger(day)&&day>=1&&day<=1000000,"invalid day");if(period!==null)assert(Number.isInteger(period)&&period>=0&&period<4,"invalid period")}
 const clone=e=>({...e,cast:[...e.cast]});
-export function cityDate(day){check(day);const n=(day-1)%YEAR_DAYS;return {year:Math.floor((day-1)/YEAR_DAYS)+1,dayOfYear:n+1,season:SEASONS[Math.floor(n/28)],dayOfSeason:n%28+1}}
+export const cityDate=civilDate;
 export const cityEventDefinitions=()=>EVENTS.map(clone);
 export function eventsAt(day,period=null){
  check(day,period);const d=cityDate(day);
- return EVENTS.filter(e=>(e.annual?e.day===d.dayOfYear:e.day===day)&&(period===null||e.period===period)).map(e=>({...clone(e),day,occurrence:e.id+"-"+day}));
+ return EVENTS.filter(e=>(e.annual?e.month===d.month&&e.dayOfMonth===d.dayOfMonth:e.day===day)&&(period===null||e.period===period)).map(e=>({...clone(e),day,occurrence:e.id+"-"+day}));
 }
 export function eventCalendar(day,horizon=28){
- check(day);assert(Number.isInteger(horizon)&&horizon>=0&&horizon<=112,"invalid horizon");
+ check(day);assert(Number.isInteger(horizon)&&horizon>=0&&horizon<=YEAR_DAYS,"invalid horizon");
  const out=[];for(let i=day;i<=Math.min(day+horizon,1000000);i++)out.push(...eventsAt(i));
  return out;
 }
@@ -108,6 +116,7 @@ export function validateCityRequirement(r){
 export function cityMatches(r,context){validateCityRequirement(r);return eventsAt(context.day,context.period).some(e=>e.id===r.event&&e.loc===context.loc);}
 export function validateCity(destinations){
  for(const e of EVENTS){
+  if(e.annual){assert(civilDay(1,e.month,e.dayOfMonth)===e.day,"invalid annual date "+e.id);assert(civilDate(e.day).season===e.season,"invalid season "+e.id);}
   const d=destinations.find(d=>d.id===e.loc&&d.status==="existing");
   assert(d&&d.recommendedPeriods.includes(e.period),"event venue invalid "+e.id);
   assert(new Set(e.cast).size===e.cast.length,"duplicate event cast");

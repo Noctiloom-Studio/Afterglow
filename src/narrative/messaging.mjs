@@ -1,3 +1,4 @@
+import {formatCivilTime} from "./civil-calendar.mjs";
 import {voices,messageTopics} from "./message-content.mjs";
 import {scheduleAt,worldSlot,advanceClock} from "./world.mjs";
 import {relationView} from "./relations.mjs";
@@ -83,8 +84,7 @@ export function sendGreeting(s,actor,now){
  const next=append(s,actor,{from:"player",text:"Bonjour ! Comment se passe votre journée ?",slot,kind:"greeting"});
  return update(next,{pending:[...box(next).pending,{kind:"greeting",actor,due}]});
 }
-const periods=["matin","après-midi","soirée","nuit"];
-const details=a=>activityList().find(x=>x.id===a.activity).title+" — jour "+a.day+", "+periods[a.period];
+const details=a=>activityList().find(x=>x.id===a.activity).title+" — "+formatCivilTime(a.day,a.period);
 const findAppointment=(s,id)=>appointmentList(s).find(x=>x.id===id);
 function queueDecision(s,a,slot){
  const due=nextReply(a.partner,slot);
