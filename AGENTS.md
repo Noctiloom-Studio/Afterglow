@@ -1,9 +1,10 @@
 # Afterglow — Beyond Midnight | Guide de travail
 ## Règles de collaboration
 - Travailler sur dev, ne pas fusionner main sans accord. Conserver les mécaniques, les sauvegardes et les 5 onglets du prototype.
+- À chaque étape validée, committer les fichiers de référence sur dev, remplacer les anciens documents/maquettes UI devenus obsolètes et vérifier les liens. Ne supprimer un asset utilisé que lorsqu'un remplacement fonctionnel est intégré. Vérifier la présence et l'intégrité de tout fichier annoncé comme uploadé.
 - Les rôles suivants sont des responsabilités de revue, pas des agents autonomes installés : direction artistique, UI/UX gaming, character design, pixel art, intégration web, QA.
-## Direction artistique proposée : Midnight
-Pixel art HD urbain et romantique, lumière nocturne chaude, silhouettes adultes, prune profond, cuivre, or champagne, rose poudré et crème. Pas de rendu photo, pas de lissage excessif ni de texte incrusté dans les décors.
+## Direction artistique officielle : Copper Midnight V3
+La [charte UI/UX Copper Midnight V3](docs/CHARTE-UI-UX-COPPER-MIDNIGHT-V3.md) et la planche du kit graphique ont été validées le 02/12/2026. Pixel art HD urbain et romantique, lumière nocturne chaude, silhouettes adultes, cuivre patiné, bronze, nuit profonde, ambre et ivoire. La dominante rose de Midnight V2 est abandonnée pour l'UI, sans recoloriser les personnages et décors. Pas de rendu photo, pas de lissage excessif ni de texte incrusté dans les décors. Les exemples de valeurs de la planche ne changent pas les règles du jeu.
 ## Personnages et pipeline
 Les quatre PNG existants sous assets/characters/sprites/ sont les bases à préserver. Respecter les fiches validées : Esteban (cheveux noirs mi-longs, imberbe, bijoux dorés), Raven (noir/bordeaux, rose tatouée), Noah (châtain cuivré, barbe légère, crème/olive), Lily (blond cendré, lunettes rondes, lavande/crème).
 - Expressions et tenues : même silhouette, proportions, palette, cadrage et point d'ancrage que le sprite de référence. Ne pas remplacer un original sans validation.
