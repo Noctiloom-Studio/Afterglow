@@ -1,6 +1,6 @@
 # Glass Horizon — Pack 03 · Surfaces
 
-Statut : produit sur dev, en attente de validation graphique. Non activé dans le jeu.
+Statut : pack validé graphiquement par le responsable du projet le 02/12/2026, synchronisation sur dev et main autorisée. Non activé dans le jeu ; recette navigateur et intégration au prototype à effectuer.
 
 La scène pixel art HD reste la vedette. Le verre dépoli n'est utilisé que pour les informations courtes et sur une seule couche par région. Les dialogues, formulaires, fenêtres de confirmation et textes longs restent sur un fond stable, quasi opaque. Aucun cadre décoratif, halo, texture métallique, reflet animé ou image de bordure. Aucun nouveau décor ni personnage.
 

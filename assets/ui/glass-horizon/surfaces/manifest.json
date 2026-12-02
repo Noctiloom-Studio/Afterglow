@@ -2,7 +2,7 @@
   "theme": "Glass Horizon — Signature Edition",
   "pack": 3,
   "version": "1.0",
-  "status": "staged",
+  "status": "approved-design",
   "runtimeEnabled": false,
   "browserQA": "pending",
   "dependsOn": [
@@ -32,5 +32,6 @@
   ],
   "maxBackdropBlurPx": 8,
   "defaultRadiusPx": 14,
-  "usesExistingArtwork": true
+  "usesExistingArtwork": true,
+  "approvedDate": "2026-12-02"
 }
