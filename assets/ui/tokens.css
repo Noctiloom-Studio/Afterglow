@@ -1,1 +1,14 @@
-:root{color-scheme:dark;--bg:#170f1d;--panel:#2a1c30;--panel2:#352337;--line:#775169;--gold:#e5b28a;--cream:#f8e5d7;--muted:#c8a9bd;--rose:#ad5c83;--accent:#f3a5ba;--radius:15px}
+/* Copper Midnight V3 — semantic palette, single source of truth. */
+:root {
+ color-scheme: dark;
+ --bg:#18131A; --surface:#241A24; --surface-raised:#2E2428;
+ --copper-dark:#6E4B3A; --bronze:#8B6148; --copper-mid:#B78263;
+ --copper:#D39A72; --amber:#E6B07E; --ivory:#F2E1CF;
+ --text:#F3E6D8; --muted:#CBB8A8; --quiet:#9B877B;
+ --disabled:#5F514A; --danger:#B86A5B; --success:#A8B59A;
+ --radius:14px; --glass:#241A24E8; --edge:#B782638C;
+ /* Compatibility aliases for existing components. */
+ --panel:var(--surface); --panel2:var(--surface-raised);
+ --line:var(--copper-dark); --gold:var(--copper);
+ --cream:var(--text); --rose:var(--bronze); --accent:var(--amber);
+}
