@@ -2,9 +2,9 @@ name: Narrative engine
 on:
   push:
     branches: [dev, main]
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'tests/narrative-appointments.mjs', 'tests/narrative-messaging.mjs', 'tests/narrative-arcs.mjs', 'tests/narrative-city.mjs', 'tests/narrative-civil-calendar.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'tests/narrative-appointments.mjs', 'tests/narrative-messaging.mjs', 'tests/narrative-arcs.mjs', 'tests/narrative-city.mjs', 'tests/narrative-civil-calendar.mjs', 'tests/narrative-runtime.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   pull_request:
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'tests/narrative-appointments.mjs', 'tests/narrative-messaging.mjs', 'tests/narrative-arcs.mjs', 'tests/narrative-city.mjs', 'tests/narrative-civil-calendar.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'tests/narrative-appointments.mjs', 'tests/narrative-messaging.mjs', 'tests/narrative-arcs.mjs', 'tests/narrative-city.mjs', 'tests/narrative-civil-calendar.mjs', 'tests/narrative-runtime.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,3 +28,4 @@ jobs:
       - run: node tests/narrative-arcs.mjs
       - run: node tests/narrative-city.mjs
       - run: node tests/narrative-civil-calendar.mjs
+      - run: node tests/narrative-runtime.mjs
