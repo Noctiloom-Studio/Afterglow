@@ -46,7 +46,7 @@ body.wireframe-art #app .midnight-title:before{background:repeating-linear-gradi
 #app .mobile-pager .count{color:var(--gh-nav-text);font-variant-numeric:tabular-nums}
 #app .mobile-pager .btn{background:transparent;border-color:transparent;color:var(--gh-nav-muted)}
 #app .mobile-pager .btn:disabled{opacity:.45}
-@container afterglow (max-height:500px) and (orientation:landscape){#app nav.gh-nav-bar .gh-nav-item{flex-direction:row;gap:4px;min-height:44px}#app nav.gh-nav-bar .gh-nav-item svg{width:20px;height:20px}}
+@media(max-height:500px) and (orientation:landscape){#app nav.gh-nav-bar .gh-nav-item{flex-direction:row;gap:4px;min-height:44px}#app nav.gh-nav-bar .gh-nav-item svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){#app *{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){#app .identity-chip{background:var(--gh-surface-bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(forced-colors:active){#app :is(.btn,.panel,.tile,.appicon){background:Canvas;color:CanvasText;border:1px solid CanvasText}#app nav.gh-nav-bar button.active{color:Highlight}#app :is(.orb,.appicon,.tile) svg{color:ButtonText}}

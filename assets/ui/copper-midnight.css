@@ -69,22 +69,22 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .midnight-title .menu .btn:after{display:none}
 .midnight-title .menu .btn:not(.primary){background:#18131ACF;color:var(--ivory)}
 .midnight-title .title-copy .studio,.midnight-title .title-rule,.midnight-title .tagline,.midnight-title .title-edition,.midnight-title .title-scene-note{display:none}
-@container afterglow (max-width:760px) and (min-height:501px){
- .title-screen.midnight-title{display:flex;flex-direction:column;justify-content:stretch;align-items:center;padding:clamp(16px,5cqw,25px)}
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
+ .title-screen.midnight-title{display:flex;flex-direction:column;justify-content:stretch;align-items:center;padding:clamp(16px,calc(5 * var(--app-vw, 1vw)),25px)}
  .midnight-title:before{background:linear-gradient(0deg,#18131AE8 0%,#18131A22 44%,#18131A0D 65%,#18131A88 100%),var(--bgimg) center/cover}
- .midnight-title .title-copy{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;align-self:stretch;width:100%;max-width:440px;margin:0 auto;padding-top:clamp(30px,10cqh,100px)}
- .midnight-title .logo{font-size:clamp(44px,12cqw,76px);margin:0;line-height:1.04}
- .midnight-title .subtitle{font-size:clamp(12px,3.8cqw,18px)}
- .midnight-title .title-copy .menu{margin-top:auto;margin-bottom:clamp(12px,5cqh,40px);width:min(100%,320px);gap:8px}
+ .midnight-title .title-copy{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;align-self:stretch;width:100%;max-width:440px;margin:0 auto;padding-top:clamp(30px,10dvh,100px)}
+ .midnight-title .logo{font-size:clamp(44px,calc(12 * var(--app-vw, 1vw)),76px);margin:0;line-height:1.04}
+ .midnight-title .subtitle{font-size:clamp(12px,calc(3.8 * var(--app-vw, 1vw)),18px)}
+ .midnight-title .title-copy .menu{margin-top:auto;margin-bottom:clamp(12px,5dvh,40px);width:min(100%,320px);gap:8px}
  .midnight-title .title-copy .menu .btn{min-height:44px}
  nav button{min-height:50px}
  nav button svg{width:22px;height:22px}
  .encounter-grid{gap:8px}
  .encounter-card .info{padding:7px 8px}
- .encounter-card .info strong{font-size:clamp(15px,4cqw,19px)}
+ .encounter-card .info strong{font-size:clamp(15px,calc(4 * var(--app-vw, 1vw)),19px)}
  .encounter-card .cast-tag{color:var(--muted)}
 }
-@container afterglow (max-width:360px) and (min-height:501px){
+@media (max-width:699px) and (max-width:360px) and (min-height:501px), (min-width:700px) and (max-height:553.8462px) and (min-height:501px){
  .encounter-card .info{padding:5px 6px}
  .encounter-card .cast-label{max-width:calc(100% - 8px);overflow-wrap:anywhere}
 }
@@ -96,7 +96,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .avatar-grid .character{min-height:0;display:flex;flex-direction:column;position:relative;background:var(--surface);border:1px solid var(--copper-mid);border-radius:16px;box-shadow:0 6px 20px #100D1240}
 .avatar-grid .character>img{flex:1;min-height:0;height:0;width:100%;object-fit:cover;object-position:center 25%}
 .avatar-grid .character .info{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;background:var(--surface-raised);border-top:1px solid var(--copper-dark)}
-.avatar-grid .character .info strong{font-size:clamp(15px,3.8cqw,22px);line-height:1.15}
+.avatar-grid .character .info strong{font-size:clamp(15px,calc(3.8 * var(--app-vw, 1vw)),22px);line-height:1.15}
 .avatar-choice-mark{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--copper-mid);border-radius:50%;color:var(--muted)}
 .avatar-choice-mark svg{width:15px;height:15px}
 .avatar-grid .character.selected{outline:none;border:2px solid var(--amber);box-shadow:0 0 0 1px var(--copper)}
@@ -121,7 +121,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .profile-body .stat .meter{height:8px}
 .profile-body .relation-caption{font-size:11px;color:var(--muted)}
 .profile-body .profile-tabs .btn[aria-pressed=true]{border:1px solid var(--amber)}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .avatar-grid{gap:9px}
  .avatar-grid .character .info{min-height:45px;padding:6px 4px;gap:4px}
  .avatar-choice-mark{width:19px;height:19px}
@@ -140,22 +140,22 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .profile-portrait .portrait-caption h2{font-size:23px}
  .profile-portrait .portrait-caption p{font-size:12px}
 }
-@container afterglow (max-width:360px) and (min-height:501px){
+@media (max-width:699px) and (max-width:360px) and (min-height:501px), (min-width:700px) and (max-height:553.8462px) and (min-height:501px){
  .custom-layout .panel{gap:5px;padding:7px}
  .custom-layout .panel h2{font-size:16px}
  .custom-layout .panel label{font-size:11px}
  .swatches .swatch{width:36px;height:36px}
  .profile-body .stat .row{font-size:12px}
 }
-@container afterglow (max-height:500px){
+@media(max-height:500px){
  .avatar-grid .character .info{min-height:36px;padding:4px}
  .custom-layout .panel{gap:5px;padding:7px}
  .custom-layout .panel input,.custom-layout .panel select{min-height:36px}
  .swatches .swatch{width:33px;height:33px}
 }
 .screen-create.is-paginated .avatar-grid{flex:none;grid-template-rows:auto}
-.screen-create.is-paginated .avatar-grid .character>img{height:clamp(100px,28cqh,230px);flex:none}
-.screen-custom.is-paginated .avatar-preview{height:clamp(110px,25cqh,230px)!important}
+.screen-create.is-paginated .avatar-grid .character>img{height:clamp(100px,28dvh,230px);flex:none}
+.screen-custom.is-paginated .avatar-preview{height:clamp(110px,25dvh,230px)!important}
 
 /* Dev layout review — no location or character illustrations.
    The original elements, display dimensions and object-fit remain in place. */
@@ -193,7 +193,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .chat-contact-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .chat-contact-picker .btn{min-height:44px;min-width:0;font-size:12px;line-height:1.15;padding:4px 2px}
 .screen-messages .reply-dock .btn{border-radius:10px;line-height:1.25}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .screen-story .story-layout{grid-template-rows:minmax(0,1fr) auto;gap:8px}
  .screen-story .story-art .speech{padding:9px 11px}
  .screen-story .story-art .speech p{font-size:15px;line-height:1.35}
@@ -202,20 +202,20 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .screen-story .story-choices .btn.ghost{font-size:12px}
  .date-controls{gap:5px}
  .date-thumbs{gap:5px}
- .date-thumb img{height:clamp(35px,6cqh,60px)}
+ .date-thumb img{height:clamp(35px,6dvh,60px)}
  .date-thumb span{min-height:30px;font-size:11px;padding:3px}
  .screen-messages .mobile-chat-header .face{width:32px;height:32px}
  .screen-messages .mobile-chat-header .btn{min-height:44px}
  .screen-messages .reply-dock{gap:4px;padding-top:4px}
 }
-@container afterglow (max-width:360px) and (min-height:501px){
+@media (max-width:699px) and (max-width:360px) and (min-height:501px), (min-width:700px) and (max-height:553.8462px) and (min-height:501px){
  .screen-story .story-art .speech p{font-size:14px}
  .screen-story .story-art .speech{padding:7px 8px}
  .date-thumb img{height:34px}
  .date-thumb span{font-size:10px}
  .chat-contact-picker .btn{font-size:11px}
 }
-@container afterglow (max-height:500px){
+@media(max-height:500px){
  .screen-story .story-choices .choice,.screen-story .story-choices .btn.ghost{min-height:36px;font-size:12px;padding:5px 8px}
  .screen-story .story-art .speech p{font-size:13px}
  .screen-messages .mobile-chat-header{grid-template-columns:minmax(100px,1fr) minmax(0,2fr);align-items:center}
@@ -228,18 +228,18 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .phone-launcher .phone-apps .appicon svg{border-radius:14px}
 .phone-launcher .panel .tile{min-width:0}
 .phone-launcher .panel .tile>span{min-width:0;overflow-wrap:anywhere}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .phone-launcher .phone-apps,.mobile-page .phone-apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .phone-launcher .phone-apps .appicon{min-height:65px;gap:3px}
  .phone-launcher .phone-apps .appicon svg{padding:9px;width:23px;height:23px}
  .phone-launcher .phone-clock{padding:4px 0}
  .phone-launcher .panel .tile .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
 }
-@container afterglow (max-width:360px) and (min-height:501px){
+@media (max-width:699px) and (max-width:360px) and (min-height:501px), (min-width:700px) and (max-height:553.8462px) and (min-height:501px){
  .phone-launcher .phone-apps .appicon{min-height:55px}
  .phone-launcher .phone-apps .appicon svg{padding:6px;width:21px;height:21px}
 }
-@container afterglow (max-height:500px){
+@media(max-height:500px){
  .phone-launcher .phone-apps{gap:5px}
  .phone-launcher .phone-apps .appicon{min-height:44px;gap:3px}
 }
@@ -267,7 +267,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .journal-entries .note-entry{padding:10px 12px}
 .journal-entries .note-entry strong{font-size:12px;color:var(--amber);line-height:1.3}
 .journal-entries .note-entry p{color:var(--text);font-size:14px;line-height:1.4;margin:0}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .agenda-layout{gap:7px}
  .agenda-day span{padding:5px 2px;font-size:10px}
  .agenda-day strong{font-size:17px}
@@ -276,7 +276,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .contact-entry.panel{padding:7px 8px;gap:6px}
  .journal-filter .btn{font-size:11px}
 }
-@container afterglow (max-height:500px){
+@media(max-height:500px){
  .agenda-actions .btn,.journal-filter .btn,.contact-message.btn{min-height:36px}
  .contact-entry.panel{padding:5px 8px}
  .contact-entry .face{width:36px;height:36px}
@@ -293,30 +293,30 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .album-caption strong{font-weight:550;overflow-wrap:anywhere}
 .album-caption small{font-size:11px;color:var(--muted)}
 .memory-layout{min-width:0;align-items:start}
-.memory-layout .memory-visual{height:clamp(150px,40cqh,430px);min-height:0}
-.memory-layout .photo-print{height:clamp(210px,55cqh,520px)}
+.memory-layout .memory-visual{height:clamp(150px,40dvh,430px);min-height:0}
+.memory-layout .photo-print{height:clamp(210px,55dvh,520px)}
 .photo-print{max-width:100%;overflow:hidden}
-.photo-print .photo-label{font-size:clamp(13px,3cqw,18px);overflow-wrap:anywhere}
+.photo-print .photo-label{font-size:clamp(13px,calc(3 * var(--app-vw, 1vw)),18px);overflow-wrap:anywhere}
 .photo-frame-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
 .photo-frame-picker .btn{min-height:44px;font-size:12px;padding:4px}
 .photo-controls>.btn{min-height:44px;width:100%}
 .photo-controls{min-width:0;align-content:center}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .album-toolbar{gap:4px;margin-bottom:5px}
  .screen-memories .album-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .screen-memories .album-card img,.screen-memories .album-card .locked{height:clamp(70px,14cqh,130px)}
+ .screen-memories .album-card img,.screen-memories .album-card .locked{height:clamp(70px,14dvh,130px)}
  .screen-memories .album-card .album-caption{font-size:12px;padding:5px}
  .album-caption small{font-size:10px}
- .memory-layout .photo-print{height:clamp(160px,36cqh,320px)}
+ .memory-layout .photo-print{height:clamp(160px,36dvh,320px)}
  .screen-photo .photo-layout{grid-template-rows:minmax(90px,1fr) auto;gap:7px}
  .screen-photo .photo-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:center}
  .screen-photo .photo-controls .photo-frame-picker,.screen-photo .photo-controls .sub{grid-column:1/-1}
  .screen-photo .photo-controls>.btn{font-size:12px;padding:5px}
  .photo-print{padding:7px;gap:5px}
 }
-@container afterglow (max-height:500px){
+@media(max-height:500px){
  .photo-frame-picker .btn,.photo-controls>.btn{min-height:36px}
- .memory-layout .photo-print{height:clamp(120px,45cqh,260px)}
+ .memory-layout .photo-print{height:clamp(120px,45dvh,260px)}
 }
 .screen-photo.is-paginated .photo-controls{display:grid}
 
@@ -344,17 +344,17 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .life-layout .hint{font-size:11px;line-height:1.35}
 .life-layout .panel>.btn{min-height:44px}
 .moments-layout .life-menu .tile{min-height:78px}
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .personal-layout .me-card{min-height:100px;padding:9px}
  .personal-layout .me-menu .tile{min-height:73px;padding:6px}
  .personal-layout .me-card .face{width:56px;height:56px}
- .life-layout .life-scene{min-height:clamp(115px,25cqh,210px)}
- .life-layout .wardrobe-preview{min-height:clamp(120px,27cqh,240px)}
+ .life-layout .life-scene{min-height:clamp(115px,25dvh,210px)}
+ .life-layout .wardrobe-preview{min-height:clamp(120px,27dvh,240px)}
  .life-layout .style-card{min-height:60px}
  .life-layout .style-card svg{width:20px;height:20px}
  .moments-layout .life-menu .tile{min-height:65px;padding:5px}
 }
-@container afterglow (max-width:360px) and (min-height:501px){
+@media (max-width:699px) and (max-width:360px) and (min-height:501px), (min-width:700px) and (max-height:553.8462px) and (min-height:501px){
  .personal-layout .me-menu .tile{min-height:64px}
  .life-layout .style-card{min-height:54px}
  .life-layout .style-card strong{font-size:11px}
@@ -375,13 +375,13 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 .save-summary p{margin:4px 0 0;font-size:12px;line-height:1.4}
 .settings-layout .btn{min-height:44px}
 .danger-action.btn{border-color:var(--danger);color:var(--ivory)}
-#modal .panel{border-color:var(--copper-mid);max-width:min(420px,calc(100cqw - 24px))}
+#modal .panel{border-color:var(--copper-mid);max-width:min(420px,calc(calc(100 * var(--app-vw, 1vw)) - 24px))}
 #modal .panel .btn{min-height:44px}
 #modal .panel p{overflow-wrap:anywhere}
-@container afterglow (max-width:760px){.settings-layout{gap:7px}.preference-row{min-height:48px;padding:7px}.preference-row .setting-state{font-size:10px}.preference-row strong{font-size:13px}}
+@media (max-width:699px) and (max-width:760px), (min-width:700px){.settings-layout{gap:7px}.preference-row{min-height:48px;padding:7px}.preference-row .setting-state{font-size:10px}.preference-row strong{font-size:13px}}
 
 /* Lot 08 — fix the two most visible framing problems in the measured mobile baseline. */
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .screen-create:not(.is-paginated) .avatar-grid{grid-template-rows:auto;align-content:center;align-items:start}
  .screen-create:not(.is-paginated) .avatar-grid .character>img{width:100%;height:auto;aspect-ratio:2/3;flex:none;object-fit:contain}
  .screen-create:not(.is-paginated) .avatar-grid .character{align-self:start}
@@ -393,7 +393,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 }
 
 /* Audit final — compact settings and readable narrative on short portrait screens. */
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .screen-settings:not(.is-paginated) .settings-layout{display:grid;grid-template-columns:1fr;gap:7px;align-content:start}
  .screen-settings .settings-layout .panel{padding:8px;gap:6px}
  .screen-settings .settings-layout .panel h2{font-size:18px}
@@ -401,7 +401,7 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .screen-settings .save-summary{padding:6px}
  .screen-settings .save-summary p{font-size:11px}
  .screen-settings .settings-layout .btn{min-height:44px;padding:6px 8px}
- .screen-story.is-paginated .story-art .dialog-stage{height:clamp(135px,28cqh,230px);min-height:135px}
+ .screen-story.is-paginated .story-art .dialog-stage{height:clamp(135px,28dvh,230px);min-height:135px}
  .screen-story.is-paginated .story-art{flex:none}
 }
 
@@ -440,17 +440,17 @@ img[data-media-slot]{display:block;min-width:0;min-height:0;max-width:100%;objec
 .screen-messages .message-history .bubble.mine{align-self:flex-end}
 .screen-messages .mobile-chat-header{margin-bottom:6px}
 .screen-messages .reply-dock{display:grid;grid-template-columns:1fr;gap:5px}
-@container afterglow (min-width:761px) and (min-height:501px){
+@media (max-width:699px) and (min-width:761px) and (min-height:501px){
  .screen-messages .mobile-chat-header{grid-template-columns:minmax(180px,1fr) minmax(0,2fr);align-items:center}
  .screen-messages .reply-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
  .screen-messages .message-history{max-width:820px;width:100%;margin-inline:auto}
 }
-@container afterglow (max-width:760px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
  .screen-photo .photo-controls>.btn{grid-column:1/-1}
  .phone-launcher .phone-apps .appicon{min-height:70px}
 }
-@container afterglow (max-height:500px){
- .screen-wardrobe .wardrobe-preview{min-height:0;height:clamp(100px,38cqh,155px)}
+@media(max-height:500px){
+ .screen-wardrobe .wardrobe-preview{min-height:0;height:clamp(100px,38dvh,155px)}
  .screen-wardrobe .outfit-options{grid-template-columns:repeat(3,minmax(0,1fr))}
  .screen-wardrobe .outfit-options .style-card{min-height:44px;padding:4px}
  .screen-wardrobe .outfit-options .style-card svg{width:16px;height:16px}
@@ -461,15 +461,15 @@ img[data-media-slot]{display:block;min-width:0;min-height:0;max-width:100%;objec
 /* Profile regression: a grid item must span the complete single-column frame.
    Explicit height when pagination extracts the card from its flex/grid parent. */
 .profile-portrait.cinematic:after{content:none}
-.screen-profile .mobile-page .profile-portrait{height:clamp(115px,32cqh,300px);min-height:0;max-height:100%;width:100%;flex:none}
-@container afterglow (max-height:500px){.screen-profile .mobile-page .profile-portrait{height:clamp(100px,36cqh,165px);min-height:0}}
+.screen-profile .mobile-page .profile-portrait{height:clamp(115px,32dvh,300px);min-height:0;max-height:100%;width:100%;flex:none}
+@media(max-height:500px){.screen-profile .mobile-page .profile-portrait{height:clamp(100px,36dvh,165px);min-height:0}}
 
 /* Fullscreen/installed mode: retain the responsive layout and safe areas. */
 html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;background:#18131A}
 @media(display-mode:fullscreen),(display-mode:standalone){
  .midnight-title{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
-@container afterglow (max-width:760px) and (max-height:650px) and (min-height:501px){
+@media (max-width:699px) and (max-width:760px) and (max-height:650px) and (min-height:501px), (min-width:700px) and (max-height:650px) and (min-height:501px){
  .screen-messages .reply-dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:3px}
  .screen-messages .reply-dock .btn:first-child{grid-column:1/-1}
  .screen-messages .reply-dock .btn{min-height:44px;padding:4px 6px;font-size:12px}
@@ -478,13 +478,13 @@ html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;background:#1813
 }
 
 /* Keep the new fullscreen control inside the three settings panels on desktop. */
-@container afterglow (min-width:1001px) and (min-height:501px){.screen-settings .settings-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}.screen-settings .settings-layout .panel{min-width:0}.screen-settings .preference-row{flex-wrap:wrap}.screen-settings .preference-row>span:first-child{flex-basis:100%}.screen-settings .setting-state{margin-left:auto}}
+@media (max-width:699px) and (min-width:1001px) and (min-height:501px){.screen-settings .settings-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}.screen-settings .settings-layout .panel{min-width:0}.screen-settings .preference-row{flex-wrap:wrap}.screen-settings .preference-row>span:first-child{flex-basis:100%}.screen-settings .setting-state{margin-left:auto}}
 
 /* Frame registry V2 — preserve complete character artwork, independent of screen ratio. */
 .avatar-grid .character>img,.screen-encounters .encounter-card .encounter-stage>img.official-portrait,.profile-portrait>.profile-official{object-fit:contain;object-position:center center;background:var(--surface)}
-@container afterglow (max-width:760px) and (min-height:501px){
- .screen-profile .mobile-page .profile-portrait{height:clamp(195px,38cqh,300px);min-height:0;max-height:100%}
+@media (max-width:699px) and (max-width:760px) and (min-height:501px), (min-width:700px) and (min-height:501px){
+ .screen-profile .mobile-page .profile-portrait{height:clamp(195px,38dvh,300px);min-height:0;max-height:100%}
 }
 
 /* Short landscape profile: preserve a useful portrait height on its paginated card. */
-@container afterglow (max-width:1000px) and (max-height:500px){.screen-profile .mobile-page .profile-portrait{height:clamp(170px,46cqh,200px);min-height:0;max-height:100%}.screen-profile .mobile-page .portrait-caption{padding:5px 8px;gap:2px}.screen-profile .mobile-page .portrait-caption p{font-size:11px;line-height:1.2;margin:2px 0 0}}
+@media (max-width:699px) and (max-width:1000px) and (max-height:500px), (min-width:700px) and (max-height:500px){.screen-profile .mobile-page .profile-portrait{height:clamp(170px,46dvh,200px);min-height:0;max-height:100%}.screen-profile .mobile-page .portrait-caption{padding:5px 8px;gap:2px}.screen-profile .mobile-page .portrait-caption p{font-size:11px;line-height:1.2;margin:2px 0 0}}

@@ -1,0 +1,11 @@
+/* Aetherium-style centering. The existing #app is the only game frame. */
+:root{--app-vw:1vw}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#27394B 0%,#151E2B 48%,#101722 82%);}
+html:fullscreen,html:-webkit-full-screen{background:#101722}
+#app{width:100%;max-width:100%;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden}
+@media(min-width:700px){
+ :root{--app-vw:min(5.5px,max(3.2px,.65dvh))}
+ #app{width:min(550px,max(320px,65dvh));height:calc(100dvh - 24px);max-width:100%;border:1px solid #91ACBF66;border-radius:13px;box-shadow:0 12px 50px #0007}
+}
+@media(forced-colors:active){body{background:Canvas}#app{border-color:CanvasText;box-shadow:none}}

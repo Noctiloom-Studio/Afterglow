@@ -60,14 +60,14 @@ try {
   }
   try{
    await page.goto(url);
-   const frame=await page.locator('#portrait-shell').evaluate(e=>{const r=e.getBoundingClientRect(),a=document.querySelector('#app').getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,appWidth:a.width,appHeight:a.height}});
-   const expectedWidth=width>=700&&height>=501?Math.min(550,height*.65):width>=700?Math.min(width,760):width;
-   const expectedHeight=width>=700&&height>=501?height-24:height;
-   assert.ok(Math.abs(frame.width-expectedWidth)<=2,'frame width '+label+' '+JSON.stringify(frame));
-   assert.ok(Math.abs(frame.height-expectedHeight)<=2,'frame height '+label);
-   assert.ok(Math.abs(frame.left-(width-frame.width)/2)<=2,'frame centered '+label);
-   assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'frame vertical center '+label);
-   assert.ok(Math.abs(frame.appWidth-frame.width)<=3&&Math.abs(frame.appHeight-frame.height)<=3,'app fills frame '+label);
+   const frame=await page.locator('#app').evaluate(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top,hasWrapper:!!document.querySelector('#portrait-shell'),mobile:mobileMQ.matches}});
+   const expectedWidth=width>=700?Math.min(550,Math.max(320,height*.65)):width;
+   const expectedHeight=width>=700?height-24:height;
+   assert.ok(Math.abs(frame.width-expectedWidth)<=2,'app width '+label+' '+JSON.stringify(frame));
+   assert.ok(Math.abs(frame.height-expectedHeight)<=2,'app height '+label);
+   assert.ok(Math.abs(frame.left-(width-frame.width)/2)<=2,'app centered '+label);
+   assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'app vertical center '+label);
+   assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
    await check('title',['continue','new','import','go:settings']);
    await page.locator('[data-act="new"]').click();
