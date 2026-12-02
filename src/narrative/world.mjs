@@ -318,7 +318,7 @@ export function validateWorld(destinations){
    clockAssert(Object.hasOwn(SLOTS,code),"unknown schedule slot");
    const [loc,,access]=SLOTS[code];
    clockAssert(["public","busy","private","away"].includes(access),"invalid accessibility");
-   if(loc!==null){clockAssert(map.has(loc),"unknown location "+loc);clockAssert(map.get(loc).recommendedPeriods.includes(period),"outside recommended period "+loc)}
+   if(loc!==null){clockAssert(map.has(loc),"unknown location "+loc);if(access==="public")clockAssert(map.get(loc).recommendedPeriods.includes(period),"outside recommended period "+loc)}
    else clockAssert(access==="private"||access==="away","public slot needs place");
   }));
  }
@@ -338,7 +338,7 @@ export function worldCandidates(catalog,state,{loc,day,period}){
   const context={kind,loc,day,period,partner,participants};
   for(const scene of eligibleScenes(catalog,state,context)){
    // Returning conversations cannot occur on the very same day as an introduction.
-   if(kind==="talk"&&state.history.some(h=>h.context.participants.includes(partner)&&Math.floor(h.slot/4)+1===day&&["first","group"].includes(h.context.kind)))continue;
+   if(kind==="talk"&&state.history.some(h=>Math.floor(h.slot/4)+1===day&&catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects?.some(e=>e.type==="meet"&&e.actor===partner)))continue;
    result.push({scene,context});
   }
  };
