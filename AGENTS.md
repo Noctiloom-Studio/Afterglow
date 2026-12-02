@@ -55,3 +55,6 @@ Septième application du téléphone approuvée ; route guide sur dev. Voir [ré
 
 ## Affichage mobile centré — correction du 02/12/2026
 À la demande du responsable, suppression du wrapper portrait-shell et de la conversion aux container queries. #app reste le conteneur original, centré sur body avec fond latéral bleu nuit Glass Horizon. Même principe qu'Aetherium : à partir de 700px de fenêtre, hauteur disponible moins 24px et largeur 65% de la hauteur, plafond 550px, plancher 320px pour la lisibilité. Mobile étroit : toute la surface. Les déclarations et seuils des mises en page préexistantes restent identiques ; seules les conditions de largeur sont interprétées selon la largeur réelle du jeu plutôt que du moniteur, et les unités vw suivent cette largeur. Pas de nouvelle logique d'écrans ni modification des assets/sauvegardes. Cache v13. Recette navigateur requise.
+
+## Fond extérieur temporel — 02/12/2026
+Le fond latéral du format portrait suit la période de jeu via le même data-gh-period que Signature : matin bleu brumeux, après-midi bleu maritime, soirée prune cuivrée, nuit bleu profond. Dégradé discret, transition 400 ms désactivée si mouvement réduit. Titre/création conservent la nuit comme Signature. Aucun changement de géométrie ou de sauvegarde. Cache v14, tests temporels complétés.

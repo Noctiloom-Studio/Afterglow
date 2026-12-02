@@ -9,3 +9,14 @@ html:fullscreen,html:-webkit-full-screen{background:#101722}
  #app{width:min(550px,max(320px,65dvh));height:calc(100dvh - 24px);max-width:100%;border:1px solid #91ACBF66;border-radius:13px;box-shadow:0 12px 50px #0007}
 }
 @media(forced-colors:active){body{background:Canvas}#app{border-color:CanvasText;box-shadow:none}}
+
+/* Temporal outer background: understated Glass Horizon tones.
+   A static translucent gradient over an animatable solid color avoids
+   crossfading artwork or introducing any additional DOM or layout. */
+body{--gh-outer:#27394B;background-color:var(--gh-outer);background-image:radial-gradient(ellipse at center,transparent 0%,#10172255 48%,#101722CF 90%);transition:background-color 400ms ease}
+body[data-gh-period="morning"]{--gh-outer:#506575}
+body[data-gh-period="afternoon"]{--gh-outer:#3F6874}
+body[data-gh-period="evening"]{--gh-outer:#674B60}
+body[data-gh-period="night"]{--gh-outer:#27394B}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+@media(forced-colors:active){body{background:Canvas;transition:none}}

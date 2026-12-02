@@ -32,11 +32,13 @@ try{
  assert.equal(await page.locator('#app.gh-controls.gh-surfaces.gh-navigation.gh-romance.gh-signature').count(),1);
  assert.equal(await page.locator('.orb[data-act="gift"] svg').count(),1);
  assert.equal(await page.locator('[data-cm-sprite]').count(),0);
- const temporal=await page.evaluate(()=>{const old=s.period;const values=[];for(let i=0;i<4;i++){s.period=i;render();values.push({period:document.querySelector('#app').dataset.ghPeriod,accent:getComputedStyle(document.querySelector('#app')).getPropertyValue('--gh-sig-accent').trim()});}s.period=old;render();return values;});
+ const temporal=await page.evaluate(()=>{const old=s.period;const values=[];for(let i=0;i<4;i++){s.period=i;render();values.push({period:document.querySelector('#app').dataset.ghPeriod,accent:getComputedStyle(document.querySelector('#app')).getPropertyValue('--gh-sig-accent').trim(),outerPeriod:document.body.dataset.ghPeriod,outerColor:getComputedStyle(document.body).getPropertyValue('--gh-outer').trim()});}s.period=old;render();return values;});
  assert.deepEqual(temporal.map(x=>x.period),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v13'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v13');return (await cache.keys()).map(x=>x.url)});
+ assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
+ assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v14'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v14');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
