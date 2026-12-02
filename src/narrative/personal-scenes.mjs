@@ -44,7 +44,7 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "Je prépare une série sur les habitants de Lunéa. Je ne veux pas seulement photographier des visages : je voudrais que chaque portrait raconte quelque chose de la personne.",
+        "text": "Mon projet Les Visages de Lunéa est né d'une envie : photographier les habitants sans réduire leur histoire à un visage. C'est cette idée qui guide mes portraits.",
         "choices": [
           {
             "id": "support",
@@ -396,6 +396,11 @@ export const personalScenes = [
         "actor": "esteban",
         "test": "bond",
         "value": "none"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.esteban.separated"
       }
     ],
     "start": "hello",
@@ -489,7 +494,15 @@ export const personalScenes = [
         "speaker": "esteban",
         "text": "D'accord. Je n'ai pas envie de transformer cette conversation en ultimatum.",
         "end": true,
-        "effects": []
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          }
+        ]
       }
     },
     "repeat": "cooldown",
@@ -812,6 +825,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.separated"
           }
         ]
       },
@@ -823,7 +841,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.esteban.separate-deep",
@@ -898,6 +917,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.separated"
           }
         ]
       },
@@ -909,7 +933,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.esteban.result",
@@ -1053,7 +1078,7 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "J'ai envie de faire de ce bar un vrai lieu pour les groupes indépendants. Pas juste un endroit où on vient boire un verre.",
+        "text": "L'idée derrière Les Nuits du Raven, c'est de faire de ce bar un vrai lieu pour les groupes indépendants. Pas juste un endroit où on vient boire un verre.",
         "choices": [
           {
             "id": "support",
@@ -1402,6 +1427,11 @@ export const personalScenes = [
         "actor": "raven",
         "test": "bond",
         "value": "none"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.raven.separated"
       }
     ],
     "start": "hello",
@@ -1495,7 +1525,15 @@ export const personalScenes = [
         "speaker": "raven",
         "text": "D'accord. Vous n'avez pas à répondre pour me faire plaisir.",
         "end": true,
-        "effects": []
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          }
+        ]
       }
     },
     "repeat": "cooldown",
@@ -1815,6 +1853,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.separated"
           }
         ]
       },
@@ -1826,7 +1869,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.raven.separate-deep",
@@ -1900,6 +1944,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.separated"
           }
         ]
       },
@@ -1911,7 +1960,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.raven.result",
@@ -2060,7 +2110,7 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "Je rassemble des recettes et des souvenirs du café familial. J'aimerais en faire un livre, mais je n'en parle pas beaucoup. J'ai longtemps remis cette idée à plus tard.",
+        "text": "Je rassemble depuis longtemps des recettes et des souvenirs du café familial. Mon envie est d'en faire un livre. Je n'en parle pas beaucoup.",
         "choices": [
           {
             "id": "support",
@@ -2409,6 +2459,11 @@ export const personalScenes = [
         "actor": "noah",
         "test": "bond",
         "value": "none"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.noah.separated"
       }
     ],
     "start": "hello",
@@ -2502,7 +2557,15 @@ export const personalScenes = [
         "speaker": "noah",
         "text": "Prenez le temps qu'il vous faut. Vous ne me devez aucune réponse.",
         "end": true,
-        "effects": []
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          }
+        ]
       }
     },
     "repeat": "cooldown",
@@ -2822,6 +2885,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.separated"
           }
         ]
       },
@@ -2833,7 +2901,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.noah.separate-deep",
@@ -2907,6 +2976,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.separated"
           }
         ]
       },
@@ -2918,7 +2992,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.noah.result",
@@ -3068,7 +3143,7 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "J'écris aussi, depuis plusieurs années. Un roman. Je n'en parle pas souvent, mais j'aimerais le terminer au lieu de recommencer sans cesse les premiers chapitres.",
+        "text": "J'écris aussi, depuis plusieurs années. Un roman. Je n'en parle pas souvent. J'ai dû apprendre à avancer au lieu de recommencer sans cesse les premiers chapitres.",
         "choices": [
           {
             "id": "support",
@@ -3420,6 +3495,11 @@ export const personalScenes = [
         "actor": "lily",
         "test": "bond",
         "value": "none"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.lily.separated"
       }
     ],
     "start": "hello",
@@ -3513,7 +3593,15 @@ export const personalScenes = [
         "speaker": "lily",
         "text": "Bien sûr. On n'a pas besoin de connaître la fin tout de suite.",
         "end": true,
-        "effects": []
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          }
+        ]
       }
     },
     "repeat": "cooldown",
@@ -3836,6 +3924,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.separated"
           }
         ]
       },
@@ -3847,7 +3940,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.lily.separate-deep",
@@ -3922,6 +4016,11 @@ export const personalScenes = [
             "value": "separated",
             "tone": "mixed",
             "source": "experienced"
+          },
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.separated"
           }
         ]
       },
@@ -3933,7 +4032,8 @@ export const personalScenes = [
       }
     },
     "repeat": "cooldown",
-    "cooldown": 4
+    "cooldown": 4,
+    "manual": true
   },
   {
     "id": "arc.lily.result",
@@ -4029,6 +4129,674 @@ export const personalScenes = [
             "type": "learn",
             "actor": "player",
             "fact": "arc.lily.stage-3"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.esteban.update-1",
+    "title": "Les Visages de Lunéa — En cours",
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.esteban.project"
+      },
+      {
+        "type": "arc",
+        "actor": "esteban",
+        "atLeast": 1,
+        "atMost": 1
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "esteban",
+        "text": "J'ai sélectionné les premiers portraits. Certains ne sont pas techniquement parfaits, mais ils racontent quelque chose de plus juste.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "esteban",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.stage-1"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "arc.esteban.stage-1",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "esteban",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.stage-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.esteban.update-2",
+    "title": "Les Visages de Lunéa — En cours",
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.esteban.project"
+      },
+      {
+        "type": "arc",
+        "actor": "esteban",
+        "atLeast": 2,
+        "atMost": 2
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "esteban",
+        "text": "Les tirages sont prêts. J'ai passé du temps à les disposer pour que chacun puisse respirer à côté du suivant.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "esteban",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.stage-2"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "arc.esteban.stage-2",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "esteban",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.esteban.stage-2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.raven.update-1",
+    "title": "Les Nuits du Raven — En cours",
+    "kind": "talk",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2,
+      3
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.raven.project"
+      },
+      {
+        "type": "arc",
+        "actor": "raven",
+        "atLeast": 1,
+        "atMost": 1
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "raven",
+        "text": "J'ai retenu quelques groupes. Il reste à trouver un équilibre entre les styles et les disponibilités de chacun.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "raven",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.stage-1"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "arc.raven.stage-1",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "raven",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.stage-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.raven.update-2",
+    "title": "Les Nuits du Raven — En cours",
+    "kind": "talk",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2,
+      3
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.raven.project"
+      },
+      {
+        "type": "arc",
+        "actor": "raven",
+        "atLeast": 2,
+        "atMost": 2
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "raven",
+        "text": "Les dates se précisent. On prépare le son et les répétitions. J'ai hâte de voir ce que ça donnera, mais je ne veux pas brûler les étapes.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "raven",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.stage-2"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "arc.raven.stage-2",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "raven",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.raven.stage-2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.noah.update-1",
+    "title": "Les Saveurs du Littoral — En cours",
+    "kind": "talk",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.noah.project"
+      },
+      {
+        "type": "arc",
+        "actor": "noah",
+        "atLeast": 1,
+        "atMost": 1
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "noah",
+        "text": "J'ai commencé à écrire les histoires qui accompagnent les recettes. Ce n'est pas facile de choisir ce que je veux raconter.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "noah",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.stage-1"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "arc.noah.stage-1",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "noah",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.stage-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.noah.update-2",
+    "title": "Les Saveurs du Littoral — En cours",
+    "kind": "talk",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.noah.project"
+      },
+      {
+        "type": "arc",
+        "actor": "noah",
+        "atLeast": 2,
+        "atMost": 2
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "noah",
+        "text": "Le livre est relu. Il y a encore des détails à régler, mais pour une fois je n'ai pas abandonné mon projet en cours de route.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "noah",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.stage-2"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "arc.noah.stage-2",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "noah",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.noah.stage-2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.lily.update-1",
+    "title": "Le Manuscrit — En cours",
+    "kind": "talk",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "books"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.lily.project"
+      },
+      {
+        "type": "arc",
+        "actor": "lily",
+        "atLeast": 1,
+        "atMost": 1
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "lily",
+        "text": "J'ai avancé dans les chapitres au lieu de recommencer encore le début. Ce n'est pas une révolution, mais pour moi ça compte.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "lily",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.stage-1"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "arc.lily.stage-1",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "lily",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.stage-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arc.lily.update-2",
+    "title": "Le Manuscrit — En cours",
+    "kind": "talk",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "books"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 9,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "arc.lily.project"
+      },
+      {
+        "type": "arc",
+        "actor": "lily",
+        "atLeast": 2,
+        "atMost": 2
+      }
+    ],
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "lily",
+        "text": "J'ai terminé le roman. Je l'ai relu et j'ai accepté de laisser certaines imperfections. Maintenant, il faut que je décide à qui le montrer.",
+        "choices": [
+          {
+            "id": "support",
+            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "next": "support"
+          },
+          {
+            "id": "listen",
+            "text": "Merci de m'avoir raconté comment cela avance.",
+            "next": "listen"
+          }
+        ]
+      },
+      "support": {
+        "speaker": "lily",
+        "text": "Merci. Je vais continuer à mon rythme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.stage-2"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "arc.lily.stage-2",
+            "category": "attention",
+            "value": "encouraged",
+            "tone": "positive",
+            "source": "told"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "lily",
+        "text": "Merci de m'avoir écouté.",
+        "end": true,
+        "effects": [
+          {
+            "type": "learn",
+            "actor": "player",
+            "fact": "arc.lily.stage-2"
           }
         ]
       }

@@ -364,6 +364,6 @@ export function worldCandidates(catalog,state,{loc,day,period}){
 }
 
 export function beginWorldScene(catalog,state,visit,sceneId=null){
- const options=worldCandidates(catalog,state,visit),selected=sceneId==null?options[0]:options.find(x=>x.scene.id===sceneId);
+ const options=worldCandidates(catalog,state,visit),selected=sceneId==null?options.find(x=>!x.scene.manual):options.find(x=>x.scene.id===sceneId);
  clockAssert(selected,"no available encounter");return beginScene(catalog,state,selected.context,selected.scene.id);
 }

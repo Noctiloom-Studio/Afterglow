@@ -130,6 +130,6 @@ export function visibleArc(state,actor,day){
  const stage=Math.min(v.stage,Math.max(...learned));return {actor,title:p.title,stage,label:p.milestones[stage].label};
 }
 export function validateArcRequirement(r){
- assert(PROJECTS.some(p=>p.actor===r.actor)&&Number.isInteger(r.atLeast)&&r.atLeast>=0&&r.atLeast<=3,"invalid arc requirement");return true;
+ assert(PROJECTS.some(p=>p.actor===r.actor)&&Number.isInteger(r.atLeast)&&r.atLeast>=0&&r.atLeast<=3&&(r.atMost==null||(Number.isInteger(r.atMost)&&r.atMost>=r.atLeast&&r.atMost<=3)),"invalid arc requirement");return true;
 }
-export function arcMatches(r,day){validateArcRequirement(r);return arcProgress(r.actor,day).stage>=r.atLeast;}
+export function arcMatches(r,day){validateArcRequirement(r);const stage=arcProgress(r.actor,day).stage;return stage>=r.atLeast&&(r.atMost==null||stage<=r.atMost);}

@@ -37,6 +37,7 @@ export function validateCatalog(catalog) {
     assertNarrative(validId(scene.id)&&!ids.has(scene.id),"duplicate or invalid scene id: "+scene.id);
     ids.add(scene.id);
     assertNarrative(typeof scene.title==="string"&&scene.title.trim(),"missing title: "+scene.id);
+    assertNarrative(scene.manual==null||typeof scene.manual==="boolean","invalid manual scene flag");
     assertNarrative(["first","talk","date","moment","group","message","event","prologue"].includes(scene.kind),"invalid kind: "+scene.id);
     assertNarrative(Array.isArray(scene.participants)&&scene.participants.every(isCharacter)&&new Set(scene.participants).size===scene.participants.length,"invalid cast: "+scene.id);
     assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
@@ -151,7 +152,7 @@ export function eligibleScenes(catalog,state,context) {
 
 export function beginScene(catalog,state,context,sceneId=null) {
   const candidates=eligibleScenes(catalog,state,context);
-  const scene=sceneId==null?candidates[0]:candidates.find(s=>s.id===sceneId);
+  const scene=sceneId==null?candidates.find(s=>!s.manual):candidates.find(s=>s.id===sceneId);
   assertNarrative(scene,"no eligible scene");
   return {...state,active:{scene:scene.id,node:scene.start,context:{kind:context.kind,loc:context.loc,day:context.day,period:context.period,partner:context.partner??null,participants:[...context.participants],...(scene.host?{host:scene.host}:{}),...(context.appointmentId?{appointmentId:context.appointmentId,activity:context.activity,purpose:context.purpose}:{})},choices:[]}};
 }
