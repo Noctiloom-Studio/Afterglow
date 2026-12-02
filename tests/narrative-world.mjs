@@ -27,7 +27,8 @@ assert.ok(!W.availableAt("atelier",3,1).includes("esteban"));
 assert.ok(W.presentAt("atelier",3,1).some(x=>x.actor==="esteban"));
 assert.equal(W.scheduleAt("lily",1,3).loc,null);
 assert.deepEqual(W.nextAvailability("esteban","atelier",4,1),{day:5,period:0});
-assert.equal(W.nextAvailability("raven","atelier",1,0),null);
+assert.deepEqual(W.nextAvailability("raven","atelier",1,0),{day:6,period:1});
+assert.deepEqual(W.availableAt("atelier",6,1),["esteban","raven"]);
 const original=E.createNarrativeState();
 const visit=(loc,day,period)=>({loc,day,period});
 const finish=(active,choices=[])=>{

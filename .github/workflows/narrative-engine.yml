@@ -2,9 +2,9 @@ name: Narrative engine
 on:
   push:
     branches: [dev, main]
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   pull_request:
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'tests/narrative-world.mjs', 'tests/narrative-memory.mjs', 'tests/narrative-social.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +22,4 @@ jobs:
       - run: node tests/narrative-opening.mjs
       - run: node tests/narrative-world.mjs
       - run: node tests/narrative-memory.mjs
+      - run: node tests/narrative-social.mjs

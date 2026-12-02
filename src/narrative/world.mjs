@@ -110,6 +110,11 @@ const SLOTS={
     null,
     "programming",
     "private"
+  ],
+  "studio-visit": [
+    "atelier",
+    "art-visit",
+    "public"
   ]
 };
 const WEEK={
@@ -190,7 +195,7 @@ const WEEK={
     ],
     [
       "coffee",
-      "prep",
+      "studio-visit",
       "service",
       "service"
     ],
