@@ -40,3 +40,6 @@ Le pack décoratif Copper Midnight (médaillons PNG, cadres et boutons ornés) e
 
 ## Activation Glass Horizon — 02/12/2026
 Packs 01–04 raccordés via assets/ui/glass-horizon/runtime.css sur autorisation utilisateur. Conserver le mode wireframe et les mécaniques ; voir [activation](docs/CHANTIER-GLASS-HORIZON-ACTIVATION.md). Recette navigateur requise, packs Romance et Signature à venir.
+
+## Validation des packs 01–04 et calendrier des finitions — 02/12/2026
+Le responsable du projet confirme avoir testé les quatre packs sur main et valide ces chantiers. Les peaufinages sont regroupés après production de tous les packs, immédiatement avant l'audit général. Pack 05 Romance raccordé sur dev pour validation ; voir [son référentiel](assets/ui/glass-horizon/romance/README.md).

@@ -1,0 +1,42 @@
+{
+  "theme": "Glass Horizon — Signature Edition",
+  "pack": 5,
+  "version": "1.0",
+  "status": "staged-runtime-dev",
+  "runtimeEnabled": true,
+  "browserQA": "pending",
+  "dependsOn": [
+    "../iconography/manifest.json",
+    "../controls/manifest.json",
+    "../surfaces/manifest.json",
+    "../navigation/manifest.json"
+  ],
+  "files": [
+    "romance.css",
+    "preview.html",
+    "README.md"
+  ],
+  "components": [
+    "speech",
+    "choice",
+    "message-bubble",
+    "relationship-meter",
+    "journal-note",
+    "memory",
+    "locked-memory",
+    "photo-print",
+    "toast"
+  ],
+  "dimensions": [
+    "Affinité",
+    "Confiance",
+    "Attirance",
+    "Complicité",
+    "Engagement"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "changesGameLogic": false
+}

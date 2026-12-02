@@ -34,5 +34,7 @@
   "approvedDate": "2026-12-02",
   "runtimeEnabled": true,
   "browserQA": "pending",
-  "activatedDate": "2026-12-02"
+  "activatedDate": "2026-12-02",
+  "userTestedOnMain": true,
+  "userTestedDate": "2026-12-02"
 }

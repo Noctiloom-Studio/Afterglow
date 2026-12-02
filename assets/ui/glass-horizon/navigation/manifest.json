@@ -2,7 +2,7 @@
   "theme": "Glass Horizon — Signature Edition",
   "pack": 4,
   "version": "1.0",
-  "status": "authorized-runtime",
+  "status": "approved-design",
   "runtimeEnabled": true,
   "browserQA": "pending",
   "dependsOn": [
@@ -58,5 +58,8 @@
   ],
   "minimumTouchHeight": 44,
   "transitionMs": 140,
-  "activatedDate": "2026-12-02"
+  "activatedDate": "2026-12-02",
+  "approvedDate": "2026-12-02",
+  "userTestedOnMain": true,
+  "userTestedDate": "2026-12-02"
 }

@@ -29,12 +29,12 @@ try{
  assert.equal(await page.locator('nav button svg').count(),5);
  assert.equal(await page.locator('nav button.gh-nav-item').count(),5);
  assert.equal(await page.locator('nav button[aria-current="page"]').count(),1);
- assert.equal(await page.locator('#app.gh-controls.gh-surfaces.gh-navigation').count(),1);
+ assert.equal(await page.locator('#app.gh-controls.gh-surfaces.gh-navigation.gh-romance').count(),1);
  assert.equal(await page.locator('.orb[data-act="gift"] svg').count(),1);
  assert.equal(await page.locator('[data-cm-sprite]').count(),0);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v7'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v7');return (await cache.keys()).map(x=>x.url)});
- for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v8'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v8');return (await cache.keys()).map(x=>x.url)});
+ for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');

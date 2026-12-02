@@ -1,0 +1,62 @@
+/* Glass Horizon Signature — 05 Romance. Visual layer only. */
+.gh-romance {
+ --gh-rom-bg:#151E2B;--gh-rom-panel:#25364B;--gh-rom-incoming:#293B50;
+ --gh-rom-outgoing:#354C60;--gh-rom-text:#F3F0EA;--gh-rom-muted:#B8CBD9;
+ --gh-rom-accent:#E7C49B;--gh-rom-edge:#91ACBF55;--gh-rom-track:#40536B;
+ --gh-rom-paper:#F3F0EA;--gh-rom-ink:#151E2B;--gh-rom-alert:#F5AAA2;
+}
+.gh-romance[data-gh-theme="light"] {
+ --gh-rom-bg:#F3F0EA;--gh-rom-panel:#E7EBEF;--gh-rom-incoming:#E7EBEF;
+ --gh-rom-outgoing:#D4E1EA;--gh-rom-text:#151E2B;--gh-rom-muted:#40536B;
+ --gh-rom-accent:#79502B;--gh-rom-edge:#40536B55;--gh-rom-track:#C5D1DC;--gh-rom-alert:#9C302C;
+}
+.gh-romance :is(.gh-rom-speech,.gh-rom-bubble,.gh-rom-choice,.gh-rom-note,.gh-rom-memory,.gh-rom-locked) {
+ box-sizing:border-box;min-width:0;color:var(--gh-rom-text);overflow-wrap:anywhere;
+}
+.gh-romance .gh-rom-speech {background:var(--gh-rom-bg);border:1px solid var(--gh-rom-edge);border-radius:14px;padding:12px;line-height:1.45;}
+.gh-romance .gh-rom-speaker {font:400 18px/1.2 Georgia,serif;color:var(--gh-rom-accent);margin:0 0 6px;}
+.gh-romance .gh-rom-speech p {margin:0;}
+.gh-romance .gh-rom-choice {display:flex;align-items:center;text-align:left;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--gh-rom-edge);border-radius:10px;background:var(--gh-rom-panel);font:inherit;cursor:pointer;line-height:1.35;}
+.gh-romance .gh-rom-choice[aria-pressed=true] {border-color:var(--gh-rom-accent);outline:1px solid var(--gh-rom-accent);outline-offset:-2px;}
+.gh-romance .gh-rom-choice:focus-visible {outline:2px solid var(--gh-rom-accent);outline-offset:2px;}
+.gh-romance .gh-rom-choice:disabled {opacity:.55;cursor:not-allowed;}
+.gh-romance .gh-rom-bubble {max-width:92%;align-self:flex-start;border-radius:12px 12px 12px 4px;background:var(--gh-rom-incoming);border:1px solid var(--gh-rom-edge);padding:9px 12px;}
+.gh-romance .gh-rom-bubble[data-mine=true] {align-self:flex-end;background:var(--gh-rom-outgoing);border-radius:12px 12px 4px 12px;}
+.gh-romance .gh-rom-meta {color:var(--gh-rom-muted);font-size:12px;}
+.gh-romance .gh-rom-meter {height:5px;border-radius:5px;background:var(--gh-rom-track);overflow:hidden;}
+.gh-romance .gh-rom-meter>span {display:block;height:100%;border-radius:inherit;background:var(--gh-rom-accent);}
+.gh-romance .gh-rom-note {background:var(--gh-rom-panel);border:1px solid var(--gh-rom-edge);border-left:2px solid var(--cast,var(--gh-rom-accent));border-radius:10px;padding:10px 12px;}
+.gh-romance .gh-rom-memory {margin:0;padding:5px;border-radius:10px;background:var(--gh-rom-paper);color:var(--gh-rom-ink);}
+.gh-romance .gh-rom-memory img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#151E2B;border-radius:5px;}
+.gh-romance .gh-rom-memory figcaption {padding:6px 4px;font-size:13px;}
+.gh-romance .gh-rom-locked {display:grid;place-items:center;align-content:center;gap:6px;min-height:80px;border:1px solid var(--gh-rom-edge);border-radius:10px;background:var(--gh-rom-panel);color:var(--gh-rom-muted);}
+.gh-romance .gh-rom-locked svg {width:20px;height:20px;}
+.gh-romance .gh-rom-toast {background:var(--gh-rom-paper);color:var(--gh-rom-ink);padding:10px 14px;border-radius:10px;font-size:13px;}
+/* Runtime adapter — keep the previously tested layout, sizing and route logic. */
+#app.gh-romance .screen-story .story-art .speech {background:var(--gh-rom-bg);border-color:var(--gh-rom-edge);color:var(--gh-rom-text);box-shadow:none;}
+#app.gh-romance .story-art .speech .speaker {font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--gh-rom-accent);background:transparent;border:0;box-shadow:none;padding-inline:0;}
+#app.gh-romance .story-art .speech p {color:var(--gh-rom-text);}
+#app.gh-romance .story-choices .choice-label {color:var(--gh-rom-muted);border:0;}
+#app.gh-romance :is(.screen-story .story-choices,.screen-messages .reply-dock) .btn.choice {background:var(--gh-rom-panel);color:var(--gh-rom-text);border:1px solid var(--gh-rom-edge);box-shadow:none;font-weight:500;filter:none;}
+#app.gh-romance :is(.screen-story .story-choices,.screen-messages .reply-dock) .btn.choice svg {display:none;}
+@media(hover:hover){#app.gh-romance :is(.screen-story .story-choices,.screen-messages .reply-dock) .btn.choice:not(:disabled):hover {background:var(--gh-hover);border-color:var(--gh-rom-accent);}}
+#app.gh-romance :is(.screen-story .story-choices,.screen-messages .reply-dock) .btn.choice:not(:disabled):active {background:var(--gh-active);border-color:var(--gh-rom-accent);}
+#app.gh-romance .screen-messages .bubble {background:var(--gh-rom-incoming);color:var(--gh-rom-text);border:1px solid var(--gh-rom-edge);border-radius:12px 12px 12px 4px;box-shadow:none;}
+#app.gh-romance .screen-messages .bubble.mine {background:var(--gh-rom-outgoing);border-radius:12px 12px 4px 12px;}
+#app.gh-romance .screen-messages .chat-identity strong {color:var(--gh-rom-text);}
+#app.gh-romance .stat .sub {color:var(--gh-rom-muted);font-variant-numeric:tabular-nums;}
+#app.gh-romance .stat .meter {background:var(--gh-rom-track);height:5px;border:0;}
+#app.gh-romance .stat .meter span {background:var(--gh-rom-accent);}
+#app.gh-romance .screen-memories .album-card {border-color:var(--gh-rom-edge);box-shadow:none;}
+#app.gh-romance .screen-memories .album-card .album-caption {background:var(--gh-rom-paper);color:var(--gh-rom-ink);border-color:transparent;}
+#app.gh-romance .screen-memories .album-caption small {color:#40536B;}
+#app.gh-romance .screen-memories .album-card:has(.locked) .album-caption {background:var(--gh-rom-panel);color:var(--gh-rom-text);}
+#app.gh-romance .screen-memories .album-card:has(.locked) .album-caption small {color:var(--gh-rom-muted);}
+#app.gh-romance .screen-memories .locked {background:var(--gh-rom-panel);color:var(--gh-rom-muted);}
+#app.gh-romance .screen-memories .locked svg {color:var(--gh-rom-muted);filter:none;}
+#app.gh-romance .journal-entries .note-entry {background:var(--gh-rom-panel);border-color:var(--gh-rom-edge);border-left-color:var(--cast,var(--gh-rom-accent));box-shadow:none;}
+#app.gh-romance .journal-entries .note-entry strong {color:var(--gh-rom-accent);}
+#app.gh-romance .journal-entries .note-entry p {color:var(--gh-rom-text);}
+#app.gh-romance .photo-print {background:var(--paper,var(--gh-rom-paper));color:var(--gh-rom-ink);box-shadow:none;}
+#app.gh-romance .toast {background:var(--gh-rom-paper);color:var(--gh-rom-ink);box-shadow:none;}
+@media(forced-colors:active){.gh-romance :is(.gh-rom-speech,.gh-rom-bubble,.gh-rom-choice,.gh-rom-note,.gh-rom-memory,.gh-rom-locked),#app.gh-romance .screen-messages .bubble,#app.gh-romance :is(.screen-story .story-choices,.screen-messages .reply-dock) .btn.choice {background:Canvas;color:CanvasText;border:1px solid CanvasText;}}
