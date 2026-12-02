@@ -2,9 +2,9 @@ name: Narrative engine
 on:
   push:
     branches: [dev, main]
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   pull_request:
-    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', '.github/workflows/narrative-engine.yml']
+    paths: ['src/narrative/**', 'tests/narrative-engine.mjs', 'tests/narrative-relations.mjs', 'tests/narrative-opening.mjs', 'assets/gps/destinations.json', '.github/workflows/narrative-engine.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,3 +19,4 @@ jobs:
       - run: node tests/narrative-engine.mjs
 
       - run: node tests/narrative-relations.mjs
+      - run: node tests/narrative-opening.mjs
