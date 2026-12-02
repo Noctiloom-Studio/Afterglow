@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "theme": "Glass Horizon — Signature Edition",
+  "status": "staged",
+  "viewBox": "0 0 24 24",
+  "strokeWidth": 1.65,
+  "palette": {
+    "obsidienne": "#151E2B",
+    "ardoise": "#40536B",
+    "horizon": "#91ACBF",
+    "champagne": "#E7C49B",
+    "nacre": "#F3F0EA"
+  },
+  "icons": [
+    {
+      "id": "heart",
+      "label": "Compagnon",
+      "group": "Navigation",
+      "file": "icons/heart.svg"
+    },
+    {
+      "id": "users",
+      "label": "Rencontres",
+      "group": "Navigation",
+      "file": "icons/users.svg"
+    },
+    {
+      "id": "phone",
+      "label": "Téléphone",
+      "group": "Navigation",
+      "file": "icons/phone.svg"
+    },
+    {
+      "id": "image",
+      "label": "Souvenirs / Galerie",
+      "group": "Navigation",
+      "file": "icons/image.svg"
+    },
+    {
+      "id": "user",
+      "label": "Moi / Profil",
+      "group": "Navigation",
+      "file": "icons/user.svg"
+    },
+    {
+      "id": "message",
+      "label": "Messages / Discuter",
+      "group": "Interactions",
+      "file": "icons/message.svg"
+    },
+    {
+      "id": "calendar",
+      "label": "Agenda / Rendez-vous",
+      "group": "Interactions",
+      "file": "icons/calendar.svg"
+    },
+    {
+      "id": "gift",
+      "label": "Offrir",
+      "group": "Interactions",
+      "file": "icons/gift.svg"
+    },
+    {
+      "id": "spark",
+      "label": "Moments",
+      "group": "Interactions",
+      "file": "icons/spark.svg"
+    },
+    {
+      "id": "camera",
+      "label": "Photomaton",
+      "group": "Interactions",
+      "file": "icons/camera.svg"
+    },
+    {
+      "id": "book",
+      "label": "Journal",
+      "group": "Interactions",
+      "file": "icons/book.svg"
+    },
+    {
+      "id": "home",
+      "label": "Appartement",
+      "group": "Interactions",
+      "file": "icons/home.svg"
+    },
+    {
+      "id": "shirt",
+      "label": "Garde-robe",
+      "group": "Interactions",
+      "file": "icons/shirt.svg"
+    },
+    {
+      "id": "coin",
+      "label": "Monnaie / Travail",
+      "group": "Interactions",
+      "file": "icons/coin.svg"
+    },
+    {
+      "id": "film",
+      "label": "Scènes",
+      "group": "Interactions",
+      "file": "icons/film.svg"
+    },
+    {
+      "id": "places",
+      "label": "Lieux",
+      "group": "Interactions",
+      "file": "icons/places.svg"
+    },
+    {
+      "id": "settings",
+      "label": "Réglages",
+      "group": "Commandes",
+      "file": "icons/settings.svg"
+    },
+    {
+      "id": "arrow",
+      "label": "Suivant",
+      "group": "Commandes",
+      "file": "icons/arrow.svg"
+    },
+    {
+      "id": "back",
+      "label": "Retour",
+      "group": "Commandes",
+      "file": "icons/back.svg"
+    },
+    {
+      "id": "check",
+      "label": "Confirmer",
+      "group": "Commandes",
+      "file": "icons/check.svg"
+    },
+    {
+      "id": "close",
+      "label": "Fermer",
+      "group": "Commandes",
+      "file": "icons/close.svg"
+    },
+    {
+      "id": "lock",
+      "label": "Verrouillé",
+      "group": "Commandes",
+      "file": "icons/lock.svg"
+    },
+    {
+      "id": "fullscreen",
+      "label": "Plein écran",
+      "group": "Commandes",
+      "file": "icons/fullscreen.svg"
+    },
+    {
+      "id": "bookmark",
+      "label": "Enregistrer",
+      "group": "Commandes",
+      "file": "icons/bookmark.svg"
+    },
+    {
+      "id": "bell",
+      "label": "Notification",
+      "group": "Commandes",
+      "file": "icons/bell.svg"
+    },
+    {
+      "id": "more",
+      "label": "Plus",
+      "group": "Commandes",
+      "file": "icons/more.svg"
+    },
+    {
+      "id": "search",
+      "label": "Rechercher",
+      "group": "Commandes",
+      "file": "icons/search.svg"
+    },
+    {
+      "id": "sunrise",
+      "label": "Aube",
+      "group": "Cycle temporel",
+      "file": "icons/sunrise.svg"
+    },
+    {
+      "id": "sun",
+      "label": "Journée",
+      "group": "Cycle temporel",
+      "file": "icons/sun.svg"
+    },
+    {
+      "id": "sunset",
+      "label": "Crépuscule",
+      "group": "Cycle temporel",
+      "file": "icons/sunset.svg"
+    },
+    {
+      "id": "moon",
+      "label": "Nuit",
+      "group": "Cycle temporel",
+      "file": "icons/moon.svg"
+    }
+  ]
+}
