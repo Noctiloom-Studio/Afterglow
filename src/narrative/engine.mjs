@@ -1,8 +1,9 @@
+import {createMemory,validateMemoryRequirement,memoryMatches,validateMemoryEffect,applyMemoryEffect} from "./memory.mjs";
 import {createRelations,validateRelationRequirement,relationMatches,validateRelationEffect,applyRelationEffect,interactionAllowed} from "./relations.mjs";
 // Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
 // Validate the full authored catalog once before calling selection functions.
 export function createNarrativeState() {
-  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations()};
+  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations(),emotionalMemory:createMemory()};
 }
 
 function assertNarrative(ok,message) {
@@ -46,8 +47,9 @@ export function validateCatalog(catalog) {
     if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
     assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
     for(const r of scene.requires??[]) {
-      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation"].includes(r.type),"unknown requirement");
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory"].includes(r.type),"unknown requirement");
       if(r.type==="relation")validateRelationRequirement(r);
+      if(r.type==="memory")validateMemoryRequirement(r);
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -67,8 +69,9 @@ export function validateCatalog(catalog) {
       if(n.end===true) {
         assertNarrative(Array.isArray(n.effects??[]),"invalid effects");
         for(const e of n.effects??[]) {
-          assertNarrative(["meet","learn","relation"].includes(e.type),"unknown effect");
+          assertNarrative(["meet","learn","relation","memory"].includes(e.type),"unknown effect");
           if(e.type==="meet")assertNarrative(scene.participants.includes(e.actor),"cannot meet absent actor");
+          if(e.type==="memory")validateMemoryEffect(e,scene.participants);
           if(e.type==="relation"){assertNarrative(scene.participants.includes(e.actor),"cannot alter absent actor");validateRelationEffect(e)}
           if(e.type==="learn")assertNarrative(["player",...scene.participants].includes(e.actor)&&validId(e.fact),"cannot teach absent actor");
         }
@@ -101,6 +104,7 @@ export function eligibleScenes(catalog,state,context) {
   const condition=r=>{
     switch(r.type) {
       case "relation":return relationMatches(state,r);
+      case "memory":return memoryMatches(state,r,slot);
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
       case "knows":return state.knowledge[r.actor].includes(r.fact);
@@ -162,6 +166,7 @@ export function finishScene(catalog,state) {
   for(const e of n.effects??[]) {
     if(e.type==="meet")met.add(e.actor);
     if(e.type==="relation")nextState=applyRelationEffect({...nextState,met:[...met]},e);
+    if(e.type==="memory")nextState=applyMemoryEffect(nextState,e,ctx,scene.id,state.active.node);
     if(e.type==="learn"&&!knowledge[e.actor].includes(e.fact))knowledge[e.actor].push(e.fact);
   }
   return {...nextState,met:[...met],knowledge,history:[...state.history,{scene:scene.id,slot:(ctx.day-1)*4+ctx.period,context:{...ctx,participants:[...ctx.participants]},choices:state.active.choices.map(c=>({...c})),ending:state.active.node}],active:null};

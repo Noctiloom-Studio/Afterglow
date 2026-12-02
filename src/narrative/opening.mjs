@@ -1,4 +1,4 @@
-// Afterglow 12-03 — proposed French opening catalogue. Not loaded by the current UI.
+// Afterglow 12-03/05 — opening catalogue with actor-specific preference records.
 export const openingScenes = [
   {
     "id": "prologue.arrival",
@@ -156,6 +156,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "interest",
+            "category": "preference",
+            "value": "photography",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -269,6 +280,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "interest",
+            "category": "preference",
+            "value": "photography",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -523,6 +545,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "music",
+            "category": "preference",
+            "value": "live-music",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -636,6 +669,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "music",
+            "category": "preference",
+            "value": "live-music",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -888,6 +932,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "drink",
+            "category": "preference",
+            "value": "black-coffee",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -1001,6 +1056,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "drink",
+            "category": "preference",
+            "value": "black-coffee",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -1254,6 +1320,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "reading",
+            "category": "preference",
+            "value": "travel-stories",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
@@ -1367,6 +1444,17 @@ export const openingScenes = [
             "action": "score",
             "dimension": "affinity",
             "delta": 3
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "reading",
+            "category": "preference",
+            "value": "travel-stories",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       },
