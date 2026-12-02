@@ -24,7 +24,7 @@ export function validateRelationRequirement(r){
     case "closenessAtLeast":relationAssert(["known","familiar","close"].includes(r.value),"invalid closeness");break;
     case "scoreAtLeast":relationAssert(Object.hasOwn(freshRelation().scores,r.dimension)&&Number.isInteger(r.value)&&r.value>=0&&r.value<=100,"invalid threshold");break;
     case "intent":relationAssert(["player","npc"].includes(r.side)&&["undecided","friendly","romantic"].includes(r.value),"invalid intent");break;
-    case "mutual":case "contact":case "clearConflict":relationAssert(typeof r.value==="boolean","boolean required");break;
+    case "mutual":case "contact":case "clearConflict":case "clearBoundary":relationAssert(typeof r.value==="boolean","boolean required");break;
     case "boundary":case "conflict":relationAssert(relationId(r.key)&&typeof r.value==="boolean","invalid fact key");break;
     case "bond":relationAssert(["none","couple","deep"].includes(r.value),"invalid bond");break;
     default:relationAssert(false,"unknown requirement");
@@ -43,6 +43,7 @@ export function relationMatches(state,r){
     case "mutual":return v.met&&v.mutual===r.value;
     case "contact":return v.met&&v.contact===r.value;
     case "clearConflict":return v.met&&(v.conflicts.length===0)===r.value;
+    case "clearBoundary":return v.met&&(v.boundaries.length===0)===r.value;
     case "boundary":return v.met&&v.boundaries.includes(r.key)===r.value;
     case "conflict":return v.met&&v.conflicts.includes(r.key)===r.value;
     case "bond":return v.met&&v.bond===r.value;
