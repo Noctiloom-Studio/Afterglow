@@ -49,3 +49,6 @@ Dernier pack graphique raccordé sur dev : quatre ambiances pilotées par s.peri
 
 ## Validation finale des packs — 02/12/2026
 Romance et Signature validés graphiquement par le responsable du projet. Les six packs sont approuvés ; synchronisation de la version de travail autorisée dans le cadre du revamp, sans prétendre à une recette finale. Les peaufinages sont regroupés avant audit général. Voir [liste des peaufinages](docs/GLASS-HORIZON-PEAUFINAGES.md).
+
+## Guide Urbain — chantier 07
+Septième application du téléphone approuvée ; route guide sur dev. Voir [référentiel](docs/CHANTIER-07-GPS-LUNEA.md). La carte et ses quatre variantes sont validées graphiquement ; fichiers WebP à transférer. Le plan provisoire ne constitue pas un asset officiel. Les cinq onglets principaux restent inchangés.

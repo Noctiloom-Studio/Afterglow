@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "design-review",
+  "status": "runtime-dev-assets-pending",
   "map": {
     "region": "lunea",
     "orientation": "portrait",
@@ -13,7 +13,16 @@
       "evening",
       "night"
     ],
-    "sameGeometry": true
+    "sameGeometry": true,
+    "name": "Guide Urbain",
+    "sources": [
+      "assets/gps/maps/lunea-morning.webp",
+      "assets/gps/maps/lunea-afternoon.webp",
+      "assets/gps/maps/lunea-evening.webp",
+      "assets/gps/maps/lunea-night.webp"
+    ],
+    "width": 1086,
+    "height": 1448
   },
   "destinations": [
     {
@@ -56,8 +65,8 @@
       "district": "ateliers",
       "category": "rencontre",
       "anchor": {
-        "xPercent": 21,
-        "yPercent": 30
+        "xPercent": 20,
+        "yPercent": 29
       },
       "companion": "esteban",
       "proposedAction": "visit:atelier",
@@ -75,7 +84,7 @@
       "category": "rencontre",
       "anchor": {
         "xPercent": 46,
-        "yPercent": 29
+        "yPercent": 28
       },
       "companion": "lily",
       "proposedAction": "visit:books",
@@ -92,8 +101,8 @@
       "district": "littoral",
       "category": "rdv",
       "anchor": {
-        "xPercent": 74,
-        "yPercent": 74
+        "xPercent": 66,
+        "yPercent": 73
       },
       "companion": null,
       "proposedAction": "date:beach",
@@ -111,8 +120,8 @@
       "district": "lanternes",
       "category": "rdv",
       "anchor": {
-        "xPercent": 84,
-        "yPercent": 43
+        "xPercent": 88,
+        "yPercent": 40
       },
       "companion": null,
       "proposedAction": "date:roof",
@@ -128,7 +137,7 @@
       "district": "littoral",
       "category": "personnel",
       "anchor": {
-        "xPercent": 31,
+        "xPercent": 30,
         "yPercent": 59
       },
       "companion": null,
@@ -147,7 +156,7 @@
       "district": "vieille-ville",
       "category": "decouverte",
       "anchor": {
-        "xPercent": 82,
+        "xPercent": 81,
         "yPercent": 36
       },
       "companion": null,
@@ -164,8 +173,8 @@
       "district": "hauts",
       "category": "decouverte",
       "anchor": {
-        "xPercent": 18,
-        "yPercent": 16
+        "xPercent": 20,
+        "yPercent": 17
       },
       "companion": null,
       "proposedAction": null,
@@ -182,8 +191,8 @@
       "district": "hauts",
       "category": "decouverte",
       "anchor": {
-        "xPercent": 39,
-        "yPercent": 13
+        "xPercent": 42,
+        "yPercent": 12
       },
       "companion": null,
       "proposedAction": null,
@@ -202,7 +211,7 @@
       "category": "decouverte",
       "anchor": {
         "xPercent": 89,
-        "yPercent": 11
+        "yPercent": 10
       },
       "companion": null,
       "proposedAction": null,
@@ -220,7 +229,7 @@
       "district": "ateliers",
       "category": "decouverte",
       "anchor": {
-        "xPercent": 17,
+        "xPercent": 19,
         "yPercent": 49
       },
       "companion": null,
@@ -239,8 +248,8 @@
       "district": "ateliers",
       "category": "decouverte",
       "anchor": {
-        "xPercent": 34,
-        "yPercent": 33
+        "xPercent": 32,
+        "yPercent": 30
       },
       "companion": null,
       "proposedAction": null,
@@ -257,8 +266,8 @@
       "district": "vieille-ville",
       "category": "commerce",
       "anchor": {
-        "xPercent": 41,
-        "yPercent": 45
+        "xPercent": 42,
+        "yPercent": 44
       },
       "companion": null,
       "proposedAction": null,
@@ -293,7 +302,7 @@
       "district": "vieille-ville",
       "category": "commerce",
       "anchor": {
-        "xPercent": 49,
+        "xPercent": 50,
         "yPercent": 51
       },
       "companion": null,
@@ -312,7 +321,7 @@
       "category": "commerce",
       "anchor": {
         "xPercent": 60,
-        "yPercent": 43
+        "yPercent": 44
       },
       "companion": null,
       "proposedAction": null,
@@ -329,7 +338,7 @@
       "district": "gare",
       "category": "voyage",
       "anchor": {
-        "xPercent": 18,
+        "xPercent": 19,
         "yPercent": 78
       },
       "companion": null,
