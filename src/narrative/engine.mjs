@@ -1,3 +1,4 @@
+import {validateCityRequirement,cityMatches,eventsAt} from "./city-calendar.mjs";
 import {validateArcRequirement,arcMatches} from "./arcs.mjs";
 import {createSocial,validateSocialRequirement,socialMatches,validateSocialEffect,applySocialEffect} from "./social.mjs";
 import {createMemory,validateMemoryRequirement,memoryMatches,validateMemoryEffect,applyMemoryEffect} from "./memory.mjs";
@@ -43,6 +44,7 @@ export function validateCatalog(catalog) {
     assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
     assertNarrative(Array.isArray(scene.periods)&&scene.periods.length&&scene.periods.every(p=>Number.isInteger(p)&&p>=0&&p<=3),"invalid periods: "+scene.id);
     assertNarrative(scene.partner==null||scene.participants.includes(scene.partner),"invalid partner: "+scene.id);
+    if(scene.cityEvent!=null){assertNarrative(scene.kind==="event","city event must be event kind");validateCityRequirement({event:scene.cityEvent});}
     if(scene.activity!=null)assertNarrative(validId(scene.activity)&&scene.kind==="date"&&["friendly","romantic"].includes(scene.purpose),"invalid appointment scene");
     if(scene.host!=null)assertNarrative(scene.participants.includes(scene.host)&&scene.host!==scene.partner,"invalid host");
     if(scene.family!=null){
@@ -57,11 +59,12 @@ export function validateCatalog(catalog) {
     if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
     assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
     for(const r of scene.requires??[]) {
-      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social","arc","after"].includes(r.type),"unknown requirement");
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social","arc","after","city"].includes(r.type),"unknown requirement");
       if(r.type==="relation")validateRelationRequirement(r);
       if(r.type==="memory")validateMemoryRequirement(r);
       if(r.type==="social")validateSocialRequirement(r);
       if(r.type==="arc")validateArcRequirement(r);
+      if(r.type==="city")validateCityRequirement(r);
       if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
@@ -121,6 +124,7 @@ export function eligibleScenes(catalog,state,context) {
       case "memory":return memoryMatches(state,r,slot);
       case "social":return socialMatches(state,r);
       case "arc":return arcMatches(r,context.day);
+      case "city":return cityMatches(r,context);
       case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
@@ -134,6 +138,11 @@ export function eligibleScenes(catalog,state,context) {
   const ranked=catalog.filter(scene=>{
     if(scene.kind!==context.kind||!scene.locations.includes(context.loc)||!scene.periods.includes(context.period))return false;
     if((scene.partner??null)!==(context.partner??null))return false;
+    if(scene.cityEvent!=null){
+      const event=eventsAt(context.day,context.period).find(e=>e.id===scene.cityEvent&&e.loc===context.loc);
+      if(!event||scene.participants.some(a=>!event.cast.includes(a)))return false;
+      if(state.history.some(h=>h.slot===slot&&catalog.find(s=>s.id===h.scene)?.cityEvent===scene.cityEvent))return false;
+    }
     if(scene.activity!=null||context.appointmentId!=null){
       const a=state.appointments?.items.find(x=>x.id===context.appointmentId);
       if(!a||a.status!=="accepted"||a.slot!==slot||a.activity!==scene.activity||a.activity!==context.activity||a.purpose!==scene.purpose||a.purpose!==context.purpose||a.partner!==context.partner||a.loc!==context.loc||(a.host??null)!==(scene.host??null)||a.participants.length!==context.participants.length||!a.participants.every(x=>context.participants.includes(x)))return false;

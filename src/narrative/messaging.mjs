@@ -14,7 +14,7 @@ const contact=(s,a)=>actors.includes(a)&&relationView(s,a).met&&relationView(s,a
 const validNow=(s,now)=>{const slot=slotOf(now);assert(!s.active,"scene in progress");assert(slot>=box(s).lastTick,"clock moved backwards");return slot};
 const canText=(a,slot)=>{
  const t=time(slot),p=scheduleAt(a,t.day,t.period);
- if(p.access==="busy"||p.access==="away"||p.activity==="rest"||p.activity==="writing"||p.activity==="service")return false;
+ if(p.activity==="city-event"||p.access==="busy"||p.access==="away"||p.activity==="rest"||p.activity==="writing"||p.activity==="service")return false;
  return true;
 };
 const nextReply=(a,slot)=>{
