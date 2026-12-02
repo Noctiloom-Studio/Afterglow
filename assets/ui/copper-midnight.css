@@ -319,3 +319,45 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .memory-layout .photo-print{height:clamp(120px,45dvh,260px)}
 }
 .screen-photo.is-paginated .photo-controls{display:grid}
+
+/* Lot 06 — personal space, explicit selected styles and activity actions. */
+.personal-layout{width:100%;max-width:920px;margin-inline:auto;gap:10px}
+.personal-layout .me-card{min-height:110px}
+.personal-layout .personal-balance{display:inline-flex;align-items:center;gap:5px;margin-top:5px}
+.personal-balance svg{width:14px;height:14px}
+.personal-layout .me-menu .tile{min-height:88px}
+.me-menu .tile .desc,.life-menu .tile .desc{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.life-layout{min-width:0;gap:10px;align-items:stretch}
+.life-layout .life-scene{border-color:var(--copper-mid)}
+.life-layout .life-caption{background:linear-gradient(0deg,#18131AF5,#18131A70);padding:10px 12px}
+.life-layout .life-caption h2{color:var(--ivory)}
+.life-balance{padding:7px 8px;background:var(--bg);border-radius:8px;gap:6px}
+.life-balance strong{color:var(--amber)}
+.room-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.outfit-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.life-layout .style-card{min-height:72px;min-width:0;line-height:1.15;padding:6px 3px}
+.life-layout .style-card strong{font-size:12px;overflow-wrap:anywhere}
+.life-layout .style-card small{font-size:10px;color:var(--muted)}
+.life-layout .style-card[aria-pressed=true]{border:2px solid var(--amber);background:var(--copper-dark)}
+.life-layout .style-card[aria-pressed=true] small{color:var(--ivory)}
+.life-layout .style-card svg{width:23px;height:23px}
+.life-layout .hint{font-size:11px;line-height:1.35}
+.life-layout .panel>.btn{min-height:44px}
+.moments-layout .life-menu .tile{min-height:78px}
+@media(max-width:760px) and (min-height:501px){
+ .personal-layout .me-card{min-height:100px;padding:9px}
+ .personal-layout .me-menu .tile{min-height:73px;padding:6px}
+ .personal-layout .me-card .face{width:56px;height:56px}
+ .life-layout .life-scene{min-height:clamp(115px,25dvh,210px)}
+ .life-layout .wardrobe-preview{min-height:clamp(120px,27dvh,240px)}
+ .life-layout .style-card{min-height:60px}
+ .life-layout .style-card svg{width:20px;height:20px}
+ .moments-layout .life-menu .tile{min-height:65px;padding:5px}
+}
+@media(max-width:360px) and (min-height:501px){
+ .personal-layout .me-menu .tile{min-height:64px}
+ .life-layout .style-card{min-height:54px}
+ .life-layout .style-card strong{font-size:11px}
+ .life-layout .style-card svg{width:18px;height:18px}
+ .moments-layout .life-menu .tile{min-height:58px}
+}
