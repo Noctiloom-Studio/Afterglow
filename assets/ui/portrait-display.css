@@ -60,3 +60,67 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
  #app .screen-companion .hub-time .btn{min-height:32px}
  #app .screen-companion .mobile-page>.revamp-hub{height:100%;min-height:0}
 }
+
+
+/* Short-frame full UX audit: measure the real page, not the outer viewport.
+   Keep the notification row, navigation, filters and reply actions accessible.
+   No scroll, image stretching, or changes to the audit assertions. */
+@media(max-height:500px){
+ #app #header:not([data-title-only=true]){min-height:0;padding:2px 6px 2px;gap:0 3px;grid-template-rows:auto 22px}
+ #app #header:not([data-title-only=true]) .back{min-height:26px;padding:1px 3px 1px 0}
+ #app #header:not([data-title-only=true]) .brand{font-size:16px;line-height:1.15}
+ #app #header:not([data-title-only=true]) .meta{font-size:9px;gap:2px}
+ #app #header:not([data-title-only=true]) .meta span{padding:1px 3px}
+ /* The outer viewport is landscape, but the game frame remains portrait. */
+ #app nav.gh-nav-bar{padding:2px 0 max(2px,env(safe-area-inset-bottom))}
+ #app nav.gh-nav-bar .gh-nav-item{flex-direction:column;min-height:44px;gap:2px;padding:2px 0 5px;font-size:10px;line-height:1.1}
+ #app nav.gh-nav-bar .gh-nav-item svg{width:17px;height:17px}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory){padding-block:3px}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory)>.heading{margin-bottom:3px;padding-bottom:3px}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory)>.heading h1{font-size:19px;line-height:1.15}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory)>.mobile-pager{margin:0;padding-top:2px;gap:4px}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory)>.mobile-pager .btn{min-height:32px;padding:3px 5px;font-size:12px}
+ #app main:is(.screen-profile,.screen-dates,.screen-messages,.screen-memories,.screen-apartment,.screen-wardrobe,.screen-moments,.screen-memory) .mobile-page{gap:4px}
+
+ /* The paginator extracts these media cards from their original grid.
+    Give each an explicit bounded height in that new containing block. */
+ #app .screen-profile .mobile-page>.profile-portrait{height:min(185px,100%);min-height:0;max-height:100%;width:100%;padding:0;grid-template-rows:minmax(0,1fr) auto}
+ #app .screen-profile .mobile-page .portrait-caption{padding:3px 6px;line-height:1.15}
+ #app .screen-profile .mobile-page .portrait-caption .pill{padding:1px 5px;font-size:10px;line-height:1.15}
+ #app .screen-profile .mobile-page .portrait-caption p{font-size:11px;line-height:1.2;margin:2px 0 0}
+ #app .screen-profile .profile-official{object-fit:contain;object-position:center}
+ #app .screen-dates .mobile-page>.date-showcase{height:min(145px,100%);min-height:0;max-height:100%;width:100%}
+ #app .screen-dates .mobile-page .date-caption{padding:4px 6px}
+ #app .screen-dates .mobile-page .date-caption h2{font-size:18px;line-height:1.15}
+ #app .screen-dates .mobile-page .date-caption .pill{padding:2px 5px}
+ #app main:is(.screen-apartment,.screen-wardrobe,.screen-moments) .mobile-page>.life-scene{height:min(145px,100%);min-height:0;max-height:100%;width:100%}
+ #app .screen-wardrobe .mobile-page>.wardrobe-preview>img{object-fit:contain;object-position:center}
+ #app .screen-moments .mobile-page .life-caption{padding:5px 8px;line-height:1.2}
+ #app .screen-moments .mobile-page .life-caption h2{font-size:18px}
+ #app .screen-memory .mobile-page>.photo-print{height:min(165px,100%);min-height:0;max-height:100%;width:100%;padding:5px;gap:3px}
+ #app .screen-memory .mobile-page .photo-cells{grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;min-height:0;flex:1}
+ #app .screen-memory .mobile-page .photo-cells img{min-height:0;max-height:100%;object-fit:cover}
+ #app .screen-memory .mobile-page .photo-label{flex:none;font-size:12px;line-height:1.2}
+
+ /* Compact conversation controls keep enough room for individual messages. */
+ #app .screen-messages .mobile-chat-header{grid-template-columns:minmax(0,1fr);gap:3px;padding:3px 5px;margin-bottom:3px}
+ #app .screen-messages .chat-identity{gap:5px}
+ #app .screen-messages .chat-identity .face{width:20px;height:20px}
+ #app .screen-messages .chat-identity strong{font-size:11px;line-height:1.15}
+ #app .screen-messages .chat-contact-picker{gap:3px}
+ #app .screen-messages .chat-contact-picker .btn{min-height:30px;font-size:11px;padding:2px;line-height:1.15;overflow-wrap:anywhere}
+ #app .screen-messages .reply-dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding-top:2px}
+ #app .screen-messages .reply-dock .btn{min-height:36px;font-size:11px;padding:3px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;justify-content:center;text-align:center}
+ #app .screen-messages .message-history{padding:0;gap:3px}
+ #app .screen-messages .mobile-page .bubble{max-width:95%;font-size:12px;line-height:1.3;padding:5px 7px}
+
+ /* Keep the album filters fixed and let the existing paginator distribute cards. */
+ #app .screen-memories .album-toolbar{gap:3px;margin-bottom:3px}
+ #app .screen-memories .album-header .btn,#app .screen-memories .album-tabs .btn{min-height:30px;padding:3px 5px;font-size:11px;line-height:1.15}
+ #app .screen-memories .album-tabs{padding:2px;gap:3px}
+ #app .screen-memories .album-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #app .screen-memories .mobile-page .album-card{min-height:0;min-width:0}
+ #app .screen-memories .mobile-page .album-card img,#app .screen-memories .mobile-page .album-card .locked{height:52px;min-height:0;max-width:100%;flex:none}
+ #app .screen-memories .mobile-page .album-card .album-caption{padding:4px;gap:2px;font-size:11px;line-height:1.15}
+ #app .screen-memories .mobile-page .album-caption small{font-size:10px;line-height:1.15}
+}
