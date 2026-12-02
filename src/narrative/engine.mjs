@@ -4,7 +4,7 @@ import {createRelations,validateRelationRequirement,relationMatches,validateRela
 // Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
 // Validate the full authored catalog once before calling selection functions.
 export function createNarrativeState() {
-  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations(),emotionalMemory:createMemory(),social:createSocial()};
+  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations(),emotionalMemory:createMemory(),social:createSocial(),appointments:{nextId:1,items:[]}};
 }
 
 function assertNarrative(ok,message) {
@@ -41,6 +41,7 @@ export function validateCatalog(catalog) {
     assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
     assertNarrative(Array.isArray(scene.periods)&&scene.periods.length&&scene.periods.every(p=>Number.isInteger(p)&&p>=0&&p<=3),"invalid periods: "+scene.id);
     assertNarrative(scene.partner==null||scene.participants.includes(scene.partner),"invalid partner: "+scene.id);
+    if(scene.activity!=null)assertNarrative(validId(scene.activity)&&scene.kind==="date"&&["friendly","romantic"].includes(scene.purpose),"invalid appointment scene");
     if(scene.host!=null)assertNarrative(scene.participants.includes(scene.host)&&scene.host!==scene.partner,"invalid host");
     if(scene.family!=null){
       assertNarrative(validId(scene.family)&&(scene.repeat==null||scene.repeat==="once"),"invalid scene family");
@@ -127,6 +128,10 @@ export function eligibleScenes(catalog,state,context) {
   const ranked=catalog.filter(scene=>{
     if(scene.kind!==context.kind||!scene.locations.includes(context.loc)||!scene.periods.includes(context.period))return false;
     if((scene.partner??null)!==(context.partner??null))return false;
+    if(scene.activity!=null||context.appointmentId!=null){
+      const a=state.appointments?.items.find(x=>x.id===context.appointmentId);
+      if(!a||a.status!=="accepted"||a.slot!==slot||a.activity!==scene.activity||a.activity!==context.activity||a.purpose!==scene.purpose||a.purpose!==context.purpose||a.partner!==context.partner||a.loc!==context.loc||(a.host??null)!==(scene.host??null)||a.participants.length!==context.participants.length||!a.participants.every(x=>context.participants.includes(x)))return false;
+    }
     if(scene.participants.length!==context.participants.length||!scene.participants.every(k=>context.participants.includes(k)))return false;
     // Baseline safeguard: non-intro personal scenes cannot bypass an introduction.
     if(["talk","date","moment","message"].includes(scene.kind)&&!state.met.includes(scene.partner))return false;
@@ -143,7 +148,7 @@ export function beginScene(catalog,state,context,sceneId=null) {
   const candidates=eligibleScenes(catalog,state,context);
   const scene=sceneId==null?candidates[0]:candidates.find(s=>s.id===sceneId);
   assertNarrative(scene,"no eligible scene");
-  return {...state,active:{scene:scene.id,node:scene.start,context:{kind:context.kind,loc:context.loc,day:context.day,period:context.period,partner:context.partner??null,participants:[...context.participants],...(scene.host?{host:scene.host}:{})},choices:[]}};
+  return {...state,active:{scene:scene.id,node:scene.start,context:{kind:context.kind,loc:context.loc,day:context.day,period:context.period,partner:context.partner??null,participants:[...context.participants],...(scene.host?{host:scene.host}:{}),...(context.appointmentId?{appointmentId:context.appointmentId,activity:context.activity,purpose:context.purpose}:{})},choices:[]}};
 }
 
 export function currentBeat(catalog,state) {
@@ -181,6 +186,11 @@ export function finishScene(catalog,state) {
     if(e.type==="memory")nextState=applyMemoryEffect(nextState,e,ctx,scene.id,state.active.node);
     if(e.type==="social")nextState=applySocialEffect(nextState,e,ctx,scene.id,state.active.node);
     if(e.type==="learn"&&!knowledge[e.actor].includes(e.fact))knowledge[e.actor].push(e.fact);
+  }
+  if(ctx.appointmentId){
+    const a=nextState.appointments.items.find(x=>x.id===ctx.appointmentId);
+    assertNarrative(a&&a.status==="accepted","appointment no longer accepted");
+    nextState={...nextState,appointments:{...nextState.appointments,items:nextState.appointments.items.map(x=>x.id===a.id?{...x,status:"completed",history:[...x.history,{status:"completed",slot:a.slot}]}:x)}};
   }
   return {...nextState,met:[...met],knowledge,history:[...state.history,{scene:scene.id,...(scene.family?{family:scene.family}:{}),slot:(ctx.day-1)*4+ctx.period,context:{...ctx,participants:[...ctx.participants]},choices:state.active.choices.map(c=>({...c})),ending:state.active.node}],active:null};
 }
