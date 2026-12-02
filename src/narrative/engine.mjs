@@ -1,7 +1,8 @@
+import {createRelations,validateRelationRequirement,relationMatches,validateRelationEffect,applyRelationEffect,interactionAllowed} from "./relations.mjs";
 // Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
 // Validate the full authored catalog once before calling selection functions.
 export function createNarrativeState() {
-  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null};
+  return {version:1,met:[],knowledge:{esteban:[],raven:[],noah:[],lily:[],player:[]},history:[],active:null,relations:createRelations()};
 }
 
 function assertNarrative(ok,message) {
@@ -38,12 +39,15 @@ export function validateCatalog(catalog) {
     assertNarrative(Array.isArray(scene.locations)&&scene.locations.length&&scene.locations.every(validId),"invalid locations: "+scene.id);
     assertNarrative(Array.isArray(scene.periods)&&scene.periods.length&&scene.periods.every(p=>Number.isInteger(p)&&p>=0&&p<=3),"invalid periods: "+scene.id);
     assertNarrative(scene.partner==null||scene.participants.includes(scene.partner),"invalid partner: "+scene.id);
+    assertNarrative([undefined,"neutral","romantic","couple"].includes(scene.interaction),"invalid interaction");
+    if(scene.interaction==="romantic"||scene.interaction==="couple")assertNarrative(scene.partner!=null,"romantic interaction needs partner");
     assertNarrative(Number.isSafeInteger(scene.priority??0),"invalid priority");
     assertNarrative(scene.repeat==null||scene.repeat==="once"||scene.repeat==="cooldown","invalid repeat");
     if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
     assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
     for(const r of scene.requires??[]) {
-      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted"].includes(r.type),"unknown requirement");
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation"].includes(r.type),"unknown requirement");
+      if(r.type==="relation")validateRelationRequirement(r);
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -63,8 +67,9 @@ export function validateCatalog(catalog) {
       if(n.end===true) {
         assertNarrative(Array.isArray(n.effects??[]),"invalid effects");
         for(const e of n.effects??[]) {
-          assertNarrative(["meet","learn"].includes(e.type),"unknown effect");
+          assertNarrative(["meet","learn","relation"].includes(e.type),"unknown effect");
           if(e.type==="meet")assertNarrative(scene.participants.includes(e.actor),"cannot meet absent actor");
+          if(e.type==="relation"){assertNarrative(scene.participants.includes(e.actor),"cannot alter absent actor");validateRelationEffect(e)}
           if(e.type==="learn")assertNarrative(["player",...scene.participants].includes(e.actor)&&validId(e.fact),"cannot teach absent actor");
         }
       } else {
@@ -95,6 +100,7 @@ export function eligibleScenes(catalog,state,context) {
   const done=id=>state.history.some(h=>h.scene===id);
   const condition=r=>{
     switch(r.type) {
+      case "relation":return relationMatches(state,r);
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
       case "knows":return state.knowledge[r.actor].includes(r.fact);
@@ -110,6 +116,7 @@ export function eligibleScenes(catalog,state,context) {
     if(scene.participants.length!==context.participants.length||!scene.participants.every(k=>context.participants.includes(k)))return false;
     // Baseline safeguard: non-intro personal scenes cannot bypass an introduction.
     if(["talk","date","moment","message"].includes(scene.kind)&&!state.met.includes(scene.partner))return false;
+    if(!interactionAllowed(state,scene))return false;
     const previous=state.history.filter(h=>h.scene===scene.id);
     if(previous.length&&(scene.repeat!=="cooldown"||slot-Math.max(...previous.map(h=>h.slot))<scene.cooldown))return false;
     return (scene.requires??[]).every(condition);
@@ -151,11 +158,13 @@ export function finishScene(catalog,state) {
   assertNarrative(beat.terminal,"scene not finished");
   const scene=catalog.find(s=>s.id===state.active.scene),n=scene.nodes[state.active.node],ctx=state.active.context;
   const met=new Set(state.met),knowledge=Object.fromEntries(Object.entries(state.knowledge).map(([k,v])=>[k,[...v]]));
+  let nextState={...state};
   for(const e of n.effects??[]) {
     if(e.type==="meet")met.add(e.actor);
+    if(e.type==="relation")nextState=applyRelationEffect({...nextState,met:[...met]},e);
     if(e.type==="learn"&&!knowledge[e.actor].includes(e.fact))knowledge[e.actor].push(e.fact);
   }
-  return {...state,met:[...met],knowledge,history:[...state.history,{scene:scene.id,slot:(ctx.day-1)*4+ctx.period,context:{...ctx,participants:[...ctx.participants]},choices:state.active.choices.map(c=>({...c})),ending:state.active.node}],active:null};
+  return {...nextState,met:[...met],knowledge,history:[...state.history,{scene:scene.id,slot:(ctx.day-1)*4+ctx.period,context:{...ctx,participants:[...ctx.participants]},choices:state.active.choices.map(c=>({...c})),ending:state.active.node}],active:null};
 }
 
 export function cancelScene(state) {return {...state,active:null};}
