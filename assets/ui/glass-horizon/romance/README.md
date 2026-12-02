@@ -1,6 +1,6 @@
 # Glass Horizon — Pack 05 · Romance
 
-Statut : produit et raccordé sur dev pour validation ; main inchangée pour ce lot.
+Statut : validé graphiquement le 02/12/2026, actif. Recette finale différée aux peaufinages et à l'audit général.
 
 Dialogue, rendez-vous, réponses, messagerie locale, cinq dimensions relationnelles (Affinité, Confiance, Attirance, Complicité, Engagement), journal, souvenirs découverts/verrouillés, photomaton, notifications existantes. Aucun changement de contenu narratif, conséquence des choix, monnaie, calcul relationnel, stockage ou règle.
 
@@ -8,4 +8,4 @@ Les choix narratifs ont tous le même traitement graphique avant décision : sup
 
 CSS autonome .gh-romance ; adaptateur ciblé #app.gh-romance ; aucune modification du dimensionnement des écrans, du routeur, de la pagination ou du mode wireframe. Planche preview.html : démonstration indépendante sur décors et portraits existants ; exemples de dialogues et statistiques non enregistrés. Cache shell v8 inclut la feuille Romance.
 
-Les packs 01–04 ont été testés sur main et validés par l'utilisateur le 02/12/2026. Peaufinages regroupés après Signature et juste avant audit général. Les vérifications navigateur automatiques et responsive du lot 05 restent à faire ; pas de promotion de ce nouveau lot sans validation.
+Les packs 01–04 ont été testés sur main et validés par l'utilisateur le 02/12/2026. Peaufinages regroupés après Signature et juste avant audit général. Les vérifications navigateur automatiques et responsive du lot 05 restent à faire ; validation graphique acquise.

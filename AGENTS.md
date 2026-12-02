@@ -46,3 +46,6 @@ Le responsable du projet confirme avoir testé les quatre packs sur main et vali
 
 ## Pack 06 Signature — 02/12/2026
 Dernier pack graphique raccordé sur dev : quatre ambiances pilotées par s.period, transitions discrètes et sans changement de règles. Voir [Signature](assets/ui/glass-horizon/signature/README.md). Packs 05 et 06 à valider avant promotion ; peaufinages groupés puis audit général.
+
+## Validation finale des packs — 02/12/2026
+Romance et Signature validés graphiquement par le responsable du projet. Les six packs sont approuvés ; synchronisation de la version de travail autorisée dans le cadre du revamp, sans prétendre à une recette finale. Les peaufinages sont regroupés avant audit général. Voir [liste des peaufinages](docs/GLASS-HORIZON-PEAUFINAGES.md).

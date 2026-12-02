@@ -2,9 +2,9 @@
   "theme": "Glass Horizon — Signature Edition",
   "pack": 6,
   "version": "1.0",
-  "status": "staged-runtime-dev",
+  "status": "approved-design",
   "runtimeEnabled": true,
-  "browserQA": "pending",
+  "browserQA": "partial-pass; full UX audit failed landscape",
   "dependsOn": [
     "../iconography/manifest.json",
     "../controls/manifest.json",
@@ -72,5 +72,6 @@
     }
   ],
   "transitionMs": 180,
-  "changesGameLogic": false
+  "changesGameLogic": false,
+  "approvedDate": "2026-12-02"
 }

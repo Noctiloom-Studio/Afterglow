@@ -1,6 +1,6 @@
 # Glass Horizon — Pack 06 · Signature
 
-Statut : produit et raccordé sur dev pour validation. Main inchangée pour ce lot.
+Statut : validé graphiquement le 02/12/2026, actif. Recette finale différée aux peaufinages et à l'audit général.
 
 Dernier pack graphique : les quatre périodes déjà existantes (Matin, Après-midi, Soirée, Nuit) pilotent une palette de surfaces et d'accents à contraste stable. Le jeu reste sombre pour garantir une identité cohérente ; pas de changement automatique en thème clair, pas de filtre coloré appliqué aux portraits ou décors.
 
@@ -15,4 +15,4 @@ Le runtime lit s.period à chaque render, sans modifier tick, les rendez-vous, l
 
 Transitions de couleur de 180 ms sur les surfaces de navigation et l'identité, pas de fondu des textes, pas de particules, halo ou animation permanente. Respect de prefers-reduced-motion et couleurs forcées. Repli sans color-mix. Aucun changement de dimensions ni de pagination. Cache PWA v9.
 
-Après validation : promotion des packs 05 et 06 sur main, peaufinages des 22 écrans, puis audit général. Les contrôles navigateur, contraste réel et performances restent à faire ; le catalogue est une démonstration défilante et non une preuve de conformité responsive.
+Après validation graphique : peaufinages des 22 écrans, puis audit général. Les contrôles navigateur, contraste réel et performances restent à faire ; le catalogue est une démonstration défilante et non une preuve de conformité responsive.
