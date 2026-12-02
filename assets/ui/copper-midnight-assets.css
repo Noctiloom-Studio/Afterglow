@@ -44,3 +44,40 @@
 #app svg[data-cm-icon="users"] {--cm-icon:url("copper-midnight/runtime/users.png");--cm-icon-active:url("copper-midnight/runtime/users-active.png");}
 #app svg[data-cm-icon="phone"] {--cm-icon:url("copper-midnight/runtime/phone.png");--cm-icon-active:url("copper-midnight/runtime/phone-active.png");}
 #app svg[data-cm-icon="image"] {--cm-icon:url("copper-midnight/runtime/image.png");--cm-icon-active:url("copper-midnight/runtime/image-active.png");}
+
+/* Hotfix — center icon medallions and give uncovered glyphs a visible fallback. */
+#app :is(nav button,.orb,.appicon) svg[data-cm-icon]{
+ display:block;flex:none;align-self:center;margin:0 auto;box-sizing:border-box;transform:none;
+}
+#app nav button svg[data-cm-icon]{width:42px;height:42px;}
+#app :is(.orb,.appicon) svg[data-cm-icon]{width:46px;height:46px;}
+#app :is(nav button,.orb,.appicon) svg[data-cm-icon]:not([data-cm-sprite]){
+ padding:9px;border-radius:50%;border:1px solid #a9785b77;
+ background:linear-gradient(180deg,#3f2c2f,#241a24);
+ box-shadow:inset 0 1px rgba(255,240,220,.16),0 0 0 1px rgba(28,18,24,.48);color:#f1ddca;
+}
+#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-icon]:not([data-cm-sprite]){
+ border-color:#f5bfac;background:linear-gradient(135deg,#a37356,#644437);box-shadow:0 0 15px #b7826344;color:#fff1df;
+}
+#app :is(nav button,.orb,.appicon) svg[data-cm-sprite]{
+ padding:0;background:var(--cm-icon) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;filter:none;
+}
+#app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-sprite]{background-image:var(--cm-icon-active);}
+#app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path{stroke:transparent;}
+/* Keep the compact layouts within their original height budget. */
+@media(max-height:640px){
+ #app nav button svg[data-cm-icon]{width:30px;height:30px;}
+ #app :is(.orb,.appicon) svg[data-cm-icon]{width:36px;height:36px;}
+ #app :is(nav button,.orb,.appicon) svg[data-cm-icon]:not([data-cm-sprite]){padding:6px;}
+}
+@media(max-height:500px){
+ #app nav button svg[data-cm-icon]{width:24px;height:24px;margin:0;}
+ #app :is(.orb,.appicon) svg[data-cm-icon]{width:26px;height:26px;}
+ #app :is(nav button,.orb,.appicon) svg[data-cm-icon]:not([data-cm-sprite]){padding:4px;}
+}
+@media(forced-colors:active){
+ #app :is(nav button,.orb,.appicon) svg[data-cm-icon]{background:none;box-shadow:none;color:ButtonText;border:1px solid ButtonText;}
+ #app :is(nav button,.orb,.appicon) svg[data-cm-sprite]{padding:6px;}
+ #app :is(nav button,.orb,.appicon) svg[data-cm-sprite] path{stroke:currentColor;}
+ #app :is(nav button.active,.orb.primary,.appicon[aria-pressed=true]) svg[data-cm-icon]{background:none;color:ButtonText;border-color:ButtonText;box-shadow:none;}
+}
