@@ -1,0 +1,55 @@
+/* Glass Horizon Signature — controls only, opt-in. No global or game selectors. */
+.gh-controls {
+ --gh-bg:#151E2B;--gh-slate:#40536B;--gh-horizon:#91ACBF;--gh-champagne:#E7C49B;--gh-nacre:#F3F0EA;
+ --gh-text:var(--gh-nacre);--gh-muted:#B8CBD9;--gh-stroke:#91ACBF80;
+ --gh-surface:#25364B;--gh-hover:#354A62;--gh-active:#40536B;
+ --gh-primary:#E7C49B;--gh-primary-hover:#F2D5B5;--gh-primary-pressed:#D6B38D;--gh-primary-text:#151E2B;
+ --gh-focus:#E7C49B;--gh-error:#F5AAA2;--gh-disabled:#7C8C9B;--gh-radius:10px;
+ color-scheme:dark;
+}
+.gh-controls[data-gh-theme="light"] {
+ --gh-text:#151E2B;--gh-muted:#40536B;--gh-stroke:#40536B80;--gh-surface:#E7EBEF;--gh-hover:#D9E1E9;--gh-active:#CBD9E3;
+ --gh-primary:#79502B;--gh-primary-hover:#694323;--gh-primary-pressed:#57361A;--gh-primary-text:#F3F0EA;
+ --gh-focus:#79502B;--gh-error:#9C302C;--gh-disabled:#697580;color-scheme:light;
+}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button,.gh-field,.gh-select,.gh-switch) {
+ box-sizing:border-box;font:inherit;line-height:1.35;min-width:0;min-height:44px;
+ color:var(--gh-text);border:1px solid var(--gh-stroke);border-radius:var(--gh-radius);
+ transition:background-color 140ms,border-color 140ms,box-shadow 140ms;
+}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button,.gh-switch) {
+ cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:10px 14px;background:var(--gh-surface);text-align:center;white-space:normal;
+}
+.gh-controls .gh-button[data-variant="primary"] {background:var(--gh-primary);color:var(--gh-primary-text);border-color:transparent;font-weight:650;}
+.gh-controls .gh-button[data-variant="quiet"] {background:transparent;border-color:transparent;color:var(--gh-muted);}
+.gh-controls .gh-button[data-variant="danger"] {background:transparent;border-color:var(--gh-error);color:var(--gh-error);}
+.gh-controls .gh-icon-button {width:44px;min-width:44px;padding:0;background:transparent;border-color:transparent;}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button) svg {width:20px;height:20px;flex:none;}
+.gh-controls :is(.gh-choice,.gh-segment) {justify-content:flex-start;text-align:left;}
+.gh-controls .gh-choice {width:100%;min-height:48px;}
+.gh-controls .gh-choice::before {content:"";width:12px;height:12px;border:1px solid currentColor;border-radius:50%;flex:none;}
+.gh-controls .gh-choice[aria-pressed="true"]::before {background:var(--gh-focus);box-shadow:inset 0 0 0 3px var(--gh-surface);}
+.gh-controls :is(.gh-choice,.gh-segment)[aria-pressed="true"] {border-color:var(--gh-focus);background:var(--gh-active);font-weight:600;}
+.gh-controls .gh-segment-group {display:flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--gh-stroke);border-radius:12px;}
+.gh-controls .gh-segment {flex:1 1 auto;justify-content:center;border-color:transparent;background:transparent;padding-inline:10px;}
+.gh-controls .gh-switch {width:52px;min-width:52px;min-height:44px;padding:0;background:transparent;border:0;position:relative;}
+.gh-controls .gh-switch::before {content:"";width:46px;height:26px;border-radius:13px;border:1px solid var(--gh-stroke);background:var(--gh-surface);box-sizing:border-box;}
+.gh-controls .gh-switch::after {content:"";width:18px;height:18px;background:var(--gh-muted);border-radius:50%;position:absolute;left:8px;top:50%;transform:translateY(-50%);transition:left 140ms;}
+.gh-controls .gh-switch[aria-checked="true"]::before {background:var(--gh-primary);border-color:transparent;}
+.gh-controls .gh-switch[aria-checked="true"]::after {left:26px;background:var(--gh-primary-text);}
+.gh-controls :is(.gh-field,.gh-select) {display:block;width:100%;padding:10px 12px;background:var(--gh-surface);font-size:16px;}
+.gh-controls .gh-field::placeholder {color:var(--gh-muted);}
+.gh-controls :is(.gh-field,.gh-select)[aria-invalid="true"] {border-color:var(--gh-error);}
+.gh-controls .gh-error {color:var(--gh-error);font-size:.875rem;}
+@media (hover:hover) {
+ .gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button):not(:disabled):hover {background:var(--gh-hover);}
+ .gh-controls .gh-button[data-variant="primary"]:not(:disabled):hover {background:var(--gh-primary-hover);}
+}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button):not(:disabled):active {background:var(--gh-active);}
+.gh-controls .gh-button[data-variant="primary"]:not(:disabled):active {background:var(--gh-primary-pressed);}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button,.gh-field,.gh-select,.gh-switch):focus-visible {outline:2px solid var(--gh-focus);outline-offset:3px;}
+.gh-controls :is(.gh-button,.gh-choice,.gh-segment,.gh-icon-button,.gh-field,.gh-select,.gh-switch):disabled {background:transparent;color:var(--gh-disabled);border-color:var(--gh-stroke);cursor:not-allowed;box-shadow:none;}
+.gh-controls .gh-switch:disabled {opacity:.65;}
+@media(prefers-reduced-motion:reduce){.gh-controls *,.gh-controls *::after{transition:none!important;}}
+@media(forced-colors:active){.gh-controls :is(.gh-choice,.gh-segment)[aria-pressed="true"]{outline:2px solid Highlight;} .gh-controls .gh-switch[aria-checked="true"]::before{background:Highlight;} .gh-controls .gh-switch::after{background:ButtonText;}}

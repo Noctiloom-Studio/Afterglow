@@ -1,0 +1,34 @@
+{
+  "theme": "Glass Horizon — Signature Edition",
+  "pack": 2,
+  "version": "1.0",
+  "status": "staged",
+  "dependsOn": "../iconography/manifest.json",
+  "files": [
+    "controls.css",
+    "preview.html",
+    "README.md"
+  ],
+  "components": [
+    "button",
+    "icon-button",
+    "choice",
+    "segment",
+    "switch",
+    "field",
+    "select",
+    "error"
+  ],
+  "variants": [
+    "primary",
+    "secondary",
+    "quiet",
+    "danger"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "minimumTouchTarget": 44,
+  "choiceMinHeight": 48
+}
