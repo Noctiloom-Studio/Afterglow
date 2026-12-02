@@ -281,3 +281,41 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
  .contact-entry.panel{padding:5px 8px}
  .contact-entry .face{width:36px;height:36px}
 }
+
+/* Lot 05 — album and photo booth. Fixed toolbar, distinct photo frame state. */
+.album-toolbar{flex:none;display:grid;gap:6px;margin-bottom:8px}
+.album-toolbar .album-header{margin:0}
+.album-toolbar .album-header .btn,.album-toolbar .album-tabs .btn{min-height:44px}
+.album-toolbar .album-tabs{padding:3px}
+.album-gallery{align-content:start}
+.screen-memories .album-card{min-width:0}
+.screen-memories .album-card .album-caption{display:grid;gap:3px;width:100%;padding:7px;line-height:1.25}
+.album-caption strong{font-weight:550;overflow-wrap:anywhere}
+.album-caption small{font-size:11px;color:var(--muted)}
+.memory-layout{min-width:0;align-items:start}
+.memory-layout .memory-visual{height:clamp(150px,40dvh,430px);min-height:0}
+.memory-layout .photo-print{height:clamp(210px,55dvh,520px)}
+.photo-print{max-width:100%;overflow:hidden}
+.photo-print .photo-label{font-size:clamp(13px,3vw,18px);overflow-wrap:anywhere}
+.photo-frame-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+.photo-frame-picker .btn{min-height:44px;font-size:12px;padding:4px}
+.photo-controls>.btn{min-height:44px;width:100%}
+.photo-controls{min-width:0;align-content:center}
+@media(max-width:760px) and (min-height:501px){
+ .album-toolbar{gap:4px;margin-bottom:5px}
+ .screen-memories .album-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .screen-memories .album-card img,.screen-memories .album-card .locked{height:clamp(70px,14dvh,130px)}
+ .screen-memories .album-card .album-caption{font-size:12px;padding:5px}
+ .album-caption small{font-size:10px}
+ .memory-layout .photo-print{height:clamp(160px,36dvh,320px)}
+ .screen-photo .photo-layout{grid-template-rows:minmax(90px,1fr) auto;gap:7px}
+ .screen-photo .photo-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:center}
+ .screen-photo .photo-controls .photo-frame-picker,.screen-photo .photo-controls .sub{grid-column:1/-1}
+ .screen-photo .photo-controls>.btn{font-size:12px;padding:5px}
+ .photo-print{padding:7px;gap:5px}
+}
+@media(max-height:500px){
+ .photo-frame-picker .btn,.photo-controls>.btn{min-height:36px}
+ .memory-layout .photo-print{height:clamp(120px,45dvh,260px)}
+}
+.screen-photo.is-paginated .photo-controls{display:grid}
