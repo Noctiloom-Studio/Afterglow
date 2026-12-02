@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve('.');
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.js':'text/javascript' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.js':'text/javascript', '.mjs':'text/javascript' };
 const server = createServer(async (req,res)=>{
  try {
   const name=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -81,8 +81,7 @@ try {
    assert.equal(await page.locator('#pref').count(),1);
    // Load a valid started state without relying on unrelated onboarding layout.
    await page.evaluate(()=>{
-    const keys=['esteban','raven','noah','lily'];
-    localStorage.setItem('afterglow-ux-v1',JSON.stringify({version:1,started:true,name:'Camille',focus:'esteban',day:1,period:0,coins:1200,stats:Object.fromEntries(keys.map(k=>[k,[12,8,6,8,0]]))}));
+    const fresh=defaults();localStorage.setItem(SAVE_KEY,JSON.stringify({...fresh,started:true}));
    });
    await page.reload();await page.locator('[data-act="continue"]').click();
    await check('companion',['dialog','go:dates','gift','nav:memories','go:profile','go:moments','tick']);
