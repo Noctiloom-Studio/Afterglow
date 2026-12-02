@@ -18,6 +18,7 @@ try {
    await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
    await page.evaluate(()=>document.fonts.ready);
    await page.waitForTimeout(80);
+   await page.evaluate(()=>$('main').mobileTurn?.(-999));
    let count=await page.locator('.mobile-page').count()||1;
    for(let p=0;p<count;p++){
     if(p)await page.evaluate(()=>$('main').mobileTurn?.(1));
