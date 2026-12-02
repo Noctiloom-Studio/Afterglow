@@ -1,0 +1,72 @@
+/* Glass Horizon Signature — Pack 03. Opt-in surfaces, no runtime selectors. */
+.gh-surfaces {
+ --gh-surface-bg:#151E2B;
+ --gh-surface-base:#25364B;
+ --gh-surface-glass:rgba(21,30,43,.86);
+ --gh-surface-reading:rgba(21,30,43,.96);
+ --gh-surface-edge:rgba(145,172,191,.32);
+ --gh-surface-text:#F3F0EA;
+ --gh-surface-muted:#B8CBD9;
+ --gh-surface-accent:#E7C49B;
+ --gh-surface-scrim:rgba(8,15,24,.66);
+ --gh-surface-radius:14px;
+ --gh-surface-gap:12px;
+ --gh-surface-shadow:0 6px 20px rgba(8,15,24,.16);
+ color-scheme:dark;
+}
+.gh-surfaces[data-gh-theme="light"] {
+ --gh-surface-bg:#F3F0EA;
+ --gh-surface-base:#E7EBEF;
+ --gh-surface-glass:rgba(243,240,234,.9);
+ --gh-surface-reading:rgba(243,240,234,.97);
+ --gh-surface-edge:rgba(64,83,107,.30);
+ --gh-surface-text:#151E2B;
+ --gh-surface-muted:#40536B;
+ --gh-surface-accent:#79502B;
+ --gh-surface-shadow:0 6px 20px rgba(21,30,43,.10);
+ color-scheme:light;
+}
+.gh-surfaces :is(.gh-panel,.gh-glass,.gh-reading,.gh-sheet,.gh-modal,.gh-card,.gh-media,.gh-portrait,.gh-memory) {
+ box-sizing:border-box;min-width:0;min-height:0;
+ color:var(--gh-surface-text);border-radius:var(--gh-surface-radius);
+}
+.gh-surfaces :is(.gh-panel,.gh-glass,.gh-reading,.gh-sheet,.gh-modal) {
+ padding:clamp(10px,3vw,16px);
+ border:1px solid var(--gh-surface-edge);
+ background:var(--gh-surface-bg);
+}
+.gh-surfaces .gh-panel {background:var(--gh-surface-base);}
+.gh-surfaces .gh-glass {background:var(--gh-surface-bg);}
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))) {
+ .gh-surfaces .gh-glass {
+  background:var(--gh-surface-glass);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ }
+}
+.gh-surfaces .gh-reading {background:var(--gh-surface-reading);}
+.gh-surfaces .gh-sheet {background:var(--gh-surface-reading);border-radius:18px 18px 0 0;padding-bottom:max(12px,env(safe-area-inset-bottom));}
+.gh-surfaces .gh-modal {background:var(--gh-surface-bg);width:min(100%,400px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:var(--gh-surface-shadow);}
+.gh-surfaces dialog.gh-modal {margin:auto;position:fixed;inset:0;}
+.gh-surfaces dialog.gh-modal::backdrop {background:var(--gh-surface-scrim);}
+.gh-surfaces .gh-card {display:flex;flex-direction:column;gap:8px;padding:0;background:var(--gh-surface-base);border:1px solid var(--gh-surface-edge);overflow:hidden;text-align:left;}
+.gh-surfaces button.gh-card {font:inherit;cursor:pointer;width:100%;}
+.gh-surfaces .gh-card-copy {display:grid;gap:3px;padding:0 10px 12px;min-width:0;overflow-wrap:anywhere;}
+.gh-surfaces .gh-card[aria-pressed="true"] {border-color:var(--gh-surface-accent);outline:1px solid var(--gh-surface-accent);outline-offset:-2px;}
+.gh-surfaces .gh-card:focus-visible {outline:2px solid var(--gh-surface-accent);outline-offset:3px;}
+.gh-surfaces .gh-card[aria-pressed="true"] .gh-card-status::before {content:"✓ ";font-weight:700;}
+.gh-surfaces .gh-media {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;background:var(--gh-surface-base);overflow:hidden;}
+.gh-surfaces .gh-portrait {display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:center bottom;background:var(--gh-surface-bg);}
+.gh-surfaces .gh-card > :is(.gh-media,.gh-portrait) {border-radius:0;}
+.gh-surfaces .gh-memory {margin:0;padding:6px;background:#F3F0EA;color:#151E2B;border-radius:10px;overflow:hidden;}
+.gh-surfaces .gh-memory img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#151E2B;border-radius:5px;}
+.gh-surfaces .gh-memory figcaption {padding:8px 4px 3px;font-size:.875rem;overflow-wrap:anywhere;}
+.gh-surfaces .gh-locked {position:relative;display:grid;place-items:center;min-height:100px;aspect-ratio:4/3;background:var(--gh-surface-base);color:var(--gh-surface-muted);border:1px dashed var(--gh-surface-edge);border-radius:10px;text-align:center;padding:8px;}
+.gh-surfaces .gh-locked svg {width:20px;height:20px;}
+.gh-surfaces .gh-muted {color:var(--gh-surface-muted);}
+.gh-surfaces .gh-accent {color:var(--gh-surface-accent);}
+.gh-surfaces .gh-divider {border:0;border-top:1px solid var(--gh-surface-edge);margin:8px 0;}
+/* No blur on nested surfaces or moving layers. One glass layer per visual region. */
+.gh-surfaces .gh-glass .gh-glass {backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--gh-surface-bg);}
+.gh-surfaces[data-gh-effects="off"] .gh-glass {backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--gh-surface-bg);}
+@media(prefers-reduced-transparency:reduce){.gh-surfaces .gh-glass,.gh-surfaces .gh-reading,.gh-surfaces .gh-sheet {backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--gh-surface-bg);}}
+@media(forced-colors:active){.gh-surfaces :is(.gh-panel,.gh-glass,.gh-reading,.gh-sheet,.gh-modal,.gh-card,.gh-locked){background:Canvas;color:CanvasText;border:1px solid CanvasText;backdrop-filter:none;-webkit-backdrop-filter:none;} .gh-surfaces .gh-card[aria-pressed="true"]{outline:2px solid Highlight;} .gh-surfaces :is(.gh-muted,.gh-accent){color:CanvasText;}}
