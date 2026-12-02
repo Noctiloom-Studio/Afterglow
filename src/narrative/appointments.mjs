@@ -93,7 +93,7 @@ const reserved=(s,slot,exclude)=>store(s).items.some(x=>x.id!==exclude&&x.status
 const occupied=(s,slot)=>s.history.some(h=>h.slot===slot&&physicalKinds.includes(h.context.kind));
 function freeFor(a,day,period){
  const s=scheduleAt(a.partner,day,period);
- if(s.access==="away"||s.access==="busy")return false;
+ if(s.activity==="city-event"||s.access==="away"||s.access==="busy")return false;
  if(s.access==="private")return s.activity==="rest"&&period===1;
  return s.loc===a.loc&&s.activity!=="service"||["coffee","walk","art-visit","art","exhibition","shopping","music"].includes(s.activity);
 }
@@ -108,7 +108,7 @@ export function checkAvailability(state,activityId,purpose,time,{exclude=null}={
  if(!freeFor(a,time.day,time.period))return {ok:false,reason:"partner-busy"};
  if(a.host){
   const host=scheduleAt(a.host,time.day,time.period);
-  if(host.loc!==a.loc||host.access!=="public")return {ok:false,reason:"host-unavailable"};
+  if(host.activity==="city-event"||host.loc!==a.loc||host.access!=="public")return {ok:false,reason:"host-unavailable"};
  }
  return {ok:true,reason:null};
 }

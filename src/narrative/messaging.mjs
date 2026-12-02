@@ -1,3 +1,4 @@
+import {formatCivilTime} from "./civil-calendar.mjs";
 import {voices,messageTopics} from "./message-content.mjs";
 import {scheduleAt,worldSlot,advanceClock} from "./world.mjs";
 import {relationView} from "./relations.mjs";
@@ -14,7 +15,7 @@ const contact=(s,a)=>actors.includes(a)&&relationView(s,a).met&&relationView(s,a
 const validNow=(s,now)=>{const slot=slotOf(now);assert(!s.active,"scene in progress");assert(slot>=box(s).lastTick,"clock moved backwards");return slot};
 const canText=(a,slot)=>{
  const t=time(slot),p=scheduleAt(a,t.day,t.period);
- if(p.access==="busy"||p.access==="away"||p.activity==="rest"||p.activity==="writing"||p.activity==="service")return false;
+ if(p.activity==="city-event"||p.access==="busy"||p.access==="away"||p.activity==="rest"||p.activity==="writing"||p.activity==="service")return false;
  return true;
 };
 const nextReply=(a,slot)=>{
@@ -83,8 +84,7 @@ export function sendGreeting(s,actor,now){
  const next=append(s,actor,{from:"player",text:"Bonjour ! Comment se passe votre journée ?",slot,kind:"greeting"});
  return update(next,{pending:[...box(next).pending,{kind:"greeting",actor,due}]});
 }
-const periods=["matin","après-midi","soirée","nuit"];
-const details=a=>activityList().find(x=>x.id===a.activity).title+" — jour "+a.day+", "+periods[a.period];
+const details=a=>activityList().find(x=>x.id===a.activity).title+" — "+formatCivilTime(a.day,a.period);
 const findAppointment=(s,id)=>appointmentList(s).find(x=>x.id===id);
 function queueDecision(s,a,slot){
  const due=nextReply(a.partner,slot);

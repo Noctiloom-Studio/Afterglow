@@ -1,3 +1,4 @@
+import {eventDuty,eventsAt} from "./city-calendar.mjs";
 import {eligibleScenes,beginScene} from "./engine.mjs";
 // Proposed 7-day cycle, local fiction only. Periods 0–3 match the existing game.
 const SLOTS={
@@ -304,7 +305,7 @@ export function worldSlot(day,period){validClock(day,period);return (day-1)*4+pe
 
 export function advanceClock(day,period,steps=1){const slot=worldSlot(day,period);clockAssert(Number.isSafeInteger(steps)&&steps>=0&&slot+steps<4000000,"invalid time advance");const next=slot+steps;return {day:Math.floor(next/4)+1,period:next%4}}
 
-export function scheduleAt(actor,day,period){validClock(day,period);clockAssert(Object.hasOwn(WEEK,actor),"unknown actor");const code=WEEK[actor][(day-1)%7][period], [loc,activity,access]=SLOTS[code];return {actor,day,period,loc,activity,access}}
+export function scheduleAt(actor,day,period){validClock(day,period);clockAssert(Object.hasOwn(WEEK,actor),"unknown actor");const duty=eventDuty(actor,day,period);if(duty)return duty;const code=WEEK[actor][(day-1)%7][period], [loc,activity,access]=SLOTS[code];return {actor,day,period,loc,activity,access}}
 
 export function presentAt(loc,day,period){validClock(day,period);return Object.keys(WEEK).map(k=>scheduleAt(k,day,period)).filter(s=>s.loc===loc)}
 
@@ -356,9 +357,10 @@ export function worldCandidates(catalog,state,{loc,day,period}){
   if(result.some(x=>x.scene.id===scene.id))continue;
   probe("group",scene.partner??null,[...scene.participants]);
  }
+ for(const event of eventsAt(day,period).filter(e=>e.loc===loc))for(const scene of catalog.filter(s=>s.kind==="event"&&s.cityEvent===event.id&&s.participants.every(p=>available.includes(p))))probe("event",scene.partner??null,[...scene.participants]);
  const unique=[...new Map(result.map(x=>[x.scene.id,x])).values()];
  return unique.sort((a,b)=>{
-  const rank={prologue:3,group:2,first:1,talk:0};
+  const rank={prologue:4,event:3,group:2,first:1,talk:0};
   return rank[b.scene.kind]-rank[a.scene.kind]||(b.scene.priority??0)-(a.scene.priority??0)||(a.scene.id<b.scene.id?-1:a.scene.id>b.scene.id?1:0);
  });
 }
