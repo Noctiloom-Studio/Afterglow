@@ -1,0 +1,61 @@
+{
+  "theme": "Glass Horizon — Signature Edition",
+  "pack": 4,
+  "version": "1.0",
+  "status": "staged",
+  "runtimeEnabled": false,
+  "browserQA": "pending",
+  "dependsOn": [
+    "../iconography/manifest.json",
+    "../controls/manifest.json",
+    "../surfaces/manifest.json"
+  ],
+  "files": [
+    "navigation.css",
+    "preview.html",
+    "README.md"
+  ],
+  "components": [
+    "bottom-nav",
+    "nav-item",
+    "context-header",
+    "back",
+    "tabs",
+    "filters",
+    "pager",
+    "dots"
+  ],
+  "routes": [
+    {
+      "route": "companion",
+      "label": "Compagnon",
+      "icon": "heart"
+    },
+    {
+      "route": "encounters",
+      "label": "Rencontres",
+      "icon": "users"
+    },
+    {
+      "route": "phone",
+      "label": "Téléphone",
+      "icon": "phone"
+    },
+    {
+      "route": "memories",
+      "label": "Souvenirs",
+      "icon": "image"
+    },
+    {
+      "route": "me",
+      "label": "Moi",
+      "icon": "user"
+    }
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "minimumTouchHeight": 44,
+  "transitionMs": 140
+}
