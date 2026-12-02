@@ -11,7 +11,7 @@ try{
   for(const item of [...manifest.icons,{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:'180x180'}]){const response=await fetch(new URL(item.src,link.href));const bitmap=await createImageBitmap(await response.blob());icons.push({declared:item.sizes,actual:bitmap.width+'x'+bitmap.height});bitmap.close()}
   return {manifest,icons}
  });
- assert.equal(details.manifest.display,'fullscreen');assert.equal(details.manifest.scope,'./');assert.equal(details.manifest.start_url,'./');
+ assert.equal(details.manifest.id,'/Afterglow/');assert.equal(details.manifest.display,'fullscreen');assert.equal(details.manifest.scope,'./');assert.equal(details.manifest.start_url,'./');
  assert.ok(details.manifest.icons.some(i=>i.purpose==='maskable'));
  for(const item of details.icons)assert.equal(item.actual,item.declared);
  // The decorative asset overlay is archived, not loaded by the game.
@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v18'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v18');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v19'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v19');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -142,7 +142,7 @@ try{
  // A previous date location must never leak into an independent moment.
  await page.evaluate(()=>{s.focus='raven';s.flags['raven:dateLoc']='atelier';go('apartment',true);go('moments');act('moment:Discuter tranquillement')});
  assert.equal(await page.evaluate(()=>sceneContext.loc),'apartment');
- assert.equal(await page.locator('.story-place').innerText(),'Appartement');
+ assert.equal(await page.locator('.story-place').textContent(),'Appartement');
  await page.evaluate(()=>act('sceneEnd'));
  assert.equal(await page.evaluate(()=>sceneContext),null);
  await context.close();
