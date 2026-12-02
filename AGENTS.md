@@ -31,3 +31,6 @@ Les quatre PNG existants sous assets/characters/sprites/ sont les bases à prés
 4. Album, appartement, avatar et paramètres.
 5. Décors HD et kit UI, puis expressions, tenues et animations.
 6. QA complète, validation utilisateur avant fusion.
+
+## Revue graphique sans illustrations
+Le mode ARTWORK_ENABLED=false reste actif. Consulter [le référentiel des dimensions](docs/DIMENSIONNEMENT-GRAPHIQUE-V1.md) et les derniers artefacts Portrait smoke avant toute génération. Ne pas confondre pixels CSS et dimensions de masters ; les formats proposés ne sont pas validés définitivement.

@@ -379,3 +379,15 @@ nav button.active svg{filter:drop-shadow(0 0 5px #D39A7270)}
 #modal .panel .btn{min-height:44px}
 #modal .panel p{overflow-wrap:anywhere}
 @media(max-width:760px){.settings-layout{gap:7px}.preference-row{min-height:48px;padding:7px}.preference-row .setting-state{font-size:10px}.preference-row strong{font-size:13px}}
+
+/* Lot 08 — fix the two most visible framing problems in the measured mobile baseline. */
+@media(max-width:760px) and (min-height:501px){
+ .screen-create:not(.is-paginated) .avatar-grid{grid-template-rows:auto;align-content:center;align-items:start}
+ .screen-create:not(.is-paginated) .avatar-grid .character>img{width:100%;height:auto;aspect-ratio:2/3;flex:none;object-fit:contain}
+ .screen-create:not(.is-paginated) .avatar-grid .character{align-self:start}
+ .screen-wardrobe{display:flex;flex-direction:column;min-height:0}
+ .screen-wardrobe:not(.is-paginated) .wardrobe-layout{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(90px,1fr) auto;gap:7px;align-items:stretch}
+ .screen-wardrobe:not(.is-paginated) .wardrobe-preview{min-height:90px}
+ .screen-wardrobe:not(.is-paginated) .wardrobe-layout .panel{gap:6px;padding:8px}
+ .screen-wardrobe:not(.is-paginated) .wardrobe-layout .style-card{min-height:54px}
+}

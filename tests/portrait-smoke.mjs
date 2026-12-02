@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
 const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','messages','agenda','contacts','notes','memories','memory','photo','me','apartment','wardrobe','moments','settings'];
-const sizes=[[320,568],[390,844],[430,932]];
+const sizes=[[320,568],[360,640],[390,844],[430,932]];
 const browser=await chromium.launch({headless:true});
 const failures=[], slots=[];
 await mkdir('qa-wireframe',{recursive:true});
@@ -114,7 +114,7 @@ try {
   await page.evaluate(()=>act('closeModal'));
   assert.equal(await page.evaluate(()=>s.started),true);
   for(const name of routes){
-   await page.evaluate(n=>{route=n;mobileRoute='';mobileIndex=0;render()},name);
+   await page.evaluate(n=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');route=n;mobileRoute='';mobileIndex=0;render()},name);
    await page.evaluate(()=>document.fonts.ready);
    await page.waitForTimeout(80);
    await page.evaluate(()=>$('main').mobileTurn?.(-999));
@@ -155,4 +155,4 @@ try {
 }finally{await browser.close()}
 await writeFile('qa-wireframe/dimensions.json',JSON.stringify({units:'CSS px',note:'Rendered slot bounds, not source asset sizes. Background and contained sprite may share bounds; object-fit remains in effect.',screens:slots},null,2));
 assert.equal(failures.length,0,failures.join('\n'));
-console.log('Copper Midnight: 22 routes x 3 portrait viewports passed');
+console.log('Copper Midnight: 22 routes x 4 portrait viewports passed');
