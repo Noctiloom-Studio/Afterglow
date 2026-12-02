@@ -1,0 +1,9 @@
+# Guide Urbain — cartes de Lunéa
+
+Dossier de réception des quatre variantes WebP validées (1086 × 1448) :
+- `lunea-morning.webp`
+- `lunea-afternoon.webp`
+- `lunea-evening.webp`
+- `lunea-night.webp`
+
+Conserver le cadrage et la composition des quatre images. Le runtime charge ces chemins selon la période du jeu. Ne pas promouvoir sur main avant vérification des quatre fichiers, des ancres et du rendu. Ce fichier ne constitue pas un transfert des images.
