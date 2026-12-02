@@ -74,3 +74,26 @@
 /* Approved map wallpapers are allowed during wireframe artwork review. */
 body #app .phone-launcher.has-custom-wallpaper::before{background:linear-gradient(0deg,#151E2B75,#151E2BBA 70%),var(--wallpaper) center/cover no-repeat}
 @media(max-height:500px){.personal-collection{gap:3px}.collection-item{padding:4px;grid-template-columns:36px minmax(0,1fr) auto;gap:5px}.collection-thumb{width:36px;height:36px}.collection-item .btn{min-height:34px}.collection-filter select{min-height:32px}.collection-current{padding:4px}}
+
+/* 11.01 — Use the complete available game surface for the map at 100%. */
+#app .screen-guide{padding:0}
+#app .screen-guide .gu-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;min-height:0}
+#app .gu-top{grid-column:1;grid-row:1;display:grid;grid-template-columns:38px auto minmax(60px,1fr) auto;gap:4px;padding:4px 6px;min-width:0;background:var(--gh-sig-bg,#151E2B)}
+#app .gu-top h1{font-size:clamp(12px,calc(3.2 * var(--app-vw,1vw)),17px);white-space:nowrap;margin:0}
+#app .gu-top .btn{min-width:36px;min-height:38px;padding:3px 6px;font-size:12px}
+#app .gu-top .gu-filters{display:flex;min-width:0;grid-column:auto;grid-row:auto}
+#app .gu-top .gu-filters select{width:100%;min-width:0;font-size:11px;min-height:36px}
+#app .gu-body{position:relative;grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;min-height:0;overflow:hidden}
+#app .gu-map-area{display:block;position:relative;width:100%;height:100%;min-height:0;overflow:hidden}
+#app .gu-map{width:100%;height:100%;border-radius:0;max-height:none;aspect-ratio:auto}
+#app .gu-plane{border-radius:0}
+#app .gu-map-controls{position:absolute;z-index:5;right:7px;bottom:7px;display:flex;flex-direction:row;gap:3px;padding:3px;border-radius:9px;background:#151E2BF0;border:1px solid #91ACBF66}
+#app .gu-map-controls .btn{min-width:38px;min-height:38px}
+#app .gu-map-controls .btn[data-act=guReset]{min-width:60px}
+#app .gu-layout[data-details=true][data-list=false] .gu-map-controls{bottom:auto;top:7px}
+#app .gu-layout[data-list=false] .gu-card{position:absolute;z-index:6;left:6px;right:6px;bottom:6px;max-height:calc(100% - 55px);overflow:auto;background:#25364BF5;box-shadow:0 2px 12px #10172299}
+#app .gu-layout[data-list=true] .gu-body{grid-template-rows:minmax(0,1fr) auto;gap:5px;padding:5px}
+#app .gu-layout[data-list=true] .gu-list{min-height:0;grid-template-columns:1fr}
+#app .gu-layout[data-list=true] .gu-card{align-self:end}
+#app .gu-close{margin-left:auto;min-width:36px;min-height:36px;border:0;background:transparent;color:var(--gh-text);font-size:21px;line-height:1;padding:0}
+@media(max-height:500px){#app .gu-top .btn,#app .gu-top select{min-height:30px}#app .gu-map-controls .btn{min-height:32px}#app .gu-card{gap:2px}}

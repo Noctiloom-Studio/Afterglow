@@ -67,3 +67,6 @@ Quatre boutiques et 20 références sur dev. Achats permanents/consommables, mon
 
 ## Chantier 10 — Inventaire et personnalisation
 V1 sur dev. Inventaire sous Moi, choix persistants sans second paiement, vrais fonds d’écran à partir des quatre cartes approuvées. Tenues et ambiances : sélection et aperçu de palette, nouveaux visuels dédiés à produire. Voir [référentiel](docs/CHANTIER-10-INVENTAIRE.md). Recette et validation avant promotion.
+
+## Chantier 11 — Peaufinages
+Checklist et remontées à conserver dans [docs/CHANTIER-11-RECETTE.md](docs/CHANTIER-11-RECETTE.md). P11-01/P11-02 et séparation des contextes de scène corrigés sur dev. P11-03 : moteur multipersonnages proposé, pas de changement du canon sans validation. Cache V18 ; recette avant promotion.

@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v17'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v17');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v18'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v18');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -46,7 +46,15 @@ try{
  await page.evaluate(()=>{go('phone',true);act('go:guide')});
  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:phone');
  const snapshot=await page.evaluate(()=>JSON.stringify(s));
+ await page.evaluate(()=>{guList=false;guDetails=false;guZoom=1;render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
+ const mapFit=await page.evaluate(()=>{const m=document.querySelector('.gu-map'),p=m.querySelector('.gu-plane'),b=m.getBoundingClientRect(),r=p.getBoundingClientRect();return {w:b.width,h:b.height,iw:r.width,ih:r.height,ratio:r.width/r.height,card:document.querySelector('.gu-card').hidden}});
+ assert.ok(mapFit.iw>=mapFit.w-1&&mapFit.ih>=mapFit.h-1);
+ assert.ok(Math.abs(mapFit.ratio-.75)<.01);assert.ok(mapFit.card);
+ await page.evaluate(()=>toast('Le temps avance'));
+ const statusBox=await page.evaluate(()=>{const t=$('toast').getBoundingClientRect(),h=$('header').getBoundingClientRect(),m=$('main').getBoundingClientRect();return {inHeader:$('toast').parentElement===$('header'),inside:t.top>=h.top-1&&t.bottom<=h.bottom+1,noOverlap:t.bottom<=m.top+1}});
+ assert.ok(statusBox.inHeader&&statusBox.inside&&statusBox.noOverlap);
+
  await page.locator('[data-act="guZoom:1"]').click();
  assert.ok(await page.evaluate(()=>guZoom>1));
  await page.locator('[data-act="guReset"]').click();
@@ -130,6 +138,13 @@ try{
  assert.equal(await page.evaluate(()=>s.wallpaper),'default');
  assert.equal(await page.evaluate(()=>owned('wall-morning')),1);
  assert.equal(await page.evaluate(()=>{const x={...s,outfit:'Velours des Lanternes',room:'Atelier bohème',wallpaper:'wall-day'};const n=parseSave(JSON.stringify(x));return n.outfit==='Quotidien'&&n.room==='Cuivre'&&n.wallpaper==='default'}),true);
+
+ // A previous date location must never leak into an independent moment.
+ await page.evaluate(()=>{s.focus='raven';s.flags['raven:dateLoc']='atelier';go('apartment',true);go('moments');act('moment:Discuter tranquillement')});
+ assert.equal(await page.evaluate(()=>sceneContext.loc),'apartment');
+ assert.equal(await page.locator('.story-place').innerText(),'Appartement');
+ await page.evaluate(()=>act('sceneEnd'));
+ assert.equal(await page.evaluate(()=>sceneContext),null);
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
 }finally{await browser.close()}
