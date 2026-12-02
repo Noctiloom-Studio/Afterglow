@@ -1,0 +1,4 @@
+# Synchronisation des branches — 02/12/2026
+Décision : garder main et dev à jour. La version dev Copper Midnight V3 (95185a6) est la référence fonctionnelle : contrôles Midnight UI, Portrait smoke, audit multiplateforme, import/export réel et PWA réussis. Pages a également publié ce commit.
+La fusion réunit les deux historiques (main 6d305c1 et dev 95185a6), sans force-push. Elle conserve tous les fichiers de dev, importe sans modification les deux volumes narratifs et la bannière présents seulement sur main, et préserve le README public sans spoilers de main en actualisant le statut et le lien du prototype. Les documents UX récents de dev prévalent sur les versions antérieures.
+ARTWORK_ENABLED=false reste inchangé ; les assets originaux restent archivés. Les icônes PWA officielles, la messagerie textuelle et le plein écran sont conservés. Les résultats des nouvelles exécutions CI restent à confirmer après synchronisation.

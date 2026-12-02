@@ -1,23 +1,95 @@
-# Afterglow — Beyond Midnight
+<p align="center">
+  <img src="docs/banniere.jpg" alt="Afterglow, Beyond Midnight : quatre personnages sur une terrasse de Lunéa, au bord de la mer sous la pleine lune" width="100%">
+</p>
 
-Dating sim narratif de Noctiloom Studio, en pixel art HD. Jeu navigateur gratuit, mobile-first, sans exploration libre de la ville ni gacha. Cible PEGI 16 (non classé officiellement).
+<h1 align="center">☾ AFTERGLOW ☽</h1>
 
-## État du projet
+<p align="center">
+  <strong>Beyond Midnight</strong>
+</p>
+<p align="center"><em>Chaque rencontre laisse une lumière.</em></p>
 
-Prototype Copper Midnight V3 — revue UX sans illustrations sur dev. Téléphone à six applications, messagerie narrative textuelle ; aucun appel vocal ni visio.
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUT-EN_D%C3%89VELOPPEMENT-f3a5ba?style=for-the-badge&labelColor=211426" alt="En développement">
+  &nbsp;
+  <img src="https://img.shields.io/badge/100%25-GRATUIT-e5b28a?style=for-the-badge&labelColor=211426" alt="100 % gratuit">
+  &nbsp;
+  <img src="https://img.shields.io/badge/SANS-COMPTE-c8a9bd?style=for-the-badge&labelColor=211426" alt="Aucun compte nécessaire">
+</p>
 
-## Lancer le prototype
+<p align="center">
+  <img src="https://img.shields.io/badge/genre-dating%20sim-f3a5ba?labelColor=211426" alt="Dating sim">
+  <img src="https://img.shields.io/badge/style-pixel--art%20HD-f3a5ba?labelColor=211426" alt="Pixel art HD">
+  <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-f3a5ba?labelColor=211426" alt="Jeu en français">
+  <img src="https://img.shields.io/badge/supports-PC%20%7C%20mobile%20%7C%20tablette-f3a5ba?labelColor=211426" alt="PC, mobile et tablette">
+</p>
 
-Ouvrir `index.html` dans un navigateur moderne, ou servir le dépôt avec un serveur HTTP statique. Aucun serveur applicatif ni dépendance externe nécessaire.
+---
 
-Afterglow peut être installé depuis le menu d'un navigateur compatible (Installer l'application / Ajouter à l'écran d'accueil). Le plein écran est demandé lors du premier appui sur Continuer ou Nouvelle partie, si le navigateur l'autorise. L'application installée utilise le mode plein écran ou autonome selon la plateforme. Une fois le cache initial créé, l'interface reste accessible hors ligne. Les sauvegardes restent locales.
+## ✧ Une nouvelle page s'écrit
 
-Sur téléphone, chaque écran doit tenir dans la zone visible sans défilement horizontal ou vertical. Les contenus longs sont paginés.
+Au bord de la mer, les journées s'achèvent lentement. Les fenêtres s'illuminent, les conversations se prolongent et les rencontres prennent parfois une tournure inattendue.
 
-## Documentation
+Bienvenue à **Lunéa**.
 
-- [Architecture UX et navigation](docs/CHANTIER-03-UX.md)
-- [Charte Copper Midnight V3](docs/CHARTE-UI-UX-COPPER-MIDNIGHT-V3.md)
-- [Feuille de route messagerie](docs/MESSAGERIE-LOCALE.md)
+**AFTERGLOW — Beyond Midnight** est un dating sim narratif en pixel art HD, dans lequel les rencontres, les conversations et les moments partagés donnent naissance à votre propre histoire.
 
-Les quatre protagonistes sont Esteban Valdés, Raven Moreau, Noah Bennett et Lily Andersen.
+Prenez le temps de faire connaissance, de créer des liens et de découvrir ce que chaque rencontre peut devenir.
+
+> Certaines histoires méritent d'être vécues plutôt que racontées. À vous d'écrire la vôtre.
+
+## ▶ Entrer dans AFTERGLOW
+
+Le jeu est conçu pour fonctionner directement dans un navigateur moderne, sur ordinateur, tablette ou téléphone, sans installation ni inscription.
+
+**AFTERGLOW est actuellement en développement.** Un prototype permet de travailler sur les interfaces et les interactions ; il ne représente pas encore l'expérience narrative finale. [**Accéder au prototype Afterglow**](https://noctiloom-studio.github.io/Afterglow/). La version actuelle Copper Midnight V3 est en phase de validation des interfaces ; les illustrations des personnages et lieux sont temporairement désactivées. Le téléphone comporte six applications et les échanges sont textuels.
+
+Le jeu peut également être installé comme application web (PWA) sur les appareils compatibles. Le plein écran est demandé au premier appui sur Continuer ou Nouvelle partie ; l'interface reste accessible hors ligne après mise en cache initiale.
+
+### Votre progression
+
+Le prototype conserve la progression localement dans le navigateur et permet d'exporter ou d'importer une sauvegarde personnelle.
+
+Effacer les données du navigateur peut supprimer votre progression. Les sauvegardes du prototype pourront évoluer au cours du développement.
+
+## ✨ Ce qui vous attend
+
+- **Des rencontres singulières** — quatre personnages aux personnalités distinctes, à découvrir à votre rythme.
+- **Des conversations à choix** — façonnez vos échanges et construisez vos relations au fil du temps.
+- **Des moments partagés** — invitations, rendez-vous et activités à deux ponctuent votre quotidien.
+- **Un espace à votre image** — personnalisez votre personnage et découvrez un univers conçu pour votre histoire.
+- **Des souvenirs à conserver** — retrouvez les instants qui ont marqué votre parcours.
+- **Une expérience sans pression** — aucun abonnement, aucune boutique payante et aucun tirage aléatoire payant.
+
+Ces éléments présentent la vision du jeu ; les contenus et fonctionnalités continueront d'évoluer pendant le développement.
+
+## 💬 Une communauté pour partager ses découvertes
+
+Vous souhaitez suivre l'évolution du jeu, partager une impression ou proposer une amélioration ?
+
+Le **Discord de Noctiloom Studio** a vocation à réunir les joueurs autour des échanges, des retours et des annonces du studio.
+
+**Préservons la surprise des autres joueurs :** évitons les révélations dans les titres des discussions et signalons les spoilers avant d'aborder un événement narratif.
+
+Pour signaler un problème technique, vous pouvez utiliser les [issues du dépôt](https://github.com/Noctiloom-Studio/Afterglow/issues).
+
+## ✦ Un jeu indépendant, gratuit et en évolution
+
+AFTERGLOW est développé par **Noctiloom Studio**. Le jeu est destiné à être entièrement gratuit, sans achat en argent réel.
+
+Le projet est encore en développement. Les illustrations, les interfaces et les contenus narratifs évolueront au fil des mises à jour.
+
+Public visé : **16 ans et plus** (classification PEGI non officielle).
+
+Découvrez également [AETHERIUM — Chroniques des Arcanes](https://github.com/Noctiloom-Studio/Aetherium), une autre création du studio.
+
+## 📜 Droits et utilisation
+
+© 2026 **Noctiloom Studio** — Tous droits réservés.
+
+Le dépôt est public pour consultation. Les droits sur le code, les illustrations et les contenus sont réservés, sous réserve des exceptions légales et de toute autorisation explicite.
+
+---
+
+<p align="center"><em>« Chaque rencontre laisse une lumière. »</em></p>
+<p align="center"><sub>☾ AFTERGLOW · Beyond Midnight · Noctiloom Studio ☽</sub></p>

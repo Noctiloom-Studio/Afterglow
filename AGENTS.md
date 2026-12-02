@@ -1,6 +1,6 @@
 # Afterglow — Beyond Midnight | Guide de travail
 ## Règles de collaboration
-- Travailler sur dev, ne pas fusionner main sans accord. Conserver les mécaniques, les sauvegardes et les 5 onglets du prototype.
+- Développer sur dev ; après validation des étapes et réussite des contrôles, synchroniser main et dev pour garder les deux branches à jour, conformément à la décision utilisateur du 02/12/2026. Ne pas écraser les travaux présents uniquement sur une branche ni promouvoir des changements non validés. Conserver les mécaniques, les sauvegardes et les 5 onglets du prototype.
 - À chaque étape validée, committer les fichiers de référence sur dev, remplacer les anciens documents/maquettes UI devenus obsolètes et vérifier les liens. Ne supprimer un asset utilisé que lorsqu'un remplacement fonctionnel est intégré. Vérifier la présence et l'intégrité de tout fichier annoncé comme uploadé.
 - Les rôles suivants sont des responsabilités de revue, pas des agents autonomes installés : direction artistique, UI/UX gaming, character design, pixel art, intégration web, QA.
 ## Direction artistique officielle : Copper Midnight V3
@@ -30,7 +30,7 @@ Les quatre PNG existants sous assets/characters/sprites/ sont les bases à prés
 3. Dialogues, rendez-vous et téléphone.
 4. Album, appartement, avatar et paramètres.
 5. Décors HD et kit UI, puis expressions, tenues et animations.
-6. QA complète, validation utilisateur avant fusion.
+6. QA complète, validation des étapes puis synchronisation des deux branches.
 
 ## Revue graphique sans illustrations
 Le mode ARTWORK_ENABLED=false reste actif. Consulter [le référentiel des dimensions](docs/DIMENSIONNEMENT-GRAPHIQUE-V1.md) et les derniers artefacts Portrait smoke avant toute génération. Ne pas confondre pixels CSS et dimensions de masters ; les formats proposés ne sont pas validés définitivement.
