@@ -60,6 +60,15 @@ try {
   }
   try{
    await page.goto(url);
+   const frame=await page.locator('#portrait-shell').evaluate(e=>{const r=e.getBoundingClientRect(),a=document.querySelector('#app').getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,appWidth:a.width,appHeight:a.height}});
+   const expectedWidth=width>=700&&height>=501?Math.min(550,height*.65):width>=700?Math.min(width,760):width;
+   const expectedHeight=width>=700&&height>=501?height-24:height;
+   assert.ok(Math.abs(frame.width-expectedWidth)<=2,'frame width '+label+' '+JSON.stringify(frame));
+   assert.ok(Math.abs(frame.height-expectedHeight)<=2,'frame height '+label);
+   assert.ok(Math.abs(frame.left-(width-frame.width)/2)<=2,'frame centered '+label);
+   assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'frame vertical center '+label);
+   assert.ok(Math.abs(frame.appWidth-frame.width)<=3&&Math.abs(frame.appHeight-frame.height)<=3,'app fills frame '+label);
+
    await check('title',['continue','new','import','go:settings']);
    await page.locator('[data-act="new"]').click();
    await check('create',['gender:m','gender:f','go:custom']);

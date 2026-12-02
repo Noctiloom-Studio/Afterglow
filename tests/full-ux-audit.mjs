@@ -1,4 +1,4 @@
-// Audit all 22 screens at the nine charter sizes, plus real save file round-trip.
+// Audit all 23 screens at the nine charter sizes, plus real save file round-trip.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
@@ -62,7 +62,7 @@ try{
       const slots=[...main.querySelectorAll('[data-media-slot]')].filter(visible).map(e=>{
        const r=e.getBoundingClientRect(),st=getComputedStyle(e),isImage=e.tagName==='IMG';
        if(isImage&&e.matches('.avatar-grid .character>img,.official-portrait,.profile-official')&&st.objectFit!=='contain')issues.push('portrait must preserve entire image: '+e.dataset.mediaKey);
-       if(isImage&&e.matches('.profile-official')&&(innerWidth<=760||innerWidth<=1000&&innerHeight<=500)&&r.height<100)issues.push('portrait too short: '+e.dataset.mediaKey);
+       if(isImage&&e.matches('.profile-official')&&mobileMQ.matches&&r.height<100)issues.push('portrait too short: '+e.dataset.mediaKey);
 
        if(r.width<=0||r.height<=0)issues.push('zero-size media: '+e.dataset.mediaKey);
        if(isImage){

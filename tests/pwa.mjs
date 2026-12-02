@@ -35,9 +35,9 @@ try{
  const temporal=await page.evaluate(()=>{const old=s.period;const values=[];for(let i=0;i<4;i++){s.period=i;render();values.push({period:document.querySelector('#app').dataset.ghPeriod,accent:getComputedStyle(document.querySelector('#app')).getPropertyValue('--gh-sig-accent').trim()});}s.period=old;render();return values;});
  assert.deepEqual(temporal.map(x=>x.period),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v11'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v11');return (await cache.keys()).map(x=>x.url)});
- for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v12'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v12');return (await cache.keys()).map(x=>x.url)});
+ for(const path of ["assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-shell.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
  // Guide Urbain: all four approved WebP files, interaction, and offline cache.
