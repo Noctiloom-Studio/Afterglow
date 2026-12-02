@@ -412,9 +412,9 @@ img[data-media-slot]{display:block;min-width:0;min-height:0;max-width:100%;objec
 .avatar-preview>img[data-media-slot],.custom-layout .avatar-preview>img[data-media-slot],.wardrobe-preview>img[data-media-slot],.memory-visual>img[data-media-slot]{object-fit:contain;object-position:center center}
 .avatar-preview:after,.memory-visual:after,.wardrobe-preview:after,.apartment-layout .life-scene:after{background:none}
 .encounter-card .encounter-stage>img.official-portrait{object-position:center center}
-.profile-portrait{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0}
-.profile-portrait>.profile-official{position:relative;inset:auto;z-index:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center center}
-.profile-portrait .portrait-caption{position:relative;z-index:1;border:0;border-top:1px solid var(--copper-dark);border-radius:0;padding:7px 10px}
+.profile-portrait{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:'portrait' 'caption';justify-content:stretch;justify-items:stretch;align-items:stretch;gap:0;padding:0;min-width:0}
+.profile-portrait>.profile-official{grid-area:portrait;position:relative;inset:auto;z-index:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:cover;object-position:center center}
+.profile-portrait .portrait-caption{grid-area:caption;position:relative;z-index:1;width:100%;min-width:0;overflow-wrap:anywhere;border:0;border-top:1px solid var(--copper-dark);border-radius:0;padding:7px 10px}
 .sprite-stage .cast-sprite,.cinematic>.sprite-stage .cast-sprite,.story-art .dialog-stage .cast-sprite,.hero .hero-stage .cast-sprite{width:auto;max-width:100%;height:100%;max-height:100%;aspect-ratio:2/3;object-fit:contain!important;object-position:center bottom;justify-self:center;align-self:end;padding:0}
 .photo-print .grid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;overflow:hidden}
 .photo-print .grid img{width:100%;height:100%;object-position:center center}
@@ -457,3 +457,9 @@ img[data-media-slot]{display:block;min-width:0;min-height:0;max-width:100%;objec
  .screen-messages .reply-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
  .phone-launcher .phone-apps .appicon{min-height:44px}
 }
+
+/* Profile regression: a grid item must span the complete single-column frame.
+   Explicit height when pagination extracts the card from its flex/grid parent. */
+.profile-portrait.cinematic:after{content:none}
+.screen-profile .mobile-page .profile-portrait{height:clamp(115px,32dvh,300px);min-height:0;max-height:100%;width:100%;flex:none}
+@media(max-height:500px){.screen-profile .mobile-page .profile-portrait{height:clamp(100px,36dvh,165px);min-height:0}}
