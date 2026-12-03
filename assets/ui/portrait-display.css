@@ -144,3 +144,8 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
  #app .title-ensemble .logo{font-size:28px}
  #app .title-ensemble .menu{padding-block:4px;gap:4px}
 }
+
+/* Override the legacy landscape grid coordinates: each title region owns its row. */
+#app .title-ensemble > .title-heading{grid-column:1;grid-row:1}
+#app .title-ensemble > img.title-art{grid-column:1;grid-row:2}
+#app .title-ensemble > .menu{grid-column:1;grid-row:3;justify-self:stretch}
