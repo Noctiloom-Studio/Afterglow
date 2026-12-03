@@ -26,6 +26,8 @@ try{
  }
  await click("new");await click("gender:f");await click("go:custom");await click("start");
  assert.equal(await page.evaluate(()=>s.narrative.active.scene),"prologue.arrival");
+ assert.equal(await page.locator("#header button").count(),0,"the prologue status bar has no Moon/Home control");
+ assert.doesNotMatch(await page.locator("#header").textContent(),/☾|Afterglow/);
  assert.match(await page.locator(".civil-date").textContent(),/Lundi 1er janvier/);
  await click("nNext");
  const node=await page.evaluate(()=>s.narrative.active.node);
