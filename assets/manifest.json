@@ -106,6 +106,16 @@
       "status": "provisional",
       "origin": "prototype-v2",
       "transparent": false
+    },
+    {
+      "id": "title-lunea",
+      "path": "assets/scenes/title-lunea.webp",
+      "status": "approved",
+      "origin": "official-title-2026-12-03",
+      "width": 941,
+      "height": 1672,
+      "format": "WebP",
+      "transparent": false
     }
   ],
   "icons": [
