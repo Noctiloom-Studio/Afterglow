@@ -33,6 +33,13 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
  #app #header{padding-block-end:3px}
  #app #header #toast{font-size:11px}
 }
+/* On the narrowest frames, a long date needs the full second row.
+   The Home button and notification share the first row without overlap. */
+@media(max-width:379px),(min-width:700px) and (max-height:610px){
+ #app #header:not([data-title-only=true]):has(.civil-date){grid-template-columns:auto minmax(0,1fr)}
+ #app #header:not([data-title-only=true]):has(.civil-date) .meta{grid-column:1/-1;grid-row:2;justify-self:center}
+ #app #header:not([data-title-only=true]):has(.civil-date) #toast{grid-column:2;grid-row:1}
+}
 #app #header[data-title-only=true]{grid-template-columns:1fr;grid-template-rows:22px;padding:3px 8px;min-height:0}
 #app #header[data-title-only=true] :is(.back,.meta){display:none}
 #app #header[data-title-only=true] #toast{grid-column:1;grid-row:1}
