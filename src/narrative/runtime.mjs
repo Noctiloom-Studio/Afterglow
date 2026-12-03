@@ -19,11 +19,11 @@ export const now=s=>({day:s.day,period:s.period});
 export function sync(s){return {...s,stats:Object.fromEntries(Object.keys(s.narrative.relations).map(k=>[k,["affinity","trust","attraction","complicity","commitment"].map(d=>R.relationView(s.narrative,k).scores[d])]))}}
 export function tick(s){
  if(s.narrative.active)throw Error("Terminez d'abord la scène.");
- const t=W.advanceClock(s.day,s.period);return sync({...s,...t,narrative:M.tickMessaging(s.narrative,t,{spontaneous:true})});
+ const t=W.advanceClock(s.day,s.period);return sync({...s,...t,arrivalResume:null,narrative:M.tickMessaging(s.narrative,t,{spontaneous:true})});
 }
 export function start(s){
  const ctx={kind:"prologue",loc:"apartment",day:1,period:0,partner:null,participants:[]};
- return sync({...s,day:1,period:0,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
+ return sync({...s,day:1,period:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
 }
 export function visit(s,loc,id=null){
  const n=W.beginWorldScene(catalog,s.narrative,{loc,...now(s)},id);
@@ -32,6 +32,7 @@ export function visit(s,loc,id=null){
 export function finish(s){
  const active=s.narrative.active,scene=catalog.find(x=>x.id===active.scene);
  let next=sync({...s,narrative:E.finishScene(catalog,s.narrative)});
+ if(active.context.kind==="prologue")return {...next,arrivalResume:active.node==="coffee"?"cafe":active.node==="town"?"guide":"apartment",focus:active.node==="coffee"?"noah":next.focus};
  if(active.context.kind!=="prologue"){
   const k=active.context.partner;
   if(k&&(active.context.kind==="date"||scene.id.startsWith("arc."))){
@@ -41,6 +42,20 @@ export function finish(s){
   next=tick(next);
  }
  return next;
+}
+// Presentation only: an introduction reveals a name in its authored beat.
+export function identityRevealed(n,actor){
+ if(n.met.includes(actor))return true;
+ const active=n.active;if(!active)return false;
+ const scene=catalog.find(x=>x.id===active.scene);
+ if(scene?.kind==="first")return scene.partner===actor&&scene.nodes[active.node]?.end===true;
+ if(scene?.id.startsWith("intro."))return scene.nodes.guest?.speaker===actor&&(active.node==="guest"||scene.nodes[active.node]?.end===true);
+ return true;
+}
+export function normalizeArrivalResume(s){
+ const opening=s.narrative.history.find(h=>h.scene==="prologue.arrival");
+ const expected=opening?.ending==="coffee"?"cafe":opening?.ending==="town"?"guide":opening?.ending==="stay"?"apartment":null;
+ return s.started&&s.day===1&&s.period===0&&!s.narrative.active&&s.arrivalResume===expected&&s.narrative.history.length===1?expected:null;
 }
 export function validateNarrative(n,day,period){
  const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),actors=["esteban","raven","noah","lily"],slot=W.worldSlot(day,period),ok=v=>{if(!v)throw Error("Sauvegarde narrative invalide")};

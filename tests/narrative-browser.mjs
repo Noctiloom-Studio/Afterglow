@@ -43,6 +43,19 @@ try{
  await complete("coffee");
  assert.equal(await page.evaluate(()=>route),"destination");
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+ // Opening destination survives reload without meeting Noah automatically.
+ await page.reload();await click("continue");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>destinationId),"cafe");
+ await click("nVisit:cafe:first.noah.morning");
+ assert.doesNotMatch(await page.locator("main .heading").textContent(),/Noah/);
+ await click("nNext");
+ assert.equal(await page.locator(".speaker").textContent(),"Inconnu");
+ assert.equal(await page.locator(".cast-sprite").getAttribute("alt"),"Inconnu");
+ const beforeCancel=await page.evaluate(()=>JSON.stringify({...s.narrative,active:null}));
+ await click("nCancel");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),beforeCancel);
  await click("nVisit:cafe:first.noah.morning");
  await complete("coffee");
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);
@@ -63,6 +76,10 @@ try{
  await click(action);
  assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).status),"proposed");
  const id=await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).id);
+ // A pending invitation is visible but cannot be submitted a second time.
+ await click("nav:companion");await click("go:dates");
+ assert.equal(await page.locator('[data-act^="nInvite:"]').count(),0);
+ assert.match(await page.locator("main").textContent(),/Invitation en cours/);
  await click("nav:companion");
  for(let i=0;i<28;i++){
   const a=await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id),id);
@@ -71,11 +88,76 @@ try{
   await click("tick");
  }
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"accepted");
- await click("nav:phone");await click("go:agenda");await click("nAttend:"+id);await complete("talk");
+ // The player can refuse to skip a current appointment; the modal has no side effects.
+ const dueSnapshot=await page.evaluate(()=>JSON.stringify(s));
+ await click("tick");
+ assert.equal(await page.locator('#modal [data-act="advanceConfirm:tick"]').count(),1);
+ assert.match(await page.locator("#modal").textContent(),/manqueras ce rendez-vous/);
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
+ await click("nav:me");await click("work");
+ assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),1);
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
+ await click("nav:companion");await click("tick");await page.locator('#modal [data-act="advanceConfirm:tick"]').click();
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");
+ // Restore only the test fixture to exercise the other branch of the confirmation.
+ await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
+ // The shortcut now respects the accepted appointment's actual venue.
+ await click("dialog");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>destinationId),"beach");
+ await click("nAttend:"+id);await complete("talk");
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
+ // Only Noah has exchanged details, and only the beach activity is available for him.
+ await click("nav:phone");await click("go:guide");
+ await page.evaluate(()=>act("guVisit:atelier"));
+ assert.equal(await page.locator('#destination-partner').count(),0);
+ assert.equal(await page.locator('[data-act="destinationDate:atelier"]').count(),0);
+ await page.evaluate(()=>act("guVisit:beach"));
+ assert.deepEqual(await page.locator('#destination-partner option').evaluateAll(nodes=>nodes.map(x=>x.value)),["noah"]);
+ await click("destinationDate:beach");
+ assert.equal(await page.evaluate(()=>s.focus),"noah");
+ assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),"beach");
  const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
+ // Replay the remaining opening routes in isolated fresh test saves.
+ for(const branch of [{choice:"town",route:"guide",loc:"books",scene:"first.lily.day",actor:"lily",answer:"books",period:0},{choice:"home",route:"apartment",loc:"beach",scene:"first.esteban.beach",actor:"esteban",answer:"art",period:0},{choice:"home",route:"apartment",loc:"restaurant",scene:"first.raven.evening",actor:"raven",answer:"music",period:2}]){
+  await page.evaluate(()=>localStorage.removeItem(SAVE_KEY));
+  await page.reload();await click("new");await click("gender:f");await click("go:custom");await click("start");
+  await complete(branch.choice);
+  assert.equal(await page.evaluate(()=>route),branch.route);
+  await page.reload();await click("continue");
+  assert.equal(await page.evaluate(()=>route),branch.route);
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+  await click("nav:encounters");await click("choose:"+branch.actor);
+  if(branch.actor==="raven"){
+   const snapshot=await page.evaluate(()=>JSON.stringify(s));
+   await click("dialog");
+   assert.match(await page.locator("#modal").textContent(),/Rencontre indisponible/);
+   assert.match(await page.locator("#modal").textContent(),/The Raven/);
+   assert.match(await page.locator("#modal").textContent(),/Soirée/i);
+   await page.locator('#modal [data-act="closeModal"]').click();
+   assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+  }
+  while(await page.evaluate(()=>s.period)<branch.period)await click("tick");
+  await click("dialog");
+  assert.equal(await page.evaluate(()=>route),"destination");
+  assert.equal(await page.evaluate(()=>destinationId),branch.loc);
+  await click("nVisit:"+branch.loc+":"+branch.scene);
+  assert.doesNotMatch(await page.locator("main .heading").textContent(),new RegExp(branch.actor,"i"));
+  await click("nNext");
+  assert.match(await page.locator(".speaker").textContent(),/^Inconnu(e)?$/);
+  await click("nChoice:"+branch.answer);
+  assert.equal((await page.locator(".speaker").textContent()).toLowerCase(),branch.actor);
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+  await page.reload();await click("continue");
+  await click("nFinish");
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[branch.actor]);
+  assert.equal(await page.evaluate(actor=>N.R.relationView(s.narrative,actor).contact,branch.actor),false);
+  assert.equal(await page.evaluate(()=>s.period),branch.period+1);
+ }
  assert.deepEqual(errors,[]);
  console.log("Browser: actual onboarding, active scene reload, first meeting, contact gate, invitation, attendance, save reload passed");
 }finally{await browser.close();await new Promise(r=>server.close(r))}

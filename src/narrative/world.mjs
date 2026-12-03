@@ -365,6 +365,20 @@ export function worldCandidates(catalog,state,{loc,day,period}){
  });
 }
 
+// A public duty is not sufficient: an authored, eligible scene must exist.
+export function nextEncounter(catalog,state,actor,now,{maxSlots=28}={}){
+ const start=worldSlot(now.day,now.period);
+ clockAssert(Object.hasOwn(WEEK,actor),"unknown actor");
+ clockAssert(Number.isInteger(maxSlots)&&maxSlots>=0&&maxSlots<=112,"invalid search horizon");
+ if(state.active)return null;
+ for(let i=0;i<=maxSlots&&start+i<4000000;i++){
+  const t=advanceClock(now.day,now.period,i),duty=scheduleAt(actor,t.day,t.period);
+  if(duty.access!=="public"||!duty.loc)continue;
+  const scenes=worldCandidates(catalog,state,{loc:duty.loc,...t}).filter(x=>x.context.participants.includes(actor));
+  if(scenes.length)return {...t,loc:duty.loc,sceneIds:scenes.map(x=>x.scene.id)};
+ }
+ return null;
+}
 export function beginWorldScene(catalog,state,visit,sceneId=null){
  const options=worldCandidates(catalog,state,visit),selected=sceneId==null?options.find(x=>!x.scene.manual):options.find(x=>x.scene.id===sceneId);
  clockAssert(selected,"no available encounter");return beginScene(catalog,state,selected.context,selected.scene.id);

@@ -180,8 +180,11 @@ export function offerFromNpc(state,partner,now){
 export function settleAppointments(state,now){
  fail(!state.active,"scene in progress");const slot=slotOf(now);let next=state;
  for(const a of store(state).items){
-  if(slot<=a.slot||!openStatuses.includes(a.status))continue;
-  if(a.status==="proposed"){next=withItem(next,entry(a,"expired",slot));continue}
+  if(!openStatuses.includes(a.status))continue;
+  // A proposal cannot be accepted at its start slot; an accepted date can
+  // still be attended throughout that slot.
+  if(a.status==="proposed"){if(slot>=a.slot)next=withItem(next,entry(a,"expired",slot));continue}
+  if(slot<=a.slot)continue;
   next=withItem(next,entry(a,"missed",slot));
   // Both parties know the planned encounter was not completed; nobody learns why.
   for(const actor of ["player",a.partner])next=applyMemoryEffect(next,{action:"record",actor,subject:actor==="player"?a.partner:"player",key:"appointment-"+a.activity,category:"moment",value:"not-completed",tone:"neutral",source:"experienced"},{day:a.day,period:a.period,loc:a.loc,participants:[a.partner]},a.id,"missed");
