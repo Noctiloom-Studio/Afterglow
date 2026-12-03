@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import * as N from "../src/narrative/runtime.mjs";
-const s={day:1,period:0,focus:"esteban",memories:[],narrative:N.E.createNarrativeState()};
+const s={started:true,coins:300,sleptDay:0,day:1,period:0,focus:"esteban",memories:[],narrative:N.E.createNarrativeState()};
 let next=N.start(s);
 assert.equal(next.narrative.active.scene,"prologue.arrival");
 function finish(s,choice){let n=s.narrative;while(!N.E.currentBeat(N.catalog,n).terminal){const b=N.E.currentBeat(N.catalog,n);n=N.E.advanceScene(N.catalog,n,b.choices.length?choice:null)}return N.finish({...s,narrative:n})}
@@ -10,12 +10,13 @@ next=N.visit(next,"cafe","first.noah.morning");
 next=finish(next,"coffee");
 assert.equal(next.period,1);assert.deepEqual(next.narrative.met,["noah"]);
 assert.equal(next.narrative.relations.noah.contact,false);
-while(next.day<2)next=N.tick(next);
+assert.equal(next.coins,280);
+while(next.day<2)next=N.tick(next,N.sleepRequired(next)?"sleep":"work");
 next=N.visit(next,"cafe","return.noah.contact");
 next=finish(next,"contact");
 assert.equal(next.narrative.relations.noah.contact,true);
 assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(next.narrative)),next.day,next.period).met[0],"noah");
-assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s)));
+assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s),"work"));
 assert.equal(N.catalog.length,113);
 console.log("Runtime: prologue, real first encounter, clock, contact, save validation and combined catalogue passed");
 
@@ -23,7 +24,7 @@ for(const [choice,target] of [["coffee","cafe"],["town","guide"],["home","apartm
  const branch=finish(N.start({...s,started:true}),choice);
  assert.equal(branch.arrivalResume,target);
  assert.equal(N.normalizeArrivalResume(JSON.parse(JSON.stringify(branch))),target);
- assert.equal(N.tick(branch).arrivalResume,null);
+ assert.equal(N.tick(branch,"sleep").arrivalResume,null);
  assert.equal(N.normalizeArrivalResume({...branch,arrivalResume:"invalid"}),null);
 }
 const first=N.visit(finish(N.start(s),"coffee"),"cafe","first.noah.morning");
@@ -61,7 +62,8 @@ assert.equal(N.R.relationView(gift.narrative,"noah").bond,"none");
 assert.equal(N.giftStatus(gift,"noah").reason,"daily");
 assert.throws(()=>N.recordGift(gift,"noah","generic","Un petit présent"));
 assert.equal(N.giftStatus(giftBase,"lily").reason,"unknown");
-assert.equal(N.giftStatus({...giftBase,period:3},"noah").reason,"unavailable");
+assert.equal(N.giftStatus({...giftBase,period:3},"noah").reason,"sleep");
+assert.equal(N.giftStatus({...giftBase,period:3,sleptDay:giftBase.day},"noah").reason,"unavailable");
 assert.equal(N.giftJournal(gift.narrative).length,1);
 assert.deepEqual(gift.narrative.emotionalMemory.events.filter(e=>e.key==="gift-tea").map(e=>e.owner),["noah","player"]);
 assert.deepEqual(giftBase.flags,{});
@@ -81,3 +83,18 @@ const impossible=JSON.parse(JSON.stringify(partial.narrative));impossible.active
 assert.throws(()=>N.validateNarrative(impossible,1,0),/Sauvegarde narrative invalide/);
 assert.deepEqual(N.validateNarrative(valid,next.day,next.period),valid);
 console.log("Save integrity: authored paths, chronology, memories, links and orphan replies passed");
+
+// 13-01: no free generic advance, no debt, at most three active periods, paid conversations once.
+const dayOne=finish(N.start(s),"home");assert.equal(dayOne.coins,300);
+assert.throws(()=>N.tick(dayOne));
+let work=N.tick(dayOne,"work");assert.equal(work.coins,400);assert.equal(work.period,1);
+work=N.tick(N.tick(work,"work"),"work");assert.equal(work.coins,600);assert.equal(work.period,3);assert.ok(N.sleepRequired(work));
+assert.throws(()=>N.tick(work,"work"),/dormir/);assert.throws(()=>N.tick(work,"solo"),/dormir/);
+const morning=N.tick(work,"sleep");assert.equal(morning.day,2);assert.equal(morning.period,0);assert.equal(morning.coins,600);assert.equal(morning.sleptDay,1);
+const early=N.tick(dayOne,"sleep");assert.equal(early.sleptDay,1);const night=N.tick(N.tick(early,"work"),"solo");assert.equal(night.period,3);assert.equal(night.coins,370);assert.equal(N.sleepRequired(night),false);assert.equal(N.tick(night,"work").day,2);
+assert.throws(()=>N.tick({...dayOne,coins:0},"solo"),/Solde insuffisant/);assert.equal(N.tick({...dayOne,coins:0},"work").coins,100);
+assert.throws(()=>N.visit({...dayOne,coins:19},"cafe","first.noah.morning"),/Solde insuffisant/);
+const opened=N.visit(dayOne,"cafe","first.noah.morning");assert.equal(opened.coins,300);assert.equal(finish(opened,"coffee").coins,280);
+assert.equal(N.sceneCost({kind:"group",participants:["noah","lily"]}),25);assert.equal(N.sceneCost({kind:"date",purpose:"friendly",participants:["noah"]}),50);assert.equal(N.sceneCost({kind:"date",purpose:"romantic",participants:["noah"]}),80);
+const greeting=N.greet(next,"noah");assert.equal(greeting.coins,next.coins-5);assert.equal(greeting.period,next.period);assert.throws(()=>N.greet({...next,coins:4},"noah"),/Solde insuffisant/);
+console.log("13-01: daily sleep, work revenue, no free advance, costs and free recovery passed");

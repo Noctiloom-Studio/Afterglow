@@ -1,0 +1,56 @@
+# B10 — Audit final général de la bêta privée
+
+Date : 03/12/2026. Périmètre : état publié main `a60b1af8322d73dc8e9befaa400ebdfa53ba407f`, dev `c8062ce7f2f71222bab94b6a1d77de3e249a2da6`, arbre identique `a319dd3363fbc4a9d181e95bf5000ca7e9175ec2` au moment de la recette. Audit documentaire et technique : lecture des modules, du catalogue, des tests, de la charte et des journaux CI. Aucune nouvelle mécanique ni modification du code de jeu.
+
+## Verdict de recette
+Les dix lots B01–B10 ont été traités ; le socle est validé par les contrôles automatisés existants, sans prétendre à une certification exhaustive ni à une version finale publique. B10 constitue le bilan, pas une autorisation de changer les règles narratives. Validation du responsable et playtest réel restent nécessaires.
+
+| Contrôle main | Résultat | Preuve |
+|---|---|---|
+| Narrative engine | 12 suites vertes | [47076826867](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/47076826867) |
+| Midnight UI | 9 tailles et recette narrative Chromium vertes | [47076826857](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/47076826857) |
+| Portrait smoke | Portrait, 354 pages/écrans audités, zéro anomalie, import/export réel passé, PWA passée | [47076827244](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/47076827244) |
+| GitHub Pages | Build et déploiement réussis | [47076824446](https://github.com/Noctiloom-Studio/Afterglow/actions/runs/47076824446) |
+
+Résolutions CSS : 320×568, 360×640, 390×844, 430×932, 844×390, 768×1024, 1024×768, 1366×768, 1920×1080. 26 routes dans les tableaux de recette (le message console historique de portrait-smoke annonce à tort 27 et Copper Midnight). Le rapport 354 correspond aux écrans, variantes et pages parcourues, non à 354 écrans distincts. Les commandes accessibles sont comparées par union des pages ; les collections internes et destinations en liste ont leur propre contrôle. La carte et ses gestes sont également testés dans PWA.
+
+## Catalogue inspecté
+113 scènes, 475 nœuds, 105 nœuds de choix, 240 nœuds terminaux ; comptage direct des six modules du catalogue.
+- Ouverture : 21 (prologue, huit premières rencontres, retours, introductions).
+- Mémoire : 8.
+- Social : 12.
+- Rendez-vous : 16 (dont 6 variantes de visite à l'atelier).
+- Arcs personnels : 44.
+- Événements : 12.
+
+Calendrier civil 365 jours, 12 mois, 7 jours et 4 périodes ; 10 ans de conversions calendaires testés. 112 créneaux hebdomadaires des quatre personnages contrôlés. Les quatre arcs amitié/romance/couple/approfondissement/séparation passent les tests du moteur, de même que les invitations, conflits de réservation, réponses différées, mémoire individuelle, cadeaux et reprise de partie. Les 18 branches de rendez-vous à l'atelier sont couvertes par assertions.
+
+## Bilan fonctionnel
+| Lot | Recette |
+|---|---|
+| B01 rendez-vous | Réservation, annulation, expiration, rendez-vous manqué, présence au créneau ; vert |
+| B02 ouverture | 3 chemins, 4 premières rencontres, reprise ; vert |
+| B03 planning | Horaires, absence, prochain créneau, événements ; vert |
+| B04 collectif | Hôtes, variantes conditionnelles, mémoire des participants ; vert |
+| B05 SMS | Contact requis, files séparées, compteurs, réponses, notifications ; vert |
+| B06 relations | États distincts, réciprocité, progression narrative, journal ; vert |
+| B07 économie | Transactions, inventaire, présence pour les cadeaux, limite quotidienne ; vert |
+| B08 sauvegardes | Validation structurelle, import/export, reprise de scène et rendez-vous ; vert |
+| B09 UX | 5 onglets, suppression des doublons, parité, pagination ; vert |
+| B10 audit | Bilan et limites consignés |
+
+## Écarts et limites après lecture du code
+Aucun échec bloquant reproduit dans les suites existantes. Les points ci-dessous ne sont pas déclarés résolus :
+- B10-R01 — Rendez-vous accepté devenu injouable : `sceneButtons` et `agendaHTML` affichent Rejoindre à l'heure prévue sur le seul statut accepté ; `appointmentCandidates` recontrôle relation/disponibilité et peut retourner zéro scène (ex. séparation avant une sortie romantique). Risque établi par lecture, parcours complet de reproduction non exécuté. À corriger en définissant le traitement du rendez-vous devenu incompatible ; pas d'annulation silencieuse.
+- B10-R02 — Photo : `photoSave` ne vérifie que met, aucune présence ni accord de la personne, et déduplique par personnage/cadre. La règle précise de prise de photo doit être validée avant changement.
+- B10-R03 — Les effets relationnels boundary/conflict sont supportés et testés au niveau moteur, mais aucun des 113 scénarios ne produit directement ces effets. Un rendez-vous manqué écrit un souvenir neutre, sans conflit ni réparation automatique. Les tensions entre PNJ utilisent un autre mécanisme. Les futures conditions émotionnelles restent à spécifier.
+- B10-R04 — Exclusivité / romances parallèles : volontairement non décidée (12-02 et 12-09). Les intentions sont indépendantes par personnage. L'amitié choisie et la séparation bloquent une nouvelle romance jusqu'à écriture d'une reconsidération/réconciliation. Ne pas imposer de politique sans validation.
+- B10-R05 — Couverture de recette : l'audit UX global utilise une fixture après la rencontre de Noah et un rendez-vous achevé ; dialog/scene sans active affichent l'écran de retour. La recette narrative réelle utilise Chromium 390×844. Il manque la recette de dialogues actifs, choix longs et modales sur les 9 formats, le parcours navigateur complet jusqu'à la relation profonde pour les 4 routes, et des sessions longues avec plusieurs romances/contacts. Les 4 arcs sont testés par le moteur avec recherche de créneaux et réponses directes, pas avec toute la messagerie/UI réelle.
+- B10-R06 — DA : ARTWORK_ENABLED=false volontairement ; les cadres, ratios et placeholders sont contrôlés, pas le rendu final des vrais portraits/sprites/décors. Audio et préférence de saut de scènes intimes sont enregistrés mais ne pilotent pas de contenu effectif. Pas de recette Safari/iOS, Firefox, clavier virtuel, ni appareil physique exhaustive.
+- B10-R07 — Sauvegardes : validateur structurel (pas replay des effets ni anti-triche). Le test d'export/import réel passe ; la durée indéfinie, les pannes de quota et les versions antérieures ne sont pas certifiées. Pas de migration obligatoire pendant la bêta privée.
+- B10-R08 — Documentation : README cite encore Copper Midnight V3, alors que Glass Horizon est active ; message de test portrait-smoke annonce 27 routes alors que la liste en compte 26. À actualiser sans spoiler lors du prochain passage documentaire.
+
+## Prochaine phase
+Recueillir les conditions du responsable ; distinguer corrections (bouton indisponible, cohérence d'état), arbitrages narratifs (accords relationnels, photos, jalousie, limites, changements d'intention) et améliorations de contenu. Pour chaque règle : prérequis, effet, cas interdit, rétroaction UI, tests moteur et navigateur. Ne pas ajouter de contraintes sans validation. Maintenir cinq onglets, parité fonctionnelle entre appareils, DA Glass Horizon et sauvegarde courante utilisable. Ne pas reprendre le chantier graphique sans décision du responsable.
+
+Le code de jeu de main et dev était identique au moment de cet audit ; le commit de rapport sur dev ne change que la documentation.

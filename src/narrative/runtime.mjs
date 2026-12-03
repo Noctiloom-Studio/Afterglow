@@ -19,21 +19,60 @@ E.validateCatalog(catalog);
 export {E,W,A,M,R,C,City,P};
 export const now=s=>({day:s.day,period:s.period});
 export function sync(s){return {...s,stats:Object.fromEntries(Object.keys(s.narrative.relations).map(k=>[k,["affinity","trust","attraction","complicity","commitment"].map(d=>R.relationView(s.narrative,k).scores[d])]))}}
-export function tick(s){
+export const ECONOMY=Object.freeze({currency:"Glow",initial:300,work:100,sleep:0,talk:20,group:25,solo:30,friendly:50,romantic:80,greeting:5});
+export const sleepRequired=s=>s.period===3&&s.sleptDay!==s.day;
+export function sceneCost(ctx){
+ if(ctx.kind==="prologue")return 0;
+ if(ctx.kind==="date")return ECONOMY[ctx.purpose==="romantic"?"romantic":"friendly"];
+ return ctx.participants.length>1?ECONOMY.group:ECONOMY.talk;
+}
+export function activityBlock(s,cost=0,{sleep=false}={}){
+ if(!s.started)return "Commencez une partie.";
+ if(!sleep&&sleepRequired(s))return "Vous devez dormir avant la fin de la journée.";
+ if(!Number.isSafeInteger(s.coins)||s.coins<cost)return "Solde insuffisant ("+cost+" Glow nécessaires).";
+ return null;
+}
+function requireActivity(s,cost,options){
+ const reason=activityBlock(s,cost,options);if(reason)throw Error(reason);
+}
+function advance(s){
  if(s.narrative.active)throw Error("Terminez d'abord la scène.");
  const t=W.advanceClock(s.day,s.period);return sync({...s,...t,arrivalResume:null,narrative:M.tickMessaging(s.narrative,t,{spontaneous:true})});
 }
+export function tick(s,kind){
+ if(!["work","sleep","solo"].includes(kind))throw Error("Choisissez une activité.");
+ if(s.narrative.active)throw Error("Terminez d'abord la scène.");
+ const price=kind==="solo"?ECONOMY.solo:0;
+ requireActivity(s,price,{sleep:kind==="sleep"});
+ const coins=s.coins+(kind==="work"?ECONOMY.work:-price);
+ if(!Number.isSafeInteger(coins))throw Error("Solde maximal atteint.");
+ return advance({...s,coins,sleptDay:kind==="sleep"?s.day:s.sleptDay});
+}
+export function greet(s,actor){
+ if(!s.started||s.narrative.active)throw Error("Action indisponible.");
+ if(!Number.isSafeInteger(s.coins)||s.coins<ECONOMY.greeting)throw Error("Solde insuffisant (5 Glow nécessaires).");
+ const narrative=M.sendGreeting(s.narrative,actor,now(s));
+ return sync({...s,narrative,coins:s.coins-ECONOMY.greeting});
+}
+export function attend(s,id){
+ const n=A.beginAppointment(catalog,s.narrative,id,now(s));
+ requireActivity(s,sceneCost(n.active.context));
+ return {...s,narrative:n,focus:n.active.context.partner};
+}
 export function start(s){
  const ctx={kind:"prologue",loc:"apartment",day:1,period:0,partner:null,participants:[]};
- return sync({...s,day:1,period:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
+ return sync({...s,day:1,period:0,sleptDay:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
 }
 export function visit(s,loc,id=null){
  const n=W.beginWorldScene(catalog,s.narrative,{loc,...now(s)},id);
+ if(n.active.context.kind!=="prologue")requireActivity(s,sceneCost(n.active.context));
  return {...s,narrative:n,focus:n.active.context.partner??s.focus};
 }
 export function finish(s){
  const active=s.narrative.active,scene=catalog.find(x=>x.id===active.scene);
- let next=sync({...s,narrative:E.finishScene(catalog,s.narrative)});
+ const price=sceneCost(active.context);
+ if(active.context.kind!=="prologue")requireActivity(s,price);
+ let next=sync({...s,coins:s.coins-price,narrative:E.finishScene(catalog,s.narrative)});
  if(active.context.kind==="prologue")return {...next,arrivalResume:active.node==="coffee"?"cafe":active.node==="town"?"guide":"apartment",focus:active.node==="coffee"?"noah":next.focus};
  if(active.context.kind!=="prologue"){
   const k=active.context.partner;
@@ -41,7 +80,7 @@ export function finish(s){
    const id=k+":"+scene.id;
    if(!next.memories.some(m=>m.id===id))next={...next,memories:[...next.memories,{id,key:k,name:scene.title,day:s.day}]};
   }
-  next=tick(next);
+  next=advance(next);
  }
  return next;
 }
@@ -76,6 +115,7 @@ export function normalizeArrivalResume(s){
 // remembers the object. No relationship stage or intention is changed.
 export function giftStatus(s,actor){
  if(!s.started||s.narrative.active||!s.narrative.met.includes(actor))return {ok:false,reason:"unknown"};
+ if(sleepRequired(s))return {ok:false,reason:"sleep"};
  if(s.flags[actor+":giftDay"]===s.day)return {ok:false,reason:"daily"};
  const slot=W.worldSlot(s.day,s.period);
  if(A.appointmentList(s.narrative).some(x=>x.status==="accepted"&&x.slot===slot))return {ok:false,reason:"appointment"};

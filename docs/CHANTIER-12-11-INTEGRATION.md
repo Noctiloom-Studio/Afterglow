@@ -43,3 +43,6 @@ Bouton Continuer uniquement lorsqu'une partie existe ; Nouvelle partie devient l
 
 ### B09.2 — Parité des commandes fixes
 Le premier audit de parité oubliait le titre et son bouton Retour lorsque le contenu était paginé (19 faux écarts). Comparaison des actions visibles sur l'écran entier, incluant la navigation et les commandes fixes, hors commandes de pagination adaptative. B08.1 confirmé par le moteur, Midnight UI et le test PWA/portrait ; B09 reste à valider après recette renforcée.
+
+## 03/12 — B10 — Audit final général
+B08 et B09 promus sur main a60b1af ; les quatre workflows main sont verts. Audit B10 consigné dans [AUDIT-B10-FINAL.md](AUDIT-B10-FINAL.md) : résultats vérifiés, limites de couverture, écarts de cohérence et conditions à décider avant nouveaux développements. Documentation uniquement ; aucun changement de gameplay.
