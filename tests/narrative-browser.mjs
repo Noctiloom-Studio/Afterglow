@@ -63,6 +63,10 @@ try{
  await click(action);
  assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).status),"proposed");
  const id=await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).id);
+ // A pending invitation is visible but cannot be submitted a second time.
+ await click("nav:companion");await click("go:dates");
+ assert.equal(await page.locator('[data-act^="nInvite:"]').count(),0);
+ assert.match(await page.locator("main").textContent(),/Invitation en cours/);
  await click("nav:companion");
  for(let i=0;i<28;i++){
   const a=await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id),id);
@@ -71,8 +75,33 @@ try{
   await click("tick");
  }
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"accepted");
+ // The player can refuse to skip a current appointment; the modal has no side effects.
+ const dueSnapshot=await page.evaluate(()=>JSON.stringify(s));
+ await click("tick");
+ assert.equal(await page.locator('#modal [data-act="advanceConfirm:tick"]').count(),1);
+ assert.match(await page.locator("#modal").textContent(),/manqueras ce rendez-vous/);
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
+ await click("nav:me");await click("work");
+ assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),1);
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
+ await click("nav:companion");await click("tick");await page.locator('#modal [data-act="advanceConfirm:tick"]').click();
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");
+ // Restore only the test fixture to exercise the other branch of the confirmation.
+ await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
  await click("nav:phone");await click("go:agenda");await click("nAttend:"+id);await complete("talk");
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
+ // Only Noah has exchanged details, and only the beach activity is available for him.
+ await click("nav:phone");await click("go:guide");
+ await page.evaluate(()=>act("guVisit:atelier"));
+ assert.equal(await page.locator('#destination-partner').count(),0);
+ assert.equal(await page.locator('[data-act="destinationDate:atelier"]').count(),0);
+ await page.evaluate(()=>act("guVisit:beach"));
+ assert.deepEqual(await page.locator('#destination-partner option').evaluateAll(nodes=>nodes.map(x=>x.value)),["noah"]);
+ await click("destinationDate:beach");
+ assert.equal(await page.evaluate(()=>s.focus),"noah");
+ assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),"beach");
  const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);

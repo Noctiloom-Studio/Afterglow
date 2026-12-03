@@ -238,13 +238,13 @@ function giftMenu(){
  $('modal').classList.remove('hidden');for(const id of ['header','main','nav'])$(id).inert=true;$('modal').querySelector('[data-act="closeModal"]').focus();
 }
 function destinationHTML(){
- const d=currentDestination(),recommended=d.recommendedPeriods.includes(s.period),host=d.companion&&P[d.companion],partner=keys.includes(destinationPartner)?destinationPartner:(d.companion||s.focus);
- const slot=nextDateSlot(d.id);
+ const d=currentDestination(),recommended=d.recommendedPeriods.includes(s.period),partners=destinationPartners(d.id),partner=partners.includes(destinationPartner)?destinationPartner:partners.includes(s.focus)?s.focus:partners[0];
+ destinationPartner=partner||null;
  if(d.visitMode==='shop')return title(d.label,GU_DIST[d.district]||d.district)+`<div class="stack destination-layout"><section class="panel destination-summary"><p>${esc(d.description)}</p><p class="sub">${shopOpen(d.id)?'Ouvert · matin, après-midi et soirée':'Fermé pour la nuit. Réouverture le matin.'}</p></section>${btn(shopOpen(d.id)?'Découvrir le catalogue':'Consulter le catalogue','shopEnter:'+d.id,'primary',SHOP_CATALOG.shops[d.id].icon)}${btn('Retour à Guide Urbain','destinationReturn','ghost','places')}</div>`;
  return title(d.label,GU_DIST[d.district]||d.district)+`<div class="stack destination-layout">${Object.hasOwn(A,d.id)&&d.id!=='apartment'?`<div class="destination-scene">${img(d.id,'',d.label)}</div>`:''}
  <section class="panel destination-summary"><p class="destination-location">${ico('places')} Vous êtes ici · ${esc(periods[s.period])}</p><p>${esc(d.description||'Destination à découvrir.')}</p><p class="sub">${recommended?'Moment conseillé pour cette visite.':'Autre période conseillée, visite libre possible.'}</p></section>
  <div class="stack destination-actions">${sceneButtons(d.id)}${d.id==='apartment'?btn('Entrer dans mon appartement','go:apartment','primary','home'):''}${d.activity?btn(d.activity.label,'destinationActivity:'+d.id,'','sun') : ''}</div>
- ${destinationDateReady(d.id)?`<section class="panel stack destination-invite"><h2>Rendez-vous</h2><label for="destination-partner">Avec qui ?</label><select id="destination-partner">${keys.map(k=>`<option value="${k}" ${k===partner?'selected':''}>${esc(P[k].name)}</option>`).join('')}</select><p class="sub">Prochaine période indicative : ${esc(humanTime(slot.day,slot.period))}</p>${btn('Préparer ce rendez-vous','destinationDate:'+d.id,'ghost','calendar')}</section>`:''}
+ ${destinationDateReady(d.id)?`<section class="panel stack destination-invite"><h2>Rendez-vous</h2>${partners.length?`<label for="destination-partner">Avec qui ?</label><select id="destination-partner">${partners.map(k=>`<option value="${k}" ${k===partner?'selected':''}>${esc(P[k].name)}</option>`).join('')}</select><p class="sub">Les créneaux seront vérifiés lors de la préparation.</p>${btn('Préparer ce rendez-vous','destinationDate:'+d.id,'ghost','calendar')}`:'<p class="sub">Aucun contact avec lequel une sortie est prévue dans ce lieu pour le moment.</p>'}</section>`:''}
  ${btn('Retour à Guide Urbain','destinationReturn','ghost','places')}</div>`;
 }
 function guideHTML(){
@@ -310,6 +310,26 @@ const timeNow=()=>N.now(s),rel=k=>N.R.relationView(s.narrative,k),contact=k=>rel
 const locationName=id=>destinationById(id)?.label||locations[id]||'Lunéa';
 const humanTime=(day,period)=>N.C.formatCivilTime(day,period,{capitalize:true});
 const activityName=id=>N.A.activityList().find(x=>x.id===id)?.title||id;
+const canInvite=k=>keys.includes(k)&&rel(k).met&&contact(k)&&rel(k).closeness!=='known';
+const destinationPartners=loc=>[...new Set(N.A.activityList().filter(a=>a.loc===loc&&canInvite(a.partner)).map(a=>a.partner))];
+const appointmentDue=()=>N.A.appointmentList(s.narrative).find(a=>a.status==='accepted'&&a.slot===N.W.worldSlot(s.day,s.period));
+const dueDescription=a=>'Un rendez-vous avec '+P[a.partner].short+' est prévu maintenant à '+locationName(a.loc)+'. En avançant, tu manqueras ce rendez-vous.';
+function advanceTimeAction(kind){
+ const due=appointmentDue();
+ guarded(()=>{
+  tick();
+  if(kind==='work'){s.coins+=100;save()}
+  if(route==='messages')applyNarrative(N.M.markRead(s.narrative,s.focus));
+  render();
+  toast(due?'Rendez-vous manqué'+(kind==='work'?' · +100 ◈':''):kind==='work'?'+100 ◈ · Activité terminée':'Le temps avance');
+ });
+}
+function requestAdvance(kind){
+ const due=appointmentDue();
+ if(due)confirmBox('Rendez-vous prévu maintenant',dueDescription(due)+(kind==='work'?' Le travail rapportera 100 ◈.':''),'advanceConfirm:'+kind);
+ else advanceTimeAction(kind);
+}
+
 let datePurpose='friendly',dateSlotIndex=0;
 function guarded(fn){try{fn()}catch(e){console.warn('Afterglow narrative:',e.message);toast('Action indisponible : '+e.message)}}
 function applyNarrative(n){s=N.sync({...s,narrative:n});save()}
@@ -324,10 +344,12 @@ function sceneHTML(){
  return title(b.title,c.participants.map(k=>P[k].short).join(' · '),false)+'<div class="cols story-layout">'+art+'<div class="stack story-choices" role="group" aria-label="Choix de dialogue">'+(b.terminal?btn('Terminer','nFinish','primary','check'):b.choices.length?b.choices.map(x=>btn(x.text,'nChoice:'+x.id,'choice','message')).join(''):btn('Continuer','nNext','primary','arrow'))+(c.kind!=='prologue'?btn('Quitter la scène','nCancel','ghost'):'')+'</div></div>';
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
-function sceneButtons(loc){return availableScenes(loc).map(x=>btn(x.scene.title,'nVisit:'+loc+':'+x.scene.id,x.scene.manual?'ghost':'','message')).join('')||'<p class="sub">Aucune rencontre disponible à ce moment.</p>'}
+function sceneButtons(loc){const due=appointmentDue();if(due)return due.loc===loc?btn('Rejoindre le rendez-vous','nAttend:'+due.id,'primary','calendar'):panel('Rendez-vous prévu','<p>'+esc(P[due.partner].short+' · '+locationName(due.loc))+'</p>'+btn('Mon agenda','go:agenda','primary','calendar'));return availableScenes(loc).map(x=>btn(x.scene.title,'nVisit:'+loc+':'+x.scene.id,x.scene.manual?'ghost':'','message')).join('')||'<p class="sub">Aucune rencontre disponible à ce moment.</p>'}
 function dateHTML(){
  const list=N.A.activityList().filter(a=>a.partner===s.focus),a=list[dateIndex%Math.max(1,list.length)];
- if(!a||!contact(s.focus)||rel(s.focus).closeness==='known')return title('Rendez-vous')+panel('Invitations','<p>Faites connaissance et échangez vos coordonnées avant de proposer une sortie.</p>'+btn('Rencontres','nav:encounters','primary'));
+ if(!a||!canInvite(s.focus))return title('Rendez-vous')+panel('Invitations','<p>Faites connaissance et échangez vos coordonnées avant de proposer une sortie.</p>'+btn('Rencontres','nav:encounters','primary'));
+ const pending=N.A.appointmentList(s.narrative).find(x=>x.partner===s.focus&&x.status==='proposed');
+ if(pending)return title('Rendez-vous','Retrouver '+person().short)+panel('Invitation en cours','<p>'+esc(activityName(pending.activity)+' · '+humanTime(pending.day,pending.period))+'</p><p class="sub">Une proposition est déjà en cours avec cette personne.</p>'+btn('Voir les messages','msg:'+s.focus,'primary','message')+btn('Mon agenda','go:agenda','ghost','calendar'));
  const purpose=datePurpose==='romantic'&&!a.host?'romantic':'friendly';
  const slots=N.A.nextOptions(s.narrative,a.id,purpose,timeNow(),{limit:7}).filter(x=>N.M.canReceiveInvitationReply(a.partner,timeNow(),x)).slice(0,3),t=slots[Math.min(dateSlotIndex,Math.max(0,slots.length-1))];
  return title('Rendez-vous','Retrouver '+person().short)+'<div class="date-selector"><div class="date-showcase">'+img(a.loc,'',locationName(a.loc))+'<div class="date-caption"><h2>'+esc(a.title)+'</h2></div></div><div class="date-controls stack">'+list.map((x,i)=>btn(x.title,'datePick:'+i,i===dateIndex?'primary':'ghost')).join('')+btn('Sortie amicale','nPurpose:friendly',purpose==='friendly'?'primary':'ghost')+(!a.host?btn('Sortie romantique','nPurpose:romantic',purpose==='romantic'?'primary':'ghost'):'')+(a.host?'<p class="sub">Hôte : '+esc(P[a.host].short)+'</p>':'')+slots.map((x,i)=>btn(humanTime(x.day,x.period),'nSlot:'+i,i===dateSlotIndex?'primary':'ghost')).join('')+(t?btn('Envoyer l’invitation','nInvite:'+a.id+':'+t.day+':'+t.period+':'+purpose,'primary','calendar'):'<p>Aucun créneau compatible actuellement.</p>')+btn('Mon agenda','go:agenda','ghost','calendar')+'</div></div>';
@@ -338,7 +360,7 @@ function messagesHTML(){
  if(!list.includes(k))return title('Messages')+'<div class="chat-contact-picker">'+picker+'</div>'+panel('Contacts','<p>Les coordonnées se débloquent lors des rencontres.</p>');
  const messages=messageList(),last=messages.findLast(x=>x.awaiting),opts=last?N.M.replyOptions(s.narrative,k,last.id):[];
  const ap=N.A.appointmentList(s.narrative).filter(x=>x.partner===k&&x.status==='proposed'&&x.responder==='player');
- const actions=ap.map(x=>'<div class="panel stack"><p>'+esc(activityName(x.activity)+' · '+humanTime(x.day,x.period))+'</p>'+btn('Accepter','nRespond:'+x.id+':accept','primary')+btn('Décliner','nRespond:'+x.id+':decline','ghost')+N.A.nextOptions(s.narrative,x.activity,x.purpose,timeNow(),{exclude:x.id}).filter(t=>t.day!==x.day||t.period!==x.period).slice(0,1).map(t=>btn('Proposer '+humanTime(t.day,t.period),'nCounter:'+x.id+':'+t.day+':'+t.period)).join('')+'</div>').join('');
+ const actions=ap.map(x=>'<div class="panel stack"><p>'+esc(activityName(x.activity)+' · '+humanTime(x.day,x.period))+'</p>'+btn('Accepter','nRespond:'+x.id+':accept','primary')+btn('Décliner','nRespond:'+x.id+':decline','ghost')+N.A.nextOptions(s.narrative,x.activity,x.purpose,timeNow(),{exclude:x.id,limit:7}).filter(t=>(t.day!==x.day||t.period!==x.period)&&N.M.canReceiveInvitationReply(x.partner,timeNow(),t)).slice(0,1).map(t=>btn('Proposer '+humanTime(t.day,t.period),'nCounter:'+x.id+':'+t.day+':'+t.period)).join('')+'</div>').join('');
  return title('Messages')+'<div class="mobile-chat-header"><div class="row chat-identity">'+img(k,'face',person().short)+'<strong>'+esc(person().name)+'</strong></div><div class="chat-contact-picker">'+picker+'</div></div><div class="chat message-history">'+messages.map(m=>'<div class="bubble '+(m.mine?'mine':'')+'">'+esc(m.text)+'</div>').join('')+'</div><div class="reply-dock">'+actions+opts.map(o=>btn(o.text,'nReply:'+last.id+':'+o.id,'choice')).join('')+(last?btn('Terminer cet échange','nClose:'+last.id,'ghost'):s.narrative.messaging.pending.some(x=>x.actor===k)?'<p class="sub">Réponse en attente.</p>':btn('Envoyer un bonjour','nGreeting','choice'))+btn('Avancer le temps','tick','ghost')+'</div>';
 }
 function agendaHTML(){
@@ -386,7 +408,7 @@ function render(){$('app').dataset.ghPeriod=s.started&&!['title','create','custo
   const bounds=[...main.querySelectorAll('button,.panel,.hero,.character,.info,.hub-dock,.daystrip,.stat,.story-art,.speech,.date-controls,.date-showcase,.profile-body,.photo-print')].filter(e=>e.getClientRects().length);
   const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2||b.top<rect.top-1});
   if(clipped||((route==='dialog'||route==='scene')&&main.querySelector('.dialog-stage')?.getBoundingClientRect().height<130)||(route==='profile'&&innerHeight>=501&&main.querySelector('.profile-official')?.getBoundingClientRect().height<130)){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
- }else if(!['guide','shop','inventory','wallpapers'].includes(route))mobilePaginate();else {main.mobileTurn=null;if(route==='guide')guBind()}if(route==='inventory'){const filter=document.querySelector('#inventory-filter');if(filter)filter.onchange=()=>act('inventoryFilter:'+filter.value)}if(route==='destination'){const picker=document.querySelector('#destination-partner');if(picker)picker.onchange=()=>{if(keys.includes(picker.value))destinationPartner=picker.value};}document.title='Afterglow — Beyond Midnight';}
+ }else if(!['guide','shop','inventory','wallpapers'].includes(route))mobilePaginate();else {main.mobileTurn=null;if(route==='guide')guBind()}if(route==='inventory'){const filter=document.querySelector('#inventory-filter');if(filter)filter.onchange=()=>act('inventoryFilter:'+filter.value)}if(route==='destination'){const picker=document.querySelector('#destination-partner');if(picker)picker.onchange=()=>{if(destinationPartners(destinationId).includes(picker.value))destinationPartner=picker.value};}document.title='Afterglow — Beyond Midnight';}
 function captureDraft(){if(route==='custom')for(const [id,k] of [['name','name'],['hair','hair'],['eye','eye'],['pref','preference']])if($(id))draft[k]=$(id).value}let modalReturn=null,pendingImport=null;
 function confirmBox(title,description,action){
  modalReturn=document.activeElement;
@@ -440,10 +462,10 @@ case 'shopBuyConfirm':{const item=shopItem(v);if(route!=='shop'||$('modal').clas
 case 'guVisit':if(visitable(v)){destinationId=v;destinationPartner=destinationById(v).companion||s.focus;go('destination')}break;
 case 'destinationReturn':if(route==='destination'){if(trail.at(-1)==='guide')back();else go('guide',true)}break;
  case 'destinationTalk':if(route==='destination'&&v===destinationId&&visitable(v))guarded(()=>openScene(v));break;
-case 'destinationActivity':{const d=destinationById(v);if(route==='destination'&&v===destinationId&&visitable(v)&&d.activity)confirmBox(d.activity.label,'Cette activité est gratuite et fait avancer le temps d’une période.','destinationActivityConfirm:'+v);break}
-case 'destinationActivityConfirm':{const d=destinationById(v);if(route!=='destination'||v!==destinationId||!visitable(v)||!d.activity||$('modal').classList.contains('hidden'))break;closeModal();tick();render();toast(d.activity.result);break}
-case 'destinationDate':if(route==='destination'&&v===destinationId&&destinationDateReady(v)){const k=keys.includes(destinationPartner)?destinationPartner:s.focus;if(!N.A.activityList().some(a=>a.partner===k&&a.loc===v)){toast('Aucune activité écrite pour cette personne dans ce lieu.');break}s.focus=k;save();go('dates');dateIndex=Math.max(0,dateKeys().indexOf(v));render()}break;
-case 'guDate':if(GU.destinations.some(d=>d.id===v&&d.status==='existing'&&d.category==='rdv')&&Object.hasOwn(locations,v)){go('dates');dateIndex=Math.max(0,dateKeys().indexOf(v));render()}break;
+case 'destinationActivity':{const d=destinationById(v);if(route==='destination'&&v===destinationId&&visitable(v)&&d.activity)confirmBox(d.activity.label,'Cette activité est gratuite et fait avancer le temps d’une période.'+(appointmentDue()?' '+dueDescription(appointmentDue()):''),'destinationActivityConfirm:'+v);break}
+case 'destinationActivityConfirm':{const d=destinationById(v);if(route!=='destination'||v!==destinationId||!visitable(v)||!d.activity||$('modal').classList.contains('hidden'))break;const due=appointmentDue();closeModal();guarded(()=>{tick();render();toast(due?'Rendez-vous manqué · '+d.activity.result:d.activity.result)});break}
+case 'destinationDate':if(route==='destination'&&v===destinationId&&destinationDateReady(v)){const partners=destinationPartners(v),k=partners.includes(destinationPartner)?destinationPartner:null;if(!k){toast('Aucun contact compatible pour ce lieu.');break}s.focus=k;save();go('dates');dateIndex=dateKeys().indexOf(v);render()}break;
+case 'guDate':if(destinationDateReady(v)){destinationId=v;destinationPartner=s.focus;go('destination')}break;
 case 'dateShift':dateIndex=(dateIndex+i+dateKeys().length)%dateKeys().length;dateSlotIndex=0;render();break;case 'datePick':if(i>=0&&i<dateKeys().length){dateIndex=i;dateSlotIndex=0;render()}break;case 'profileTab':if(['relation','about','memories'].includes(v)){profileTab=v;render()}break;case 'journalFilter':if(v==='all'||keys.includes(v)){journalFilter=v;mobileIndex=0;render()}break;
 case 'albumFilter':if(['all','open','locked'].includes(v)){albumFilter=v;mobileIndex=0;albumPage=0;render()}break;
 case 'go':go(v==='call'||v==='video'?'messages':v);break;case 'nav':go(v,true);break;case 'back':if(route==='dialog'||route==='scene'){dialogStep=0}back();break;
@@ -466,7 +488,8 @@ case 'giftConfirm':closeModal();if(!s.narrative.met.includes(s.focus))break;if(s
 
 
 
-case 'tick':guarded(()=>{tick();if(route==='messages')applyNarrative(N.M.markRead(s.narrative,s.focus));render();toast('Le temps avance')});break;case 'work':guarded(()=>{s=N.tick(s);s.coins+=100;save();render();toast('+100 ◈ · Activité terminée')});break;
+case 'tick':case 'work':requestAdvance(a);break;
+ case 'advanceConfirm':if(['tick','work'].includes(v)&&!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();advanceTimeAction(v)}break;
 case 'memory':if(Number.isInteger(i)&&s.memories[i]){if(route==='memories')albumPage=mobileIndex;memoryIndex=i;go('memory')}break;
 case 'frame':photoFrame=(photoFrame+1)%3;render();break;
 case 'photoFrame':if(Number.isInteger(i)&&i>=0&&i<photoFrames.length){photoFrame=i;render()}break;

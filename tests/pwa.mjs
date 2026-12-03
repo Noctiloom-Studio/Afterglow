@@ -81,10 +81,12 @@ try{
  // Rewinding the clock after a real tick must still be rejected by the save validator.
  assert.equal(await page.evaluate(()=>{const rewind={...s,day:1,period:0};try{parseSave(JSON.stringify(rewind));return false}catch{return true}}),true);
  assert.equal(await page.evaluate(()=>parseSave(JSON.stringify(s)).narrative.messaging.lastTick),await page.evaluate(()=>N.W.worldSlot(s.day,s.period)));
+ assert.equal(await page.locator('#destination-partner').count(),0,'no contacts yet');
+ assert.equal(await page.locator('[data-act="destinationDate:beach"]').count(),0,'unknown actor cannot be invited');
+ const beforeInvalidInvite=await page.evaluate(()=>JSON.stringify(s));
  await page.evaluate(()=>{destinationPartner='lily';act('destinationDate:beach')});
- assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),'beach');
- assert.equal(await page.evaluate(()=>s.focus),'lily');
- assert.equal(await page.locator('[data-act^="nInvite:"]').count(),0,'unknown actor cannot be invited');
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeInvalidInvite);
+ assert.equal(await page.evaluate(()=>route),'destination');
  await page.evaluate(()=>{go('guide');guList=false;render()});
  for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick();render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
  await context.setOffline(true);
