@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v22'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v22');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v23'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v23');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -48,6 +48,10 @@ try{
  const snapshot=await page.evaluate(()=>JSON.stringify(s));
  await page.evaluate(()=>{guList=false;guDetails=false;guZoom=1;render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
+ assert.equal(await page.locator('.gu-plane > img.gu-raster').count(),1);
+ assert.equal(await page.locator('.gu-plane > *').count(),1,'one map layer only');
+ assert.equal(await page.locator('.gu-schematic,.gu-fallback-label').count(),0);
+ assert.equal(await page.locator('.gu-map-loading:visible').count(),0);
  const mapFit=await page.evaluate(()=>{const m=document.querySelector('.gu-map'),p=m.querySelector('.gu-plane'),b=m.getBoundingClientRect(),r=p.getBoundingClientRect();return {w:b.width,h:b.height,iw:r.width,ih:r.height,ratio:r.width/r.height,card:document.querySelector('.gu-card').hidden}});
  assert.ok(mapFit.iw>=mapFit.w-1&&mapFit.ih>=mapFit.h-1);
  assert.ok(Math.abs(mapFit.ratio-.75)<.01);assert.ok(mapFit.card);
@@ -61,6 +65,7 @@ try{
  assert.equal(await page.evaluate(()=>guZoom),1);
  await page.locator('#gu-category').selectOption('commerce');
  await page.locator('[data-act="guView"]').click();
+ assert.equal(await page.locator('.gu-map,.gu-raster').count(),0,'list mode must not construct a map');
  assert.equal(await page.locator('.gu-card .btn').count(),1);
  await page.locator('#gu-category').selectOption('rdv');
  await page.locator('[data-act="guSelect:beach"]').click();
@@ -88,11 +93,20 @@ try{
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeInvalidInvite);
  assert.equal(await page.evaluate(()=>route),'destination');
  await page.evaluate(()=>{go('guide');guList=false;render()});
- for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick(N.sleepRequired(s)?'sleep':'work');render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);}
+ for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick(N.sleepRequired(s)?'sleep':'work');render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);assert.equal(await page.locator('.gu-plane > *').count(),1);assert.equal(await page.locator('.gu-raster').getAttribute('src'),await page.evaluate(()=>GU.map.sources[s.period]));}
  await context.setOffline(true);
  await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
  await context.setOffline(false);
+ // Simulate an unavailable raster, without modifying saved progression or anchors.
+ const beforeMapError=await page.evaluate(()=>JSON.stringify(s));
+ await page.evaluate(()=>document.querySelector('.gu-raster').dispatchEvent(new Event('error')));
+ assert.equal(await page.locator('.gu-map,.gu-raster').count(),0);
+ assert.equal(await page.locator('.gu-list:visible').count(),1);
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeMapError);
+ await page.locator('[data-act="guView"]').click();
+ await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
+ assert.equal(await page.locator('.gu-plane > *').count(),1);
 
  // Commerce: cancel, purchase, one-time ownership, night closure and inventory normalization in v2.
  await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');go('guide');act('guVisit:fashion');act('shopEnter:fashion')});

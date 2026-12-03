@@ -148,7 +148,6 @@ const GU_ICON={rencontre:'heart',rdv:'calendar',commerce:'gift',personnel:'home'
 let guFilter='all',guSelected='cafe',guPage=0,guList=false,guDetails=false;
 const guItems=()=>GU.destinations.filter(d=>guFilter==='all'?d.status==='existing':d.category===guFilter);
 const guPick=()=>guItems().find(d=>d.id===guSelected)||guItems()[0];
-const guSchematic=()=>`<svg class="gu-schematic" viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#43594f"/><path d="M265 0Q239 55 267 100T250 170Q225 207 239 250T213 322L232 400H300V0Z" fill="#3c728b"/><path d="M265 0Q239 55 267 100T250 170Q225 207 239 250T213 322L232 400" stroke="#d3ba97" stroke-width="9" fill="none"/><path d="M0 130Q35 118 58 141L73 209Q32 227 0 197Z" fill="#3c728b"/><g stroke="#c3b9a2" stroke-width="7" fill="none" stroke-linecap="round"><path d="M40 315Q88 264 110 190T143 70M38 115Q127 132 208 145T264 56M78 222Q134 201 213 225M80 167Q132 146 218 172M56 65Q119 70 161 107M112 190Q163 252 205 292M20 340L230 373"/></g><g fill="#b38b70" stroke="#233d3b" stroke-width="1">${Array.from({length:42},(_,i)=>{const x=18+(i%6)*36,y=28+Math.floor(i/6)*43;return x>225?'':`<rect x="${x}" y="${y}" width="19" height="13" rx="2"/>`}).join('')}</g><g fill="#f3f0ea" font-size="9" font-family="system-ui"><text x="20" y="16">LES HAUTS</text><text x="100" y="107">VIEILLE VILLE</text><text x="8" y="104">ATELIERS</text><text x="175" y="125">LANTERNES</text><text x="150" y="270">LITTORAL</text><text x="220" y="22">POINTE</text><text x="18" y="345">GARE</text></g></svg>`;
 
 let guZoom=1,guCenter={x:.5,y:.5};
 const guPageSize=()=>innerHeight<=650?2:4;
@@ -281,9 +280,9 @@ function guideHTML(){
  const current=d?.recommendedPeriods.includes(s.period);
  return `<div class="gu-layout" data-details="${guDetails}" data-list="${guList}">
  <div class="gu-top"><button class="btn ghost" data-act="back" aria-label="Retour au téléphone">‹</button><h1>Guide Urbain</h1><div class="gu-filters"><select id="gu-category" aria-label="Catégorie de destination">${Object.entries(GU_CAT).map(([k,t])=>`<option value="${k}" ${k===guFilter?'selected':''}>${t}</option>`).join('')}</select></div><button class="btn ghost" data-act="guView" aria-pressed="${guList}">${guList?'Carte':'Liste'}</button></div>
- <div class="gu-body"><div class="gu-map-area" ${guList?'hidden':''}><div class="gu-map" data-period="${period}" tabindex="0" role="group" aria-label="Carte interactive de Lunéa. Flèches pour déplacer, plus ou moins pour zoomer.">
- <div class="gu-plane">${guSchematic()}<img class="gu-raster" draggable="false" src="${GU.map.sources[s.period]||GU.map.sources[3]}" alt="Carte de Lunéa" onload="this.closest('.gu-map').classList.add('gu-has-map')" onerror="this.hidden=true;this.closest('.gu-map').classList.remove('gu-has-map')"><span class="gu-fallback-label">Plan de secours</span></div><div class="gu-pins"></div></div>
- <div class="gu-map-controls" role="group" aria-label="Zoom de la carte"><button class="btn ghost" data-act="guZoom:-1" aria-label="Dézoomer">−</button><button class="btn ghost" data-act="guReset" aria-label="Recentrer la carte">100 %</button><button class="btn ghost" data-act="guZoom:1" aria-label="Zoomer">+</button></div></div>
+ <div class="gu-body">${guList?'':`<div class="gu-map-area"><div class="gu-map" data-period="${period}" tabindex="0" role="group" aria-label="Carte interactive de Lunéa. Flèches pour déplacer, plus ou moins pour zoomer.">
+ <div class="gu-plane"><img class="gu-raster" draggable="false" src="${GU.map.sources[s.period]||GU.map.sources[3]}" alt="Carte de Lunéa"></div><div class="gu-pins"></div><p class="gu-map-loading" role="status">Chargement de la carte…</p></div>
+ <div class="gu-map-controls" role="group" aria-label="Zoom de la carte"><button class="btn ghost" data-act="guZoom:-1" aria-label="Dézoomer">−</button><button class="btn ghost" data-act="guReset" aria-label="Recentrer la carte">100 %</button><button class="btn ghost" data-act="guZoom:1" aria-label="Zoomer">+</button></div></div>`}
  <div class="gu-list" ${guList?'':'hidden'}>${items.slice(guPage*perPage,(guPage+1)*perPage).map(x=>`<button class="btn ghost" data-act="guSelect:${x.id}" aria-pressed="${d?.id===x.id}">${ico(GU_ICON[x.category])}${esc(x.label)}</button>`).join('')}<div class="gu-pages"><button class="btn ghost" data-act="guPage:-1" aria-label="Page précédente" ${guPage===0?'disabled':''}>‹</button><span>${guPage+1} / ${Math.max(1,Math.ceil(items.length/perPage))}</span><button class="btn ghost" data-act="guPage:1" aria-label="Page suivante" ${(guPage+1)*perPage>=items.length?'disabled':''}>›</button></div></div>
  <section class="gu-card" aria-live="polite" ${guList||guDetails?'':'hidden'}>${d?`<div class="gu-name"><h2>${esc(d.label)}</h2><span class="gu-muted">${esc(GU_DIST[d.district]||d.district)}</span>${guList?'':'<button class="gu-close" data-act="guClose" aria-label="Fermer la fiche">×</button>'}</div><div class="gu-status"><span class="gu-muted">${d.status==='future'?'Destination à venir':current?'Moment conseillé':'Autre période conseillée'}</span><div class="gu-times" aria-label="Périodes conseillées">${['sunrise','sun','sunset','moon'].map((i,n)=>`<span class="${d.recommendedPeriods.includes(n)?'recommended':''}" title="${esc(periods[n])}" aria-label="${esc(periods[n])}${d.recommendedPeriods.includes(n)?' conseillée':''}">${ico(i)}</span>`).join('')}</div></div>${d.status!=='existing'?'':`<button class="btn primary" data-act="guVisit:${d.id}">S’y rendre</button>`}`:'<p>Aucune destination.</p>'}</section></div></div>`;
 }
@@ -317,7 +316,13 @@ function guSetZoom(next,x,y){
 function guPan(dx,dy){const map=document.querySelector('.gu-map');if(!map)return;const g=guGeometry(map);if(!g)return;guCenter.x-=dx/g.iw;guCenter.y-=dy/g.ih;guDraw();}
 function guBind(){
  const select=document.querySelector('#gu-category');if(select)select.onchange=()=>act('guFilter:'+select.value);
- const map=document.querySelector('.gu-map');if(!map||guList)return;guDraw();
+ const map=document.querySelector('.gu-map');if(!map||guList)return;
+ const raster=map.querySelector('.gu-raster');
+ const ready=()=>{if(!map.isConnected)return;map.classList.add('gu-has-map');guDraw()};
+ const missing=()=>{if(!map.isConnected)return;guList=true;guDetails=false;guPage=Math.max(0,Math.floor(guItems().findIndex(d=>d.id===guSelected)/guPageSize()));render();toast('Carte indisponible · liste des destinations')};
+ raster.addEventListener('load',ready,{once:true});raster.addEventListener('error',missing,{once:true});
+ if(raster.complete){if(raster.naturalWidth)ready();else {missing();return}}
+ guDraw();
  let pointers=new Map(),drag=false,blockClick=false;
  map.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>1)drag=true;});
  map.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y;

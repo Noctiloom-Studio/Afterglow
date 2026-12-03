@@ -3,3 +3,6 @@ Nom et carte hybride validés. Quatre illustrations approuvées, dimensions 1086
 
 ## Reprise après transfert
 Quatre WebP 1086×1448 vérifiés par comparaison des empreintes Git avec le ZIP approuvé. Carte réelle chargée et précachée (v11). Ancres ajustées visuellement ; validation utilisateur encore nécessaire. Zoom 1× à 4×, pincement, glissement, molette, clavier, recentrage, regroupement des marqueurs et liste alternative. Filtre compact. Les boutiques restent informatives. Tests PWA et routes mis à jour ; CI à vérifier avant promotion.
+
+## 03/12/2026 — Nettoyage de la carte
+Suppression du plan SVG provisoire généré sous la carte officielle, des classes CSS associées et d'une condition média impossible. Une seule image WebP selon la période est montée dans le DOM de la carte ; aucune carte montée en mode liste. Les marqueurs restent une couche interactive indépendante. Chargement neutre puis affichage de l'image ; erreur de chargement bascule sur la liste, avec notification et possibilité de réessayer via Carte. Les quatre images approuvées, ancres, zoom, déplacements et cache hors ligne sont conservés. Aucun changement de gameplay ni sauvegarde. Cache v23. Tests PWA étendus : couche unique, quatre périodes, mode liste, simulation d'erreur et reprise. CI avant promotion.
