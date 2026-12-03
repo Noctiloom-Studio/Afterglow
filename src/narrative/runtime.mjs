@@ -1,5 +1,6 @@
 import * as E from "./engine.mjs";
 import {applyMemoryEffect} from "./memory.mjs";
+import {messageTopics} from "./message-content.mjs";
 import * as W from "./world.mjs";
 import * as A from "./appointments.mjs";
 import * as M from "./messaging.mjs";
@@ -104,14 +105,99 @@ export function sharedJournal(n){
   title:catalog.find(x=>x.id===h.scene)?.title??"Rencontre"
  })).reverse();
 }
+// Structural integrity, not an anti-cheat replay of the entire game.
 export function validateNarrative(n,day,period){
- const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),actors=["esteban","raven","noah","lily"],slot=W.worldSlot(day,period),ok=v=>{if(!v)throw Error("Sauvegarde narrative invalide")};
- ok(obj(n)&&n.version===1&&Array.isArray(n.met)&&n.met.every(k=>actors.includes(k))&&new Set(n.met).size===n.met.length&&obj(n.knowledge)&&[...actors,"player"].every(k=>Array.isArray(n.knowledge[k])&&n.knowledge[k].every(x=>typeof x==="string")));
- ok(obj(n.relations)&&actors.every(k=>{const r=n.relations[k];return obj(r)&&obj(r.scores)&&["affinity","trust","attraction","complicity","commitment"].every(x=>Number.isFinite(r.scores[x])&&r.scores[x]>=0&&r.scores[x]<=100)&&["known","familiar","close"].includes(r.closeness)&&["undecided","friendly","romantic"].includes(r.playerIntent)&&["undecided","friendly","romantic"].includes(r.npcIntent)&&["none","couple","deep"].includes(r.bond)&&typeof r.contact==="boolean"&&Array.isArray(r.boundaries)&&Array.isArray(r.conflicts)}));
- ok(Array.isArray(n.history)&&n.history.every(h=>obj(h)&&catalog.some(s=>s.id===h.scene&&s.nodes[h.ending]?.end===true)&&Number.isSafeInteger(h.slot)&&h.slot>=0&&h.slot<=slot&&obj(h.context)&&Array.isArray(h.choices)));
- ok(obj(n.emotionalMemory)&&Array.isArray(n.emotionalMemory.events)&&Array.isArray(n.emotionalMemory.promises)&&obj(n.social)&&obj(n.social.links)&&Array.isArray(n.social.events));
- ok(obj(n.appointments)&&Number.isSafeInteger(n.appointments.nextId)&&n.appointments.nextId>=1&&Array.isArray(n.appointments.items)&&n.appointments.items.every(x=>obj(x)&&A.activityList().some(a=>a.id===x.activity&&a.partner===x.partner&&a.loc===x.loc)&&Array.isArray(x.participants)&&Array.isArray(x.history)&&Number.isSafeInteger(x.slot)&&x.slot===W.worldSlot(x.day,x.period)));
- ok(obj(n.messaging)&&Number.isSafeInteger(n.messaging.nextId)&&n.messaging.nextId>=1&&Number.isInteger(n.messaging.lastTick)&&n.messaging.lastTick<=slot&&obj(n.messaging.threads)&&actors.every(k=>Array.isArray(n.messaging.threads[k])&&n.messaging.threads[k].every(m=>obj(m)&&typeof m.id==="string"&&typeof m.text==="string"&&typeof m.read==="boolean"&&Number.isInteger(m.slot)&&m.slot<=slot))&&["pending","used","notified"].every(k=>Array.isArray(n.messaging[k])));
- if(n.active!==null){ok(obj(n.active)&&obj(n.active.context)&&n.active.context.day===day&&n.active.context.period===period&&Array.isArray(n.active.choices));E.currentBeat(catalog,n)}
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ const actors=["esteban","raven","noah","lily"],people=[...actors,"player"],slot=W.worldSlot(day,period);
+ const ok=(v,label)=>{if(!v)throw Error("Sauvegarde narrative invalide : "+label)};
+ const integer=(v,min=0,max=slot)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+ const text=x=>typeof x==="string"&&x.length>0;
+ const strings=x=>Array.isArray(x)&&x.every(text);
+ const unique=x=>new Set(x).size===x.length;
+ const sameCast=(x,y)=>Array.isArray(x)&&x.length===y.length&&unique(x)&&x.every(k=>y.includes(k));
+ const numberId=(id,prefix)=>typeof id==="string"&&id.startsWith(prefix)&&/^[1-9][0-9]*$/.test(id.slice(prefix.length))?Number(id.slice(prefix.length)):NaN;
+ const defs=new Map(catalog.map(s=>[s.id,s])),activities=new Map(A.activityList().map(a=>[a.id,a])),topics=new Map(messageTopics.map(t=>[t.id,t]));
+ ok(obj(n)&&n.version===1&&Array.isArray(n.met)&&unique(n.met)&&n.met.every(k=>actors.includes(k))&&obj(n.knowledge)&&people.every(k=>strings(n.knowledge[k])),"personnages");
+ ok(obj(n.relations)&&actors.every(k=>{
+  const r=n.relations[k];return obj(r)&&obj(r.scores)&&["affinity","trust","attraction","complicity","commitment"].every(x=>Number.isFinite(r.scores[x])&&r.scores[x]>=0&&r.scores[x]<=100)&&["known","familiar","close"].includes(r.closeness)&&["undecided","friendly","romantic"].includes(r.playerIntent)&&["undecided","friendly","romantic"].includes(r.npcIntent)&&["none","couple","deep"].includes(r.bond)&&typeof r.contact==="boolean"&&strings(r.boundaries)&&strings(r.conflicts)&&(r.bond==="none"||r.closeness==="close"&&r.playerIntent==="romantic"&&r.npcIntent==="romantic");
+ }),"relations");
+ // Reconstruct the path from the authored start, consuming only explicit choices.
+ function path(record,target,terminal){
+  const scene=defs.get(record.scene),c=record.context;
+  ok(scene&&obj(c)&&scene.kind===c.kind&&scene.locations.includes(c.loc)&&scene.periods.includes(c.period)&&scene.partner===c.partner&&sameCast(c.participants,scene.participants)&&(c.host??null)===(scene.host??null)&&integer(c.day,1,1000000)&&integer(c.period,0,3)&&W.worldSlot(c.day,c.period)<=slot,"contexte de scène");
+  ok(Array.isArray(record.choices)&&Object.hasOwn(scene.nodes,target),"nœud de scène");
+  let node=scene.start,index=0;
+  while(node!==target){
+   const beat=scene.nodes[node];
+   ok(beat&&!beat.end,"chemin de dialogue");
+   if(beat.choices){
+    const choice=record.choices[index++];ok(obj(choice)&&choice.node===node,"ordre des choix");
+    const option=beat.choices.find(x=>x.id===choice.id);ok(option,"choix de dialogue");node=option.next;
+   }else node=beat.next;
+  }
+  ok(index===record.choices.length&&(!terminal||scene.nodes[node].end===true),"fin de dialogue");
+  return scene;
+ }
+ ok(Array.isArray(n.history),"historique");
+ let prior=-1;
+ for(const entry of n.history){
+  ok(obj(entry)&&integer(entry.slot)&&entry.slot>=prior,"chronologie");
+  const scene=path(entry,entry.ending,true);
+  ok(entry.slot===W.worldSlot(entry.context.day,entry.context.period)&&(entry.family??null)===(scene.family??null),"historique de scène");
+  prior=entry.slot;
+ }
+ ok(obj(n.emotionalMemory)&&Array.isArray(n.emotionalMemory.events)&&Array.isArray(n.emotionalMemory.promises),"mémoire");
+ for(const e of n.emotionalMemory.events)ok(obj(e)&&people.includes(e.owner)&&people.includes(e.subject)&&text(e.key)&&text(e.value)&&["preference","moment","attention","confidence","hurt","repair","observation"].includes(e.category)&&["positive","neutral","negative","mixed"].includes(e.tone)&&["experienced","observed","told"].includes(e.source)&&integer(e.slot)&&text(e.scene)&&text(e.ending)&&text(e.loc)&&(e.reportedBy===undefined||people.includes(e.reportedBy)),"souvenir");
+ for(const p of n.emotionalMemory.promises)ok(obj(p)&&people.includes(p.from)&&people.includes(p.to)&&p.from!==p.to&&text(p.key)&&integer(p.createdSlot)&&text(p.scene)&&(p.dueSlot===null||integer(p.dueSlot,p.createdSlot+1,4000000))&&["pending","kept","broken","released"].includes(p.status)&&(p.status==="pending"||integer(p.resolvedSlot,p.createdSlot)&&text(p.resolvedScene)),"promesse");
+ ok(obj(n.social)&&obj(n.social.links)&&Array.isArray(n.social.events),"liens sociaux");
+ for(const [key,v] of Object.entries(n.social.links)){const [from,to,...extra]=key.split(":");ok(!extra.length&&actors.includes(from)&&actors.includes(to)&&from!==to&&obj(v)&&integer(v.rapport,0,100)&&integer(v.tension,0,100),"lien social")}
+ for(const e of n.social.events)ok(obj(e)&&actors.includes(e.from)&&actors.includes(e.to)&&e.from!==e.to&&["rapport","tension"].includes(e.dimension)&&integer(e.delta,-20,20)&&integer(e.slot)&&text(e.scene)&&text(e.ending)&&text(e.loc)&&text(e.reason),"événement social");
+ const aps=n.appointments,statuses=["proposed","accepted","declined","cancelled","completed","missed","expired"];
+ ok(obj(aps)&&Number.isSafeInteger(aps.nextId)&&aps.nextId>=1&&Array.isArray(aps.items),"rendez-vous");
+ const apMap=new Map();
+ for(const x of aps.items){
+  const a=activities.get(x?.activity),id=numberId(x?.id,"appointment-");
+  ok(obj(x)&&a&&integer(id,1,aps.nextId-1)&&!apMap.has(x.id)&&x.partner===a.partner&&x.loc===a.loc&&(x.host??null)===(a.host??null)&&sameCast(x.participants,[a.partner,...(a.host?[a.host]:[])])&&["friendly","romantic"].includes(x.purpose)&&(!a.host||x.purpose==="friendly")&&[x.partner,"player"].includes(x.proposer)&&[x.partner,"player"].includes(x.responder)&&x.proposer!==x.responder&&integer(x.createdSlot)&&integer(x.day,1,1000000)&&integer(x.period,0,3)&&x.slot===W.worldSlot(x.day,x.period)&&x.slot>x.createdSlot&&statuses.includes(x.status),"rendez-vous invalide");
+  ok(Array.isArray(x.history)&&x.history.length>0&&x.history[0]?.status==="proposed"&&x.history[0]?.slot===x.createdSlot&&x.history.at(-1)?.status===x.status&&x.history.every((e,i)=>obj(e)&&statuses.includes(e.status)&&integer(e.slot,x.createdSlot)&&(!i||e.slot>=x.history[i-1].slot)),"historique de rendez-vous");
+  ok(x.status!=="proposed"||x.slot>slot,"invitation expirée");
+  ok(x.status!=="accepted"||x.slot>=slot,"rendez-vous passé");
+  apMap.set(x.id,x);
+ }
+ function appointmentContext(record,scene,completed){
+  const c=record.context;
+  if(scene.activity||c.appointmentId){
+   const a=apMap.get(c.appointmentId);
+   ok(a&&a.status===(completed?"completed":"accepted")&&a.activity===scene.activity&&c.activity===a.activity&&c.purpose===a.purpose&&scene.purpose===a.purpose&&a.slot===W.worldSlot(c.day,c.period)&&a.partner===c.partner&&a.loc===c.loc&&sameCast(c.participants,a.participants),"rendez-vous de scène");
+  }
+ }
+ for(const entry of n.history)appointmentContext(entry,defs.get(entry.scene),true);
+ const m=n.messaging;
+ ok(obj(m)&&Number.isSafeInteger(m.nextId)&&m.nextId>=1&&integer(m.lastTick,-1)&&obj(m.threads)&&["pending","used","notified"].every(k=>Array.isArray(m[k])),"messagerie");
+ const ids=new Set();
+ for(const actor of actors){
+  const thread=m.threads[actor];ok(Array.isArray(thread),"fil SMS");
+  for(const [i,e] of thread.entries()){
+   const id=numberId(e?.id,"sms-");
+   ok(obj(e)&&integer(id,1,m.nextId-1)&&!ids.has(e.id)&&[actor,"player"].includes(e.from)&&typeof e.text==="string"&&typeof e.read==="boolean"&&integer(e.slot)&&(!i||e.slot>=thread[i-1].slot)&&["conversation","greeting","invitation","invitation-response","reminder"].includes(e.kind),"SMS");
+   if(e.kind==="conversation")ok(topics.get(e.topic)?.actor===actor&&(e.awaiting===undefined||typeof e.awaiting==="boolean")&&(!e.awaiting||e.from===actor),"sujet SMS");
+   if(["invitation","invitation-response","reminder"].includes(e.kind))ok(apMap.get(e.appointmentId)?.partner===actor,"SMS de rendez-vous");
+   ids.add(e.id);
+  }
+  ok(thread.filter(e=>e.awaiting).length<=1,"échanges simultanés");
+ }
+ const queued=new Set();
+ for(const job of m.pending){
+  ok(obj(job)&&actors.includes(job.actor)&&integer(job.due,slot+1,3999999)&&["appointment","reply","greeting"].includes(job.kind),"réponse différée");
+  const key=job.kind==="appointment"?job.id:job.actor;
+  ok(!queued.has(key),"réponse dupliquée");queued.add(key);
+  if(job.kind==="appointment"){const a=apMap.get(job.id);ok(a?.status==="proposed"&&a.responder===job.actor&&a.partner===job.actor&&job.due<a.slot,"invitation en attente")}
+  if(job.kind==="reply"){const topic=topics.get(job.topic),origin=m.threads[job.actor].find(e=>e.id===job.origin);ok(topic?.actor===job.actor&&topic.options.some(x=>x.id===job.choice)&&origin?.topic===job.topic&&origin.from===job.actor&&origin.awaiting===false,"réponse SMS orpheline")}
+ }
+ ok(m.used.every(e=>obj(e)&&topics.get(e.topic)?.actor===e.actor&&integer(e.slot))&&strings(m.notified),"historique SMS");
+ if(n.active!==null){
+  ok(obj(n.active),"scène active");const scene=path(n.active,n.active.node,false);
+  ok(n.active.context.day===day&&n.active.context.period===period,"horloge de scène");
+  appointmentContext(n.active,scene,false);
+ }
  return n;
 }

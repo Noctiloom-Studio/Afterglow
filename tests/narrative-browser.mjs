@@ -115,7 +115,13 @@ try{
  await click("dialog");
  assert.equal(await page.evaluate(()=>route),"destination");
  assert.equal(await page.evaluate(()=>destinationId),"beach");
- await click("nAttend:"+id);await complete("talk");
+ await click("nAttend:"+id);
+ await click("nNext");
+ const activeSave=await page.evaluate(()=>JSON.stringify(s.narrative));
+ await page.reload();await click("continue");
+ assert.equal(await page.evaluate(()=>route),"scene");
+ assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),activeSave);
+ await complete("talk");
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
  // Only Noah has exchanged details, and only the beach activity is available for him.
  await click("nav:phone");await click("go:guide");
@@ -128,6 +134,11 @@ try{
  assert.equal(await page.evaluate(()=>s.focus),"noah");
  assert.equal(await page.evaluate(()=>dateKeys()[dateIndex]),"beach");
  const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
+ const fullSave=await page.evaluate(()=>JSON.stringify(s));
+ await page.evaluate(()=>{act("resetConfirm");act("importConfirm")});
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),fullSave,"unconfirmed replacements have no effect");
+ assert.ok(await page.evaluate(()=>{const broken=JSON.parse(JSON.stringify(s));broken.narrative.history[0].choices[0].id="invalid";try{previewImport(JSON.stringify(broken));return false}catch{return true}}));
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),fullSave,"invalid import preserves current state");
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
  // Replay the remaining opening routes in isolated fresh test saves.

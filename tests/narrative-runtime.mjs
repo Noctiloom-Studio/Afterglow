@@ -66,3 +66,18 @@ assert.equal(N.giftJournal(gift.narrative).length,1);
 assert.deepEqual(gift.narrative.emotionalMemory.events.filter(e=>e.key==="gift-tea").map(e=>e.owner),["noah","player"]);
 assert.deepEqual(giftBase.flags,{});
 console.log("Gift: daily limit, availability, actual recipient, no automatic romance and journal passed");
+
+const valid=JSON.parse(JSON.stringify(next.narrative));
+function rejects(change){const copy=JSON.parse(JSON.stringify(valid));change(copy);assert.throws(()=>N.validateNarrative(copy,next.day,next.period),/Sauvegarde narrative invalide/)}
+rejects(x=>x.history[0].context.participants=["raven"]);
+rejects(x=>x.history[0].choices[0].id="invalid");
+rejects(x=>x.history[0].slot=1);
+rejects(x=>x.emotionalMemory.events.push(null));
+rejects(x=>x.social.links["raven:esteban"]={rapport:-1,tension:0});
+rejects(x=>x.messaging.pending.push({kind:"reply",actor:"noah",topic:"hello-noah",choice:"news",due:N.W.worldSlot(next.day,next.period)+1,origin:"sms-999"}));
+const partial=N.start(s);
+assert.equal(N.validateNarrative(partial.narrative,1,0).active.scene,"prologue.arrival");
+const impossible=JSON.parse(JSON.stringify(partial.narrative));impossible.active.node="coffee";
+assert.throws(()=>N.validateNarrative(impossible,1,0),/Sauvegarde narrative invalide/);
+assert.deepEqual(N.validateNarrative(valid,next.day,next.period),valid);
+console.log("Save integrity: authored paths, chronology, memories, links and orphan replies passed");
