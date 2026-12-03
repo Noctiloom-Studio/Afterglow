@@ -42,7 +42,7 @@ Prenez le temps de faire connaissance, de créer des liens et de découvrir ce q
 
 Le jeu est conçu pour fonctionner directement dans un navigateur moderne, sur ordinateur, tablette ou téléphone, sans installation ni inscription.
 
-**AFTERGLOW est actuellement en développement.** Un prototype permet de travailler sur les interfaces et les interactions ; il ne représente pas encore l'expérience narrative finale. [**Accéder au prototype Afterglow**](https://noctiloom-studio.github.io/Afterglow/). La version actuelle Copper Midnight V3 est en phase de validation des interfaces ; les illustrations des personnages et lieux sont temporairement désactivées. Le téléphone comporte six applications et les échanges sont textuels.
+**AFTERGLOW est actuellement en développement.** Un prototype permet de travailler sur les interfaces et les interactions ; il ne représente pas encore l'expérience narrative finale. [**Accéder au prototype Afterglow**](https://noctiloom-studio.github.io/Afterglow/). L’interface actuelle Glass Horizon — Signature Edition est en phase de validation ; les illustrations des personnages et lieux sont temporairement désactivées. Le téléphone comporte six applications et les échanges sont textuels.
 
 Le jeu peut également être installé comme application web (PWA) sur les appareils compatibles. Le plein écran est demandé au premier appui sur Continuer ou Nouvelle partie ; l'interface reste accessible hors ligne après mise en cache initiale.
 
