@@ -15,7 +15,7 @@ try {
  for(const [width,height] of sizes){
   const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   page.on('pageerror',e=>failures.push(width+'x'+height+' JS: '+e.message));
-  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/city.webp'))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
   await page.goto(url);
   await seedNarrative(page);
   await page.evaluate(()=>act('go:phone'));

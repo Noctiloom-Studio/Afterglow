@@ -40,7 +40,7 @@ body{background:#101722;color:#F3F0EA}
 #app .midnight-title:after{border-color:transparent}
 #app .cinematic:after{background:linear-gradient(0deg,#151E2BE8 0%,#151E2B55 24%,transparent 57%)}
 #app .midnight-title:before{background:linear-gradient(0deg,#151E2BE8 0%,#151E2B22 44%,transparent 65%,#151E2B88 100%),var(--bgimg) center/cover}
-body.wireframe-art #app .midnight-title:before{background:repeating-linear-gradient(45deg,#302E31 0 22px,#343135 22px 23px)}
+/* The title uses its original background even while the remaining scenes are wireframes. */
 #app .encounter-card.character{border-color:var(--gh-surface-edge)}
 #app .avatar-grid .character.selected{border-color:var(--gh-focus);box-shadow:none}
 #app .mobile-pager .count{color:var(--gh-nav-text);font-variant-numeric:tabular-nums}
