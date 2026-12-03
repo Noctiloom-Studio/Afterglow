@@ -66,6 +66,7 @@ assert.equal(A.appointmentList(T.replyToInvitation(counter,id,"accept",at(counte
 assert.equal(A.appointmentList(T.replyToInvitation(counter,id,"decline",at(counter.messaging.lastTick)))[0].status,"declined");
 const expired=T.inviteByText(raven,{activityId:"studio-visit",time:{day:3,period:1}},dateNow);
 assert.equal(expired.messaging.pending.length,0);
+assert.equal(A.appointmentList(T.tickMessaging(expired,{day:3,period:1}))[0].status,"expired");
 assert.equal(A.appointmentList(T.tickMessaging(expired,{day:3,period:2}))[0].status,"expired");
 const npc=T.npcInviteByText(raven,"raven",dateNow);
 assert.equal(A.appointmentList(npc)[0].proposer,"raven");

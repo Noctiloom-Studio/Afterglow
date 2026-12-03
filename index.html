@@ -348,6 +348,20 @@ function sceneHTML(){
  return title(b.title,c.participants.filter(k=>N.identityRevealed(s.narrative,k)).map(k=>P[k].short).join(' · '),false)+'<div class="cols story-layout">'+art+'<div class="stack story-choices" role="group" aria-label="Choix de dialogue">'+(b.terminal?btn('Terminer','nFinish','primary','check'):b.choices.length?b.choices.map(x=>btn(x.text,'nChoice:'+x.id,'choice','message')).join(''):btn('Continuer','nNext','primary','arrow'))+(c.kind!=='prologue'?btn('Quitter la scène','nCancel','ghost'):'')+'</div></div>';
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
+function openEncounter(){
+ const due=appointmentDue(),k=s.focus;
+ if(due){
+  if(due.participants.includes(k)){destinationId=due.loc;destinationPartner=due.partner;go('destination');return}
+  confirmBox('Rendez-vous prévu maintenant',P[due.partner].short+' vous attend à '+locationName(due.loc)+'.','encounterAgenda','Voir mon agenda','Fermer');return;
+ }
+ const next=N.W.nextEncounter(N.catalog,s.narrative,k,timeNow());
+ if(next&&next.day===s.day&&next.period===s.period){
+  destinationId=next.loc;destinationPartner=k;go('destination');return;
+ }
+ const duty=N.W.scheduleAt(k,s.day,s.period),reason=duty.access==='away'?'Cette personne est absente.':duty.access==='busy'?'Cette personne est occupée.':duty.access==='private'?'Cette personne n’est pas disponible.':'Aucune conversation n’est disponible avec cette personne pour le moment.';
+ const detail=next?' Prochaine rencontre possible : '+locationName(next.loc)+' · '+humanTime(next.day,next.period)+'.':' Aucun créneau narratif trouvé dans les sept prochains jours.';
+ confirmBox('Rencontre indisponible',reason+detail,'encounterGuide','Ouvrir le Guide Urbain','Fermer');
+}
 function sceneButtons(loc){const due=appointmentDue();if(due)return due.loc===loc?btn('Rejoindre le rendez-vous','nAttend:'+due.id,'primary','calendar'):panel('Rendez-vous prévu','<p>'+esc(P[due.partner].short+' · '+locationName(due.loc))+'</p>'+btn('Mon agenda','go:agenda','primary','calendar'));return availableScenes(loc).map(x=>btn(x.scene.title,'nVisit:'+loc+':'+x.scene.id,x.scene.manual?'ghost':'','message')).join('')||'<p class="sub">Aucune rencontre disponible à ce moment.</p>'}
 function dateHTML(){
  const list=N.A.activityList().filter(a=>a.partner===s.focus),a=list[dateIndex%Math.max(1,list.length)];
@@ -414,9 +428,9 @@ function render(){$('app').dataset.ghPeriod=s.started&&!['title','create','custo
   if(clipped||((route==='dialog'||route==='scene')&&main.querySelector('.dialog-stage')?.getBoundingClientRect().height<130)||(route==='profile'&&innerHeight>=501&&main.querySelector('.profile-official')?.getBoundingClientRect().height<130)){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
  }else if(!['guide','shop','inventory','wallpapers'].includes(route))mobilePaginate();else {main.mobileTurn=null;if(route==='guide')guBind()}if(route==='inventory'){const filter=document.querySelector('#inventory-filter');if(filter)filter.onchange=()=>act('inventoryFilter:'+filter.value)}if(route==='destination'){const picker=document.querySelector('#destination-partner');if(picker)picker.onchange=()=>{if(destinationPartners(destinationId).includes(picker.value))destinationPartner=picker.value};}document.title='Afterglow — Beyond Midnight';}
 function captureDraft(){if(route==='custom')for(const [id,k] of [['name','name'],['hair','hair'],['eye','eye'],['pref','preference']])if($(id))draft[k]=$(id).value}let modalReturn=null,pendingImport=null;
-function confirmBox(title,description,action){
+function confirmBox(title,description,action,acceptLabel='Confirmer',cancelLabel='Annuler'){
  modalReturn=document.activeElement;
- $('modal').innerHTML=`<div class="panel stack" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description"><h2 id="modal-title">${esc(title)}</h2><p id="modal-description">${esc(description)}</p>${btn('Confirmer',action,'primary')}${btn('Annuler','closeModal','ghost')}</div>`;
+ $('modal').innerHTML=`<div class="panel stack" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description"><h2 id="modal-title">${esc(title)}</h2><p id="modal-description">${esc(description)}</p>${btn(acceptLabel,action,'primary')}${btn(cancelLabel,'closeModal','ghost')}</div>`;
  $('modal').classList.remove('hidden');for(const id of ['header','main','nav'])$(id).inert=true;
  $('modal').querySelector('[data-act="closeModal"]').focus();
 }
@@ -479,7 +493,8 @@ case 'newConfirmed':closeModal();draft={...defaults()};go('create');break;
 case 'gender':draft.gender=v;render();break;case 'tone':draft.tone=i;render();break;
 case 'start':s={...defaults(),started:true,name:(draft.name||'Camille').trim()||'Camille',gender:draft.gender||'f',tone:draft.tone??2,hair:draft.hair||'Brun',eye:draft.eye||'Noisette',preference:draft.preference||'Tous',focus:draft.preference==='Femmes'?'raven':'esteban'};s=N.start(s);save();go('dialog',true);break;
 case 'choose':if(P[v])choose(v);break;case 'profile':if(P[v])choose(v,'profile');break;case 'msg':if(P[v]&&contact(v)){mobileRoute='';mobileLastReply=true;choose(v,'messages')}break;
- case 'dialog':{const duty=N.W.scheduleAt(s.focus,s.day,s.period);destinationId=duty.access==='public'&&duty.loc&&visitable(duty.loc)?duty.loc:person().loc;go('destination');break}
+ case 'dialog':openEncounter();break;
+ case 'encounterGuide':case 'encounterAgenda':if(!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();go(a==='encounterGuide'?'guide':'agenda')}break;
 
 
 case 'gift':if(s.narrative.met.includes(s.focus))giftMenu();else toast('Rencontrez cette personne avant de lui offrir un cadeau.');break;

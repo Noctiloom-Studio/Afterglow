@@ -103,7 +103,11 @@ try{
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");
  // Restore only the test fixture to exercise the other branch of the confirmation.
  await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
- await click("nav:phone");await click("go:agenda");await click("nAttend:"+id);await complete("talk");
+ // The shortcut now respects the accepted appointment's actual venue.
+ await click("dialog");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>destinationId),"beach");
+ await click("nAttend:"+id);await complete("talk");
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
  // Only Noah has exchanged details, and only the beach activity is available for him.
  await click("nav:phone");await click("go:guide");
@@ -127,10 +131,20 @@ try{
   await page.reload();await click("continue");
   assert.equal(await page.evaluate(()=>route),branch.route);
   assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
-  await click("nav:companion");
+  await click("nav:encounters");await click("choose:"+branch.actor);
+  if(branch.actor==="raven"){
+   const snapshot=await page.evaluate(()=>JSON.stringify(s));
+   await click("dialog");
+   assert.match(await page.locator("#modal").textContent(),/Rencontre indisponible/);
+   assert.match(await page.locator("#modal").textContent(),/The Raven/);
+   assert.match(await page.locator("#modal").textContent(),/Soirée/i);
+   await page.locator('#modal [data-act="closeModal"]').click();
+   assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
+  }
   while(await page.evaluate(()=>s.period)<branch.period)await click("tick");
-  await click("nav:phone");await click("go:guide");
-  await page.evaluate(loc=>act("guVisit:"+loc),branch.loc);
+  await click("dialog");
+  assert.equal(await page.evaluate(()=>route),"destination");
+  assert.equal(await page.evaluate(()=>destinationId),branch.loc);
   await click("nVisit:"+branch.loc+":"+branch.scene);
   assert.doesNotMatch(await page.locator("main .heading").textContent(),new RegExp(branch.actor,"i"));
   await click("nNext");
