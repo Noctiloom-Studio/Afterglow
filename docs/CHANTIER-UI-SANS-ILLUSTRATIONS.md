@@ -9,3 +9,6 @@ La revue sans illustrations préserve la narration, les sauvegardes, les icônes
 
 ## Référentiel de production
 Voir [DIMENSIONNEMENT-GRAPHIQUE-V1.md](DIMENSIONNEMENT-GRAPHIQUE-V1.md), fondé sur les mesures réelles du lot 07 et les corrections du lot 08.
+
+## 03/12/2026 — Réactivation du titre uniquement
+Le fond préexistant `assets/scenes/city.webp` est à nouveau affiché sans le cadre neutre, via une exception limitée à l'écran titre. Il s'agit de l'extrait provisoire du prototype, non du master HD séparé validé le 30/11. L'interface Glass Horizon, le cadrage proportionnel et les boutons sont inchangés. Tous les autres écrans restent en mode sans illustrations ; le Guide Urbain reste illustré comme auparavant. Cache v24, tests de titre aux neuf tailles et hors ligne. CI avant promotion.
