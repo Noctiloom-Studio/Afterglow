@@ -455,6 +455,13 @@ export const personalScenes = [
             "value": "mutual-romance",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "score",
+            "dimension": "attraction",
+            "delta": 5
           }
         ]
       },
@@ -1486,6 +1493,13 @@ export const personalScenes = [
             "value": "mutual-romance",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "score",
+            "dimension": "attraction",
+            "delta": 5
           }
         ]
       },
@@ -2518,6 +2532,13 @@ export const personalScenes = [
             "value": "mutual-romance",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "score",
+            "dimension": "attraction",
+            "delta": 5
           }
         ]
       },
@@ -3554,6 +3575,13 @@ export const personalScenes = [
             "value": "mutual-romance",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "score",
+            "dimension": "attraction",
+            "delta": 5
           }
         ]
       },

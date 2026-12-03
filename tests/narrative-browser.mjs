@@ -73,6 +73,7 @@ try{
  assert.equal(await page.locator(".chat-contact-picker [data-act='msg:esteban']").count(),0);
  assert.equal(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")),0);
  await click("nav:companion");await click("go:dates");
+ assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0,"romantic date requires mutual interest");
  const action=await page.locator('[data-act^="nInvite:"]').first().getAttribute("data-act");
  await click(action);
  assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).status),"proposed");

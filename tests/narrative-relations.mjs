@@ -39,9 +39,12 @@ function relationTests(api){
   bad(()=>doIt(s,"commit"),"boundary blocks commitment");
   s=doIt(s,"boundary",{key:"no-romance-now",value:false});
   s=doIt(s,"conflict",{key:"missed-meeting",value:true});ck(!interactionAllowed(s,scene("date","romantic")),"conflict");
+  ck(view(s).stage==="close","conflict suspends rapprochement, without erasing intentions");
+  ck(view(s).mutual,"conflict preserves reciprocal intentions");
   ck(interactionAllowed(s,scene("talk")),"can resolve conflict");
   bad(()=>doIt(s,"commit"),"conflict blocks commitment");
   s=doIt(s,"conflict",{key:"missed-meeting",value:false});
+  ck(view(s).stage==="approach","repaired conflict restores rapprochement");
   s=doIt(s,"commit");ck(view(s).stage==="couple","couple");
   ck(interactionAllowed(s,scene("moment","couple")),"couple scene");
   bad(()=>doIt(s,"intent",{side:"npc",value:"friendly"}),"explicit separation");

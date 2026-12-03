@@ -13,7 +13,7 @@ export function relationView(state,actor){
   relationAssert(actorValid(actor),"invalid actor");
   const met=state.met.includes(actor),r=state.relations?.[actor]??freshRelation();
   const mutual=r.playerIntent==="romantic"&&r.npcIntent==="romantic";
-  const stage=!met?"unknown":r.bond==="deep"?"deep":r.bond==="couple"?"couple":mutual&&r.closeness!=="known"&&!r.boundaries.length?"approach":r.closeness;
+  const stage=!met?"unknown":r.bond==="deep"?"deep":r.bond==="couple"?"couple":mutual&&r.closeness!=="known"&&!r.boundaries.length&&!r.conflicts.length?"approach":r.closeness;
   return {...r,scores:{...r.scores},boundaries:[...r.boundaries],conflicts:[...r.conflicts],met,mutual,stage};
 }
 
