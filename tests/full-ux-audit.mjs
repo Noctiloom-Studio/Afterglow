@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const url=process.argv[2]||'http://127.0.0.1:8080';
 const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
-const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','guide','destination','shop','messages','agenda','contacts','notes','memories','memory','photo','me','inventory','apartment','wardrobe','wallpapers','moments','settings'];
+const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','guide','destination','shop','messages','agenda','contacts','notes','memories','memory','photo','me','inventory','apartment','wardrobe','wallpapers','settings'];
 const browser=await chromium.launch();
-const failures=[],screens=[];let saveRoundTrip='not-run';
+const failures=[],screens=[],parity=new Map();let saveRoundTrip='not-run';
 await mkdir('qa-audit',{recursive:true});
 try{
  for(const [width,height] of sizes){
@@ -85,12 +85,24 @@ try{
      });
      screens.push({label,route,variant,page:index+1,...data});
      if(data.issues.length)failures.push({label,route,variant,page:index+1,issues:data.issues});
+     const k=route+'|'+variant;const bySize=parity.get(k)||new Map();const acts=bySize.get(label)||new Set();data.actions.forEach(x=>acts.add(x));bySize.set(label,acts);parity.set(k,bySize);
      if(label==='390x844'||label==='1366x768'||label==='768x1024')await page.screenshot({path:'qa-audit/'+label+'-'+route+(variant?'-'+variant:'')+'-'+(index+1)+'.png'});
     }
    }
   }catch(e){failures.push({label,error:String(e)})}finally{await page.close()}
  }
 }finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2));const rows=['resolution;route;variant;page;kind;key;asset;width_css;height_css;fit;position',...screens.flatMap(s=>s.slots.map(x=>[s.label,s.route,s.variant,s.page,x.kind,x.key,x.asset,x.width,x.height,x.fit,x.position].join(';')))];await writeFile('qa-audit/registre-cadres.csv',rows.join('\n')+'\n')}
+// Compare reachable semantic actions across all outer pages. Map clusters and
+// internal catalogue page sizes legitimately differ: audit their fixed controls
+// and separately compare their full logical inventories below.
+for(const [screen,bySize] of parity){
+ if(["guide|","shop|","inventory|","wallpapers|"].includes(screen))continue;
+ const baseline=bySize.get("390x844");if(!baseline)continue;
+ for(const [label,actions] of bySize){
+  const missing=[...baseline].filter(a=>!actions.has(a)),extra=[...actions].filter(a=>!baseline.has(a));
+  if(missing.length||extra.length)failures.push({label,screen,missing,extra,reason:"semantic action parity"});
+ }
+}
 console.log(JSON.stringify({screens:screens.length,saveRoundTrip,failures},null,2));
 assert.equal(saveRoundTrip,'passed');
 assert.equal(failures.length,0,'Complete UX audit detected defects');

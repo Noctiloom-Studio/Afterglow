@@ -124,7 +124,7 @@ export function validateNarrative(n,day,period){
  // Reconstruct the path from the authored start, consuming only explicit choices.
  function path(record,target,terminal){
   const scene=defs.get(record.scene),c=record.context;
-  ok(scene&&obj(c)&&scene.kind===c.kind&&scene.locations.includes(c.loc)&&scene.periods.includes(c.period)&&scene.partner===c.partner&&sameCast(c.participants,scene.participants)&&(c.host??null)===(scene.host??null)&&integer(c.day,1,1000000)&&integer(c.period,0,3)&&W.worldSlot(c.day,c.period)<=slot,"contexte de scène");
+  ok(scene&&obj(c)&&scene.kind===c.kind&&scene.locations.includes(c.loc)&&scene.periods.includes(c.period)&&(scene.partner??null)===(c.partner??null)&&sameCast(c.participants,scene.participants)&&(c.host??null)===(scene.host??null)&&integer(c.day,1,1000000)&&integer(c.period,0,3)&&W.worldSlot(c.day,c.period)<=slot,"contexte de scène");
   ok(Array.isArray(record.choices)&&Object.hasOwn(scene.nodes,target),"nœud de scène");
   let node=scene.start,index=0;
   while(node!==target){

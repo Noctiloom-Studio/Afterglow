@@ -119,3 +119,6 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
  #app .screen-memories .mobile-page .album-card .album-caption{padding:4px;gap:2px;font-size:11px;line-height:1.15}
  #app .screen-memories .mobile-page .album-caption small{font-size:10px;line-height:1.15}
 }
+
+/* B09: common controls; no device-specific removal of navigation. */
+#app .screen-companion .hub-dock .hub-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
