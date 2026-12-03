@@ -25,6 +25,7 @@ try{
   throw Error("Unavailable UI action "+action+" on "+await page.evaluate(()=>route));
  }
  await click("new");await click("gender:f");await click("go:custom");await click("start");
+ assert.equal(await page.evaluate(()=>s.coins),300);
  assert.equal(await page.evaluate(()=>s.narrative.active.scene),"prologue.arrival");
  assert.equal(await page.locator("#header button").count(),0,"the prologue status bar has no Moon/Home control");
  assert.doesNotMatch(await page.locator("#header").textContent(),/☾|Afterglow/);
@@ -33,6 +34,10 @@ try{
  const node=await page.evaluate(()=>s.narrative.active.node);
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>s.narrative.active.node),node);
+ async function advanceDay(){
+  if(await page.evaluate(()=>N.sleepRequired(s))){await click("nav:companion");await click("sleep");}
+  else {await click("nav:me");await click("work");await click("nav:companion");}
+ }
  async function complete(choice){
   for(let i=0;i<30;i++){
    const b=await page.evaluate(()=>N.E.currentBeat(N.catalog,s.narrative));
@@ -58,13 +63,14 @@ try{
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),beforeCancel);
  await click("nVisit:cafe:first.noah.morning");
  await complete("coffee");
+ assert.equal(await page.evaluate(()=>s.coins),280);
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);
  assert.equal(await page.evaluate(()=>s.narrative.relations.noah.contact),false);
  assert.equal(await page.evaluate(()=>s.period),1);
  await click("nav:phone");await click("go:contacts");
  assert.equal(await page.locator(".contact-entry").count(),0);
  await click("nav:companion");
- while(await page.evaluate(()=>s.day)<2)await click("tick");
+ while(await page.evaluate(()=>s.day)<2)await advanceDay();
  await click("dialog");await click("nVisit:cafe:return.noah.contact");await complete("contact");
  assert.equal(await page.evaluate(()=>s.narrative.relations.noah.contact),true);
  await click("nav:phone");await click("go:contacts");
@@ -87,7 +93,7 @@ try{
   const a=await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id),id);
   if(a.status==="accepted"&&await page.evaluate(()=>N.W.worldSlot(s.day,s.period))===a.slot)break;
   assert.ok(["proposed","accepted"].includes(a.status),"appointment "+a.status);
-  await click("tick");
+  await advanceDay();
  }
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"accepted");
  assert.ok(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")>0));
@@ -98,8 +104,8 @@ try{
  await click("nav:companion");
  // The player can refuse to skip a current appointment; the modal has no side effects.
  const dueSnapshot=await page.evaluate(()=>JSON.stringify(s));
- await click("tick");
- assert.equal(await page.locator('#modal [data-act="advanceConfirm:tick"]').count(),1);
+ await click("sleep");
+ assert.equal(await page.locator('#modal [data-act="advanceConfirm:sleep"]').count(),1);
  assert.match(await page.locator("#modal").textContent(),/manqueras ce rendez-vous/);
  await page.locator('#modal [data-act="closeModal"]').click();
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
@@ -107,7 +113,7 @@ try{
  assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),1);
  await page.locator('#modal [data-act="closeModal"]').click();
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
- await click("nav:companion");await click("tick");await page.locator('#modal [data-act="advanceConfirm:tick"]').click();
+ await click("nav:companion");await click("sleep");await page.locator('#modal [data-act="advanceConfirm:sleep"]').click();
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");
  // Restore only the test fixture to exercise the other branch of the confirmation.
  await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
@@ -115,6 +121,7 @@ try{
  await click("dialog");
  assert.equal(await page.evaluate(()=>route),"destination");
  assert.equal(await page.evaluate(()=>destinationId),"beach");
+ const dateBalance=await page.evaluate(()=>s.coins);
  await click("nAttend:"+id);
  await click("nNext");
  const activeSave=await page.evaluate(()=>JSON.stringify(s.narrative));
@@ -122,6 +129,7 @@ try{
  assert.equal(await page.evaluate(()=>route),"scene");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),activeSave);
  await complete("talk");
+ assert.equal(await page.evaluate(()=>s.coins),dateBalance-50);
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
  // Only Noah has exchanged details, and only the beach activity is available for him.
  await click("nav:phone");await click("go:guide");
@@ -160,7 +168,7 @@ try{
    await page.locator('#modal [data-act="closeModal"]').click();
    assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
   }
-  while(await page.evaluate(()=>s.period)<branch.period)await click("tick");
+  while(await page.evaluate(()=>s.period)<branch.period)await advanceDay();
   await click("dialog");
   assert.equal(await page.evaluate(()=>route),"destination");
   assert.equal(await page.evaluate(()=>destinationId),branch.loc);
