@@ -25,7 +25,7 @@ try {
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const label=width+'x'+height, errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
-  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/city.webp'))errors.push('Artwork requested during wireframe: '+r.url())});
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/title-lunea.webp'))errors.push('Artwork requested during wireframe: '+r.url())});
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url())});
   async function check(route,actions){
    await page.waitForFunction(r=>document.querySelector('main')?.classList.contains('screen-'+r),route);
@@ -72,11 +72,11 @@ try {
    await check('title',['new','import','go:settings']);
    const artwork=await page.locator('.midnight-title').evaluate(async el=>{
      const bg=getComputedStyle(el,'::before').backgroundImage;
-     const img=new Image();img.src=new URL('assets/scenes/city.webp',document.baseURI).href;await img.decode();
+     const img=new Image();img.src=new URL('assets/scenes/title-lunea.webp',document.baseURI).href;await img.decode();
      return {bg,w:img.naturalWidth,h:img.naturalHeight,after:getComputedStyle(el,'::after').content};
    });
-   assert.match(artwork.bg,/assets\/scenes\/city\.webp/);
-   assert.ok(artwork.w>0&&artwork.h>0);
+   assert.match(artwork.bg,/assets\/scenes\/title-lunea\.webp/);
+   assert.deepEqual([artwork.w,artwork.h],[941,1672]);
    assert.doesNotMatch(artwork.after,/DÉCOR/);
    assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();

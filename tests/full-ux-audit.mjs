@@ -13,7 +13,7 @@ try{
  for(const [width,height] of sizes){
   const label=width+'x'+height,page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,acceptDownloads:true});
   page.on('pageerror',e=>failures.push({label,error:e.message}));
-  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/city.webp'))failures.push({label,artwork:r.url()})});
+  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/title-lunea.webp'))failures.push({label,artwork:r.url()})});
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))failures.push({label,http:r.status(),url:r.url()})});
   try{
    await page.goto(url);

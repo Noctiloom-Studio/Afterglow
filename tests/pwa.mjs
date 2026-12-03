@@ -32,8 +32,8 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await context.setOffline(true);await page.reload();await page.locator('[data-act="new"]').waitFor();
- assert.match(await page.locator('.midnight-title').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/assets\/scenes\/city\.webp/);
- assert.equal(await page.evaluate(async()=>{const img=new Image();img.src=new URL('assets/scenes/city.webp',document.baseURI).href;await img.decode();return img.naturalWidth>0}),true);
+ assert.match(await page.locator('.midnight-title').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/assets\/scenes\/title-lunea\.webp/);
+ assert.deepEqual(await page.evaluate(async()=>{const img=new Image();img.src=new URL('assets/scenes/title-lunea.webp',document.baseURI).href;await img.decode();return [img.naturalWidth,img.naturalHeight]}),[941,1672]);
  await context.setOffline(false);
  // Real user gesture; mock rejection verifies graceful fallback without changing viewport.
  await page.evaluate(()=>{window.fullscreenCalls=0;Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:true});document.documentElement.requestFullscreen=()=>{window.fullscreenCalls++;return Promise.reject(new Error('blocked'))}});
@@ -52,8 +52,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v24'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v24');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v25'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v25');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
