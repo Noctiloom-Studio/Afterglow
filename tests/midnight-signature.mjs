@@ -70,14 +70,18 @@ try {
    assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
    await check('title',['new','import','go:settings']);
-   const artwork=await page.locator('.midnight-title').evaluate(async el=>{
-     const bg=getComputedStyle(el,'::before').backgroundImage;
-     const img=new Image();img.src=new URL('assets/scenes/title-lunea.webp',document.baseURI).href;await img.decode();
-     return {bg,w:img.naturalWidth,h:img.naturalHeight,after:getComputedStyle(el,'::after').content};
+   const artwork=await page.locator('.title-ensemble').evaluate(async el=>{
+     const img=el.querySelector('.title-art');await img.decode();
+     const a=img.getBoundingClientRect(),menu=el.querySelector('.menu').getBoundingClientRect(),heading=el.querySelector('.title-heading').getBoundingClientRect();
+     return {src:img.getAttribute('src'),w:img.naturalWidth,h:img.naturalHeight,fit:getComputedStyle(img).objectFit,artHeight:a.height,artBottom:a.bottom,artTop:a.top,menuTop:menu.top,headingBottom:heading.bottom,fullscreen:!!el.querySelector('[data-act="fullscreen"]'),available:fullscreenAvailable()&&!installedMode()};
    });
-   assert.match(artwork.bg,/assets\/scenes\/title-lunea\.webp/);
+   assert.equal(artwork.src,'assets/scenes/title-lunea.webp');
    assert.deepEqual([artwork.w,artwork.h],[941,1672]);
-   assert.doesNotMatch(artwork.after,/DÉCOR/);
+   assert.equal(artwork.fit,'cover');
+   assert.ok(artwork.artHeight>100,'title illustration has dedicated space '+label);
+   assert.ok(artwork.artBottom<=artwork.menuTop+1&&artwork.artTop>=artwork.headingBottom-1,'title menu must not overlap artwork '+label);
+   assert.equal(artwork.fullscreen,artwork.available);
+
    assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();
    await check('create',['gender:m','gender:f','go:custom']);

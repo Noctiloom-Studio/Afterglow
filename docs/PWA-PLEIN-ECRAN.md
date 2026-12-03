@@ -6,3 +6,6 @@
 - Cache de l'interface PWA, network-first, sans requête vers les décors ou personnages en mode sans illustrations. Sauvegardes v1 et clé locale inchangées. Aucun serveur requis. Cache hors ligne des futurs assets à revoir lors de leur réactivation.
 - Tests Chromium : manifest, dimensions PNG, reprise hors ligne de l'interface et repli sur refus de plein écran. Les tests ne prouvent pas l'installation sur un appareil iOS/Android physique.
 - Dernier audit complet précédent : 238 pages, aucune anomalie, import/export réussi. Portrait smoke signalait un débordement de messagerie à 320×568 avec historique plus long ; le présent lot compacte les réponses sur ce format. Les résultats après modification restent à confirmer.
+
+## 03/12 — Accès depuis le titre
+Le plein écran peut être demandé avant le démarrage via le bouton en haut du titre ou un appui sur l'illustration. Les boutons Continuer/Nouvelle partie conservent la demande automatique au premier geste. Le navigateur doit autoriser l'API ; pas de plein écran automatique au chargement sans interaction. Le cadre portrait reste la référence sur tablette/PC. Test du refus et de la présence du bouton à l'écran titre ; cache v26.
