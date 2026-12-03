@@ -72,9 +72,14 @@ assert.deepEqual(W.nextEncounter(C,started,"raven",{day:1,period:0}),{day:1,peri
 assert.equal(W.nextEncounter(C,started,"raven",{day:1,period:0},{maxSlots:0}),null);
 assert.deepEqual(W.nextEncounter(C,started,"esteban",{day:4,period:1}),{day:5,period:0,loc:"atelier",sceneIds:["first.esteban.studio"]});
 const nextNoah=W.nextEncounter(C,noah,"noah",{day:1,period:1});
-assert.equal(nextNoah.day,2);
-assert.equal(nextNoah.period,0);
-assert.ok(nextNoah.sceneIds.includes("return.noah.contact"));
+assert.equal(nextNoah.day,1);
+assert.equal(nextNoah.period,1);
+assert.ok(nextNoah.sceneIds.includes("intro.noah.lily"));
+assert.ok(!nextNoah.sceneIds.includes("return.noah.contact"));
+const nextNoahTalk=W.nextEncounter(C,noah,"noah",{day:1,period:2});
+assert.equal(nextNoahTalk.day,2);
+assert.equal(nextNoahTalk.period,0);
+assert.ok(nextNoahTalk.sceneIds.includes("return.noah.contact"));
 assert.equal(JSON.stringify(started),beforeSearch);
 assert.equal(W.nextEncounter(C,W.beginWorldScene(C,started,{loc:"cafe",day:1,period:0},"first.noah.morning"),"noah",{day:1,period:0}),null);
 console.log("Encounter search: current and next eligible scenes, absence, no state mutation passed");
