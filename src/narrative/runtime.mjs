@@ -1,4 +1,5 @@
 import * as E from "./engine.mjs";
+import {applyMemoryEffect} from "./memory.mjs";
 import * as W from "./world.mjs";
 import * as A from "./appointments.mjs";
 import * as M from "./messaging.mjs";
@@ -69,6 +70,30 @@ export function normalizeArrivalResume(s){
  const opening=s.narrative.history.find(h=>h.scene==="prologue.arrival");
  const expected=opening?.ending==="coffee"?"cafe":opening?.ending==="town"?"guide":opening?.ending==="stay"?"apartment":null;
  return s.started&&s.day===1&&s.period===0&&!s.narrative.active&&s.arrivalResume===expected&&s.narrative.history.length===1?expected:null;
+}
+// Gifts preserve the existing daily limit and score; the actual recipient
+// remembers the object. No relationship stage or intention is changed.
+export function giftStatus(s,actor){
+ if(!s.started||s.narrative.active||!s.narrative.met.includes(actor))return {ok:false,reason:"unknown"};
+ if(s.flags[actor+":giftDay"]===s.day)return {ok:false,reason:"daily"};
+ const slot=W.worldSlot(s.day,s.period);
+ if(A.appointmentList(s.narrative).some(x=>x.status==="accepted"&&x.slot===slot))return {ok:false,reason:"appointment"};
+ const duty=W.scheduleAt(actor,s.day,s.period);
+ return duty.access==="public"&&duty.loc?{ok:true,loc:duty.loc}:{ok:false,reason:"unavailable"};
+}
+export function recordGift(s,actor,id,name){
+ const status=giftStatus(s,actor);
+ if(!status.ok)throw Error("Cadeau indisponible");
+ if(!/^[a-z][a-z0-9-]{0,40}$/.test(id)||typeof name!=="string"||!name.trim())throw Error("Cadeau invalide");
+ const ctx={day:s.day,period:s.period,loc:status.loc,participants:[actor]};
+ let n=R.applyRelationEffect(s.narrative,{actor,action:"score",dimension:"complicity",delta:4});
+ for(const [owner,subject,value] of [[actor,"player","received"],["player",actor,"given"]]){
+  n=applyMemoryEffect(n,{action:"record",actor:owner,subject,key:"gift-"+id,category:"attention",value,tone:"positive",source:"experienced"},ctx,"gift."+id,"given");
+ }
+ return sync({...s,narrative:n,flags:{...s.flags,[actor+":giftDay"]:s.day,[actor+":gift"]:name}});
+}
+export function giftJournal(n){
+ return n.emotionalMemory.events.filter(e=>e.owner==="player"&&e.category==="attention"&&e.value==="given"&&e.key.startsWith("gift-")).map(e=>({actor:e.subject,id:e.key.slice(5),slot:e.slot,loc:e.loc}));
 }
 // Player-facing journal: one record per lived encounter, including co-present
 // hosts, never the NPCs' private memory store.

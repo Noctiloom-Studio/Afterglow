@@ -51,3 +51,18 @@ assert.equal(journal[0].title,N.catalog.find(s=>s.id==="social.atelier.first").t
 assert.ok(!JSON.stringify(journal).includes("private-test"));
 assert.equal(journal.filter(e=>e.participants.includes("noah")).length,0);
 console.log("Shared journal: group participants, no duplicates, no private NPC memories passed");
+
+ // Gift records are scoped to the actual recipient and player; no automatic romance.
+const giftBase={...next,started:true,flags:{},day:2,period:0};
+assert.equal(N.giftStatus(giftBase,"noah").ok,true);
+const gift=N.recordGift(giftBase,"noah","tea","Thé du littoral");
+assert.equal(N.R.relationView(gift.narrative,"noah").scores.complicity,N.R.relationView(giftBase.narrative,"noah").scores.complicity+4);
+assert.equal(N.R.relationView(gift.narrative,"noah").bond,"none");
+assert.equal(N.giftStatus(gift,"noah").reason,"daily");
+assert.throws(()=>N.recordGift(gift,"noah","generic","Un petit présent"));
+assert.equal(N.giftStatus(giftBase,"lily").reason,"unknown");
+assert.equal(N.giftStatus({...giftBase,period:3},"noah").reason,"unavailable");
+assert.equal(N.giftJournal(gift.narrative).length,1);
+assert.deepEqual(gift.narrative.emotionalMemory.events.filter(e=>e.key==="gift-tea").map(e=>e.owner),["noah","player"]);
+assert.deepEqual(giftBase.flags,{});
+console.log("Gift: daily limit, availability, actual recipient, no automatic romance and journal passed");
