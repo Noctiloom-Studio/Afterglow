@@ -40,6 +40,7 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
 #app #header[data-title-only=true] #toast{grid-column:1;grid-row:1}
 @media(forced-colors:active){#app #header #toast{color:CanvasText}}
 
+
 /* Compact companion: the centered portrait frame is only 320px wide at
    844x390. Keep the identity, shortcuts and dock within its actual height. */
 @media(max-height:500px){
@@ -59,6 +60,7 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
  #app .screen-companion .hub-time .btn{min-height:32px}
  #app .screen-companion .mobile-page>.revamp-hub{height:100%;min-height:0}
 }
+
 
 /* Short-frame full UX audit: measure the real page, not the outer viewport.
    Keep the notification row, navigation, filters and reply actions accessible.
