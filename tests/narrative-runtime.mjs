@@ -18,3 +18,19 @@ assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(next.narrative)),next
 assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s)));
 assert.equal(N.catalog.length,109);
 console.log("Runtime: prologue, real first encounter, clock, contact, save validation and combined catalogue passed");
+
+for(const [choice,target] of [["coffee","cafe"],["town","guide"],["home","apartment"]]){
+ const branch=finish(N.start({...s,started:true}),choice);
+ assert.equal(branch.arrivalResume,target);
+ assert.equal(N.normalizeArrivalResume(JSON.parse(JSON.stringify(branch))),target);
+ assert.equal(N.tick(branch).arrivalResume,null);
+ assert.equal(N.normalizeArrivalResume({...branch,arrivalResume:"invalid"}),null);
+}
+const first=N.visit(finish(N.start(s),"coffee"),"cafe","first.noah.morning");
+assert.equal(N.identityRevealed(first.narrative,"noah"),false);
+const hello=N.E.advanceScene(N.catalog,first.narrative,null);
+assert.equal(N.identityRevealed(hello,"noah"),false);
+const terminal=N.E.advanceScene(N.catalog,hello,"coffee");
+assert.equal(N.identityRevealed(terminal,"noah"),true);
+assert.equal(terminal.met.includes("noah"),false);
+console.log("Opening resume and identity reveal passed");

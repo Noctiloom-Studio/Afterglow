@@ -43,6 +43,19 @@ try{
  await complete("coffee");
  assert.equal(await page.evaluate(()=>route),"destination");
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+ // Opening destination survives reload without meeting Noah automatically.
+ await page.reload();await click("continue");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>destinationId),"cafe");
+ await click("nVisit:cafe:first.noah.morning");
+ assert.doesNotMatch(await page.locator("main .heading").textContent(),/Noah/);
+ await click("nNext");
+ assert.equal(await page.locator(".speaker").textContent(),"Inconnu");
+ assert.equal(await page.locator(".cast-sprite").getAttribute("alt"),"Inconnu");
+ const beforeCancel=await page.evaluate(()=>JSON.stringify({...s.narrative,active:null}));
+ await click("nCancel");
+ assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),beforeCancel);
  await click("nVisit:cafe:first.noah.morning");
  await complete("coffee");
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);
@@ -105,6 +118,32 @@ try{
  const saved=await page.evaluate(()=>JSON.stringify(s.narrative));
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
+ // Replay the remaining opening routes in isolated fresh test saves.
+ for(const branch of [{choice:"town",route:"guide",loc:"books",scene:"first.lily.day",actor:"lily",answer:"books",period:0},{choice:"home",route:"apartment",loc:"beach",scene:"first.esteban.beach",actor:"esteban",answer:"art",period:0},{choice:"home",route:"apartment",loc:"restaurant",scene:"first.raven.evening",actor:"raven",answer:"music",period:2}]){
+  await page.evaluate(()=>localStorage.removeItem(SAVE_KEY));
+  await page.reload();await click("new");await click("gender:f");await click("go:custom");await click("start");
+  await complete(branch.choice);
+  assert.equal(await page.evaluate(()=>route),branch.route);
+  await page.reload();await click("continue");
+  assert.equal(await page.evaluate(()=>route),branch.route);
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+  await click("nav:companion");
+  while(await page.evaluate(()=>s.period)<branch.period)await click("tick");
+  await click("nav:phone");await click("go:guide");
+  await page.evaluate(loc=>act("guVisit:"+loc),branch.loc);
+  await click("nVisit:"+branch.loc+":"+branch.scene);
+  assert.doesNotMatch(await page.locator("main .heading").textContent(),new RegExp(branch.actor,"i"));
+  await click("nNext");
+  assert.match(await page.locator(".speaker").textContent(),/^Inconnu(e)?$/);
+  await click("nChoice:"+branch.answer);
+  assert.equal((await page.locator(".speaker").textContent()).toLowerCase(),branch.actor);
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
+  await page.reload();await click("continue");
+  await click("nFinish");
+  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[branch.actor]);
+  assert.equal(await page.evaluate(actor=>N.R.relationView(s.narrative,actor).contact,branch.actor),false);
+  assert.equal(await page.evaluate(()=>s.period),branch.period+1);
+ }
  assert.deepEqual(errors,[]);
  console.log("Browser: actual onboarding, active scene reload, first meeting, contact gate, invitation, attendance, save reload passed");
 }finally{await browser.close();await new Promise(r=>server.close(r))}
