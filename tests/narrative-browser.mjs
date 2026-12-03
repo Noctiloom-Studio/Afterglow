@@ -71,6 +71,7 @@ try{
  assert.equal(await page.locator(".contact-entry").count(),1);
  await click("msg:noah");
  assert.equal(await page.locator(".chat-contact-picker [data-act='msg:esteban']").count(),0);
+ assert.equal(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")),0);
  await click("nav:companion");await click("go:dates");
  const action=await page.locator('[data-act^="nInvite:"]').first().getAttribute("data-act");
  await click(action);
@@ -88,6 +89,12 @@ try{
   await click("tick");
  }
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"accepted");
+ assert.ok(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")>0));
+ await click("nav:phone");
+ assert.match(await page.locator('[data-act="go:messages"]').textContent(),/Messages \(\d+\)/);
+ await click("go:messages");
+ assert.equal(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")),0);
+ await click("nav:companion");
  // The player can refuse to skip a current appointment; the modal has no side effects.
  const dueSnapshot=await page.evaluate(()=>JSON.stringify(s));
  await click("tick");

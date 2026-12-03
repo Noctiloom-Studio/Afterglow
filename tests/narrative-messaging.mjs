@@ -81,3 +81,25 @@ assert.equal(T.thread(auto,"raven").length,1);
 assert.deepEqual(T.tickMessaging(auto,dateNow,{spontaneous:true}),auto);
 assert.equal(new Set(messageTopics.map(x=>x.id)).size,8);
 console.log("Messaging: private threads, contacts, delayed responses, memory, no score farming, invitations, reminders, expiration, save roundtrip and idempotence passed");
+
+ // An appointment answer and a conversational reply are independent queues.
+const conversation=T.openIncoming(raven,"raven",dateNow);
+const incomingId=T.thread(conversation,"raven").at(-1).id;
+const withInvite=T.inviteByText(conversation,{activityId:"studio-visit",time:{day:6,period:1}},dateNow);
+const withReply=T.reply(withInvite,"raven",incomingId,T.replyOptions(withInvite,"raven",incomingId)[0].id,dateNow);
+assert.equal(withReply.messaging.pending.length,2);
+assert.equal(T.pendingConversation(withReply,"raven"),true);
+const onlyReply=T.cancelByText(withReply,A.appointmentList(withReply)[0].id,dateNow);
+assert.deepEqual(onlyReply.messaging.pending.map(x=>x.kind),["reply"]);
+const delivered=T.tickMessaging(onlyReply,at(onlyReply.messaging.pending[0].due));
+assert.equal(T.pendingConversation(delivered,"raven"),false);
+assert.equal(T.receivedSince(onlyReply,delivered).length,1);
+assert.equal(T.receivedSince(delivered,delivered).length,0);
+assert.equal(T.greetingStatus(raven,"raven",now),"ready");
+const hello=T.sendGreeting(raven,"raven",now);
+assert.equal(T.greetingStatus(hello,"raven",now),"pending");
+const answered=T.tickMessaging(hello,at(hello.messaging.pending[0].due));
+assert.equal(T.greetingStatus(answered,"raven",at(hello.messaging.pending[0].due)),"cooldown");
+assert.equal(T.greetingStatus(answered,"raven",at(hello.messaging.pending[0].due+8)),"ready");
+assert.equal(T.greetingStatus(conversation,"raven",dateNow),"exchange");
+console.log("Messaging queues: independent replies, cancelled invitation cleanup, cooldown and received IDs passed");

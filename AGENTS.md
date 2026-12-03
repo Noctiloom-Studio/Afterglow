@@ -70,3 +70,6 @@ V1 sur dev. Inventaire sous Moi, choix persistants sans second paiement, vrais f
 
 ## Chantier 11 — Peaufinages
 Checklist et remontées à conserver dans [docs/CHANTIER-11-RECETTE.md](docs/CHANTIER-11-RECETTE.md). P11-01/P11-02 et séparation des contextes de scène corrigés sur dev. P11-03 : moteur multipersonnages proposé, pas de changement du canon sans validation. Cache V18 ; recette avant promotion.
+
+## Bêta privée — décision du 03/12/2026
+Le responsable est l'unique bêta-testeur. La compatibilité des anciennes sauvegardes n'est plus obligatoire pendant la bêta privée ; une réinitialisation est autorisée si nécessaire. Cette décision prime sur les anciennes consignes de préservation de sauvegardes. La sauvegarde, le chargement et l'export de la version courante doivent rester fonctionnels. Documenter les ruptures et ne pas effacer de données sans nécessité technique.

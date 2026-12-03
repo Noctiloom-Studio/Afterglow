@@ -36,7 +36,22 @@ export function markRead(s,actor){
  return update(s,{threads:{...box(s).threads,[actor]:thread(s,actor).map(x=>({...x,read:true}))}});
 }
 const topic=id=>messageTopics.find(x=>x.id===id);
-const busyThread=(s,a)=>box(s).pending.some(x=>x.actor===a)||thread(s,a).some(x=>x.topic&&x.awaiting);
+const conversationalPending=(s,a)=>box(s).pending.some(x=>x.actor===a&&x.kind!=="appointment");
+const busyThread=(s,a)=>conversationalPending(s,a)||thread(s,a).some(x=>x.topic&&x.awaiting);
+export function greetingStatus(s,actor,now){
+ const slot=slotOf(now);
+ if(!contact(s,actor)||s.active)return "unavailable";
+ if(conversationalPending(s,actor))return "pending";
+ if(thread(s,actor).some(x=>x.awaiting))return "exchange";
+ const last=thread(s,actor).filter(x=>x.from==="player"&&x.kind==="greeting").at(-1);
+ if(last&&slot-last.slot<8)return "cooldown";
+ return nextReply(actor,slot)===null?"unavailable":"ready";
+}
+export function pendingConversation(s,actor){return conversationalPending(s,actor)}
+export function receivedSince(before,after){
+ const seen=new Set(actors.flatMap(a=>thread(before,a).map(x=>x.id)));
+ return actors.flatMap(actor=>thread(after,actor).filter(x=>x.from===actor&&!seen.has(x.id)).map(x=>({...x,actor}))).sort((a,b)=>a.slot-b.slot||Number(a.id.slice(4))-Number(b.id.slice(4)));
+}
 function eligibleTopic(s,t,slot){
  if(t.require&&latestMemory(s,t.actor,t.require.key)?.value!==t.require.value)return false;
  const seen=box(s).used.filter(x=>x.topic===t.id);
@@ -67,7 +82,7 @@ export function reply(s,actor,messageId,choiceId,now){
  const slot=validNow(s,now),m=thread(s,actor).find(x=>x.id===messageId&&x.awaiting);
  assert(contact(s,actor)&&m&&slot>=m.slot,"no active exchange");
  const t=topic(m.topic),choice=t.options.find(x=>x.id===choiceId);assert(choice,"invalid reply");
- assert(!box(s).pending.some(x=>x.actor===actor),"reply pending");
+ assert(!conversationalPending(s,actor),"reply pending");
  const due=nextReply(actor,slot);assert(due!=null,"no reply slot");
  let next=update(s,{threads:{...box(s).threads,[actor]:thread(s,actor).map(x=>x.id===m.id?{...x,awaiting:false,read:true}:x)}});
  next=append(next,actor,{from:"player",text:choice.text,slot,kind:"conversation",topic:t.id});
@@ -114,7 +129,8 @@ export function replyToInvitation(s,id,decision,now,target=null){
 }
 export function cancelByText(s,id,now){
  const slot=validNow(s,now),a=findAppointment(s,id);assert(a&&contact(s,a.partner),"unknown appointment");
- const next=cancelAppointment(s,id,"player",now);
+ const cancelled=cancelAppointment(s,id,"player",now);
+ const next=update(cancelled,{pending:box(cancelled).pending.filter(x=>x.kind!=="appointment"||x.id!==id)});
  return append(next,a.partner,{from:"player",text:"Je préfère annuler notre sortie prévue. Merci de votre compréhension.",slot,kind:"invitation-response",appointmentId:id});
 }
 export function tickMessaging(s,now,{spontaneous=false}={}){
@@ -139,6 +155,12 @@ export function tickMessaging(s,now,{spontaneous=false}={}){
   }
  }
  next=settleAppointments(next,now);
+ // Remove jobs for proposals that were cancelled, expired or resolved.
+ next=update(next,{pending:box(next).pending.filter(job=>{
+  if(job.kind!=="appointment")return true;
+  const ap=findAppointment(next,job.id);
+  return ap?.status==="proposed"&&ap.responder===job.actor&&job.due<ap.slot;
+ })});
  for(const ap of appointmentList(next)){
   const key="reminder-"+ap.id+"-"+ap.slot;
   if(ap.status!=="accepted"||ap.slot<slot||ap.slot-slot>1||box(next).notified.includes(key)||!contact(next,ap.partner)||!canText(ap.partner,slot))continue;
@@ -146,7 +168,10 @@ export function tickMessaging(s,now,{spontaneous=false}={}){
   next=update(next,{notified:[...box(next).notified,key]});
  }
  if(spontaneous&&slot>box(next).lastTick){
-  const incoming=incomingTopics(next,now)[0];
+  // A fixed cast order must not starve other contacts. Prefer the least
+  // recently initiated topic, then preserve catalog order for ties.
+  const lastTopic=a=>box(next).used.filter(x=>x.actor===a).at(-1)?.slot??-1;
+  const incoming=incomingTopics(next,now).sort((a,b)=>lastTopic(a.actor)-lastTopic(b.actor))[0];
   if(incoming)next=openIncoming(next,incoming.actor,now);
   else{
    const initiative=npcInitiatives(next,now).find(p=>canText(p.proposer,slot)&&!busyThread(next,p.proposer));
