@@ -40,3 +40,14 @@ assert.equal(N.identityRevealed(hostState,"esteban"),false);
 assert.equal(N.identityRevealed({...hostState,active:{...hostState.active,node:"host"}},"esteban"),true);
 assert.equal(N.identityRevealed({...hostState,active:{...hostState.active,node:"quiet"}},"esteban"),true);
 console.log("Hosted introduction identity passed");
+
+ // Group journal records list every witnessed participant exactly once.
+const groupHistory={...N.E.createNarrativeState(),history:[{scene:"prologue.arrival",slot:0,context:{kind:"prologue",participants:[],partner:null,day:1,period:0}},{scene:"social.atelier.first",slot:21,context:{kind:"group",participants:["raven","esteban"],partner:"raven",day:6,period:1}}]};
+groupHistory.emotionalMemory.events.push({owner:"esteban",subject:"player",key:"private-test",value:"private",category:"observation"});
+const journal=N.sharedJournal(groupHistory);
+assert.equal(journal.length,1);
+assert.deepEqual(journal[0].participants,["raven","esteban"]);
+assert.equal(journal[0].title,N.catalog.find(s=>s.id==="social.atelier.first").title);
+assert.ok(!JSON.stringify(journal).includes("private-test"));
+assert.equal(journal.filter(e=>e.participants.includes("noah")).length,0);
+console.log("Shared journal: group participants, no duplicates, no private NPC memories passed");

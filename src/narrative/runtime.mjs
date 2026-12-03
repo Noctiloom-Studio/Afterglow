@@ -70,6 +70,15 @@ export function normalizeArrivalResume(s){
  const expected=opening?.ending==="coffee"?"cafe":opening?.ending==="town"?"guide":opening?.ending==="stay"?"apartment":null;
  return s.started&&s.day===1&&s.period===0&&!s.narrative.active&&s.arrivalResume===expected&&s.narrative.history.length===1?expected:null;
 }
+// Player-facing journal: one record per lived encounter, including co-present
+// hosts, never the NPCs' private memory store.
+export function sharedJournal(n){
+ return n.history.filter(h=>h.context.participants.length>0&&h.context.kind!=="message").map(h=>({
+  scene:h.scene,slot:h.slot,day:h.context.day,period:h.context.period,
+  participants:[...h.context.participants],partner:h.context.partner??h.context.participants[0],
+  title:catalog.find(x=>x.id===h.scene)?.title??"Rencontre"
+ })).reverse();
+}
 export function validateNarrative(n,day,period){
  const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),actors=["esteban","raven","noah","lily"],slot=W.worldSlot(day,period),ok=v=>{if(!v)throw Error("Sauvegarde narrative invalide")};
  ok(obj(n)&&n.version===1&&Array.isArray(n.met)&&n.met.every(k=>actors.includes(k))&&new Set(n.met).size===n.met.length&&obj(n.knowledge)&&[...actors,"player"].every(k=>Array.isArray(n.knowledge[k])&&n.knowledge[k].every(x=>typeof x==="string")));

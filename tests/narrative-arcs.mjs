@@ -71,9 +71,18 @@ for(const [actor,first,answer,activity] of [
  const friend=visit(closeness.state,base+".intent",closeness.slot+8,"friend");
  assert.equal(relationView(friend.state,actor).playerIntent,"friendly");
  assert.equal(relationView(friend.state,actor).bond,"none");
+ assert.equal(relationView(friend.state,actor).scores.attraction,0);
  assert.equal(A.nextOptions(friend.state,activity,"romantic",time(friend.slot+1)).length,0);
  const intent=visit(closeness.state,base+".intent",closeness.slot+8,"romance");
  assert.equal(relationView(intent.state,actor).stage,"approach");
+ assert.equal(relationView(intent.state,actor).scores.attraction,5);
+ const wait=visit(closeness.state,base+".intent",closeness.slot+8,"wait");
+ assert.equal(relationView(wait.state,actor).scores.attraction,0);
+ assert.equal(relationView(wait.state,actor).mutual,false);
+ assert.equal(A.nextOptions(wait.state,activity,"romantic",time(wait.slot+1)).length,0);
+ const delayed=visit(wait.state,base+".intent",wait.slot+16,"romance");
+ assert.equal(relationView(delayed.state,actor).scores.attraction,5);
+ assert.equal(relationView(delayed.state,actor).stage,"approach");
  const blocked=applyRelationEffect(closeness.state,{actor,action:"boundary",key:"no-romance-now",value:true});
  const def=C.find(x=>x.id===base+".intent"),t=time(intent.slot);
  assert.ok(!E.eligibleScenes(C,blocked,ctx("talk",def.locations[0],def.periods[0],actor,t.day)).some(x=>x.id===def.id));
