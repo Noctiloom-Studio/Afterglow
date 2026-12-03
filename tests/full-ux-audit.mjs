@@ -7,7 +7,7 @@ const url=process.argv[2]||'http://127.0.0.1:8080';
 const sizes=[[320,568],[360,640],[390,844],[430,932],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
 const routes=['title','create','custom','companion','encounters','profile','dialog','dates','scene','phone','guide','destination','shop','messages','agenda','contacts','notes','memories','memory','photo','me','inventory','apartment','wardrobe','wallpapers','settings'];
 const browser=await chromium.launch();
-const failures=[],screens=[],parity=new Map();let saveRoundTrip='not-run';
+const failures=[],screens=[],parity=new Map(),collectionParity=new Map();let saveRoundTrip='not-run';
 await mkdir('qa-audit',{recursive:true});
 try{
  for(const [width,height] of sizes){
@@ -39,6 +39,59 @@ try{
     await page.evaluate(raw=>{previewImport(raw);act('importConfirm')},raw);
     saveRoundTrip='passed';
    }
+   // Exercise all internal pages with every catalogue item owned in an isolated
+   // layout fixture. Restore the exact game state before the normal audit.
+   const collectionAudit=await page.evaluate(()=>{
+    const saved=s,old={route,inventoryFilter,inventoryPage,shopPage,activeShop,wallpaperPage,guList,guFilter,guPage,guSelected,guDetails,mobileIndex,mobileRoute};
+    const results={},issues=[];
+    try{
+     s={...s,inventory:Object.fromEntries(SHOP_CATALOG.items.map(x=>[x.id,1]))};
+     function scan(name,setup,advance,expected,prefix){
+      setup();let found=new Set();
+      for(let j=0;j<100;j++){
+       render();
+       const main=$('main'),pages=main.querySelectorAll('.mobile-page').length||1;
+       main.mobileTurn?.(-999);
+       for(let p=0;p<pages;p++){
+        if(p)main.mobileTurn?.(1);
+        for(const e of main.querySelectorAll('[data-act]')){
+         if(!e.getClientRects().length||e.closest('[hidden],.hidden')||!e.dataset.act.startsWith(prefix))continue;
+         const b=e.getBoundingClientRect(),a=main.getBoundingClientRect();
+         if(b.left<a.left-2||b.right>a.right+2||b.top<a.top-2||b.bottom>a.bottom+2)issues.push(name+' clipped '+e.dataset.act);
+         found.add(e.dataset.act);
+        }
+        const area=main.querySelector('.mobile-page:not([hidden])')||main;
+        if(area.dataset.overflow||area.scrollHeight>area.clientHeight+2||area.scrollWidth>area.clientWidth+2)issues.push(name+' overflow');
+       }
+       if(!advance())break;
+      }
+      results[name]=[...found].sort();
+      if(expected.some(x=>!found.has(x)))issues.push(name+' missing '+expected.filter(x=>!found.has(x)).join(', '));
+     }
+     for(const shop of Object.keys(SHOP_CATALOG.shops)){
+      const items=SHOP_CATALOG.items.filter(x=>x.shop===shop);
+      scan('shop:'+shop,()=>{route='shop';activeShop=shop;shopPage=0},()=>{if((shopPage+1)*shopPageSize()>=items.length)return false;shopPage++;return true},items.map(x=>'shopBuy:'+x.id),'shopBuy:');
+     }
+     for(const filter of Object.keys(INV_LABELS)){
+      route='inventory';inventoryFilter=filter;
+      const rows=inventoryRows(),actions=rows.map(x=>x.consumable?'inventoryGift:'+x.id:x.starter?'outfit:'+x.outfit:'equipItem:'+x.id);
+      // Inventory has three item-action prefixes, so gather each via a common pass.
+      scan('inventory:'+filter,()=>{route='inventory';inventoryPage=0},()=>{if((inventoryPage+1)*personalPageSize()>=rows.length)return false;inventoryPage++;return true},actions,'');
+      results['inventory:'+filter]=results['inventory:'+filter].filter(x=>actions.includes(x));
+     }
+     const walls=SHOP_CATALOG.items.filter(x=>x.shop==='digital');
+     scan('wallpapers',()=>{route='wallpapers';wallpaperPage=0},()=>{if((wallpaperPage+1)*personalPageSize()>=walls.length+1)return false;wallpaperPage++;return true},walls.map(x=>'equipItem:'+x.id),'equipItem:');
+     for(const filter of Object.keys(GU_CAT)){
+      guFilter=filter;const places=guItems();
+      scan('guide:'+filter,()=>{route='guide';guList=true;guPage=0;guSelected=places[0]?.id||'';guDetails=false},()=>{if((guPage+1)*guPageSize()>=places.length)return false;guPage++;return true},places.map(x=>'guSelect:'+x.id),'guSelect:');
+     }
+    }finally{
+     s=saved;({route,inventoryFilter,inventoryPage,shopPage,activeShop,wallpaperPage,guList,guFilter,guPage,guSelected,guDetails,mobileIndex,mobileRoute}=old);render();
+    }
+    return {results,issues:[...new Set(issues)]};
+   });
+   collectionParity.set(label,collectionAudit.results);
+   if(collectionAudit.issues.length)failures.push({label,collectionIssues:collectionAudit.issues});
    for(const scenario of [...routes.map(route=>({route,variant:''})),{route:'profile',variant:'about'},{route:'profile',variant:'memories'},{route:'memory',variant:'photo'}]){
     const {route,variant}=scenario;
     await page.evaluate(({route:r,variant:v})=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');trail=[];route=r;mobileRoute='';mobileIndex=0;if(r==='profile')profileTab=v||'relation';if(r==='memory'){memoryIndex=v==='photo'?s.memories.findIndex(m=>photoData(m)):s.memories.findIndex(m=>!photoData(m));if(memoryIndex<0)throw Error('Missing audit memory '+v)}render()},scenario);
@@ -92,6 +145,8 @@ try{
   }catch(e){failures.push({label,error:String(e)})}finally{await page.close()}
  }
 }finally{await browser.close();await writeFile('qa-audit/report.json',JSON.stringify({sizes,routes,saveRoundTrip,screens,failures},null,2));const rows=['resolution;route;variant;page;kind;key;asset;width_css;height_css;fit;position',...screens.flatMap(s=>s.slots.map(x=>[s.label,s.route,s.variant,s.page,x.kind,x.key,x.asset,x.width,x.height,x.fit,x.position].join(';')))];await writeFile('qa-audit/registre-cadres.csv',rows.join('\n')+'\n')}
+const collectionBase=collectionParity.get('390x844');
+if(collectionBase)for(const [label,sets] of collectionParity)for(const [name,actions] of Object.entries(collectionBase))if(JSON.stringify(sets[name])!==JSON.stringify(actions))failures.push({label,collection:name,reason:'collection action parity',expected:actions,actual:sets[name]});
 // Compare reachable semantic actions across all outer pages. Map clusters and
 // internal catalogue page sizes legitimately differ: audit their fixed controls
 // and separately compare their full logical inventories below.

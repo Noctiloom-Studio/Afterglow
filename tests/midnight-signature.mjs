@@ -69,7 +69,8 @@ try {
    assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'app vertical center '+label);
    assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
-   await check('title',['continue','new','import','go:settings']);
+   await check('title',['new','import','go:settings']);
+   assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();
    await check('create',['gender:m','gender:f','go:custom']);
    const checkOnboardingHeader=async()=>{
