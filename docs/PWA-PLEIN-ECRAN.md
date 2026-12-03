@@ -12,3 +12,5 @@ Le plein écran peut être demandé avant le démarrage via le bouton en haut du
 
 ## 03/12 — Titre immersif
 Illustration officielle intacte, en fond bord à bord du cadre de jeu, titre dans le ciel et commandes compactes en bas sur dégradé. Aucun bouton plein écran au titre : premier clic réel dans le titre (illustration ou commande) demande le plein écran si disponible ; refus silencieux, PWA fullscreen, option de secours conservée dans les paramètres. Sur écran large, cadre portrait conservé comme Aetherium. Cache v27.
+
+Le bouton Charger une sauvegarde réserve son geste utilisateur au sélecteur de fichiers ; le plein écran automatique reste disponible au prochain appui sur le titre. Cache v28.
