@@ -191,11 +191,21 @@ export function settleAppointments(state,now){
  }
  return next;
 }
-export function appointmentCandidates(catalog,state,id,now){
- const a=item(state,id);if(a.status!=="accepted"||a.slot!==slotOf(now)||state.active)return [];
- if(!checkAvailability(state,a.activity,a.purpose,a,{exclude:id}).ok)return [];
+// A single source of truth for the agenda, destination and attendance.
+export function appointmentReadiness(catalog,state,id,now){
+ const a=item(state,id);
+ const blocked=reason=>({ok:false,reason,options:[]});
+ if(a.status!=="accepted")return blocked("not-accepted");
+ if(a.slot!==slotOf(now))return blocked("not-due");
+ if(state.active)return blocked("scene-active");
+ const availability=checkAvailability(state,a.activity,a.purpose,a,{exclude:id});
+ if(!availability.ok)return blocked(availability.reason);
  const context={kind:"date",loc:a.loc,day:a.day,period:a.period,partner:a.partner,participants:[...a.participants],appointmentId:a.id,activity:a.activity,purpose:a.purpose};
- return eligibleScenes(catalog,state,context).map(scene=>({scene,context}));
+ const options=eligibleScenes(catalog,state,context).map(scene=>({scene,context}));
+ return options.length?{ok:true,reason:null,options}:blocked("no-scene");
+}
+export function appointmentCandidates(catalog,state,id,now){
+ return appointmentReadiness(catalog,state,id,now).options;
 }
 export function beginAppointment(catalog,state,id,now,sceneId=null){
  const options=appointmentCandidates(catalog,state,id,now),selected=sceneId==null?options[0]:options.find(x=>x.scene.id===sceneId);

@@ -82,6 +82,17 @@ romance=A.npcResponse(romance,id,now).state;
 assert.equal(A.appointmentCandidates(C,romance,id,dates[0])[0].scene.id,"date.sunset-raven.romantic");
 const blocked=applyRelationEffect(romance,{actor:"raven",action:"boundary",key:"no-romance-now",value:true});
 assert.equal(A.appointmentCandidates(C,blocked,id,dates[0]).length,0);
+const beforeBlock=JSON.stringify(blocked);
+assert.deepEqual(A.appointmentReadiness(C,blocked,id,dates[0]),{ok:false,reason:"relationship",options:[]});
+assert.equal(A.appointmentReadiness(C,romance,id,dates[0]).ok,true);
+assert.equal(A.appointmentReadiness([],romance,id,dates[0]).reason,"no-scene");
+assert.equal(A.appointmentReadiness(C,romance,id,now).reason,"not-due");
+assert.throws(()=>A.beginAppointment(C,blocked,id,dates[0]),/no playable appointment/);
+assert.equal(JSON.stringify(blocked),beforeBlock);
+assert.equal(A.appointmentList(blocked)[0].status,"accepted","no silent cancellation");
+assert.equal(A.appointmentList(A.cancelAppointment(blocked,id,"player",dates[0]))[0].status,"cancelled");
+const recovered=applyRelationEffect(blocked,{actor:"raven",action:"boundary",key:"no-romance-now",value:false});
+assert.equal(A.appointmentReadiness(C,recovered,id,dates[0]).ok,true);
 const destinations=JSON.parse(readFileSync(new URL("../assets/gps/destinations.json",import.meta.url),"utf8")).destinations;
 for(const a of A.activityList()){
  const d=destinations.find(d=>d.id===a.loc);
