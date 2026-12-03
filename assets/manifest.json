@@ -111,95 +111,127 @@
   "icons": [
     {
       "id": "heart",
-      "path": "assets/icons/heart.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/heart.svg"
     },
     {
       "id": "users",
-      "path": "assets/icons/users.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/users.svg"
     },
     {
       "id": "phone",
-      "path": "assets/icons/phone.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/phone.svg"
     },
     {
       "id": "image",
-      "path": "assets/icons/image.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/image.svg"
     },
     {
       "id": "user",
-      "path": "assets/icons/user.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/user.svg"
     },
     {
       "id": "message",
-      "path": "assets/icons/message.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/message.svg"
     },
     {
       "id": "calendar",
-      "path": "assets/icons/calendar.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/calendar.svg"
     },
     {
       "id": "gift",
-      "path": "assets/icons/gift.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/gift.svg"
     },
     {
       "id": "spark",
-      "path": "assets/icons/spark.svg"
-    },
-    {
-      "id": "arrow",
-      "path": "assets/icons/arrow.svg"
-    },
-    {
-      "id": "back",
-      "path": "assets/icons/back.svg"
-    },
-    {
-      "id": "home",
-      "path": "assets/icons/home.svg"
-    },
-    {
-      "id": "shirt",
-      "path": "assets/icons/shirt.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/spark.svg"
     },
     {
       "id": "camera",
-      "path": "assets/icons/camera.svg"
-    },
-    {
-      "id": "settings",
-      "path": "assets/icons/settings.svg"
-    },
-    {
-      "id": "lock",
-      "path": "assets/icons/lock.svg"
-    },
-    {
-      "id": "call",
-      "path": "assets/icons/call.svg"
-    },
-    {
-      "id": "video",
-      "path": "assets/icons/video.svg"
-    },
-    {
-      "id": "moon",
-      "path": "assets/icons/moon.svg"
-    },
-    {
-      "id": "check",
-      "path": "assets/icons/check.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/camera.svg"
     },
     {
       "id": "book",
-      "path": "assets/icons/book.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/book.svg"
+    },
+    {
+      "id": "home",
+      "path": "assets/ui/glass-horizon/iconography/icons/home.svg"
+    },
+    {
+      "id": "shirt",
+      "path": "assets/ui/glass-horizon/iconography/icons/shirt.svg"
     },
     {
       "id": "coin",
-      "path": "assets/icons/coin.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/coin.svg"
     },
     {
       "id": "film",
-      "path": "assets/icons/film.svg"
+      "path": "assets/ui/glass-horizon/iconography/icons/film.svg"
+    },
+    {
+      "id": "places",
+      "path": "assets/ui/glass-horizon/iconography/icons/places.svg"
+    },
+    {
+      "id": "settings",
+      "path": "assets/ui/glass-horizon/iconography/icons/settings.svg"
+    },
+    {
+      "id": "arrow",
+      "path": "assets/ui/glass-horizon/iconography/icons/arrow.svg"
+    },
+    {
+      "id": "back",
+      "path": "assets/ui/glass-horizon/iconography/icons/back.svg"
+    },
+    {
+      "id": "check",
+      "path": "assets/ui/glass-horizon/iconography/icons/check.svg"
+    },
+    {
+      "id": "close",
+      "path": "assets/ui/glass-horizon/iconography/icons/close.svg"
+    },
+    {
+      "id": "lock",
+      "path": "assets/ui/glass-horizon/iconography/icons/lock.svg"
+    },
+    {
+      "id": "fullscreen",
+      "path": "assets/ui/glass-horizon/iconography/icons/fullscreen.svg"
+    },
+    {
+      "id": "bookmark",
+      "path": "assets/ui/glass-horizon/iconography/icons/bookmark.svg"
+    },
+    {
+      "id": "bell",
+      "path": "assets/ui/glass-horizon/iconography/icons/bell.svg"
+    },
+    {
+      "id": "more",
+      "path": "assets/ui/glass-horizon/iconography/icons/more.svg"
+    },
+    {
+      "id": "search",
+      "path": "assets/ui/glass-horizon/iconography/icons/search.svg"
+    },
+    {
+      "id": "sunrise",
+      "path": "assets/ui/glass-horizon/iconography/icons/sunrise.svg"
+    },
+    {
+      "id": "sun",
+      "path": "assets/ui/glass-horizon/iconography/icons/sun.svg"
+    },
+    {
+      "id": "sunset",
+      "path": "assets/ui/glass-horizon/iconography/icons/sunset.svg"
+    },
+    {
+      "id": "moon",
+      "path": "assets/ui/glass-horizon/iconography/icons/moon.svg"
     }
   ],
   "tokens": "assets/ui/tokens.css",
@@ -249,5 +281,7 @@
       "status": "approved-base",
       "gitBlob": "bcfe3cc5607f78821ff0bb859a5c28834ed9bb15"
     }
-  ]
+  ],
+  "iconTheme": "Glass Horizon — Signature Edition",
+  "iconRuntime": "SVG intégrés au HTML ; fichiers individuels conservés comme références de production."
 }

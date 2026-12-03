@@ -23,3 +23,6 @@ Consulter `assets/manifest.json` et `kit-preview.html` pour l'inventaire. Aucun 
 Quatre PNG RGBA 1024 × 1536 dans `assets/characters/sprites/`. Les empreintes Git correspondent aux fichiers du pack HD approuvé. Pas de recompression ni de déformation. Le hub Compagnon, Rencontres, le profil romance, les dialogues, les scènes, les appels et la visio superposent les sprites aux décors provisoires. Les anciens portraits restent utilisés dans certaines vignettes et la messagerie. Expressions et tenues alternatives restent à produire.
 
 Tests Chromium sur les sept écrans à 320×568, 390×844, 430×932 et 1366×768 : images chargées, aucune exception JS, aucun débordement horizontal ou vertical du document et aucune page mobile active coupée. Tests par injection des fichiers locaux en data URI, accès HTTP direct bloqué par l'environnement. Aucun changement de sauvegarde ou de gameplay. Main inchangée.
+
+## Nettoyage 03/12/2026
+Les 23 SVG du kit 04.1 sont remplacés dans l'inventaire par les 31 références Glass Horizon, déjà intégrées en ligne au jeu. Les illustrations provisoires encore référencées sont conservées ainsi que les quatre sprites HD et les décors validés. L'ancienne iconographie est consultable dans [l'archive Git](https://github.com/Noctiloom-Studio/Afterglow/tree/59c6785d39ccb04b402936fe128986419106dcc7/assets/icons).

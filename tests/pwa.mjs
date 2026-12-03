@@ -1,5 +1,17 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {access,readFile} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+for(const path of ['assets/ui/copper-midnight','assets/ui/copper-midnight-assets.css','assets/icons','install_copper_midnight.py','docs/ui/copper-midnight-pack'])await assert.rejects(access(resolve(root,path)),{code:'ENOENT'});
+const inventory=JSON.parse(await readFile(resolve(root,'assets/manifest.json'),'utf8'));
+assert.equal(inventory.icons.length,31);
+for(const item of [...inventory.assets,...inventory.icons,...inventory.sprites])await access(resolve(root,item.path));
+const worker=await readFile(resolve(root,'sw.js'),'utf8');
+const shell=worker.match(/const shell=(\[[^\n]*\]);/)?.[1];assert.ok(shell);
+for(const match of shell.matchAll(/['"](\.\/[^'"]+)['"]/g))await access(resolve(root,match[1]));
+console.log('Repository hygiene: retired assets absent, production inventory and precache paths exist');
 const url=process.argv[2]||'http://127.0.0.1:8082/';
 const browser=await chromium.launch();
 try{

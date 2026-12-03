@@ -1,3 +1,5 @@
+> Référence historique, remplacée par Glass Horizon — Signature Edition. Le kit graphique décoratif est conservé dans l'historique Git et non dans l'arbre courant.
+
 # Afterglow — Beyond Midnight
 ## Charte UI/UX V3 · Copper Midnight
 Noctiloom Studio — 2 décembre 2026  
@@ -135,4 +137,4 @@ Cette charte prévaut sur la palette Midnight V2 pour les prochains travaux UI. 
 
 Charte et planche Copper Midnight V3 validées le 02/12/2026. Toute nouvelle étape validée doit être enregistrée sur `dev`, avec retrait ou remplacement des références UI obsolètes après vérification de leurs usages. Les ressources officielles de personnages et décors ne sont pas concernées.
 
-La référence graphique validée est le fichier `KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png` (1536 × 1024, PNG original, SHA-256 `5f78ef495153247c88d6af86f3c39282946690ac8768a2a558f24d5437828124`). Planche PNG originale : [KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png](ui/KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png). Archivée sur `dev`, blob Git vérifié identique à l'original (`a33ca592978052049419687fe834b0cb2f253504`). La planche est un guide artistique, non un atlas découpé ni une spécification de nouvelles mécaniques : les exemples de chiffres et libellés n'altèrent pas la bible du jeu. L'ancienne planche rose n'est pas une référence active.
+La référence graphique validée est le fichier `KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png` (1536 × 1024, PNG original, SHA-256 `5f78ef495153247c88d6af86f3c39282946690ac8768a2a558f24d5437828124`). Planche PNG originale : [KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png](https://github.com/Noctiloom-Studio/Afterglow/blob/59c6785d39ccb04b402936fe128986419106dcc7/docs/ui/KIT-GRAPHIQUE-COPPER-MIDNIGHT-V3.png). Archivée sur `dev`, blob Git vérifié identique à l'original (`a33ca592978052049419687fe834b0cb2f253504`). La planche est un guide artistique, non un atlas découpé ni une spécification de nouvelles mécaniques : les exemples de chiffres et libellés n'altèrent pas la bible du jeu. L'ancienne planche rose n'est pas une référence active.
