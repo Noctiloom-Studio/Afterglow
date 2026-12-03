@@ -16,7 +16,7 @@ next=finish(next,"contact");
 assert.equal(next.narrative.relations.noah.contact,true);
 assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(next.narrative)),next.day,next.period).met[0],"noah");
 assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s)));
-assert.equal(N.catalog.length,109);
+assert.equal(N.catalog.length,113);
 console.log("Runtime: prologue, real first encounter, clock, contact, save validation and combined catalogue passed");
 
 for(const [choice,target] of [["coffee","cafe"],["town","guide"],["home","apartment"]]){
@@ -34,3 +34,9 @@ const terminal=N.E.advanceScene(N.catalog,hello,"coffee");
 assert.equal(N.identityRevealed(terminal,"noah"),true);
 assert.equal(terminal.met.includes("noah"),false);
 console.log("Opening resume and identity reveal passed");
+
+const hostState={...N.E.createNarrativeState(),active:{scene:"date.studio-visit.first",node:"arrival",choices:[]},met:["raven"]};
+assert.equal(N.identityRevealed(hostState,"esteban"),false);
+assert.equal(N.identityRevealed({...hostState,active:{...hostState.active,node:"host"}},"esteban"),true);
+assert.equal(N.identityRevealed({...hostState,active:{...hostState.active,node:"quiet"}},"esteban"),true);
+console.log("Hosted introduction identity passed");

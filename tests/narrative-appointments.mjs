@@ -90,3 +90,33 @@ for(const a of A.activityList()){
  assert.ok(A.nextOptions(familiar(a.partner),a.id,"friendly",{day:1,period:0}).length,"unreachable activity "+a.id);
 }
 console.log("Appointments: proposal, counter, decline, acceptance, NPC initiative, reservation, host, attendance, cancellation, missed and expiry passed; "+appointmentScenes.length+" authored scenes");
+
+ // Scheduled studio visits use the same relationship and promise context as free visits.
+const familiarHost={...accepted,met:[...accepted.met,"esteban"]};
+const hostFamiliar=applyRelationEffect(familiarHost,{actor:"esteban",action:"closeness",value:"familiar"});
+const hostInterested=applyRelationEffect(hostFamiliar,{actor:"esteban",action:"intent",side:"npc",value:"romantic"});
+const promised=M.applyMemoryEffect(hostFamiliar,{action:"promise",key:"review-together",from:"player",to:"esteban"},{day:5,period:0,loc:"atelier",participants:["esteban"]},"social.esteban.plan","yes");
+const hesitant=applyRelationEffect(promised,{actor:"esteban",action:"intent",side:"npc",value:"romantic"});
+const strained={...hesitant,social:{...hesitant.social,links:{"raven:esteban":{rapport:0,tension:4}}}};
+for(const [state,suffix] of [[accepted,"first"],[hostFamiliar,"known"],[hostInterested,"interested"],[promised,"expected"],[hesitant,"hesitant"],[strained,"strained"]]){
+ for(const choice of ["share","quiet","ask"]){
+  const before=JSON.stringify(state);
+  let a=A.beginAppointment(C,state,id,target);
+  assert.equal(a.active.scene,"date.studio-visit."+suffix);
+  assert.equal(a.active.context.host,"esteban");
+  assert.deepEqual(a.active.context.participants,["raven","esteban"]);
+  assert.deepEqual(E.cancelScene(a),state);
+  while(!E.currentBeat(C,a).terminal)a=E.advanceScene(C,a,E.currentBeat(C,a).choices.length?choice:null);
+  const done=E.finishScene(C,a);
+  assert.equal(A.appointmentList(done)[0].status,"completed");
+  assert.ok(done.met.includes("esteban"));
+  assert.equal(M.latestMemory(done,"esteban","atelier-visit").value,({share:"shared-art",quiet:"time-with-raven",ask:"photo-discussed"})[choice]);
+  assert.equal(M.latestMemory(done,"raven","atelier-visit").value,({share:"shared-art",quiet:"time-with-raven",ask:"photo-discussed"})[choice]);
+  assert.equal(M.latestMemory(done,"noah","atelier-visit"),null);
+  assert.equal(M.latestMemory(done,"lily","atelier-visit"),null);
+  assert.deepEqual(done.relations,state.relations);
+  assert.equal(JSON.stringify(state),before);
+  if(["expected","hesitant","strained"].includes(suffix))assert.equal(M.promisesOf(done,"esteban",21)[0].status,"pending");
+ }
+}
+console.log("Studio appointment: six contextual variants x three choices, consent, memories and preserved relationships passed");

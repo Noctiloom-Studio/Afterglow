@@ -50,6 +50,19 @@ export function identityRevealed(n,actor){
  const scene=catalog.find(x=>x.id===active.scene);
  if(scene?.kind==="first")return scene.partner===actor&&scene.nodes[active.node]?.end===true;
  if(scene?.id.startsWith("intro."))return scene.nodes.guest?.speaker===actor&&(active.node==="guest"||scene.nodes[active.node]?.end===true);
+ // Explicit introduction beats for hosted dates, studio visits and openings.
+ const revealNode=({"date.studio-visit.first":"host","date.quiet-coffee.first":"host","social.atelier.first":"explain","city.portraits-opening.first":"hello","city.raven-opening.first":"hello"})[scene?.id];
+ if(revealNode&&scene.nodes[revealNode].speaker===actor){
+  let node=scene.start;
+  for(let i=0;i<Object.keys(scene.nodes).length;i++){
+   if(node===revealNode)return true;
+   if(node===active.node)break;
+   const beat=scene.nodes[node],choice=active.choices.find(c=>c.node===node);
+   node=beat?.next??beat?.choices?.find(c=>c.id===choice?.id)?.next;
+   if(!node)break;
+  }
+  return false;
+ }
  return true;
 }
 export function normalizeArrivalResume(s){

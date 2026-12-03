@@ -42,7 +42,7 @@ export const socialScenes = [
     "nodes": {
       "arrival": {
         "speaker": "narrator",
-        "text": "Raven s'arrête devant quelques tirages. Esteban relève la tête en vous apercevant.",
+        "text": "Raven s'arrête devant quelques tirages. Le photographe relève la tête en vous apercevant.",
         "next": "est"
       },
       "est": {
