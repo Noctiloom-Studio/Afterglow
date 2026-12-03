@@ -72,9 +72,20 @@ try {
    await check('title',['continue','new','import','go:settings']);
    await page.locator('[data-act="new"]').click();
    await check('create',['gender:m','gender:f','go:custom']);
+   const checkOnboardingHeader=async()=>{
+    assert.equal(await page.locator('#header').getByText('Afterglow',{exact:true}).count(),0,'no game title in header '+label);
+    assert.equal(await page.locator('#header .meta').textContent(),'Nouvelle histoire');
+    const aligned=await page.locator('#header').evaluate(header=>{
+     const h=header.getBoundingClientRect(),m=header.querySelector('.meta').getBoundingClientRect(),a=header.querySelector('.back').getBoundingClientRect();
+     return a.right<=m.left+1&&Math.abs((h.left+h.right-m.left-m.right)/2)<=2&&Math.abs((a.top+a.bottom-m.top-m.bottom)/2)<=2;
+    });
+    assert.ok(aligned,'onboarding label centered alongside Home '+label);
+   };
+   await checkOnboardingHeader();
    await page.locator('[data-act="gender:f"]:visible').click();
    await page.locator('[data-act="go:custom"]:visible').click();
    await check('custom',['tone:0','tone:4','start']);
+   await checkOnboardingHeader();
    assert.equal(await page.locator('#name').count(),1);
    assert.equal(await page.locator('#hair').count(),1);
    assert.equal(await page.locator('#eye').count(),1);
@@ -86,20 +97,21 @@ try {
    await page.reload();await page.locator('[data-act="continue"]').click();
    await check('companion',['dialog','go:dates','gift','nav:memories','go:profile','go:moments','tick']);
    // Civil date must be fully visible on one line, including on narrow game frames.
+   assert.equal(await page.locator('#header').getByText('Afterglow',{exact:true}).count(),0,'no game title during play '+label);
    const headerChecks=await page.evaluate(()=>{
     const saved={day:s.day,period:s.period,coins:s.coins},results=[];
     try{
      const days=[1,N.C.civilDay(12,9,29),N.C.civilDay(100,11,30)];
      for(const day of days)for(const period of [0,1,3]){
       s.day=day;s.period=period;s.coins=1200;render();
-      const date=document.querySelector('.civil-date'),meta=date.parentElement,header=$('header'),brand=header.querySelector('.brand'),notice=$('toast'),range=document.createRange();range.selectNodeContents(date);
-      const b=header.getBoundingClientRect(),m=meta.getBoundingClientRect(),d=date.getBoundingClientRect(),rects=[...range.getClientRects()],brandBox=brand.getBoundingClientRect();
+      const date=document.querySelector('.civil-date'),meta=date.parentElement,header=$('header'),home=header.querySelector('.back'),notice=$('toast'),range=document.createRange();range.selectNodeContents(date);
+      const b=header.getBoundingClientRect(),m=meta.getBoundingClientRect(),d=date.getBoundingClientRect(),rects=[...range.getClientRects()],homeBox=home.getBoundingClientRect();
       const children=[...meta.children].map(e=>e.getBoundingClientRect());
       const periodEl=meta.querySelector('.period'),allVisible=children.length===3&&children.every(r=>r.width>0&&r.height>0)&&periodEl.textContent===periods[period];
       const inside=r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1;
       const overlaps=(x,y)=>x.left<y.right-1&&x.right>y.left+1&&x.top<y.bottom-1&&x.bottom>y.top+1;
       const single=rects.length===1&&rects[0].left>=d.left-1&&rects[0].right<=d.right+1&&rects[0].top>=d.top-1&&rects[0].bottom<=d.bottom+1;
-      if(!single||!allVisible||!inside(m)||!children.every(inside)||children.some((x,i)=>children.slice(i+1).some(y=>overlaps(x,y)))||overlaps(brandBox,m)||overlaps(notice.getBoundingClientRect(),m)||date.scrollWidth>date.clientWidth+1)results.push({date:date.textContent,period,single,allVisible,insideMeta:inside(m),childrenInside:children.every(inside),overlapBrand:overlaps(brandBox,m),overlapNotice:overlaps(notice.getBoundingClientRect(),m),header:b.width,meta:m.width,brand:brandBox.width});
+      if(!single||!allVisible||!inside(m)||!children.every(inside)||children.some((x,i)=>children.slice(i+1).some(y=>overlaps(x,y)))||overlaps(homeBox,m)||Math.abs((b.left+b.right-m.left-m.right)/2)>2||overlaps(notice.getBoundingClientRect(),m)||date.scrollWidth>date.clientWidth+1)results.push({date:date.textContent,period,single,allVisible,insideMeta:inside(m),childrenInside:children.every(inside),overlapHome:overlaps(homeBox,m),centerDelta:(b.left+b.right-m.left-m.right)/2,overlapNotice:overlaps(notice.getBoundingClientRect(),m),header:b.width,meta:m.width,home:homeBox.width});
      }
     }finally{Object.assign(s,saved);render()}
     return results;

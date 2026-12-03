@@ -21,22 +21,20 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 @media(forced-colors:active){body{background:Canvas;transition:none}}
 
-/* 11.02 — Status messages live in the header, never over the game UI.
-   A reserved line on compact frames keeps layout/pagination stable. */
-#app #header{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0}
-#app #header .back{grid-column:1;grid-row:1}
-#app #header .brand{grid-column:2;grid-row:1;white-space:nowrap;min-width:0}
-#app #header .meta{grid-column:4;grid-row:1;margin:0;min-width:0;gap:3px}
+/* Center the date or onboarding label independently of the Home button.
+   A separate notification line keeps messages off the game UI. */
+#app #header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 22px;gap:0 3px;align-items:center;min-width:0}
+#app #header .back{grid-column:1;grid-row:1;justify-self:start}
+#app #header .meta{grid-column:2;grid-row:1;margin:0;min-width:0;gap:3px;justify-content:center}
 #app #header .meta span{padding-inline:3px}
-#app #header #toast{grid-column:3;grid-row:1;position:static;transform:none;max-width:none;min-width:0;min-height:22px;max-height:33px;padding:0 2px;background:none;color:var(--gh-sig-accent,#E7C49B);border:0;border-radius:0;box-shadow:none;font-size:10px;font-weight:600;line-height:11px;text-align:center;overflow:hidden;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#app #header #toast{grid-column:1/-1;grid-row:2;position:static;transform:none;max-width:none;min-width:0;min-height:22px;max-height:22px;padding:0 2px;background:none;color:var(--gh-sig-accent,#E7C49B);border:0;border-radius:0;box-shadow:none;font-size:10px;font-weight:600;line-height:11px;text-align:center;overflow:hidden;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #app #header #toast.hidden{display:block!important;visibility:hidden}
 @media(max-width:499px),(min-width:700px) and (max-height:769px){
- #app #header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 22px;row-gap:0;padding-block-end:3px}
- #app #header .meta{grid-column:3}
- #app #header #toast{grid-column:1/-1;grid-row:2;max-height:22px;font-size:11px}
+ #app #header{padding-block-end:3px}
+ #app #header #toast{font-size:11px}
 }
 #app #header[data-title-only=true]{grid-template-columns:1fr;grid-template-rows:22px;padding:3px 8px;min-height:0}
-#app #header[data-title-only=true] :is(.back,.brand,.meta){display:none}
+#app #header[data-title-only=true] :is(.back,.meta){display:none}
 #app #header[data-title-only=true] #toast{grid-column:1;grid-row:1}
 @media(forced-colors:active){#app #header #toast{color:CanvasText}}
 
@@ -68,7 +66,6 @@ body[data-gh-period="night"]{--gh-outer:#27394B}
 @media(max-height:500px){
  #app #header:not([data-title-only=true]){min-height:0;padding:2px 6px 2px;gap:0 3px;grid-template-rows:auto 22px}
  #app #header:not([data-title-only=true]) .back{min-height:26px;padding:1px 3px 1px 0}
- #app #header:not([data-title-only=true]) .brand{font-size:16px;line-height:1.15}
  #app #header:not([data-title-only=true]) .meta{font-size:9px;gap:2px}
  #app #header:not([data-title-only=true]) .meta span{padding:1px 3px}
  /* The outer viewport is landscape, but the game frame remains portrait. */
