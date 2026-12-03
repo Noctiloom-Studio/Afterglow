@@ -72,15 +72,16 @@ try {
    await check('title',['new','import','go:settings']);
    const artwork=await page.locator('.title-ensemble').evaluate(async el=>{
      const img=el.querySelector('.title-art');await img.decode();
-     const a=img.getBoundingClientRect(),menu=el.querySelector('.menu').getBoundingClientRect(),heading=el.querySelector('.title-heading').getBoundingClientRect();
-     return {src:img.getAttribute('src'),w:img.naturalWidth,h:img.naturalHeight,fit:getComputedStyle(img).objectFit,artHeight:a.height,artBottom:a.bottom,artTop:a.top,menuTop:menu.top,headingBottom:heading.bottom,fullscreen:!!el.querySelector('[data-act="fullscreen"]'),available:fullscreenAvailable()&&!installedMode()};
+     const a=img.getBoundingClientRect(),frame=el.getBoundingClientRect(),menu=el.querySelector('.menu').getBoundingClientRect(),heading=el.querySelector('.title-heading').getBoundingClientRect();
+     return {src:img.getAttribute('src'),w:img.naturalWidth,h:img.naturalHeight,fit:getComputedStyle(img).objectFit,fills:[a.left-frame.left,a.top-frame.top,a.right-frame.right,a.bottom-frame.bottom].every(x=>Math.abs(x)<=1),menuHeight:menu.height,frameHeight:frame.height,menuBottom:menu.bottom,frameBottom:frame.bottom,headingTop:heading.top,frameTop:frame.top,fullscreen:!!el.querySelector('[data-act="fullscreen"]')};
    });
    assert.equal(artwork.src,'assets/scenes/title-lunea.webp');
    assert.deepEqual([artwork.w,artwork.h],[941,1672]);
    assert.equal(artwork.fit,'cover');
-   assert.ok(artwork.artHeight>100,'title illustration has dedicated space '+label);
-   assert.ok(artwork.artBottom<=artwork.menuTop+1&&artwork.artTop>=artwork.headingBottom-1,'title menu must not overlap artwork '+label);
-   assert.equal(artwork.fullscreen,artwork.available);
+   assert.ok(artwork.fills,'artwork fills title frame '+label);
+   assert.ok(artwork.menuHeight<=artwork.frameHeight*.25,'compact bottom menu '+label);
+   assert.ok(Math.abs(artwork.menuBottom-artwork.frameBottom)<=1&&Math.abs(artwork.headingTop-artwork.frameTop)<=1,'controls anchored to edges '+label);
+   assert.equal(artwork.fullscreen,false,'no fullscreen button on title');
 
    assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();

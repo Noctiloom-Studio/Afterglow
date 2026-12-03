@@ -38,10 +38,11 @@ try{
  // Real user gesture; mock rejection verifies graceful fallback without changing viewport.
  await page.evaluate(()=>{window.fullscreenCalls=0;Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:true});document.documentElement.requestFullscreen=()=>{window.fullscreenCalls++;return Promise.reject(new Error('blocked'))}});
  await page.evaluate(()=>render());
- await page.locator('.title-fullscreen').click();
+ assert.equal(await page.locator('.title-fullscreen').count(),0);
+ await page.locator('.title-art').click({position:{x:120,y:150}});
  assert.equal(await page.evaluate(()=>window.fullscreenCalls),1);
  assert.equal(await page.evaluate(()=>route),'title');
- assert.match(await page.locator('#toast').textContent(),/Plein écran indisponible/);
+ assert.equal(await page.locator('#toast').evaluate(el=>el.classList.contains('hidden')),true,'automatic refusal is silent');
  // Explicit rejection must not block starting a game. The automatic entry gesture still works on a new session.
  await page.evaluate(()=>{fullscreenAttempted=false;window.fullscreenCalls=0});
  await page.locator('[data-act="new"]').click();
@@ -59,8 +60,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v26'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v26');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v27'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v27');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 

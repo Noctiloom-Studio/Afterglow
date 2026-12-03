@@ -88,3 +88,6 @@ Le fond titre officiel validé le 03/12/2026 est `assets/scenes/title-lunea.webp
 
 ## Écran titre — composition et plein écran (03/12/2026)
 Conserver l'illustration officielle intacte. Titre, zone illustrée et menu sont trois rangées distinctes ; le menu ne recouvre pas les personnages. Cadrage proportionnel centré sur le groupe, commandes sur deux colonnes identiques aux neuf résolutions. Bouton plein écran accessible dès le titre (si API disponible, hors PWA déjà plein écran), demande sur geste réel : bouton, toucher de l'illustration, nouvelle partie ou continuer. Aucun navigateur ne doit être forcé au plein écran sans geste. Conserver le cadre portrait du jeu sur tablette/PC. Cache v26 ; tests de séparation des zones et de demande plein écran avant promotion.
+
+## 03/12 — Titre immersif
+Illustration officielle intacte, en fond bord à bord du cadre de jeu, titre dans le ciel et commandes compactes en bas sur dégradé. Aucun bouton plein écran au titre : premier clic réel dans le titre (illustration ou commande) demande le plein écran si disponible ; refus silencieux, PWA fullscreen, option de secours conservée dans les paramètres. Sur écran large, cadre portrait conservé comme Aetherium. Cache v27.

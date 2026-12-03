@@ -18,3 +18,6 @@ Le responsable a rejeté le visuel provisoire et validé la nouvelle illustratio
 
 ## 03/12 — Titre : composition et plein écran
 Le menu est séparé de l'image (deux colonnes, pas de superposition), le titre est en bandeau, l'image en zone centrale proportionnelle. La source WebP approuvée est inchangée. Bouton plein écran dès le titre, toucher de l'image ou démarrage comme gestes réels ; repli si refus navigateur, PWA déjà plein écran inchangée. Recette neuf tailles et hors ligne ; cache v26.
+
+## 03/12 — Titre immersif
+Illustration officielle intacte, en fond bord à bord du cadre de jeu, titre dans le ciel et commandes compactes en bas sur dégradé. Aucun bouton plein écran au titre : premier clic réel dans le titre (illustration ou commande) demande le plein écran si disponible ; refus silencieux, PWA fullscreen, option de secours conservée dans les paramètres. Sur écran large, cadre portrait conservé comme Aetherium. Cache v27.
