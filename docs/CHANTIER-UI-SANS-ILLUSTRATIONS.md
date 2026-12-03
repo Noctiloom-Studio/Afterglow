@@ -15,3 +15,6 @@ Le fond préexistant `assets/scenes/city.webp` est à nouveau affiché sans le c
 
 ## 03/12/2026 — Fond officiel du titre
 Le responsable a rejeté le visuel provisoire et validé la nouvelle illustration de groupe au crépuscule. `assets/scenes/title-lunea.webp` : WebP qualité 94, 941 × 1672, 484678 octets, blob Git `e9709b690317be96d49db317fe6632f87356767d`. Source PNG convertie sans recadrage ni redimensionnement. Fond titre seul, texte et commandes HTML inchangés ; `city.webp` conservé pour les autres références. PWA v25 ; recette automatique aux neuf tailles et hors ligne avant promotion.
+
+## 03/12 — Titre : composition et plein écran
+Le menu est séparé de l'image (deux colonnes, pas de superposition), le titre est en bandeau, l'image en zone centrale proportionnelle. La source WebP approuvée est inchangée. Bouton plein écran dès le titre, toucher de l'image ou démarrage comme gestes réels ; repli si refus navigateur, PWA déjà plein écran inchangée. Recette neuf tailles et hors ligne ; cache v26.
