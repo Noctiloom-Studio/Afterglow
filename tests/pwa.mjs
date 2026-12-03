@@ -106,16 +106,32 @@ try{
  assert.equal(await page.evaluate(()=>s.period),purchaseBefore.period);
  await page.evaluate(()=>{act('shopBuy:linen');act('shopBuyConfirm:linen')});
  assert.equal(await page.evaluate(()=>s.coins),purchaseBefore.coins-140);
- await page.evaluate(()=>{while(s.period!==3)tick();render();act('shopBuy:urban')});
+ const shopBalance=await page.evaluate(()=>s.coins);
+ await page.evaluate(()=>{s.coins=0;render();act('shopBuy:urban')});
+ assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
+ assert.equal(await page.evaluate(()=>owned('urban')),0);
+ await page.evaluate(value=>{s.coins=value;while(s.period!==3)tick();render();act('shopBuy:urban')},shopBalance);
  assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
  assert.equal(await page.evaluate(()=>owned('urban')),0);
  await page.evaluate(()=>{while(s.period!==0)tick();go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
  await page.evaluate(()=>{s={...s,narrative:{...s.narrative,met:['lily']}};s.focus='lily';save()});
  const giftBefore=await page.evaluate(()=>s.coins);
+ const giftSnapshot=await page.evaluate(()=>JSON.stringify(s));
+ await page.evaluate(()=>{act('giftConfirm:lily');act('giftConfirm');act('giftStockConfirm:flowers:lily');act('giftPick:flowers')});
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),giftSnapshot,'gift without confirmation is rejected');
+ await page.evaluate(()=>{act('gift');act('giftPick:flowers')});
+ await page.locator('#modal [data-act="closeModal"]').click();
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),giftSnapshot,'cancelled gift changes nothing');
  await page.evaluate(()=>{act('gift');act('giftPick:flowers');act('giftStockConfirm:flowers:'+s.focus)});
  assert.equal(await page.evaluate(()=>owned('flowers')),0);
  assert.equal(await page.evaluate(()=>s.coins),giftBefore);
  assert.equal(await page.evaluate(()=>s.flags[s.focus+':gift']),'Bouquet de fleurs');
+ assert.equal(await page.evaluate(()=>N.giftJournal(s.narrative).at(-1).id),'flowers');
+ assert.equal(await page.evaluate(()=>N.giftJournal(s.narrative).at(-1).actor),'lily');
+ assert.equal(await page.evaluate(()=>s.narrative.emotionalMemory.events.filter(e=>e.key==='gift-flowers').length),2);
+ const afterGift=await page.evaluate(()=>JSON.stringify(s));
+ await page.evaluate(()=>{act('gift');act('giftConfirm:lily')});
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),afterGift,'daily limit includes both gift methods');
  assert.equal(await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(s));delete old.inventory;old.room='Lavande';return parseSave(JSON.stringify(old)).inventory['room-lavender']}),1);
 
  // Personalization: permanent equipment, stock, v2 import and approved wallpaper.

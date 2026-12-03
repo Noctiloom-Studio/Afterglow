@@ -119,7 +119,11 @@ const historicalGiftEntries=()=>Object.entries(s.flags||{}).flatMap(([id,value])
  if(!entry||typeof entry[1]!=='string'||!entry[1].trim())return [];
  return [{key,title:entry[0],detail:entry[1]}];
 }).reverse();
-const journalEntries=()=>[...N.sharedJournal(s.narrative).map(e=>({key:e.partner,participants:e.participants,title:e.title,detail:N.C.formatCivilTime(e.day,e.period)})),...historicalGiftEntries()];
+const journalEntries=()=>{
+ const gifts=N.giftJournal(s.narrative);
+ const entries=[...N.sharedJournal(s.narrative).map(e=>({key:e.partner,participants:e.participants,title:e.title,detail:N.C.formatCivilTime(e.day,e.period),slot:e.slot})),...gifts.map(e=>({key:e.actor,title:'Cadeau offert',detail:(shopItem(e.id)?.name||'Un petit présent')+' · '+N.C.formatCivilTime(Math.floor(e.slot/4)+1,e.slot%4),slot:e.slot}))];
+ return [...entries.sort((a,b)=>b.slot-a.slot),...historicalGiftEntries().filter(e=>e.title!=='Cadeau offert'||!gifts.some(g=>g.actor===e.key))];
+};
 const photoFrames=[{name:'Ivoire',color:'#F2E1CF'},{name:'Nuit',color:'#CBB8A8'},{name:'Cuivre',color:'#D39A72'}];
 // Existing photo titles remain readable; optional metadata makes new compositions reproducible.
 const photoData=m=>{
@@ -222,19 +226,43 @@ function equipOwnedItem(id){
 }
 let activeShop='fashion',shopPage=0;
 const shopPageSize=()=>innerHeight<=650?2:3;
-const shopOpen=id=>Boolean(SHOP_CATALOG.shops[id])&&s.period!==3;
+const shopOpen=id=>Object.hasOwn(SHOP_CATALOG.shops,id)&&destinationById(id)?.recommendedPeriods.includes(s.period);
 function shopHTML(){
  const shop=SHOP_CATALOG.shops[activeShop]||SHOP_CATALOG.shops.fashion,items=SHOP_CATALOG.items.filter(x=>x.shop===activeShop),size=shopPageSize();
  shopPage=Math.max(0,Math.min(shopPage,Math.ceil(items.length/size)-1));
- return title(shop.name,shop.desc)+`<div class="shop-layout"><section class="shop-wallet panel"><span>Votre solde</span><strong>${s.coins} ◈</strong><small>${shopOpen(activeShop)?'Ouvert · '+esc(periods[s.period]):'Fermé · réouverture le matin'}</small></section><div class="shop-items">${items.slice(shopPage*size,(shopPage+1)*size).map(item=>{const n=owned(item.id),canBuy=shopOpen(activeShop)&&s.coins>=item.price&&(item.consumable?n<999:!n);return `<article class="panel shop-item"><div class="shop-item-icon">${ico(shop.icon)}</div><div class="shop-item-info"><h2>${esc(item.name)}</h2><p>${esc(item.description)}</p><small>${item.consumable?'En stock : '+n:n?'Possédé':'Objet permanent'}</small></div><button class="btn ${canBuy?'primary':'ghost'}" data-act="shopBuy:${item.id}" ${canBuy?'':'disabled'}>${!item.consumable&&n?'Acquis':!shopOpen(activeShop)?'Fermé':item.price+' ◈'}</button></article>`;}).join('')}</div><div class="shop-pager"><button class="btn ghost" data-act="shopPage:-1" ${shopPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${shopPage+1} / ${Math.max(1,Math.ceil(items.length/size))}</span><button class="btn ghost" data-act="shopPage:1" ${(shopPage+1)*size>=items.length?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les achats sont conservés dans votre inventaire. Aucun temps consommé.</p></div>`;
+ return title(shop.name,shop.desc)+`<div class="shop-layout"><section class="shop-wallet panel"><span>Votre solde</span><strong>${s.coins} ◈</strong><small>${shopOpen(activeShop)?'Ouvert · '+esc(periods[s.period]):'Fermé · réouverture le matin'}</small></section><div class="shop-items">${items.slice(shopPage*size,(shopPage+1)*size).map(item=>{const n=owned(item.id),canBuy=shopOpen(activeShop)&&canBuyItem(item);return `<article class="panel shop-item"><div class="shop-item-icon">${ico(shop.icon)}</div><div class="shop-item-info"><h2>${esc(item.name)}</h2><p>${esc(item.description)}</p><small>${item.consumable?'En stock : '+n:n?'Possédé':'Objet permanent'}</small></div><button class="btn ${canBuy?'primary':'ghost'}" data-act="shopBuy:${item.id}" ${canBuy?'':'disabled'}>${!item.consumable&&n?'Acquis':!shopOpen(activeShop)?'Fermé':item.price+' ◈'}</button></article>`;}).join('')}</div><div class="shop-pager"><button class="btn ghost" data-act="shopPage:-1" ${shopPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${shopPage+1} / ${Math.max(1,Math.ceil(items.length/size))}</span><button class="btn ghost" data-act="shopPage:1" ${(shopPage+1)*size>=items.length?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les achats sont conservés dans votre inventaire. Aucun temps consommé.</p></div>`;
 }
-function canBuyItem(item){return Boolean(item&&s.started&&s.coins>=item.price&&(item.consumable?owned(item.id)<999:!owned(item.id)));}
-function purchaseItem(item){if(!canBuyItem(item))return false;s.inventory=normalizeInventory(s.inventory,s.room);s.coins-=item.price;s.inventory[item.id]=(s.inventory[item.id]||0)+1;save();return true;}
+function canBuyItem(item){return Boolean(item&&s.started&&Number.isSafeInteger(s.coins)&&s.coins>=item.price&&(item.consumable?owned(item.id)<999:!owned(item.id)));}
+function purchaseItem(item){if(!canBuyItem(item))return false;const inventory=normalizeInventory(s.inventory,s.room);inventory[item.id]=(inventory[item.id]||0)+1;s={...s,coins:s.coins-item.price,inventory};save();return true;}
+const modalHas=action=>!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action);
+function giftAllowed(actor=s.focus){
+ const g=N.giftStatus(s,actor);
+ if(g.ok)return true;
+ toast(({unknown:'Rencontrez cette personne d’abord.',daily:'Un cadeau par personnage et par jour.',appointment:'Un rendez-vous est prévu maintenant.',unavailable:'Cette personne n’est pas disponible pour recevoir un cadeau.'})[g.reason]);return false;
+}
+function confirmGift(item=null){
+ if(!giftAllowed())return;
+ if(item&&!owned(item.id))return;
+ if(!item&&s.coins<50){toast('Solde insuffisant');return}
+ const loc=locationName(N.giftStatus(s,s.focus).loc);
+ confirmBox(item?'Offrir '+item.name:'Offrir un cadeau','À '+person().short+' · '+loc+' · '+(item?'Un exemplaire du stock, sans paiement supplémentaire.':'50 ◈. Un cadeau ne garantit pas une romance.'),item?'giftStockConfirm:'+item.id+':'+s.focus:'giftConfirm:'+s.focus);
+}
+function completeGift(actor,id=null){
+ if(!giftAllowed(actor))return false;
+ const item=id?shopItem(id):null;
+ if(id&&(!item?.consumable||!owned(id))||!id&&s.coins<50)return false;
+ const inventory=normalizeInventory(s.inventory,s.room);
+ if(item){inventory[id]--;if(!inventory[id])delete inventory[id]}
+ // Compute all changes before mutating global state: no partial debit.
+ s=N.recordGift({...s,inventory,coins:s.coins-(item?0:50)},actor,id||'generic',item?.name||'Un petit présent');
+ save();render();toast('Cadeau offert');return true;
+}
 function giftMenu(){
+ if(!giftAllowed())return;
  const available=SHOP_CATALOG.items.filter(item=>item.consumable&&owned(item.id));
- if(!available.length){confirmBox('Offrir un cadeau','Un petit présent pour '+person().short+' · 50 ◈. Un cadeau ne garantit pas une romance.','giftConfirm');return;}
+ if(!available.length){confirmGift();return;}
  modalReturn=document.activeElement;
- $('modal').innerHTML=`<div class="panel stack shop-gift-menu" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">Offrir à ${esc(person().short)}</h2><p>Choisissez un cadeau de votre stock. Aucun second paiement.</p>${available.map(item=>btn(item.name+' · ×'+owned(item.id),'giftPick:'+item.id,'','gift')).join('')}${btn('Petit présent · 50 ◈','giftGeneric','ghost')}${btn('Annuler','closeModal','ghost')}</div>`;
+ $('modal').innerHTML=`<div class="panel stack shop-gift-menu" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">Offrir à ${esc(person().short)}</h2><p>Choisissez un cadeau de votre stock. Aucun second paiement.</p>${available.map(item=>btn(item.name+' · ×'+owned(item.id),'giftPick:'+item.id,'','gift')).join('')}${s.coins>=50?btn('Petit présent · 50 ◈','giftGeneric','ghost'):''}${btn('Annuler','closeModal','ghost')}</div>`;
  $('modal').classList.remove('hidden');for(const id of ['header','main','nav'])$(id).inert=true;$('modal').querySelector('[data-act="closeModal"]').focus();
 }
 function destinationHTML(){
@@ -327,8 +355,8 @@ function notifyReceived(before,fallback){
 function advanceTimeAction(kind){
  const due=appointmentDue(),before=s.narrative;
  guarded(()=>{
-  tick();
-  if(kind==='work'){s.coins+=100;save()}
+  if(kind==='work'&&(!Number.isSafeInteger(s.coins)||s.coins>Number.MAX_SAFE_INTEGER-100))throw Error('Solde maximal atteint');
+  s=N.tick(s);if(kind==='work')s={...s,coins:s.coins+100};save();
   render();
   notifyReceived(before,due?'Rendez-vous manqué'+(kind==='work'?' · +100 ◈':''):kind==='work'?'+100 ◈ · Activité terminée':'Le temps avance');
  });
@@ -447,7 +475,7 @@ function confirmBox(title,description,action,acceptLabel='Confirmer',cancelLabel
 function closeModal(){pendingImport=null;$('modal').classList.add('hidden');$('modal').innerHTML='';for(const id of ['header','main','nav'])$(id).inert=false;if(modalReturn?.isConnected)modalReturn.focus();modalReturn=null}
 function parseSave(raw){
  const x=JSON.parse(raw),record=o=>o&&typeof o==='object'&&!Array.isArray(o);
- if(!record(x)||x.version!==2||typeof x.started!=='boolean'||typeof x.name!=='string'||!keys.includes(x.focus)||!Number.isInteger(x.day)||x.day<1||!Number.isInteger(x.period)||x.period<0||x.period>3||!Number.isFinite(x.coins)||x.coins<0||!keys.every(k=>Array.isArray(x.stats?.[k])&&x.stats[k].length===5&&x.stats[k].every(n=>Number.isFinite(n)&&n>=0&&n<=100))||!Array.isArray(x.memories)||!Array.isArray(x.appointments)||!x.memories.every(m=>record(m)&&keys.includes(m.key)&&typeof m.name==='string')||!x.appointments.every(a=>record(a)&&keys.includes(a.k)&&Number.isInteger(a.day)&&a.day>=1&&Number.isInteger(a.period)&&a.period>=0&&a.period<4)||!record(x.flags)||!record(x.messages)||!keys.every(k=>!Object.hasOwn(x.messages,k)||(Array.isArray(x.messages[k])&&x.messages[k].every(m=>record(m)&&typeof m.text==='string'&&typeof m.mine==='boolean'))))throw Error('Sauvegarde invalide');
+ if(!record(x)||x.version!==2||typeof x.started!=='boolean'||typeof x.name!=='string'||!keys.includes(x.focus)||!Number.isInteger(x.day)||x.day<1||!Number.isInteger(x.period)||x.period<0||x.period>3||!Number.isSafeInteger(x.coins)||x.coins<0||!keys.every(k=>Array.isArray(x.stats?.[k])&&x.stats[k].length===5&&x.stats[k].every(n=>Number.isFinite(n)&&n>=0&&n<=100))||!Array.isArray(x.memories)||!Array.isArray(x.appointments)||!x.memories.every(m=>record(m)&&keys.includes(m.key)&&typeof m.name==='string')||!x.appointments.every(a=>record(a)&&keys.includes(a.k)&&Number.isInteger(a.day)&&a.day>=1&&Number.isInteger(a.period)&&a.period>=0&&a.period<4)||!record(x.flags)||!record(x.messages)||!keys.every(k=>!Object.hasOwn(x.messages,k)||(Array.isArray(x.messages[k])&&x.messages[k].every(m=>record(m)&&typeof m.text==='string'&&typeof m.mine==='boolean'))))throw Error('Sauvegarde invalide');
  const settings=defaults().settings;for(const k of Object.keys(settings))if(typeof x.settings?.[k]==='boolean')settings[k]=x.settings[k];
  N.validateNarrative(x.narrative,x.day,x.period);return N.sync(normalizePersonalization({...defaults(),...x,arrivalResume:N.normalizeArrivalResume(x),settings,inventory:x.inventory}));
 }
@@ -482,7 +510,7 @@ case 'inventoryPage':if(route==='inventory'&&[-1,1].includes(i)){inventoryPage+=
 case 'wallpaperPage':if(route==='wallpapers'&&[-1,1].includes(i)){wallpaperPage+=i;render()}break;
 case 'wallpaperDefault':if(route==='wallpapers'&&s.started){s.wallpaper='default';save();render();toast('Fond d’origine restauré')}break;
 case 'equipItem':if(['inventory','wallpapers'].includes(route)&&equipOwnedItem(v)){render();toast('Personnalisation enregistrée')}break;
-case 'inventoryGift':{if(!s.narrative.met.includes(s.focus)){toast('Rencontrez cette personne d’abord.');break}const item=shopItem(v);if(route==='inventory'&&item?.consumable&&owned(v))confirmBox('Offrir '+item.name,'À '+p.short+' · un exemplaire de votre stock, sans paiement supplémentaire.','giftStockConfirm:'+v+':'+s.focus);break}
+case 'inventoryGift':{const item=shopItem(v);if(route==='inventory'&&item?.consumable&&owned(v))confirmGift(item);break}
 case 'shopEnter':if(route==='destination'&&v===destinationId&&Object.hasOwn(SHOP_CATALOG.shops,v)){activeShop=v;shopPage=0;go('shop')}break;
 case 'shopPage':if(route==='shop'){shopPage+=i;render()}break;
 case 'shopBuy':{const item=shopItem(v);if(route!=='shop'||item?.shop!==activeShop||!shopOpen(activeShop)||!canBuyItem(item))break;confirmBox('Acheter '+item.name,item.price+' ◈ · Solde après achat : '+(s.coins-item.price)+' ◈.','shopBuyConfirm:'+v);break}
@@ -507,15 +535,11 @@ case 'choose':if(P[v])choose(v);break;case 'profile':if(P[v])choose(v,'profile')
  case 'encounterGuide':case 'encounterAgenda':if(!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();go(a==='encounterGuide'?'guide':'agenda')}break;
 
 
-case 'gift':if(s.narrative.met.includes(s.focus))giftMenu();else toast('Rencontrez cette personne avant de lui offrir un cadeau.');break;
-case 'giftGeneric':closeModal();confirmBox('Offrir un cadeau','Un petit présent pour '+p.short+' · 50 ◈. Un cadeau ne garantit pas une romance.','giftConfirm');break;
-case 'giftPick':{const item=shopItem(v);if(item?.consumable&&owned(v)&&route==='companion'){closeModal();confirmBox('Offrir '+item.name,'À '+p.short+' · un exemplaire de votre stock, sans paiement supplémentaire.','giftStockConfirm:'+v+':'+s.focus)}break}
-case 'giftStockConfirm':{if(!s.narrative.met.includes(s.focus))break;const [id,k]=v.split(':'),item=shopItem(id);if(!['companion','inventory'].includes(route)||k!==s.focus||!item?.consumable||!owned(id)||$('modal').classList.contains('hidden')||![...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act==='giftStockConfirm:'+v))break;closeModal();if(s.flags[k+':giftDay']===s.day){toast('Un cadeau par personnage et par jour dans la démo.');break}s.inventory=normalizeInventory(s.inventory,s.room);s.inventory[id]--;if(!s.inventory[id])delete s.inventory[id];raise(3,4);s.flags[k+':giftDay']=s.day;s.flags[k+':gift']=item.name;save();render();toast('Cadeau offert');break}
-case 'giftConfirm':closeModal();if(!s.narrative.met.includes(s.focus))break;if(s.coins<50){toast('Solde insuffisant');break}if(s.flags[s.focus+':giftDay']===s.day){toast('Un cadeau par personnage et par jour dans la démo.');break}s.coins-=50;raise(3,4);s.flags[s.focus+':giftDay']=s.day;s.flags[s.focus+':gift']='Un petit présent';save();render();toast('Cadeau offert');break;
-
-
-
-
+case 'gift':if(route==='companion')giftMenu();break;
+case 'giftGeneric':if(route==='companion'&&modalHas('giftGeneric')){closeModal();confirmGift()}break;
+case 'giftPick':{const item=shopItem(v);if(route==='companion'&&modalHas(action)&&item?.consumable&&owned(v)){closeModal();confirmGift(item)}break}
+case 'giftStockConfirm':{const [id,k]=v.split(':');if(!['companion','inventory'].includes(route)||k!==s.focus||!modalHas(action))break;closeModal();guarded(()=>completeGift(k,id));break}
+case 'giftConfirm':if(route==='companion'&&v===s.focus&&modalHas(action)){closeModal();guarded(()=>completeGift(v))}break;
 
 case 'tick':case 'work':requestAdvance(a);break;
  case 'advanceConfirm':if(['tick','work'].includes(v)&&!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();advanceTimeAction(v)}break;
@@ -523,8 +547,8 @@ case 'memory':if(Number.isInteger(i)&&s.memories[i]){if(route==='memories')album
 case 'frame':photoFrame=(photoFrame+1)%3;render();break;
 case 'photoFrame':if(Number.isInteger(i)&&i>=0&&i<photoFrames.length){photoFrame=i;render()}break;
 case 'photoSave':{if(!rel(s.focus).met){toast('Rencontrez d’abord cette personne.');break}const added=unlock('Photo de '+p.short+' · cadre '+(photoFrame+1));if(added){s.memories.at(-1).photo={frame:photoFrame,gender:s.gender,name:s.name};save()}go('memories',true);toast(added?'Photo conservée dans l’album':'Cette photo est déjà dans l’album');break;}
-case 'room':{const item=roomItem(v);if(!item||s.room===v)break;if(owned(item.id)){s.room=v;save();render();toast('Ambiance sélectionnée');break}if(!baseRoomNames.includes(v)||!canBuyItem(item)){toast('Achat indisponible');break}confirmBox('Acquérir cette ambiance','Choisir '+v+' pour '+item.price+' ◈ ? Cet achat est permanent.','roomConfirm:'+v);break}
-case 'roomConfirm':{if($('modal').classList.contains('hidden')||![...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act==='roomConfirm:'+v))break;closeModal();const item=roomItem(v);if(!item||!roomStyles.includes(v)||s.room===v)break;if(!owned(item.id)&&!purchaseItem(item)){toast('Solde insuffisant');break}s.room=v;save();render();toast('Ambiance enregistrée');break}
+case 'room':{if(route!=='apartment')break;const item=roomItem(v);if(!item||s.room===v)break;if(owned(item.id)){s.room=v;save();render();toast('Ambiance sélectionnée');break}if(!baseRoomNames.includes(v)||!canBuyItem(item)){toast('Achat indisponible');break}confirmBox('Acquérir cette ambiance','Choisir '+v+' pour '+item.price+' ◈ ? Cet achat est permanent.','roomConfirm:'+v);break}
+case 'roomConfirm':{if(route!=='apartment'||$('modal').classList.contains('hidden')||![...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act==='roomConfirm:'+v))break;closeModal();const item=roomItem(v);if(!item||!roomStyles.includes(v)||s.room===v)break;if(!owned(item.id)&&!purchaseItem(item)){toast('Solde insuffisant');break}s.room=v;save();render();toast('Ambiance enregistrée');break}
 case 'outfit':if(starterOutfits.includes(v)||(outfitItem(v)&&owned(outfitItem(v).id))){s.outfit=v;save();render();toast('Tenue sélectionnée')}break;
 
 case 'fullscreen':void toggleFullscreen();break;
