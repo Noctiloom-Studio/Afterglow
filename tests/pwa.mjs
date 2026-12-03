@@ -37,8 +37,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v20'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v20');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v21'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v21');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -161,8 +161,9 @@ try{
  assert.equal(await page.evaluate(()=>{const x={...s,outfit:'Velours des Lanternes',room:'Atelier bohème',wallpaper:'wall-day'};const n=parseSave(JSON.stringify(x));return n.outfit==='Quotidien'&&n.room==='Cuivre'&&n.wallpaper==='default'}),true);
 
  // Legacy instant moments must not bypass narrative state.
- await page.evaluate(()=>{go('moments');act('moment:Discuter tranquillement')});
+ await page.evaluate(()=>{go('companion');act('moment:Discuter tranquillement')});
  assert.equal(await page.evaluate(()=>s.narrative.active),null);
+ assert.equal(await page.locator('[data-act="go:moments"]').count(),0);
  assert.equal(await page.locator('[data-act="go:dates"]').count(),1);
  await context.close();
  console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');

@@ -69,7 +69,8 @@ try {
    assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'app vertical center '+label);
    assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
-   await check('title',['continue','new','import','go:settings']);
+   await check('title',['new','import','go:settings']);
+   assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();
    await check('create',['gender:m','gender:f','go:custom']);
    const checkOnboardingHeader=async()=>{
@@ -97,7 +98,7 @@ try {
     const fresh=defaults();localStorage.setItem(SAVE_KEY,JSON.stringify({...fresh,started:true}));
    });
    await page.reload();await page.locator('[data-act="continue"]').click();
-   await check('companion',['dialog','go:dates','gift','nav:memories','go:profile','go:moments','tick']);
+   await check('companion',['dialog','go:dates','gift','nav:memories','go:profile','tick']);
    // Civil date must be fully visible on one line, including on narrow game frames.
    assert.equal(await page.locator('#header').getByText('Afterglow',{exact:true}).count(),0,'no game title during play '+label);
    assert.equal(await page.locator('#header button').count(),0,'no navigation in the gameplay status bar '+label);
