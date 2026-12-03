@@ -1,4 +1,4 @@
-// Audit all 27 screens at the nine charter sizes, plus real save file round-trip.
+// Audit all 26 screens at the nine charter sizes, plus real save file round-trip.
 import {chromium} from 'playwright';
 import {seedNarrative} from './narrative-browser-fixture.mjs';
 import assert from 'node:assert/strict';
@@ -132,9 +132,9 @@ try{
        }
        return {kind:e.dataset.mediaSlot,key:e.dataset.mediaKey,asset:e.dataset.mediaAsset,x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height),fit:isImage?st.objectFit:'cover',position:isImage?st.objectPosition:'center',sourceWidth:isImage?e.naturalWidth:null,sourceHeight:isImage?e.naturalHeight:null};
       });
-      const duplicateActions=[...area.querySelectorAll('button[data-act]')].filter(visible).map(e=>e.dataset.act);
+      const duplicateActions=[...main.querySelectorAll('button[data-act]')].filter(visible).map(e=>e.dataset.act);
       for(const act of new Set(duplicateActions))if(duplicateActions.filter(x=>x===act).length>1)issues.push('duplicate action: '+act);
-      return {issues:[...new Set(issues)],slots,actions:[...area.querySelectorAll('[data-act]')].filter(visible).map(e=>e.dataset.act)};
+      return {issues:[...new Set(issues)],slots,actions:[...main.querySelectorAll('[data-act]'),...document.querySelectorAll('nav [data-act]')].filter(visible).map(e=>e.dataset.act).filter(a=>!a.startsWith('page:'))};
      });
      screens.push({label,route,variant,page:index+1,...data});
      if(data.issues.length)failures.push({label,route,variant,page:index+1,issues:data.issues});

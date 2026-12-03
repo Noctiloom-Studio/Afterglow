@@ -40,3 +40,6 @@ B08 rouge : le prologue omet partner dans son catalogue, mais le contexte sauveg
 
 ### B09.1 — Recette exhaustive des collections
 Bouton Continuer uniquement lorsqu'une partie existe ; Nouvelle partie devient l'action principale en l'absence de progression. L'application Messages sélectionne un contact valide si le compagnon actif n'a pas encore échangé ses coordonnées, priorité aux SMS non lus. Audit des quatre boutiques, cinq filtres d'inventaire, fonds et destinations de la carte en mode liste : chaque article/destination doit être atteignable sur les neuf formats, même si le nombre par page varie. Les tests emploient un inventaire complet isolé et restaurent ensuite la partie. Les actions principales des autres écrans sont comparées en union de pages. Aucun changement de données métier.
+
+### B09.2 — Parité des commandes fixes
+Le premier audit de parité oubliait le titre et son bouton Retour lorsque le contenu était paginé (19 faux écarts). Comparaison des actions visibles sur l'écran entier, incluant la navigation et les commandes fixes, hors commandes de pagination adaptative. B08.1 confirmé par le moteur, Midnight UI et le test PWA/portrait ; B09 reste à valider après recette renforcée.
