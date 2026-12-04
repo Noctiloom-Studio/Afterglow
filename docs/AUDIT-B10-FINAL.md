@@ -78,3 +78,6 @@ Premier workflow moteur 47352367550 : 11 suites antérieures vertes, erreur de s
 
 ## 04/12 — B10-R03, socle technique
 B10-R02 V2 : moteur après correction 47352664167, Midnight UI 47352664094 et Portrait smoke 47352367524 verts ; promotion main bd27ab2. R03 : visibilité des conflits et limites dans Profil et Rendez-vous, sans modification des règles. Recette des états existants via fixture, cache V35, CI à confirmer. Proposition de déclenchement et réparation documentée dans docs/CHANTIER-B10-R03-CONFLITS.md ; aucun déclencheur nouveau avant validation.
+
+## 04/12 — B10-R04, état de référence
+B10-R03 lot 3 vert sur dev 2fa0cba (moteur 47355436684, portrait 47355437077, Midnight UI 47355437076). B10-R04 : nouvelle recette des six paires dans les deux ordres et de quatre engagements, confidentialité et effets ciblés. Proposition d'accords explicites dans docs/CHANTIER-B10-R04-ACCORDS.md. Aucun arbitrage d'exclusivité activé, aucun changement de jeu/cache. Main préservée sur demande. CI de référence à confirmer.
