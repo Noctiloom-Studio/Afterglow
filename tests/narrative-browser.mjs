@@ -77,6 +77,8 @@ try{
  assert.equal(await page.locator(".contact-entry").count(),1);
  await click("msg:noah");
  assert.equal(await page.locator(".chat-contact-picker [data-act='msg:esteban']").count(),0);
+ assert.equal(await page.locator('[data-act="tick"]').count(),0,"obsolete free time action removed");
+ assert.match(await page.locator("main").textContent(),/Travail dans Moi, ou Dormir dans Compagnon/);
  assert.equal(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")),0);
  await click("nav:companion");await click("go:dates");
  assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0,"romantic date requires mutual interest");
