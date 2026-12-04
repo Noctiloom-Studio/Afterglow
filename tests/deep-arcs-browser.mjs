@@ -37,7 +37,7 @@ try{
    }
    throw Error("missing "+action+" on "+await page.evaluate(()=>route));
   }
-  const clock=()=>page.evaluate(()=>({day:s.day,period:s.period,slot:N.W.worldSlot(s.day,s.period),coins:s.coins,slept:s.sleptDay}));
+  const clock=()=>page.evaluate(()=>({day:s.day,period:s.period,slot:N.W.worldSlot(s.day,s.period),coins:s.coins,slept:s.sleptDay,workCount:N.workCount(s),reward:N.workReward(s)}));
   const relation=()=>page.evaluate(actor=>N.R.relationView(s.narrative,actor),actor);
   const aps=()=>page.evaluate(actor=>N.A.appointmentList(s.narrative).filter(a=>a.partner===actor),actor);
   async function selectActor(){
@@ -47,10 +47,10 @@ try{
   async function advance(){
    const before=await clock();
    assert.ok(!(await aps()).some(a=>a.status==="accepted"&&a.slot===before.slot),"must attend accepted date instead of skipping it");
-   const rest=before.slept!==before.day&&(before.period===1||before.period===3);
+   const rest=before.workCount>=2||(before.slept!==before.day&&(before.period===1||before.period===3));
    await click(rest?"nav:companion":"nav:me");await click(rest?"sleep":"work");
    const after=await clock();assert.equal(after.slot,before.slot+1);
-   assert.equal(after.coins,before.coins+(rest?0:100));if(rest)assert.equal(after.slept,before.day);
+   assert.equal(after.coins,before.coins+(rest?0:before.reward));if(rest)assert.equal(after.slept,before.day);
   }
   async function complete(choice){
    for(let i=0;i<30;i++){

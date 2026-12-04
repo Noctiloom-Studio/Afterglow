@@ -91,3 +91,6 @@ Conserver l'illustration officielle intacte. Titre, zone illustrée et menu sont
 
 ## 03/12 — Titre immersif
 Illustration officielle intacte, en fond bord à bord du cadre de jeu, titre dans le ciel et commandes compactes en bas sur dégradé. Aucun bouton plein écran au titre : premier clic réel dans le titre (illustration ou commande) demande le plein écran si disponible ; refus silencieux, PWA fullscreen, option de secours conservée dans les paramètres. Sur écran large, cadre portrait conservé comme Aetherium. Cache v27.
+
+## Chantier 13-02 — Revenus dégressifs (validé le 04/12/2026)
+Prime sur 13-01 pour le travail uniquement : première période travaillée de la journée +100 Glow, deuxième +50, troisième impossible. Plafond journalier 150 Glow ; compteur workCount sauvegardé, remis à zéro au changement de jour civil (pas au sommeil). Sauvegarde V2 sans compteur : migration à zéro, aucun Glow retiré ; aucun coût fixe ajouté. Repos gratuit toujours accessible, y compris à zéro Glow après épuisement du travail ; possibilité de passer au lendemain. Tarifs et autres règles inchangés. Cache V32. Recette CI requise.

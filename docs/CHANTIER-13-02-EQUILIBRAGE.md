@@ -25,3 +25,6 @@ Catalogue complet : 2360 Glow (1880 permanents et 480 consommables, un exemplair
 
 ## Recette
 tests/narrative-economy.mjs exécute les boucles réelles de 28 jours (travail/repos/solo), la récupération à zéro selon période et repos, l'annulation gratuite d'une scène et la facturation unique, le catalogue et les projections arithmétiques. tests/narrative-browser.mjs contrôle l'absence de l'ancien bouton et l'information SMS. La recette des quatre arcs et des relations simultanées préexistante reste active. CI à confirmer. Les projections ne prétendent pas reproduire les créneaux et disponibilités de toutes les sorties.
+
+## V2 — Validation et implémentation du 04/12
+Le responsable valide la proposition : 100 puis 50, deux travaux maximum par jour, sans loyer ni frais supplémentaires. Compteur journalier workCount, reset uniquement au changement de jour, sauvegarde V2 rétrocompatible (ancien compteur absent = 0 pour le jour de migration). Repos répétable gratuitement si quota atteint, notamment à zéro Glow. Interface Moi et confirmation d'abandon de rendez-vous indiquent le montant réel. Projection maximale J28 : 4500 Glow au lieu de 8700 ; deux travaux et un rendez-vous romantique : 2260 Glow après 28 jours. Tests de progression adaptés à la rémunération réelle et au repos si quota épuisé. Cache V32, CI en attente. Aucun autre tarif modifié.
