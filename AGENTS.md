@@ -103,3 +103,6 @@ Premier rendez-vous compatible accepté manqué : souvenir neutre et discussion 
 
 ## B10-R03 — Limites personnelles (lot 3)
 Au stade proche, discussion privée manuelle unique par personnage. Respect ou report sans sanction ; insister malgré un refus explicite déclenche privacy-pressure + need-space. Excuses écrites résolvent seulement le conflit ; nouvelle discussion après au moins quatre créneaux pour lever explicitement la limite si les deux le souhaitent. Aucun effet sur autres conflits/limites, intentions, couple, scores, autres PNJ. Pas de jalousie ni de réconciliation après séparation implicite. Cache V37.
+
+## B10-R04 — Accords explicites (lot 2, dev)
+Engagement : choix réciproque exclusif/non exclusif ou report. Aucun accord rétroactif ; les couples antérieurs non définis peuvent discuter. Accord exclusif incompatible avec autre engagement/intention romantique du joueur ; nouvel engagement non exclusif exige l'accord non exclusif des autres couples. Les amitiés restent possibles. Renégociation et clôture amicale via scènes manuelles ; séparation met fin à l'accord. Blocage préventif, pas de trahison automatique ni de connaissance omnisciente. Les préférences individuelles et réactions de jalousie supplémentaires ne sont pas encore définies. Cache V38.

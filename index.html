@@ -46,7 +46,14 @@ function toast(t){const notice=$('toast');notice.textContent=t;notice.title=t;no
  if(r.boundaries.length)return 'Une limite relationnelle est en cours. Les interactions romantiques sont suspendues.';
  return '';
 }
-const relationNoticeHTML=k=>{const message=relationNotice(k);return message?'<p class="sub relation-notice">'+esc(message)+'</p>':''};
+const agreementNotice=k=>{
+ const r=N.R.relationView(s.narrative,k),block=N.R.romanceAgreementBlock(s.narrative,k);
+ if(block)return 'Votre accord exclusif avec '+P[block].short+' suspend les autres rapprochements. Les amitiés restent possibles.';
+ if(r.bond==='none')return '';
+ const mode=N.R.agreementMode(s.narrative,k);
+ return mode==='exclusive'?'Accord : couple exclusif.':mode==='nonexclusive'?'Accord : couple non exclusif.':'Accord amoureux à définir lors d’une discussion.';
+};
+const relationNoticeHTML=k=>{const message=relationNotice(k),agreement=agreementNotice(k);return (message?'<p class="sub relation-notice">'+esc(message)+'</p>':'')+(agreement?'<p class="sub agreement-notice">'+esc(agreement)+'</p>':'')};
 function choose(k,r='companion'){s.focus=k;save();go(r)}
 const navs=[['companion','Compagnon','heart'],['encounters','Rencontres','users'],['phone','Téléphone','phone'],['memories','Souvenirs','image'],['me','Moi','user']];const phoneRoutes=['phone','messages','agenda','contacts','notes','guide','destination','shop','wallpapers','settings'], memoryRoutes=['memories','memory','photo'], meRoutes=['me','apartment','wardrobe','inventory'];
 
@@ -399,7 +406,7 @@ const paidButton=(label,action,price,cls='',icon='')=>{
 function appointmentBlock(a){
  const check=N.A.appointmentReadiness(N.catalog,s.narrative,a.id,timeNow());
  if(!check.ok)return ({
-  relationship:'Ce rendez-vous n’est plus compatible avec votre relation actuelle.',
+  relationship:N.R.romanceAgreementBlock(s.narrative,a.partner)?'Ce rendez-vous romantique est incompatible avec votre accord exclusif.':'Ce rendez-vous n’est plus compatible avec votre relation actuelle.',
   'not-familiar':'Votre relation actuelle ne permet plus cette sortie.',
   'group-only':'Cette sortie ne permet pas de rendez-vous romantique.',
   'venue-hours':'Le lieu n’est pas disponible à ce créneau.',

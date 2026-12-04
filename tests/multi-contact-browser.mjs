@@ -254,7 +254,9 @@ function selectSpec(k){const spec=actors.find(a=>a.actor===k);actor=k;activity=s
   assert.equal((await allRelations()).noah.playerIntent,"friendly");assert.equal((await allRelations()).lily.playerIntent,"friendly");
   selectSpec("esteban");await date("romantic");await visit("arc.esteban.commit","yes");
   selectSpec("raven");await date("romantic");await visit("arc.raven.commit","yes");
-  // Existing rules allow concurrent independent commitments; no new exclusivity policy.
+  // Both authored commitment choices explicitly accept non-exclusivity.
+  assert.equal(await page.evaluate(()=>N.R.agreementMode(s.narrative,'esteban')),'nonexclusive');
+  assert.equal(await page.evaluate(()=>N.R.agreementMode(s.narrative,'raven')),'nonexclusive');
   assert.equal((await allRelations()).esteban.bond,"couple");assert.equal((await allRelations()).raven.bond,"couple");
   const beforeGroup=await allRelations();
   await visit("social.bar.deadline","space");assert.equal(await tension("raven","esteban"),4);assert.equal(await tension("esteban","raven"),2);

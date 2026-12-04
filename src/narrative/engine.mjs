@@ -2,7 +2,7 @@ import {validateCityRequirement,cityMatches,eventsAt} from "./city-calendar.mjs"
 import {validateArcRequirement,arcMatches} from "./arcs.mjs";
 import {createSocial,validateSocialRequirement,socialMatches,validateSocialEffect,applySocialEffect} from "./social.mjs";
 import {createMemory,validateMemoryRequirement,memoryMatches,validateMemoryEffect,applyMemoryEffect} from "./memory.mjs";
-import {createRelations,validateRelationRequirement,relationMatches,validateRelationEffect,applyRelationEffect,interactionAllowed} from "./relations.mjs";
+import {createRelations,validateRelationRequirement,relationMatches,validateRelationEffect,applyRelationEffect,interactionAllowed,agreementChoiceAllowed} from "./relations.mjs";
 // Afterglow — Chantier 12-01. Pure local narrative engine; no DOM/storage/network.
 // Validate the full authored catalog once before calling selection functions.
 export function createNarrativeState() {
@@ -100,6 +100,7 @@ export function validateCatalog(catalog) {
           const choices=new Set();
           for(const c of n.choices) {
             assertNarrative(validId(c.id)&&!choices.has(c.id)&&typeof c.text==="string"&&c.text.trim(),"invalid choice: "+id);
+            assertNarrative(c.agreementChoice===undefined||(scene.partner!=null&&["romance","exclusive","nonexclusive","commit-exclusive","commit-nonexclusive"].includes(c.agreementChoice)),"invalid agreement choice");
             choices.add(c.id);visit(c.next);
           }
         }
@@ -171,7 +172,7 @@ export function currentBeat(catalog,state) {
   const scene=catalog.find(s=>s.id===state.active.scene);
   assertNarrative(scene&&Object.hasOwn(scene.nodes,state.active.node),"active scene missing");
   const n=scene.nodes[state.active.node];
-  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:n.text,choices:(n.choices??[]).map(c=>({id:c.id,text:c.text})),terminal:n.end===true};
+  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:n.text,choices:(n.choices??[]).filter(c=>agreementChoiceAllowed(state,scene.partner,c.agreementChoice)).map(c=>({id:c.id,text:c.text})),terminal:n.end===true};
 }
 
 export function advanceScene(catalog,state,choiceId=null) {
@@ -182,7 +183,7 @@ export function advanceScene(catalog,state,choiceId=null) {
   assertNarrative(n.end!==true,"terminal beat must be finished explicitly");
   let next=n.next,choices=state.active.choices;
   if(n.choices) {
-    const c=n.choices.find(c=>c.id===choiceId);
+    const c=n.choices.find(c=>c.id===choiceId&&agreementChoiceAllowed(state,scene.partner,c.agreementChoice));
     assertNarrative(c,"invalid choice");
     next=c.next;choices=[...choices,{node:state.active.node,id:c.id}];
   } else assertNarrative(choiceId==null,"unexpected choice");

@@ -17,6 +17,28 @@ export function relationView(state,actor){
   return {...r,scores:{...r.scores},boundaries:[...r.boundaries],conflicts:[...r.conflicts],met,mutual,stage};
 }
 
+const actors=["esteban","raven","noah","lily"];
+export const agreementMode=(state,actor)=>relationView(state,actor).agreement??"undecided";
+// Player-facing access control, never a disclosure to a different NPC.
+export function romanceAgreementBlock(state,actor){
+ relationAssert(actorValid(actor),"invalid actor");
+ return actors.find(k=>k!==actor&&state.relations?.[k]?.bond!=="none"&&state.relations?.[k]?.agreement==="exclusive")??null;
+}
+export function canChooseAgreement(state,actor,mode,{newBond=false}={}){
+ const r=relationView(state,actor);
+ if(!r.met||!r.mutual||r.closeness!=="close"||r.boundaries.length||r.conflicts.length||(newBond?r.bond!=="none":r.bond==="none")||romanceAgreementBlock(state,actor))return false;
+ const others=actors.filter(k=>k!==actor).map(k=>relationView(state,k));
+ if(mode==="exclusive")return others.every(x=>x.bond==="none"&&x.playerIntent!=="romantic");
+ if(mode==="nonexclusive")return !newBond||others.every(x=>x.bond==="none"||x.agreement==="nonexclusive");
+ return false;
+}
+export function agreementChoiceAllowed(state,actor,choice){
+ if(!choice)return true;
+ if(choice==="romance")return !romanceAgreementBlock(state,actor);
+ if(choice==="exclusive"||choice==="nonexclusive")return canChooseAgreement(state,actor,choice);
+ if(choice==="commit-exclusive"||choice==="commit-nonexclusive")return canChooseAgreement(state,actor,choice.slice(7),{newBond:true});
+ return false;
+}
 export function validateRelationRequirement(r){
   relationAssert(actorValid(r.actor),"invalid requirement actor");
   switch(r.test){
@@ -24,7 +46,7 @@ export function validateRelationRequirement(r){
     case "closenessAtLeast":relationAssert(["known","familiar","close"].includes(r.value),"invalid closeness");break;
     case "scoreAtLeast":relationAssert(Object.hasOwn(freshRelation().scores,r.dimension)&&Number.isInteger(r.value)&&r.value>=0&&r.value<=100,"invalid threshold");break;
     case "intent":relationAssert(["player","npc"].includes(r.side)&&["undecided","friendly","romantic"].includes(r.value),"invalid intent");break;
-    case "mutual":case "contact":case "clearConflict":case "clearBoundary":relationAssert(typeof r.value==="boolean","boolean required");break;
+    case "mutual":case "contact":case "clearConflict":case "clearBoundary":case "bonded":relationAssert(typeof r.value==="boolean","boolean required");break;
     case "boundary":case "conflict":relationAssert(relationId(r.key)&&typeof r.value==="boolean","invalid fact key");break;
     case "bond":relationAssert(["none","couple","deep"].includes(r.value),"invalid bond");break;
     default:relationAssert(false,"unknown requirement");
@@ -47,6 +69,7 @@ export function relationMatches(state,r){
     case "boundary":return v.met&&v.boundaries.includes(r.key)===r.value;
     case "conflict":return v.met&&v.conflicts.includes(r.key)===r.value;
     case "bond":return v.met&&v.bond===r.value;
+    case "bonded":return v.met&&(v.bond!=="none")===r.value;
   }
 }
 
@@ -58,6 +81,7 @@ export function validateRelationEffect(e){
     case "intent":relationAssert(["player","npc"].includes(e.side)&&["undecided","friendly","romantic"].includes(e.value),"invalid intent");break;
     case "contact":relationAssert(typeof e.value==="boolean","contact must be explicit");break;
     case "boundary":case "conflict":relationAssert(relationId(e.key)&&typeof e.value==="boolean","invalid fact");break;
+    case "agreement":relationAssert(["exclusive","nonexclusive"].includes(e.value),"invalid agreement");break;
     case "commit":case "deepen":case "separate":break;
     default:relationAssert(false,"unknown effect");
   }
@@ -78,17 +102,21 @@ export function applyRelationEffect(state,e){
     case "intent":
       relationAssert(next.bond==="none"||e.value==="romantic","end the relationship explicitly before changing intent");
       relationAssert(e.value!=="romantic"||next.closeness!=="known","romantic intention requires familiarity");
+      relationAssert(e.side!=="player"||e.value!=="romantic"||!romanceAgreementBlock(state,e.actor),"exclusive agreement blocks new romance");
       next[e.side+"Intent"]=e.value;break;
     case "contact":next.contact=e.value;break;
     case "boundary":next.boundaries=e.value?[...new Set([...next.boundaries,e.key])]:next.boundaries.filter(k=>k!==e.key);break;
     case "conflict":next.conflicts=e.value?[...new Set([...next.conflicts,e.key])]:next.conflicts.filter(k=>k!==e.key);break;
     case "commit":
       relationAssert(next.bond==="none"&&mutual&&next.closeness==="close"&&!next.boundaries.length&&!next.conflicts.length,"commitment requires mutual intent, closeness and no outstanding boundary/conflict");
+      relationAssert(!romanceAgreementBlock(state,e.actor),"exclusive agreement blocks new commitment");
       next.bond="couple";break;
     case "deepen":
       relationAssert(next.bond==="couple"&&mutual&&!next.boundaries.length&&!next.conflicts.length,"deepening requires established relationship");next.bond="deep";break;
+    case "agreement":
+      relationAssert(canChooseAgreement(state,e.actor,e.value),"agreement incompatible with current relationship");next.agreement=e.value;break;
     case "separate":
-      relationAssert(next.bond!=="none","no relationship to end");next.bond="none";next.playerIntent="undecided";next.npcIntent="undecided";break;
+      relationAssert(next.bond!=="none","no relationship to end");next.bond="none";delete next.agreement;next.playerIntent="undecided";next.npcIntent="undecided";break;
   }
   return {...state,relations:{...(state.relations??createRelations()),[e.actor]:next}};
 }
@@ -100,8 +128,8 @@ export function interactionAllowed(state,scene){
   if(["talk","date","moment","message"].includes(scene.kind)&&!r.met)return false;
   if(scene.kind==="message"&&!r.contact)return false;
   if(["date","moment"].includes(scene.kind)&&r.closeness==="known")return false;
-  if(scene.interaction==="romantic")return r.met&&r.closeness!=="known"&&r.mutual&&!r.boundaries.length&&!r.conflicts.length;
-  if(scene.interaction==="couple")return r.met&&r.bond!=="none"&&r.mutual&&!r.boundaries.length&&!r.conflicts.length;
+  if(scene.interaction==="romantic")return !romanceAgreementBlock(state,scene.partner)&&r.met&&r.closeness!=="known"&&r.mutual&&!r.boundaries.length&&!r.conflicts.length;
+  if(scene.interaction==="couple")return !romanceAgreementBlock(state,scene.partner)&&r.met&&r.bond!=="none"&&r.mutual&&!r.boundaries.length&&!r.conflicts.length;
   return !scene.interaction||scene.interaction==="neutral";
 }
 
