@@ -21,5 +21,15 @@ Canon : établissement familial rénové par Noah, face à la mer. Composition v
 Les quatre illustrations ont été validées par le responsable du projet le 04/12/2026. PNG originaux 1024 × 1536, sans conversion ni perte ; transfert des WebP sans perte bloqué, donc chemins PNG utilisés dans timedScenes et manifeste. Les anciens WebP restent présents jusqu'à la recette graphique et au contrôle des références. ARTWORK_ENABLED=false demeure inchangé ; aucune réactivation globale, aucun changement de gameplay. Recette CI et rendu graphique réel à vérifier séparément avant promotion sur main.
 
 
+## B10-R06.02 — The Raven
+Les quatre décors intérieurs sont validés par le responsable du projet le 04/12/2026. La version du soir est la référence artistique : comptoir en bois sombre à gauche, suspensions cuivrées, banquettes bordeaux, allée centrale et grandes baies donnant sur Lunéa et son phare. Les variantes conservent le cadrage et le mobilier ; les essais de façade extérieure et la planche comparative sont écartés.
+
+- Matin : `assets/scenes/raven-morning.png`.
+- Après-midi : `assets/scenes/raven-afternoon.png`.
+- Soir (référence) : `assets/scenes/raven-evening.png`.
+- Nuit : `assets/scenes/raven-night.png`.
+
+PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.restaurant et au manifeste. Les anciens WebP sont conservés jusqu'à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
+
 ## Ordre des lots suivants
-02 The Raven ; 03 Ateliers Valdés ; 04 L'Encre de Lune ; 05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+03 Ateliers Valdés ; 04 L'Encre de Lune ; 05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.

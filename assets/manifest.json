@@ -160,6 +160,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "02882e608278ea7d35a43420e9c8b04c59b9e28f"
+    },
+    {
+      "id": "raven-morning",
+      "path": "assets/scenes/raven-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.02-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "ea5bfb7c8909cf34bccae292ae31efdabfb94c15"
+    },
+    {
+      "id": "raven-afternoon",
+      "path": "assets/scenes/raven-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.02-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "f3372b7a55de68e9271fd641f82e8b4e878d1aa4"
+    },
+    {
+      "id": "raven-evening",
+      "path": "assets/scenes/raven-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.02-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "eab480cc0c88d0de7bd5756114b5c35ec3a079bb"
+    },
+    {
+      "id": "raven-night",
+      "path": "assets/scenes/raven-night.png",
+      "status": "approved",
+      "origin": "B10-R06.02-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "db9dc1955fbf30f32545f5fa102cdf1f0abf2f6c"
     }
   ],
   "icons": [
