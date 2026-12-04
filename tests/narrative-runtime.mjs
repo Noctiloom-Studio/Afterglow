@@ -102,16 +102,16 @@ const greeting=N.greet(next,"noah");assert.equal(greeting.coins,next.coins-5);as
 console.log("13-01: daily sleep, work revenue, no free advance, costs and free recovery passed");
 
 // B10-R02: real terminal scene, explicit replies, no extra cost or time.
-function terminal(s,choice){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}return s}
+function photoTerminal(s,choice){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}return s}
 let pb={...s,name:"Camille",gender:"f",memories:[]};
 pb=finish(N.start(pb),"home");
 assert.equal(N.photoOffer(pb),null);
-let firstPhoto=terminal(N.visit(pb,"cafe","first.noah.morning"),"coffee");
+let firstPhoto=photoTerminal(N.visit(pb,"cafe","first.noah.morning"),"coffee");
 assert.equal(N.photoOffer(firstPhoto).accepted,false);
 assert.throws(()=>N.finish(firstPhoto,{photo:{frame:1,mode:"friendly"}}),/accord/);
 pb=N.finish(firstPhoto);
 while(pb.day<2)pb=N.tick(pb,N.workBlock(pb)?"sleep":"work");
-const end=terminal(N.visit(pb,"cafe","return.noah.contact"),"contact");
+const end=photoTerminal(N.visit(pb,"cafe","return.noah.contact"),"contact");
 const offer=N.photoOffer(end);assert.equal(offer.accepted,true);assert.deepEqual(offer.participants,["noah"]);assert.equal(offer.romanticAvailable,false);
 assert.equal(N.photoOffer(end,"romantic").accepted,false);
 const before=JSON.stringify(end);
