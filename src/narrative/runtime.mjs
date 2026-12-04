@@ -142,6 +142,19 @@ export function recordGift(s,actor,id,name){
 export function giftJournal(n){
  return n.emotionalMemory.events.filter(e=>e.owner==="player"&&e.category==="attention"&&e.value==="given"&&e.key.startsWith("gift-")).map(e=>({actor:e.subject,id:e.key.slice(5),slot:e.slot,loc:e.loc}));
 }
+// Photobooth V1: transaction only. Presence and permission rules are still
+// pending design approval; keep the existing eligibility and deduplication.
+export function validPhotoMetadata(photo){
+ return photo!==null&&typeof photo==="object"&&!Array.isArray(photo)&&Number.isInteger(photo.frame)&&photo.frame>=0&&photo.frame<=2&&["m","f"].includes(photo.gender)&&typeof photo.name==="string";
+}
+export function capturePhoto(s,actor,frame,displayName){
+ if(!s.started||s.narrative.active||!s.narrative.met.includes(actor))throw Error("Rencontrez d’abord cette personne.");
+ const photo={frame,gender:s.gender,name:s.name};
+ if(!validPhotoMetadata(photo)||typeof displayName!=="string"||!displayName.trim())throw Error("Photo invalide.");
+ const name="Photo de "+displayName+" · cadre "+(frame+1),id=actor+":"+name;
+ if(s.memories.some(m=>m.id===id))return {state:s,added:false};
+ return {state:{...s,memories:[...s.memories,{id,key:actor,name,day:s.day,photo}]},added:true};
+}
 // Player-facing journal: one record per lived encounter, including co-present
 // hosts, never the NPCs' private memory store.
 export function sharedJournal(n){

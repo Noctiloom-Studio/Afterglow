@@ -100,3 +100,23 @@ const opened=N.visit(dayOne,"cafe","first.noah.morning");assert.equal(opened.coi
 assert.equal(N.sceneCost({kind:"group",participants:["noah","lily"]}),25);assert.equal(N.sceneCost({kind:"date",purpose:"friendly",participants:["noah"]}),50);assert.equal(N.sceneCost({kind:"date",purpose:"romantic",participants:["noah"]}),80);
 const greeting=N.greet(next,"noah");assert.equal(greeting.coins,next.coins-5);assert.equal(greeting.period,next.period);assert.throws(()=>N.greet({...next,coins:4},"noah"),/Solde insuffisant/);
 console.log("13-01: daily sleep, work revenue, no free advance, costs and free recovery passed");
+
+// B10-R02 foundation: atomic photo snapshot; V1 eligibility and dedup unchanged.
+const photoBase={...next,name:"Camille",gender:"f",memories:[]};
+const photoOriginal=JSON.stringify(photoBase);
+assert.throws(()=>N.capturePhoto(photoBase,"raven",0,"Raven"),/Rencontrez/);
+assert.throws(()=>N.capturePhoto(photoBase,"noah",3,"Noah"),/Photo invalide/);
+assert.equal(JSON.stringify(photoBase),photoOriginal);
+const captured=N.capturePhoto(photoBase,"noah",1,"Noah");
+assert.equal(captured.added,true);assert.equal(captured.state.memories.length,1);
+assert.deepEqual(captured.state.memories[0].photo,{frame:1,gender:"f",name:"Camille"});
+assert.equal(captured.state.memories[0].day,photoBase.day);
+assert.deepEqual({...captured.state,memories:[]},photoBase);
+assert.deepEqual(N.capturePhoto(captured.state,"noah",1,"Noah"),{state:captured.state,added:false});
+const saved=JSON.parse(JSON.stringify(captured.state));
+assert.equal(N.validPhotoMetadata(saved.memories[0].photo),true);
+assert.equal(N.validPhotoMetadata({...saved.memories[0].photo,frame:-1}),false);
+assert.equal(N.validPhotoMetadata({...saved.memories[0].photo,gender:"x"}),false);
+assert.equal(N.validPhotoMetadata(null),false);
+assert.equal(N.capturePhoto({...saved,name:"Autre"},"noah",1,"Noah").state.memories[0].photo.name,"Camille");
+console.log("Photobooth foundation: atomic snapshot, legacy deduplication and metadata integrity passed");

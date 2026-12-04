@@ -35,11 +35,16 @@ try {
   await page.evaluate(()=>act('go:agenda'));
   assert.ok(await page.locator('.civil-date').count());
   assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).some(a=>a.status==='completed')),true);
+  const beforePhoto=await page.evaluate(()=>JSON.stringify(s));
+  await page.evaluate(()=>act('photoSave'));
+  assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforePhoto,"photoSave must not work from agenda");
   await page.evaluate(()=>{act('go:photo');act('photoFrame:2')});
   assert.equal(await page.locator('[data-act="photoFrame:2"]').getAttribute('aria-pressed'),'true');
   await page.evaluate(()=>act('photoSave'));
   assert.equal(await page.evaluate(()=>route),'memories');
   assert.equal(await page.evaluate(()=>s.memories.at(-1).photo.frame),2);
+  assert.equal(await page.evaluate(()=>{const copy=JSON.parse(JSON.stringify(s));copy.memories.at(-1).photo.frame=99;try{parseSave(JSON.stringify(copy));return false}catch{return true}}),true);
+  assert.equal(await page.evaluate(()=>parseSave(JSON.stringify(s)).memories.at(-1).photo.frame),2);
   const photoIndex=await page.evaluate(()=>s.memories.length-1);
   await page.evaluate(i=>act('memory:'+i),photoIndex);
   assert.equal(await page.locator('.screen-memory .photo-cells img').count(),4);
