@@ -17,7 +17,7 @@ next=finish(next,"contact");
 assert.equal(next.narrative.relations.noah.contact,true);
 assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(next.narrative)),next.day,next.period).met[0],"noah");
 assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s),"work"));
-assert.equal(N.catalog.length,151);
+assert.equal(N.catalog.length,159);
 console.log("Runtime: prologue, real first encounter, clock, contact, save validation and combined catalogue passed");
 
 for(const [choice,target] of [["coffee","cafe"],["town","guide"],["home","apartment"]]){

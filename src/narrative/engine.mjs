@@ -31,6 +31,27 @@ function validateContext(ctx) {
   return ctx;
 }
 
+const relationshipEvents=["friendship","romance","separation","commit","friendly-date","romantic-date"];
+// Only completed, authored events count. Use the latest occurrence rather than
+// the first, so a previous relationship cannot satisfy a new courtship.
+function latestRelationshipEvent(catalog,state,actor,event){
+ let latest=-1;
+ for(const h of state.history){
+  if(h.context.partner!==actor)continue;
+  if(event==="friendly-date"||event==="romantic-date"){
+   if(h.context.kind==="date"&&h.context.purpose===event.slice(0,-5))latest=Math.max(latest,h.slot);
+   continue;
+  }
+  const effects=catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects??[];
+  if(effects.some(e=>e.type==="relation"&&e.actor===actor&&(
+   event==="friendship"?e.action==="intent"&&e.side==="player"&&e.value==="friendly":
+   event==="romance"?e.action==="intent"&&e.side==="player"&&e.value==="romantic":
+   event==="separation"?e.action==="separate":
+   event==="commit"?e.action==="commit":false)))latest=Math.max(latest,h.slot);
+ }
+ return latest;
+}
+
 export function validateCatalog(catalog) {
   assertNarrative(Array.isArray(catalog),"catalog must be an array");
   const ids=new Set(),families=new Map();
@@ -59,13 +80,14 @@ export function validateCatalog(catalog) {
     if(scene.repeat==="cooldown")assertNarrative(Number.isSafeInteger(scene.cooldown)&&scene.cooldown>=1,"cooldown required");
     assertNarrative(Array.isArray(scene.requires??[]),"invalid requirements");
     for(const r of scene.requires??[]) {
-      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social","arc","after","city"].includes(r.type),"unknown requirement");
+      assertNarrative(["met","notMet","knows","notKnows","completed","notCompleted","relation","memory","social","arc","after","afterEvent","city"].includes(r.type),"unknown requirement");
       if(r.type==="relation")validateRelationRequirement(r);
       if(r.type==="memory")validateMemoryRequirement(r);
       if(r.type==="social")validateSocialRequirement(r);
       if(r.type==="arc")validateArcRequirement(r);
       if(r.type==="city")validateCityRequirement(r);
       if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
+      if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event),"invalid relationship timeline requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -127,6 +149,10 @@ export function eligibleScenes(catalog,state,context) {
       case "arc":return arcMatches(r,context.day);
       case "city":return cityMatches(r,context);
       case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
+      case "afterEvent":{
+        const latest=latestRelationshipEvent(catalog,state,r.actor,r.event);
+        return latest>=0&&slot-latest>=r.minSlots&&(r.since===undefined||latest>latestRelationshipEvent(catalog,state,r.actor,r.since));
+      }
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
       case "knows":return state.knowledge[r.actor].includes(r.fact);

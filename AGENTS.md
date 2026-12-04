@@ -106,3 +106,6 @@ Au stade proche, discussion privée manuelle unique par personnage. Respect ou r
 
 ## B10-R04 — Accords explicites (lot 2, dev)
 Engagement : choix réciproque exclusif/non exclusif ou report. Aucun accord rétroactif ; les couples antérieurs non définis peuvent discuter. Accord exclusif incompatible avec autre engagement/intention romantique du joueur ; nouvel engagement non exclusif exige l'accord non exclusif des autres couples. Les amitiés restent possibles. Renégociation et clôture amicale via scènes manuelles ; séparation met fin à l'accord. Blocage préventif, pas de trahison automatique ni de connaissance omnisciente. Les préférences individuelles et réactions de jalousie supplémentaires ne sont pas encore définies. Cache V38.
+
+## B10-R04 lot 5 — Reprise relationnelle (dev)
+Séparation réelle → au moins 28 créneaux → proposition manuelle d'amitié ; amitié déclarée → au moins 28 créneaux et nouvelle sortie amicale → discussion facultative des sentiments. Accord mutuel, pas de rétablissement automatique. Report sans sanction (28 créneaux avant nouvelle tentative). Limites/conflits et exclusivité restent applicables. Nouveau rapprochement → nouveau rendez-vous romantique terminé → délai 4 créneaux → engagement ; approfondissement après 12 créneaux depuis dernier engagement, pas d'ancien événement réutilisé. Historique conservé. Cache V41.

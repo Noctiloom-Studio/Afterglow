@@ -193,6 +193,19 @@ try{
    assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0);
    await restore(await page.evaluate(()=>JSON.stringify(s)));
    assert.equal((await relation()).bond,"none");
+   // One end-to-end UI re-entry in addition to the four complete engine paths.
+   if(actor==="noah"){
+    await visit(arc+".reconnect","friend");
+    assert.equal((await relation()).playerIntent,"friendly");
+    await date("friendly");
+    await visit(arc+".reconsider-friendship","romance");
+    assert.equal((await relation()).stage,"approach");
+    await date("romantic");
+    await visit(arc+".commit","exclusive");
+    assert.equal((await relation()).agreement,"exclusive");
+    await restore(await page.evaluate(()=>JSON.stringify(s)));
+    assert.equal((await relation()).bond,"couple");
+   }
    assert.deepEqual(errors,[]);
    results.push({actor,milestones,final:await clock()});console.log(actor+" friendship, romance, project, separation and reload passed");
   }catch(e){failures.push({actor,phase,error:String(e),errors,milestones});}finally{await page.close()}
