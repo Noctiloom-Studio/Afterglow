@@ -60,8 +60,8 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v30'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v30');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v32'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v32');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
@@ -116,9 +116,9 @@ try{
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeInvalidInvite);
  assert.equal(await page.evaluate(()=>route),'destination');
  await page.evaluate(()=>{go('guide');guList=false;render()});
- for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick(N.sleepRequired(s)?'sleep':'work');render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);assert.equal(await page.locator('.gu-plane > *').count(),1);assert.equal(await page.locator('.gu-raster').getAttribute('src'),await page.evaluate(()=>GU.map.sources[s.period]));}
+ for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick(N.workBlock(s)?'sleep':'work');render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);assert.equal(await page.locator('.gu-plane > *').count(),1);assert.equal(await page.locator('.gu-raster').getAttribute('src'),await page.evaluate(()=>GU.map.sources[s.period]));}
  await context.setOffline(true);
- await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');render()});
+ await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');render()});
  await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
  await context.setOffline(false);
  // Simulate an unavailable raster, without modifying saved progression or anchors.
@@ -132,7 +132,7 @@ try{
  assert.equal(await page.locator('.gu-plane > *').count(),1);
 
  // Commerce: cancel, purchase, one-time ownership, night closure and inventory normalization in v2.
- await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
+ await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
  const purchaseBefore=await page.evaluate(()=>({coins:s.coins,period:s.period,stock:owned('linen')}));
  await page.evaluate(()=>act('shopBuy:linen'));
  await page.locator('#modal [data-act="closeModal"]').click();
@@ -147,10 +147,10 @@ try{
  await page.evaluate(()=>{s.coins=0;render();act('shopBuy:urban')});
  assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
  assert.equal(await page.evaluate(()=>owned('urban')),0);
- await page.evaluate(value=>{s.coins=value;while(s.period!==3)tick(N.sleepRequired(s)?'sleep':'work');render();act('shopBuy:urban')},shopBalance);
+ await page.evaluate(value=>{s.coins=value;while(s.period!==3)tick(N.workBlock(s)?'sleep':'work');render();act('shopBuy:urban')},shopBalance);
  assert.equal(await page.locator('#modal:not(.hidden)').count(),0);
  assert.equal(await page.evaluate(()=>owned('urban')),0);
- await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
+ await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');go('guide');act('guVisit:gifts');act('shopEnter:gifts');act('shopBuy:flowers');act('shopBuyConfirm:flowers');go('companion',true)});
  await page.evaluate(()=>{s={...s,narrative:{...s.narrative,met:['lily']}};s.focus='lily';save()});
  const giftBefore=await page.evaluate(()=>s.coins);
  const giftSnapshot=await page.evaluate(()=>JSON.stringify(s));
@@ -182,7 +182,7 @@ try{
  await page.evaluate(()=>{act('go:wardrobe');act('outfit:Quotidien')});
  assert.equal(await page.evaluate(()=>s.outfit),'Quotidien');
  assert.deepEqual(await page.evaluate(()=>({coins:s.coins,period:s.period,day:s.day})),equipBefore);
- await page.evaluate(()=>{while(s.period!==0)tick(N.sleepRequired(s)?'sleep':'work');go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
+ await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
  assert.equal(await page.evaluate(()=>s.room),'Maison du littoral');
  await page.evaluate(()=>{go('guide');act('guVisit:digital');act('shopEnter:digital');act('shopBuy:wall-morning');act('shopBuyConfirm:wall-morning');act('go:wallpapers');act('equipItem:wall-morning');go('phone',true)});
  assert.equal(await page.locator('.phone-launcher').getAttribute('data-media-asset'),'assets/gps/maps/lunea-morning.webp');

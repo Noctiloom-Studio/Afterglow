@@ -35,7 +35,7 @@ try{
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>s.narrative.active.node),node);
  async function advanceDay(){
-  if(await page.evaluate(()=>N.sleepRequired(s))){await click("nav:companion");await click("sleep");}
+  if(await page.evaluate(()=>N.workBlock(s))){await click("nav:companion");await click("sleep");}
   else {await click("nav:me");await click("work");await click("nav:companion");}
  }
  async function complete(choice){
@@ -77,6 +77,8 @@ try{
  assert.equal(await page.locator(".contact-entry").count(),1);
  await click("msg:noah");
  assert.equal(await page.locator(".chat-contact-picker [data-act='msg:esteban']").count(),0);
+ assert.equal(await page.locator('[data-act="tick"]').count(),0,"obsolete free time action removed");
+ assert.match(await page.locator("main").textContent(),/Travail dans Moi, ou Dormir dans Compagnon/);
  assert.equal(await page.evaluate(()=>N.M.unreadCount(s.narrative,"noah")),0);
  await click("nav:companion");await click("go:dates");
  assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0,"romantic date requires mutual interest");
@@ -110,8 +112,7 @@ try{
  await page.locator('#modal [data-act="closeModal"]').click();
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
  await click("nav:me");await click("work");
- assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),1);
- await page.locator('#modal [data-act="closeModal"]').click();
+ if(!await page.evaluate(()=>N.workBlock(s))){assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),1);await page.locator('#modal [data-act="closeModal"]').click();}else assert.equal(await page.locator('#modal [data-act="advanceConfirm:work"]').count(),0);
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),dueSnapshot);
  await click("nav:companion");await click("sleep");await page.locator('#modal [data-act="advanceConfirm:sleep"]').click();
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");

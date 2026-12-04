@@ -19,8 +19,13 @@ E.validateCatalog(catalog);
 export {E,W,A,M,R,C,City,P};
 export const now=s=>({day:s.day,period:s.period});
 export function sync(s){return {...s,stats:Object.fromEntries(Object.keys(s.narrative.relations).map(k=>[k,["affinity","trust","attraction","complicity","commitment"].map(d=>R.relationView(s.narrative,k).scores[d])]))}}
-export const ECONOMY=Object.freeze({currency:"Glow",initial:300,work:100,sleep:0,talk:20,group:25,solo:30,friendly:50,romantic:80,greeting:5});
+export const ECONOMY=Object.freeze({currency:"Glow",initial:300,work:100,workSecond:50,workLimit:2,sleep:0,talk:20,group:25,solo:30,friendly:50,romantic:80,greeting:5});
 export const sleepRequired=s=>s.period===3&&s.sleptDay!==s.day;
+export const workCount=s=>s.workCount??0;
+export const workReward=s=>workCount(s)===0?ECONOMY.work:workCount(s)===1?ECONOMY.workSecond:0;
+export function workBlock(s){
+ return activityBlock(s,0)|| (s.narrative.active?"Terminez d'abord la scène.":workCount(s)>=ECONOMY.workLimit?"Deux périodes de travail déjà effectuées. Reprise demain.":null);
+}
 export function sceneCost(ctx){
  if(ctx.kind==="prologue")return 0;
  if(ctx.kind==="date")return ECONOMY[ctx.purpose==="romantic"?"romantic":"friendly"];
@@ -37,16 +42,17 @@ function requireActivity(s,cost,options){
 }
 function advance(s){
  if(s.narrative.active)throw Error("Terminez d'abord la scène.");
- const t=W.advanceClock(s.day,s.period);return sync({...s,...t,arrivalResume:null,narrative:M.tickMessaging(s.narrative,t,{spontaneous:true})});
+ const t=W.advanceClock(s.day,s.period);return sync({...s,...t,workCount:t.day===s.day?workCount(s):0,arrivalResume:null,narrative:M.tickMessaging(s.narrative,t,{spontaneous:true})});
 }
 export function tick(s,kind){
  if(!["work","sleep","solo"].includes(kind))throw Error("Choisissez une activité.");
  if(s.narrative.active)throw Error("Terminez d'abord la scène.");
  const price=kind==="solo"?ECONOMY.solo:0;
  requireActivity(s,price,{sleep:kind==="sleep"});
- const coins=s.coins+(kind==="work"?ECONOMY.work:-price);
+ if(kind==="work"){const reason=workBlock(s);if(reason)throw Error(reason)}
+ const coins=s.coins+(kind==="work"?workReward(s):-price);
  if(!Number.isSafeInteger(coins))throw Error("Solde maximal atteint.");
- return advance({...s,coins,sleptDay:kind==="sleep"?s.day:s.sleptDay});
+ return advance({...s,coins,workCount:workCount(s)+(kind==="work"?1:0),sleptDay:kind==="sleep"?s.day:s.sleptDay});
 }
 export function greet(s,actor){
  if(!s.started||s.narrative.active)throw Error("Action indisponible.");
@@ -61,7 +67,7 @@ export function attend(s,id){
 }
 export function start(s){
  const ctx={kind:"prologue",loc:"apartment",day:1,period:0,partner:null,participants:[]};
- return sync({...s,day:1,period:0,sleptDay:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
+ return sync({...s,day:1,period:0,sleptDay:0,workCount:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
 }
 export function visit(s,loc,id=null){
  const n=W.beginWorldScene(catalog,s.narrative,{loc,...now(s)},id);
