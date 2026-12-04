@@ -1,5 +1,5 @@
 import {scheduleAt,worldSlot,advanceClock} from "./world.mjs";
-import {interactionAllowed,relationView} from "./relations.mjs";
+import {interactionAllowed,relationView,applyRelationEffect} from "./relations.mjs";
 import {latestMemory,applyMemoryEffect} from "./memory.mjs";
 import {eligibleScenes,beginScene,finishScene} from "./engine.mjs";
 
@@ -185,9 +185,18 @@ export function settleAppointments(state,now){
   // still be attended throughout that slot.
   if(a.status==="proposed"){if(slot>=a.slot)next=withItem(next,entry(a,"expired",slot));continue}
   if(slot<=a.slot)continue;
-  next=withItem(next,entry(a,"missed",slot));
+  // Only genuinely playable accepted dates count. Keep neutral missed history
+  // for incompatible dates; do not blame a player for a relational restriction.
+  const unattended=checkAvailability(next,a.activity,a.purpose,a,{exclude:a.id}).ok;
+  const previousRepair=next.emotionalMemory.events.filter(e=>e.owner===a.partner&&e.key==="appointment-reliability"&&e.value==="resolved").at(-1)?.slot??-1;
+  const repeat=unattended&&store(next).items.some(x=>x.partner===a.partner&&x.status==="missed"&&x.history.at(-1)?.reason==="unattended"&&x.slot>previousRepair&&a.slot-x.slot>0&&a.slot-x.slot<28);
+  next=withItem(next,entry(a,"missed",slot,unattended?{reason:"unattended"}:{}));
   // Both parties know the planned encounter was not completed; nobody learns why.
   for(const actor of ["player",a.partner])next=applyMemoryEffect(next,{action:"record",actor,subject:actor==="player"?a.partner:"player",key:"appointment-"+a.activity,category:"moment",value:"not-completed",tone:"neutral",source:"experienced"},{day:a.day,period:a.period,loc:a.loc,participants:[a.partner]},a.id,"missed");
+  if(unattended){
+   next=applyMemoryEffect(next,{action:"record",actor:a.partner,subject:"player",key:"appointment-reliability",category:repeat?"hurt":"observation",value:"unresolved",tone:repeat?"mixed":"neutral",source:"experienced"},{day:a.day,period:a.period,loc:a.loc,participants:[a.partner]},a.id,"missed");
+   if(repeat)next=applyRelationEffect(next,{actor:a.partner,action:"conflict",key:"missed-meeting",value:true});
+  }
  }
  return next;
 }
