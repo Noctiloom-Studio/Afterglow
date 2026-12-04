@@ -19,6 +19,8 @@ jobs:
       - run: node tests/midnight-signature.mjs
       - run: node tests/narrative-browser.mjs
         if: always()
+      - run: node tests/active-story-viewport.mjs
+        if: always()
       - name: Archive real portrait screenshots
         if: always()
         uses: actions/upload-artifact@v4

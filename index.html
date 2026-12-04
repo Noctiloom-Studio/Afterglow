@@ -518,7 +518,7 @@ function previewImport(raw){const next=parseSave(raw);pendingImport=next;confirm
 
 function act(action){if(!N)return;if(s.narrative.active&&!/^(nNext|nChoice:|nFinish|nCancel|back|page:|continue|fullscreen$)/.test(action)){toast('Une scène est en cours.');return}captureDraft();if(action.startsWith('page:')){$('main').mobileTurn?.(Number(action.slice(5)));return}if(/^(nGreeting|nReply:|nClose:|nRespond:|nCounter:)/.test(action))mobileLastReply=true;;const [a,...rest]=action.split(':'),v=rest.join(':');let i=Number(v),p=person();switch(a){
 case 'nVisit':guarded(()=>{const [loc,id]=v.split(':');openScene(loc,id)});break;
- case 'nNext':case 'nChoice':guarded(()=>{applyNarrative(N.E.advanceScene(N.catalog,s.narrative,a==='nNext'?null:v));render()});break;
+ case 'nNext':case 'nChoice':guarded(()=>{applyNarrative(N.E.advanceScene(N.catalog,s.narrative,a==='nNext'?null:v));mobileIndex=0;render()});break;
  case 'nFinish':guarded(()=>{const prologue=s.narrative.active.scene==='prologue.arrival',before=s.narrative;s=N.finish(s);save();if(prologue)resumeGame();else go('companion',true);notifyReceived(before,'Scène enregistrée')});break;
  case 'nCancel':cancelNarrative();break;
  case 'nPurpose':{const activity=N.A.activityList().filter(a=>a.partner===s.focus)[dateIndex];if(v==='romantic'&&(!activity||activity.host||!N.R.interactionAllowed(s.narrative,{kind:'date',partner:s.focus,interaction:'romantic'})))break;datePurpose=v==='romantic'?'romantic':'friendly';dateSlotIndex=0;render();break;}
