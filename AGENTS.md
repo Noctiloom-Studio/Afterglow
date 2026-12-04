@@ -100,3 +100,6 @@ Proposition facultative à la réplique terminale d’une rencontre réelle, acc
 
 ## B10-R03 — Fiabilité des rendez-vous (04/12/2026)
 Premier rendez-vous compatible accepté manqué : souvenir neutre et discussion ; deuxième avec même personne à moins de 28 créneaux depuis dernière réparation : conflit missed-meeting. Invitations expirées, annulées, rendez-vous incompatibles et anciennes absences non marquées exclus. Réconciliation via une conversation spécifique, 20 Glow / une période, retour possible après quatre créneaux. Seul l'accord écrit de réparation résout ce conflit, sans effacer autres limites, couple, intentions ni points. Aucun déclencheur d'exclusivité. Cache V36.
+
+## B10-R03 — Limites personnelles (lot 3)
+Au stade proche, discussion privée manuelle unique par personnage. Respect ou report sans sanction ; insister malgré un refus explicite déclenche privacy-pressure + need-space. Excuses écrites résolvent seulement le conflit ; nouvelle discussion après au moins quatre créneaux pour lever explicitement la limite si les deux le souhaitent. Aucun effet sur autres conflits/limites, intentions, couple, scores, autres PNJ. Pas de jalousie ni de réconciliation après séparation implicite. Cache V37.
