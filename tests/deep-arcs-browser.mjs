@@ -178,6 +178,7 @@ try{
    assert.equal((await relation()).stage,"approach");assert.equal((await relation()).scores.attraction,5);
    await date("romantic");
    await visit(arc+".commit","yes");assert.equal((await relation()).stage,"couple");
+   assert.equal((await relation()).agreement,"nonexclusive");
    await visit(arc+".update-2","support");
    assert.equal(await page.evaluate(actor=>N.P.visibleArc(s.narrative,actor,s.day).stage,actor),2);
    await visit(arc+".deep","yes");assert.equal((await relation()).stage,"deep");

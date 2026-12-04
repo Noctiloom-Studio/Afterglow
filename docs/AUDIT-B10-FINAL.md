@@ -75,3 +75,12 @@ Lot 2 confirmé vert sur dev 9762c48 et promu sur main f4afd02. Recette Chromium
 
 ## B10-R02 V2 — correctif de recette (04/12)
 Premier workflow moteur 47352367550 : 11 suites antérieures vertes, erreur de syntaxe dans narrative-runtime.mjs (identifiant terminal déclaré deux fois), suite économique non exécutée. Renommage du helper photoTerminal dans le seul nouveau bloc de tests. Aucune assertion retirée, aucune règle ni cache modifié. Portrait smoke du premier lot réussi ; recette Midnight UI encore en cours au moment du correctif. Relance CI nécessaire avant promotion.
+
+## 04/12 — B10-R03, socle technique
+B10-R02 V2 : moteur après correction 47352664167, Midnight UI 47352664094 et Portrait smoke 47352367524 verts ; promotion main bd27ab2. R03 : visibilité des conflits et limites dans Profil et Rendez-vous, sans modification des règles. Recette des états existants via fixture, cache V35, CI à confirmer. Proposition de déclenchement et réparation documentée dans docs/CHANTIER-B10-R03-CONFLITS.md ; aucun déclencheur nouveau avant validation.
+
+## 04/12 — B10-R04, état de référence
+B10-R03 lot 3 vert sur dev 2fa0cba (moteur 47355436684, portrait 47355437077, Midnight UI 47355437076). B10-R04 : nouvelle recette des six paires dans les deux ordres et de quatre engagements, confidentialité et effets ciblés. Proposition d'accords explicites dans docs/CHANTIER-B10-R04-ACCORDS.md. Aucun arbitrage d'exclusivité activé, aucun changement de jeu/cache. Main préservée sur demande. CI de référence à confirmer.
+
+## B10-R04 — lot 3
+Accords : moteur vert sur cc88a07 (47357881745), portrait vert sur le code précédent identique (47357749448). Réactions à l'atelier selon accord et choix observé, 5 scènes supplémentaires, sans conflit ni omniscience. Tests moteur ajoutés dans les suites sociales et rendez-vous. Cache V39 ; CI à confirmer, main inchangée.

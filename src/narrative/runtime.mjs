@@ -14,7 +14,9 @@ import {socialScenes} from "./social-scenes.mjs";
 import {appointmentScenes} from "./appointment-scenes.mjs";
 import {personalScenes} from "./personal-scenes.mjs";
 import {cityScenes} from "./city-scenes.mjs";
-export const catalog=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...cityScenes];
+import {conflictScenes} from "./conflict-scenes.mjs";
+import {agreementScenes} from "./agreement-scenes.mjs";
+export const catalog=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...cityScenes,...conflictScenes,...agreementScenes];
 E.validateCatalog(catalog);
 export {E,W,A,M,R,C,City,P};
 export const now=s=>({day:s.day,period:s.period});
@@ -216,8 +218,9 @@ export function validateNarrative(n,day,period){
  const defs=new Map(catalog.map(s=>[s.id,s])),activities=new Map(A.activityList().map(a=>[a.id,a])),topics=new Map(messageTopics.map(t=>[t.id,t]));
  ok(obj(n)&&n.version===1&&Array.isArray(n.met)&&unique(n.met)&&n.met.every(k=>actors.includes(k))&&obj(n.knowledge)&&people.every(k=>strings(n.knowledge[k])),"personnages");
  ok(obj(n.relations)&&actors.every(k=>{
-  const r=n.relations[k];return obj(r)&&obj(r.scores)&&["affinity","trust","attraction","complicity","commitment"].every(x=>Number.isFinite(r.scores[x])&&r.scores[x]>=0&&r.scores[x]<=100)&&["known","familiar","close"].includes(r.closeness)&&["undecided","friendly","romantic"].includes(r.playerIntent)&&["undecided","friendly","romantic"].includes(r.npcIntent)&&["none","couple","deep"].includes(r.bond)&&typeof r.contact==="boolean"&&strings(r.boundaries)&&strings(r.conflicts)&&(r.bond==="none"||r.closeness==="close"&&r.playerIntent==="romantic"&&r.npcIntent==="romantic");
+  const r=n.relations[k];return obj(r)&&obj(r.scores)&&["affinity","trust","attraction","complicity","commitment"].every(x=>Number.isFinite(r.scores[x])&&r.scores[x]>=0&&r.scores[x]<=100)&&["known","familiar","close"].includes(r.closeness)&&["undecided","friendly","romantic"].includes(r.playerIntent)&&["undecided","friendly","romantic"].includes(r.npcIntent)&&["none","couple","deep"].includes(r.bond)&&(r.agreement===undefined||(["exclusive","nonexclusive"].includes(r.agreement)&&r.bond!=="none"))&&typeof r.contact==="boolean"&&strings(r.boundaries)&&strings(r.conflicts)&&(r.bond==="none"||r.closeness==="close"&&r.playerIntent==="romantic"&&r.npcIntent==="romantic");
  }),"relations");
+ for(const actor of actors)if(n.relations[actor].agreement==="exclusive")ok(actors.filter(k=>k!==actor).every(k=>n.relations[k].bond==="none"&&n.relations[k].playerIntent!=="romantic"),"accord exclusif incompatible");
  // Reconstruct the path from the authored start, consuming only explicit choices.
  function path(record,target,terminal){
   const scene=defs.get(record.scene),c=record.context;

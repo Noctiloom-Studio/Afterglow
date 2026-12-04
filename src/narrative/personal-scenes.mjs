@@ -412,7 +412,8 @@ export const personalScenes = [
           {
             "id": "romance",
             "text": "Oui. J'aimerais explorer cette relation avec vous.",
-            "next": "romance"
+            "next": "romance",
+            "agreementChoice": "romance"
           },
           {
             "id": "friend",
@@ -588,12 +589,19 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "J'ai réfléchi à ce que je veux. J'aimerais que nous soyons ensemble, sans nous promettre de ne plus jamais partir. Est-ce aussi votre envie ?",
+        "text": "J'aimerais que notre couple soit un choix et non une cage. Parlons de ce que chacun attend : une relation exclusive, ou la possibilité d'autres romances, en se parlant franchement.",
         "choices": [
           {
             "id": "yes",
-            "text": "Oui, je veux que nous formions un couple.",
-            "next": "yes"
+            "text": "Oui, un couple non exclusif, avec sincérité.",
+            "next": "yes",
+            "agreementChoice": "commit-nonexclusive"
+          },
+          {
+            "id": "exclusive",
+            "text": "Oui, je souhaite un couple exclusif.",
+            "next": "exclusive",
+            "agreementChoice": "commit-exclusive"
           },
           {
             "id": "wait",
@@ -604,13 +612,19 @@ export const personalScenes = [
       },
       "yes": {
         "speaker": "esteban",
-        "text": "Alors oui. Je veux construire quelque chose avec vous, sans cesser d'être moi-même.",
+        "text": "D'accord. Nous choisissons une relation non exclusive, sans cacher nos autres engagements. Je tiens à ce que chacun garde sa liberté.",
         "end": true,
         "effects": [
           {
             "type": "relation",
             "actor": "esteban",
             "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "agreement",
+            "value": "nonexclusive"
           },
           {
             "type": "relation",
@@ -629,6 +643,17 @@ export const personalScenes = [
             "value": "couple",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "nonexclusive",
+            "tone": "positive",
+            "source": "experienced"
           }
         ]
       },
@@ -637,6 +662,53 @@ export const personalScenes = [
         "text": "D'accord. Je n'ai pas envie de transformer cette conversation en ultimatum.",
         "end": true,
         "effects": []
+      },
+      "exclusive": {
+        "speaker": "esteban",
+        "text": "D'accord. Nous choisissons de ne partager de romance qu'entre nous. Notre liberté et nos amitiés restent importantes.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "agreement",
+            "value": "exclusive"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "score",
+            "dimension": "commitment",
+            "delta": 10
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "arc.esteban.bond",
+            "category": "moment",
+            "value": "couple",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "exclusive",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
       }
     },
     "interaction": "romantic",
@@ -1450,7 +1522,8 @@ export const personalScenes = [
           {
             "id": "romance",
             "text": "Oui. J'aimerais explorer cette relation avec vous.",
-            "next": "romance"
+            "next": "romance",
+            "agreementChoice": "romance"
           },
           {
             "id": "friend",
@@ -1625,12 +1698,19 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "J'ai envie d'être avec vous. Pas de sous-entendus ni de promesses en l'air. Vous voulez qu'on forme un couple ?",
+        "text": "Si on devient un couple, je veux qu'on sache à quoi on dit oui. Exclusifs, ou libres d'autres romances en restant honnêtes l'un envers l'autre ?",
         "choices": [
           {
             "id": "yes",
-            "text": "Oui, je veux que nous formions un couple.",
-            "next": "yes"
+            "text": "Oui, un couple non exclusif, avec sincérité.",
+            "next": "yes",
+            "agreementChoice": "commit-nonexclusive"
+          },
+          {
+            "id": "exclusive",
+            "text": "Oui, je souhaite un couple exclusif.",
+            "next": "exclusive",
+            "agreementChoice": "commit-exclusive"
           },
           {
             "id": "wait",
@@ -1641,13 +1721,19 @@ export const personalScenes = [
       },
       "yes": {
         "speaker": "raven",
-        "text": "Très bien. On choisit ça tous les deux. Et chacun garde sa liberté.",
+        "text": "Ça me va. Nous sommes en couple, sans exclusivité, et on se parle franchement des autres engagements.",
         "end": true,
         "effects": [
           {
             "type": "relation",
             "actor": "raven",
             "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "agreement",
+            "value": "nonexclusive"
           },
           {
             "type": "relation",
@@ -1666,6 +1752,17 @@ export const personalScenes = [
             "value": "couple",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "nonexclusive",
+            "tone": "positive",
+            "source": "experienced"
           }
         ]
       },
@@ -1674,6 +1771,53 @@ export const personalScenes = [
         "text": "D'accord. Vous n'avez pas à répondre pour me faire plaisir.",
         "end": true,
         "effects": []
+      },
+      "exclusive": {
+        "speaker": "raven",
+        "text": "Très bien. Un couple exclusif, ça ne veut pas dire contrôler nos fréquentations. On se le promet tous les deux.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "agreement",
+            "value": "exclusive"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "score",
+            "dimension": "commitment",
+            "delta": 10
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "arc.raven.bond",
+            "category": "moment",
+            "value": "couple",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "exclusive",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
       }
     },
     "interaction": "romantic",
@@ -2489,7 +2633,8 @@ export const personalScenes = [
           {
             "id": "romance",
             "text": "Oui. J'aimerais explorer cette relation avec vous.",
-            "next": "romance"
+            "next": "romance",
+            "agreementChoice": "romance"
           },
           {
             "id": "friend",
@@ -2664,12 +2809,19 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "J'aimerais que nous soyons en couple. Je veux une relation où nos envies à tous les deux ont leur place. Est-ce aussi votre souhait ?",
+        "text": "J'aimerais être en couple avec vous. Mais je tiens à ce que nous parlions d'abord de nos attentes : l'exclusivité ou une relation ouverte à d'autres romances, avec sincérité.",
         "choices": [
           {
             "id": "yes",
-            "text": "Oui, je veux que nous formions un couple.",
-            "next": "yes"
+            "text": "Oui, un couple non exclusif, avec sincérité.",
+            "next": "yes",
+            "agreementChoice": "commit-nonexclusive"
+          },
+          {
+            "id": "exclusive",
+            "text": "Oui, je souhaite un couple exclusif.",
+            "next": "exclusive",
+            "agreementChoice": "commit-exclusive"
           },
           {
             "id": "wait",
@@ -2680,13 +2832,19 @@ export const personalScenes = [
       },
       "yes": {
         "speaker": "noah",
-        "text": "Alors, construisons-la ensemble. Je suis heureux de ce choix.",
+        "text": "Je suis d'accord pour une relation non exclusive si nous continuons à parler honnêtement de nos autres engagements.",
         "end": true,
         "effects": [
           {
             "type": "relation",
             "actor": "noah",
             "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "agreement",
+            "value": "nonexclusive"
           },
           {
             "type": "relation",
@@ -2705,6 +2863,17 @@ export const personalScenes = [
             "value": "couple",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "nonexclusive",
+            "tone": "positive",
+            "source": "experienced"
           }
         ]
       },
@@ -2713,6 +2882,53 @@ export const personalScenes = [
         "text": "Prenez le temps qu'il vous faut. Vous ne me devez aucune réponse.",
         "end": true,
         "effects": []
+      },
+      "exclusive": {
+        "speaker": "noah",
+        "text": "Oui. Nous choisissons l'exclusivité, sans renoncer à nos amitiés ni à nos projets.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "agreement",
+            "value": "exclusive"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "score",
+            "dimension": "commitment",
+            "delta": 10
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "arc.noah.bond",
+            "category": "moment",
+            "value": "couple",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "exclusive",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
       }
     },
     "interaction": "romantic",
@@ -3532,7 +3748,8 @@ export const personalScenes = [
           {
             "id": "romance",
             "text": "Oui. J'aimerais explorer cette relation avec vous.",
-            "next": "romance"
+            "next": "romance",
+            "agreementChoice": "romance"
           },
           {
             "id": "friend",
@@ -3708,12 +3925,19 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "Je crois que j'ai assez relu les premières pages. J'aimerais que nous soyons ensemble, pour de vrai. Est-ce que vous voulez qu'on forme un couple ?",
+        "text": "J'aimerais que nous soyons en couple. Je préfère que nous définissions ensemble ce que cela signifie : l'exclusivité ou une relation non exclusive, avec des mots clairs.",
         "choices": [
           {
             "id": "yes",
-            "text": "Oui, je veux que nous formions un couple.",
-            "next": "yes"
+            "text": "Oui, un couple non exclusif, avec sincérité.",
+            "next": "yes",
+            "agreementChoice": "commit-nonexclusive"
+          },
+          {
+            "id": "exclusive",
+            "text": "Oui, je souhaite un couple exclusif.",
+            "next": "exclusive",
+            "agreementChoice": "commit-exclusive"
           },
           {
             "id": "wait",
@@ -3724,13 +3948,19 @@ export const personalScenes = [
       },
       "yes": {
         "speaker": "lily",
-        "text": "D'accord. Ça me fait sourire de ne pas avoir besoin de trouver une phrase parfaite.",
+        "text": "D'accord. Je souhaite aussi une relation non exclusive, tant que nous parlons sincèrement de nos autres engagements.",
         "end": true,
         "effects": [
           {
             "type": "relation",
             "actor": "lily",
             "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "agreement",
+            "value": "nonexclusive"
           },
           {
             "type": "relation",
@@ -3749,6 +3979,17 @@ export const personalScenes = [
             "value": "couple",
             "tone": "positive",
             "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "nonexclusive",
+            "tone": "positive",
+            "source": "experienced"
           }
         ]
       },
@@ -3757,6 +3998,53 @@ export const personalScenes = [
         "text": "Bien sûr. On n'a pas besoin de connaître la fin tout de suite.",
         "end": true,
         "effects": []
+      },
+      "exclusive": {
+        "speaker": "lily",
+        "text": "Oui. Nous choisissons de garder nos relations amoureuses exclusives. Je suis heureuse que nous en ayons parlé.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "commit"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "agreement",
+            "value": "exclusive"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "score",
+            "dimension": "commitment",
+            "delta": 10
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "arc.lily.bond",
+            "category": "moment",
+            "value": "couple",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "relationship-agreement",
+            "category": "moment",
+            "value": "exclusive",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
       }
     },
     "interaction": "romantic",
