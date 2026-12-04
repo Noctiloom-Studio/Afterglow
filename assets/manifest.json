@@ -248,6 +248,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "96521a64122762690ba69d87818596e9f1923035"
+    },
+    {
+      "id": "books-morning",
+      "path": "assets/scenes/books-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.04-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "2e25a02bf3b9aae4fbc997fa06b3b7975401343a"
+    },
+    {
+      "id": "books-afternoon",
+      "path": "assets/scenes/books-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.04-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "0635151ccaad649323375c83e3e1cb6cad340ec4"
+    },
+    {
+      "id": "books-evening",
+      "path": "assets/scenes/books-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.04-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "53a57eecfa0f0d0a249873140541779261e76bce"
+    },
+    {
+      "id": "books-night",
+      "path": "assets/scenes/books-night.png",
+      "status": "approved",
+      "origin": "B10-R06.04-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "d833625a75ef472d5b6276e076ca7e638093b175"
     }
   ],
   "icons": [

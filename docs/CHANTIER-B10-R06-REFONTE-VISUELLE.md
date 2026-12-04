@@ -41,5 +41,15 @@ Les quatre décors du studio photographique d'Esteban sont validés le 04/12/202
 
 PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.atelier et au manifeste. Les anciens WebP sont conservés jusqu'à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
 
+## B10-R06.04 — L’Encre de Lune
+Les quatre décors de la librairie de Lily sont validés le 04/12/2026. La version du soir est la référence artistique : bibliothèques en bois sombre, mezzanine, échelle, fauteuil bordeaux, grandes baies sur la rue de Lunéa, suspensions cuivrées et tapis lunaire. Les variantes conservent la composition générale et modifient principalement les ambiances lumineuses.
+
+- Matin : `assets/scenes/books-morning.png`.
+- Après-midi : `assets/scenes/books-afternoon.png`.
+- Soir (référence) : `assets/scenes/books-evening.png`.
+- Nuit : `assets/scenes/books-night.png`.
+
+PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.books et au manifeste. Les anciens WebP sont conservés jusqu’à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
+
 ## Ordre des lots suivants
-04 L'Encre de Lune ; 05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
