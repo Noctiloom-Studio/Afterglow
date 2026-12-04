@@ -141,7 +141,22 @@ try{
  await click("nCancelDate:"+blockedId);
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,blockedId),"cancelled");
  assert.deepEqual(await page.evaluate(()=>({coins:s.coins,day:s.day,period:s.period})),blockedBefore);
+ // Existing boundary and conflict flags must be visible without changing the relationship.
+ await click("nav:companion");await click("go:profile");
+ assert.match(await page.locator(".relation-notice").textContent(),/limite relationnelle/);
+ await click("nav:companion");await click("go:dates");
+ assert.match(await page.locator(".relation-notice").textContent(),/interactions romantiques sont suspendues/);
+ assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0);
+ await page.evaluate(()=>{
+  let n=N.R.applyRelationEffect(s.narrative,{actor:"noah",action:"boundary",key:"no-romance-now",value:false});
+  n=N.R.applyRelationEffect(n,{actor:"noah",action:"conflict",key:"missed-meeting",value:true});s={...s,narrative:n};render();
+ });
+ assert.match(await page.locator(".relation-notice").textContent(),/désaccord reste à résoudre/);
+ assert.equal(await page.evaluate(()=>N.R.relationView(s.narrative,"noah").mutual),true);
+ assert.equal(await page.evaluate(()=>N.R.relationView(s.narrative,"lily").conflicts.length),0);
+ assert.equal(await page.locator('[data-act="nPurpose:romantic"]').count(),0);
  await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
+ assert.equal(await page.evaluate(()=>relationNotice("noah")),"");
  // The shortcut now respects the accepted appointment's actual venue.
  await click("dialog");
  assert.equal(await page.evaluate(()=>route),"destination");
