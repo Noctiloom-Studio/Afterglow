@@ -116,6 +116,50 @@
       "height": 1672,
       "format": "WebP",
       "transparent": false
+    },
+    {
+      "id": "cafe-morning",
+      "path": "assets/scenes/cafe-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.01-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "621926fcab31da32ac037300abaf732f68617a11"
+    },
+    {
+      "id": "cafe-afternoon",
+      "path": "assets/scenes/cafe-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.01-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "aed77e171259d4f187d19fa113bc5c6322a2dee3"
+    },
+    {
+      "id": "cafe-evening",
+      "path": "assets/scenes/cafe-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.01-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "d2997d772990b576e15d1036ea1dd63726c4a44e"
+    },
+    {
+      "id": "cafe-night",
+      "path": "assets/scenes/cafe-night.png",
+      "status": "approved",
+      "origin": "B10-R06.01-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "02882e608278ea7d35a43420e9c8b04c59b9e28f"
     }
   ],
   "icons": [
