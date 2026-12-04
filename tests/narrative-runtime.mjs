@@ -101,22 +101,29 @@ assert.equal(N.sceneCost({kind:"group",participants:["noah","lily"]}),25);assert
 const greeting=N.greet(next,"noah");assert.equal(greeting.coins,next.coins-5);assert.equal(greeting.period,next.period);assert.throws(()=>N.greet({...next,coins:4},"noah"),/Solde insuffisant/);
 console.log("13-01: daily sleep, work revenue, no free advance, costs and free recovery passed");
 
-// B10-R02 foundation: atomic photo snapshot; V1 eligibility and dedup unchanged.
-const photoBase={...next,name:"Camille",gender:"f",memories:[]};
-const photoOriginal=JSON.stringify(photoBase);
-assert.throws(()=>N.capturePhoto(photoBase,"raven",0,"Raven"),/Rencontrez/);
-assert.throws(()=>N.capturePhoto(photoBase,"noah",3,"Noah"),/Photo invalide/);
-assert.equal(JSON.stringify(photoBase),photoOriginal);
-const captured=N.capturePhoto(photoBase,"noah",1,"Noah");
-assert.equal(captured.added,true);assert.equal(captured.state.memories.length,1);
-assert.deepEqual(captured.state.memories[0].photo,{frame:1,gender:"f",name:"Camille"});
-assert.equal(captured.state.memories[0].day,photoBase.day);
-assert.deepEqual({...captured.state,memories:[]},photoBase);
-assert.deepEqual(N.capturePhoto(captured.state,"noah",1,"Noah"),{state:captured.state,added:false});
-const saved=JSON.parse(JSON.stringify(captured.state));
-assert.equal(N.validPhotoMetadata(saved.memories[0].photo),true);
-assert.equal(N.validPhotoMetadata({...saved.memories[0].photo,frame:-1}),false);
-assert.equal(N.validPhotoMetadata({...saved.memories[0].photo,gender:"x"}),false);
-assert.equal(N.validPhotoMetadata(null),false);
-assert.equal(N.capturePhoto({...saved,name:"Autre"},"noah",1,"Noah").state.memories[0].photo.name,"Camille");
-console.log("Photobooth foundation: atomic snapshot, legacy deduplication and metadata integrity passed");
+// B10-R02: real terminal scene, explicit replies, no extra cost or time.
+function terminal(s,choice){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}return s}
+let pb={...s,name:"Camille",gender:"f",memories:[]};
+pb=finish(N.start(pb),"home");
+assert.equal(N.photoOffer(pb),null);
+let firstPhoto=terminal(N.visit(pb,"cafe","first.noah.morning"),"coffee");
+assert.equal(N.photoOffer(firstPhoto).accepted,false);
+assert.throws(()=>N.finish(firstPhoto,{photo:{frame:1,mode:"friendly"}}),/accord/);
+pb=N.finish(firstPhoto);
+while(pb.day<2)pb=N.tick(pb,N.workBlock(pb)?"sleep":"work");
+const end=terminal(N.visit(pb,"cafe","return.noah.contact"),"contact");
+const offer=N.photoOffer(end);assert.equal(offer.accepted,true);assert.deepEqual(offer.participants,["noah"]);assert.equal(offer.romanticAvailable,false);
+assert.equal(N.photoOffer(end,"romantic").accepted,false);
+const before=JSON.stringify(end);
+assert.throws(()=>N.finish(end,{photo:{frame:4,mode:"friendly"}}),/Photo invalide/);
+assert.equal(JSON.stringify(end),before);
+const regular=N.finish(end),captured=N.finish(end,{photo:{frame:1,mode:"friendly"}});
+assert.equal(captured.coins,regular.coins);assert.equal(captured.day,regular.day);assert.equal(captured.period,regular.period);
+assert.deepEqual(captured.narrative,regular.narrative);
+assert.equal(captured.memories.length,regular.memories.length+1);
+const saved=JSON.parse(JSON.stringify(captured)),photo=saved.memories.at(-1).photo;
+assert.deepEqual(photo.participants,["noah"]);assert.deepEqual(photo.consent,["noah"]);assert.equal(photo.loc,"cafe");assert.equal(photo.frame,1);
+assert.ok(N.validatePhotos(saved));assert.equal(N.photoOffer(saved),null);assert.throws(()=>N.finish(saved,{photo:{frame:1,mode:"friendly"}}));
+for(const change of [p=>p.frame=9,p=>p.loc="beach",p=>p.consent=[],p=>p.participants=["raven"],p=>p.slot++]){const bad=JSON.parse(JSON.stringify(saved));change(bad.memories.at(-1).photo);assert.throws(()=>N.validatePhotos(bad))}
+assert.ok(N.validatePhotos({...saved,memories:[{id:"old",key:"noah",name:"Photo de Noah · cadre 1",day:1,photo:{frame:0,gender:"f",name:"Camille"}}]}));
+console.log("Photobooth: terminal consent, refusal, atomic completion, history integrity and legacy photo passed");

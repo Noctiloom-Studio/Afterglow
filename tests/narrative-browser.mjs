@@ -153,7 +153,19 @@ try{
  await page.reload();await click("continue");
  assert.equal(await page.evaluate(()=>route),"scene");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),activeSave);
- await complete("talk");
+ // Finish the real friendly date through its optional photo epilogue.
+ for(let k=0;k<30;k++){const b=await page.evaluate(()=>N.E.currentBeat(N.catalog,s.narrative));if(b.terminal)break;await click(b.choices.length?"nChoice:talk":"nNext")}
+ const terminalSnapshot=await page.evaluate(()=>JSON.stringify(s));
+ await click("nPhotoAsk");
+ assert.equal(await page.evaluate(()=>route),"photo");
+ assert.match(await page.locator("main").textContent(),/Avec plaisir/);
+ await click("back");assert.equal(await page.evaluate(()=>JSON.stringify(s)),terminalSnapshot);
+ await click("nPhotoAsk");await click("photoFrame:2");
+ await click("photoSave");
+ assert.equal(await page.evaluate(()=>s.memories.at(-1).photo.frame),2);
+ assert.equal(await page.evaluate(()=>s.memories.at(-1).photo.participants.join(",")),"noah");
+ assert.equal(await page.evaluate(()=>N.validatePhotos(s)),true);
+
  assert.equal(await page.evaluate(()=>s.coins),dateBalance-50);
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"completed");
  // Only Noah has exchanged details, and only the beach activity is available for him.
