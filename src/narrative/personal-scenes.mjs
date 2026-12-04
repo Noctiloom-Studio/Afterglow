@@ -575,14 +575,17 @@ export const personalScenes = [
         "value": "none"
       },
       {
-        "type": "after",
-        "scene": "date.photo-walk.romantic",
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "romance",
         "minSlots": 4
       },
       {
-        "type": "after",
-        "scene": "arc.esteban.intent",
-        "minSlots": 4
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "romantic-date",
+        "minSlots": 4,
+        "since": "romance"
       }
     ],
     "start": "hello",
@@ -767,9 +770,11 @@ export const personalScenes = [
         "atLeast": 2
       },
       {
-        "type": "after",
-        "scene": "arc.esteban.commit",
-        "minSlots": 12
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "commit",
+        "minSlots": 12,
+        "since": "separation"
       }
     ],
     "start": "hello",
@@ -1684,14 +1689,17 @@ export const personalScenes = [
         "value": "none"
       },
       {
-        "type": "after",
-        "scene": "date.sunset-raven.romantic",
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "romance",
         "minSlots": 4
       },
       {
-        "type": "after",
-        "scene": "arc.raven.intent",
-        "minSlots": 4
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "romantic-date",
+        "minSlots": 4,
+        "since": "romance"
       }
     ],
     "start": "hello",
@@ -1875,9 +1883,11 @@ export const personalScenes = [
         "atLeast": 2
       },
       {
-        "type": "after",
-        "scene": "arc.raven.commit",
-        "minSlots": 12
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "commit",
+        "minSlots": 12,
+        "since": "separation"
       }
     ],
     "start": "hello",
@@ -2795,14 +2805,17 @@ export const personalScenes = [
         "value": "none"
       },
       {
-        "type": "after",
-        "scene": "date.seaside-break.romantic",
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "romance",
         "minSlots": 4
       },
       {
-        "type": "after",
-        "scene": "arc.noah.intent",
-        "minSlots": 4
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "romantic-date",
+        "minSlots": 4,
+        "since": "romance"
       }
     ],
     "start": "hello",
@@ -2986,9 +2999,11 @@ export const personalScenes = [
         "atLeast": 2
       },
       {
-        "type": "after",
-        "scene": "arc.noah.commit",
-        "minSlots": 12
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "commit",
+        "minSlots": 12,
+        "since": "separation"
       }
     ],
     "start": "hello",
@@ -3911,14 +3926,17 @@ export const personalScenes = [
         "value": "none"
       },
       {
-        "type": "after",
-        "scene": "date.reading-walk.romantic",
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "romance",
         "minSlots": 4
       },
       {
-        "type": "after",
-        "scene": "arc.lily.intent",
-        "minSlots": 4
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "romantic-date",
+        "minSlots": 4,
+        "since": "romance"
       }
     ],
     "start": "hello",
@@ -4103,9 +4121,11 @@ export const personalScenes = [
         "atLeast": 2
       },
       {
-        "type": "after",
-        "scene": "arc.lily.commit",
-        "minSlots": 12
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "commit",
+        "minSlots": 12,
+        "since": "separation"
       }
     ],
     "start": "hello",
@@ -5115,6 +5135,1274 @@ export const personalScenes = [
             "fact": "arc.lily.stage-2"
           }
         ]
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.esteban.reconnect",
+    "title": "Reprendre contact après la séparation",
+    "priority": 33,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "knows",
+        "actor": "player",
+        "fact": "arc.esteban.separated"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "intent",
+        "value": "undecided",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "intent",
+        "value": "undecided",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "separation",
+        "minSlots": 28
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "esteban",
+        "text": "Nous avons partagé de belles choses. Et j'ai besoin que ce qui s'est passé ne devienne pas une obligation de recommencer. Une amitié, à notre rythme, te conviendrait-elle ?",
+        "choices": [
+          {
+            "id": "friend",
+            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère garder encore un peu de distance.",
+            "next": "wait"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "esteban",
+        "text": "D'accord. Repartons de ce que nous pouvons partager aujourd'hui, sans chercher à retrouver le passé.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-rebuilt",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "esteban",
+        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.esteban.reconsider-friendship",
+    "title": "Parler de nos sentiments",
+    "priority": 32,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "intent",
+        "value": "friendly",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "intent",
+        "value": "friendly",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "friendship",
+        "minSlots": 28
+      },
+      {
+        "type": "afterEvent",
+        "actor": "esteban",
+        "event": "friendly-date",
+        "minSlots": 1,
+        "since": "friendship"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "esteban",
+        "text": "Je tiens à notre amitié. Depuis quelque temps, je me demande si nous pourrions aussi explorer autre chose. Sans promesse de ce que cela deviendra.",
+        "choices": [
+          {
+            "id": "romance",
+            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "next": "romance",
+            "agreementChoice": "romance"
+          },
+          {
+            "id": "friend",
+            "text": "Je préfère préserver notre amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère prendre encore du temps.",
+            "next": "wait"
+          }
+        ]
+      },
+      "romance": {
+        "speaker": "esteban",
+        "text": "Oui, j'en ai envie aussi. Apprenons à nous retrouver, sans nous presser.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "player",
+            "value": "romantic"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "new-approach",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "esteban",
+        "text": "Notre amitié me convient. Rien ne nous oblige à lui donner un autre nom.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "esteban",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-confirmed",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "esteban",
+        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2,
+      3
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.raven.reconnect",
+    "title": "Reprendre contact après la séparation",
+    "priority": 33,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "knows",
+        "actor": "player",
+        "fact": "arc.raven.separated"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "intent",
+        "value": "undecided",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "intent",
+        "value": "undecided",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "separation",
+        "minSlots": 28
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "raven",
+        "text": "Ça a été compliqué, mais je ne veux pas que notre histoire nous interdise de nous parler. Si on se retrouve comme amis, je veux que ce soit un vrai choix.",
+        "choices": [
+          {
+            "id": "friend",
+            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère garder encore un peu de distance.",
+            "next": "wait"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "raven",
+        "text": "Alors on repart sur une amitié, sans dette ni promesse cachée.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-rebuilt",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "raven",
+        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2,
+      3
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.raven.reconsider-friendship",
+    "title": "Parler de nos sentiments",
+    "priority": 32,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "intent",
+        "value": "friendly",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "intent",
+        "value": "friendly",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "friendship",
+        "minSlots": 28
+      },
+      {
+        "type": "afterEvent",
+        "actor": "raven",
+        "event": "friendly-date",
+        "minSlots": 1,
+        "since": "friendship"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "raven",
+        "text": "Notre amitié compte pour moi. Je me surprends à avoir envie d'autre chose. Je veux savoir si c'est aussi ton envie, pas seulement la mienne.",
+        "choices": [
+          {
+            "id": "romance",
+            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "next": "romance",
+            "agreementChoice": "romance"
+          },
+          {
+            "id": "friend",
+            "text": "Je préfère préserver notre amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère prendre encore du temps.",
+            "next": "wait"
+          }
+        ]
+      },
+      "romance": {
+        "speaker": "raven",
+        "text": "D'accord. On explore ça ensemble, et chacun garde le droit de changer d'avis.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "player",
+            "value": "romantic"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "new-approach",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "raven",
+        "text": "Très bien. On ne va pas abîmer une amitié qui fonctionne.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "raven",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-confirmed",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "raven",
+        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.noah.reconnect",
+    "title": "Reprendre contact après la séparation",
+    "priority": 33,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "knows",
+        "actor": "player",
+        "fact": "arc.noah.separated"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "intent",
+        "value": "undecided",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "intent",
+        "value": "undecided",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "separation",
+        "minSlots": 28
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "noah",
+        "text": "Il m'a fallu du temps pour retrouver mes repères. J'aimerais que nous puissions nous parler de nouveau, sans essayer de faire comme si rien ne s'était passé.",
+        "choices": [
+          {
+            "id": "friend",
+            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère garder encore un peu de distance.",
+            "next": "wait"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "noah",
+        "text": "Une amitié me ferait plaisir. Nous pouvons prendre le temps de reconstruire ce lien.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-rebuilt",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "noah",
+        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.noah.reconsider-friendship",
+    "title": "Parler de nos sentiments",
+    "priority": 32,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "intent",
+        "value": "friendly",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "intent",
+        "value": "friendly",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "friendship",
+        "minSlots": 28
+      },
+      {
+        "type": "afterEvent",
+        "actor": "noah",
+        "event": "friendly-date",
+        "minSlots": 1,
+        "since": "friendship"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "noah",
+        "text": "J'apprécie ce que nous avons construit comme amis. Je me demande si nos sentiments ont changé. Je ne voudrais pas que l'un de nous se sente obligé de suivre l'autre.",
+        "choices": [
+          {
+            "id": "romance",
+            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "next": "romance",
+            "agreementChoice": "romance"
+          },
+          {
+            "id": "friend",
+            "text": "Je préfère préserver notre amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère prendre encore du temps.",
+            "next": "wait"
+          }
+        ]
+      },
+      "romance": {
+        "speaker": "noah",
+        "text": "J'en ai envie aussi. Prenons le temps de vivre de nouveaux moments, avant de parler de couple.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "player",
+            "value": "romantic"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "new-approach",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "noah",
+        "text": "Je suis heureux que nous puissions nous parler aussi franchement. Restons amis.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "noah",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-confirmed",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "noah",
+        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "books"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.lily.reconnect",
+    "title": "Reprendre contact après la séparation",
+    "priority": 33,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "knows",
+        "actor": "player",
+        "fact": "arc.lily.separated"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "intent",
+        "value": "undecided",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "intent",
+        "value": "undecided",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "separation",
+        "minSlots": 28
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "lily",
+        "text": "J'ai repensé à notre histoire. Je ne voudrais pas la réécrire en oubliant les passages difficiles. Peut-être pouvons-nous simplement reprendre une conversation, comme amis.",
+        "choices": [
+          {
+            "id": "friend",
+            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère garder encore un peu de distance.",
+            "next": "wait"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "lily",
+        "text": "Oui. Une amitié, sans attendre qu'elle devienne nécessairement autre chose.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-rebuilt",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "lily",
+        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "kind": "talk",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "books"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 28,
+    "id": "arc.lily.reconsider-friendship",
+    "title": "Parler de nos sentiments",
+    "priority": 32,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "closenessAtLeast",
+        "value": "close"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "bond",
+        "value": "none"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearBoundary",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "intent",
+        "value": "friendly",
+        "side": "player"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "intent",
+        "value": "friendly",
+        "side": "npc"
+      },
+      {
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "friendship",
+        "minSlots": 28
+      },
+      {
+        "type": "afterEvent",
+        "actor": "lily",
+        "event": "friendly-date",
+        "minSlots": 1,
+        "since": "friendship"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "lily",
+        "text": "Depuis quelque temps, j'ai l'impression que mes sentiments ont changé. J'aimerais t'en parler, plutôt que d'imaginer une réponse à ta place.",
+        "choices": [
+          {
+            "id": "romance",
+            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "next": "romance",
+            "agreementChoice": "romance"
+          },
+          {
+            "id": "friend",
+            "text": "Je préfère préserver notre amitié.",
+            "next": "friend"
+          },
+          {
+            "id": "wait",
+            "text": "Je préfère prendre encore du temps.",
+            "next": "wait"
+          }
+        ]
+      },
+      "romance": {
+        "speaker": "lily",
+        "text": "Je ressens la même envie. Écrivons la suite doucement, sans décider de la fin à l'avance.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "player",
+            "value": "romantic"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "npc",
+            "value": "romantic"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "new-approach",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "friend": {
+        "speaker": "lily",
+        "text": "D'accord. J'aime notre amitié et je ne veux pas qu'elle devienne une attente.",
+        "end": true,
+        "effects": [
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "player",
+            "value": "friendly"
+          },
+          {
+            "type": "relation",
+            "actor": "lily",
+            "action": "intent",
+            "side": "npc",
+            "value": "friendly"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "relationship-renewal",
+            "category": "moment",
+            "value": "friendship-confirmed",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "wait": {
+        "speaker": "lily",
+        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "end": true,
+        "effects": []
       }
     }
   }
