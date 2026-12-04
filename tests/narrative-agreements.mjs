@@ -6,7 +6,7 @@ const romantic=(n,k)=>N.R.interactionAllowed(n,{kind:"date",partner:k,interactio
 function base(){
  let n=N.E.createNarrativeState();
  n=N.E.beginScene(N.catalog,n,{kind:"prologue",loc:"apartment",day:1,period:0,partner:null,participants:[]},"prologue.arrival");
- n=N.E.advanceScene(N.catalog,n,"home");n=N.E.finishScene(N.catalog,n);
+ while(!N.E.currentBeat(N.catalog,n).terminal){const b=N.E.currentBeat(N.catalog,n);n=N.E.advanceScene(N.catalog,n,b.choices.length?"home":null)}n=N.E.finishScene(N.catalog,n);
  n={...n,met:[...cast]};
  for(const k of cast){n=effect(n,k,"closeness",{value:"familiar"});n=effect(n,k,"closeness",{value:"close"});n=effect(n,k,"contact",{value:true})}
  return n;
