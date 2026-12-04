@@ -74,9 +74,10 @@ export function visit(s,loc,id=null){
  if(n.active.context.kind!=="prologue")requireActivity(s,sceneCost(n.active.context));
  return {...s,narrative:n,focus:n.active.context.partner??s.focus};
 }
-export function finish(s){
+export function finish(s,{photo=null}={}){
  const active=s.narrative.active,scene=catalog.find(x=>x.id===active.scene);
  const price=sceneCost(active.context);
+ const shot=photo?preparePhoto(s,photo):null;
  if(active.context.kind!=="prologue")requireActivity(s,price);
  let next=sync({...s,coins:s.coins-price,narrative:E.finishScene(catalog,s.narrative)});
  if(active.context.kind==="prologue")return {...next,arrivalResume:active.node==="coffee"?"cafe":active.node==="town"?"guide":"apartment",focus:active.node==="coffee"?"noah":next.focus};
@@ -86,6 +87,7 @@ export function finish(s){
    const id=k+":"+scene.id;
    if(!next.memories.some(m=>m.id===id))next={...next,memories:[...next.memories,{id,key:k,name:scene.title,day:s.day}]};
   }
+  if(shot)next={...next,memories:[...next.memories,shot]};
   next=advance(next);
  }
  return next;
@@ -141,6 +143,55 @@ export function recordGift(s,actor,id,name){
 }
 export function giftJournal(n){
  return n.emotionalMemory.events.filter(e=>e.owner==="player"&&e.category==="attention"&&e.value==="given"&&e.key.startsWith("gift-")).map(e=>({actor:e.subject,id:e.key.slice(5),slot:e.slot,loc:e.loc}));
+}
+// Optional epilogue to an actual terminal encounter. No persistent pending
+// consent: a reload resumes the terminal beat and the player may ask again.
+const PHOTO_NAMES={esteban:"Esteban",raven:"Raven",noah:"Noah",lily:"Lily"};
+const PHOTO_LINES={
+ esteban:{yes:"Oui, gardons une trace de cet instant.",no:"Je préfère rester derrière l’objectif, cette fois.",romantic:"Oui. Cette fois, je veux être sur la photo avec toi."},
+ raven:{yes:"D’accord, une photo pour le souvenir.",no:"Pas de photo pour moi aujourd’hui.",romantic:"D’accord. Viens plus près de moi."},
+ noah:{yes:"Avec plaisir, ce sera un joli souvenir.",no:"Je préfère garder ce moment sans photo.",romantic:"Oui, j’aimerais beaucoup un souvenir de nous deux."},
+ lily:{yes:"Oui, j’aimerais garder ce souvenir.",no:"Je ne me sens pas à l’aise pour une photo aujourd’hui.",romantic:"Oui… j’aimerais une photo de nous deux."}
+};
+const photoId=(scene,slot)=>"photo:"+scene+":"+slot;
+export function photoOffer(s,mode="friendly"){
+ const a=s.narrative.active;
+ if(!s.started||!a||!["friendly","romantic"].includes(mode)||!["first","talk","group","date","moment","event"].includes(a.context.kind)||!E.currentBeat(catalog,s.narrative).terminal)return null;
+ const ctx=a.context,participants=[...ctx.participants],slot=W.worldSlot(ctx.day,ctx.period);
+ if(!participants.length||participants.some(k=>!PHOTO_NAMES[k])||s.memories.some(m=>m.id===photoId(a.scene,slot)))return null;
+ const next=E.finishScene(catalog,s.narrative);
+ const romanticAvailable=participants.length===1&&R.interactionAllowed(next,{kind:"moment",partner:participants[0],interaction:"romantic"});
+ const replies=participants.map(actor=>{
+  const relation=R.relationView(next,actor);
+  const accepted=relation.met&&relation.closeness!=="known"&&!relation.boundaries.length&&!relation.conflicts.length&&!a.scene.includes(".separate-")&&(mode==="friendly"||romanticAvailable);
+  return {actor,accepted,text:PHOTO_LINES[actor][accepted?(mode==="romantic"?"romantic":"yes"):"no"]};
+ });
+ return {scene:a.scene,slot,day:ctx.day,period:ctx.period,loc:ctx.loc,participants,mode,romanticAvailable,replies,accepted:replies.every(x=>x.accepted)};
+}
+export function validPhotoMetadata(photo){
+ if(!(photo!==null&&typeof photo==="object"&&!Array.isArray(photo)&&Number.isInteger(photo.frame)&&photo.frame>=0&&photo.frame<=2&&["m","f"].includes(photo.gender)&&typeof photo.name==="string"))return false;
+ if(photo.version===undefined)return !["scene","slot","loc","participants","consent","mode","period"].some(k=>Object.hasOwn(photo,k));
+ return photo.version===2&&typeof photo.scene==="string"&&Number.isSafeInteger(photo.slot)&&photo.slot>=0&&typeof photo.loc==="string"&&Number.isInteger(photo.period)&&photo.period>=0&&photo.period<=3&&["friendly","romantic"].includes(photo.mode)&&Array.isArray(photo.participants)&&photo.participants.length>0&&photo.participants.every(k=>Object.hasOwn(PHOTO_NAMES,k))&&new Set(photo.participants).size===photo.participants.length&&(photo.mode!=="romantic"||photo.participants.length===1)&&Array.isArray(photo.consent)&&photo.consent.length===photo.participants.length&&photo.consent.every((k,i)=>k===photo.participants[i]);
+}
+export function validatePhotos(s){
+ const ids=new Set();
+ for(const m of s.memories){
+  if(!Object.hasOwn(m,"photo"))continue;
+  const p=m.photo;if(!validPhotoMetadata(p))throw Error("Photo invalide");
+  if(p.version!==2)continue;
+  const h=s.narrative.history.find(x=>x.scene===p.scene&&x.slot===p.slot);
+  if(!h||!["first","talk","group","date","moment","event"].includes(h.context.kind)||m.id!==photoId(p.scene,p.slot)||ids.has(m.id)||m.day!==h.context.day||p.period!==h.context.period||p.loc!==h.context.loc||!p.participants.includes(m.key)||p.participants.length!==h.context.participants.length||!p.participants.every(k=>h.context.participants.includes(k)))throw Error("Photo sans rencontre correspondante");
+  ids.add(m.id);
+ }
+ return true;
+}
+function preparePhoto(s,{frame,mode}){
+ const offer=photoOffer(s,mode);
+ if(!offer?.accepted)throw Error("L’accord de chaque participant est nécessaire.");
+ const {scene,slot,day,period,loc,participants}=offer;
+ const photo={version:2,frame,gender:s.gender,name:s.name,scene,slot,period,loc,participants,consent:[...participants],mode};
+ if(!validPhotoMetadata(photo))throw Error("Photo invalide.");
+ return {id:photoId(scene,slot),key:participants[0],name:"Photo · "+participants.map(k=>PHOTO_NAMES[k]).join(" & "),day,photo};
 }
 // Player-facing journal: one record per lived encounter, including co-present
 // hosts, never the NPCs' private memory store.

@@ -69,3 +69,9 @@ Lot 1 confirmé vert sur main c347d1a (trois workflows). Nouvelle recette Chromi
 
 ## 04/12 — B10-R05, lot 3 (sur dev)
 Lot 2 confirmé vert sur dev 9762c48 et promu sur main f4afd02. Recette Chromium 390×844 d'une partie continue : quatre contacts, deux invitations concurrentes au même créneau, contre-proposition ou refus, absence de double réservation/double action physique, lecture SMS ciblée, quatre rapprochements, deux intentions romantiques et deux amicales, deux engagements parallèles conformément au moteur actuel (sans arbitrage d'exclusivité), tension dirigée Esteban/Raven, rendez-vous à l'atelier dans sa variante tendue, réparation, scène de trio et filtres du journal, séparation isolée et reprise après au moins 28 jours. Aucun état de relation injecté ; lecture du moteur pour rechercher les créneaux, restauration de la sauvegarde réellement gagnée pour la recette de reprise. Rapport qa-captures/multi-contact-audit.json. Aucun changement de gameplay, de DA, du canon, de prix ou de cache. CI à confirmer.
+
+## 04/12 — B10-R02, socle technique
+13-02 : trois workflows verts au commit 428251f, promu sur main c0ff6c2. Capture atomique et contrôle des métadonnées du Photomaton sur dev ; commande interdite hors écran photo ; aucune modification des critères de présence/accord en attente d'arbitrage. Proposition V2 dans docs/CHANTIER-B10-R02-PHOTOMATON.md. Cache V33 ; CI à confirmer.
+
+## B10-R02 V2 — correctif de recette (04/12)
+Premier workflow moteur 47352367550 : 11 suites antérieures vertes, erreur de syntaxe dans narrative-runtime.mjs (identifiant terminal déclaré deux fois), suite économique non exécutée. Renommage du helper photoTerminal dans le seul nouveau bloc de tests. Aucune assertion retirée, aucune règle ni cache modifié. Portrait smoke du premier lot réussi ; recette Midnight UI encore en cours au moment du correctif. Relance CI nécessaire avant promotion.
