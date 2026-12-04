@@ -277,6 +277,13 @@ function selectSpec(k){const spec=actors.find(a=>a.actor===k);actor=k;activity=s
    const text=await page.locator(".note-entry").allTextContents();
    assert.equal(text.filter(t=>t.includes("Une soirée qui se prépare")).length,k==="esteban"?0:1,"journal trio filter "+k);
   }
+  selectSpec("raven");await visit("social.raven.shared-moment.nonexclusive","other");
+  assert.equal((await memory("raven","shared-moment-feeling")).value,"uneasy");
+  for(const k of ["esteban","noah","lily"])assert.equal(await memory(k,"shared-moment-feeling"),null);
+  assert.deepEqual(await allRelations(),beforeGroup);
+  await visit("social.raven.shared-moment-feelings","listen");
+  assert.equal((await memory("raven","shared-moment-feeling")).value,"heard");
+  assert.deepEqual(await allRelations(),beforeGroup);
   selectSpec("esteban");await visit("arc.esteban.separate-couple","end");
   assert.equal((await allRelations()).esteban.bond,"none");assert.equal((await allRelations()).raven.bond,"couple");
   while((await clock()).day<28)await advance();

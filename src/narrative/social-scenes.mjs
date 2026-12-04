@@ -2315,5 +2315,1090 @@ export const socialScenes = [
         "effects": []
       }
     }
+  },
+  {
+    "id": "social.raven.shared-moment.exclusive",
+    "family": "social.raven.shared-moment",
+    "title": "Entre deux morceaux",
+    "kind": "group",
+    "partner": "raven",
+    "participants": [
+      "raven",
+      "noah",
+      "lily"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.bar.trio",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "noah"
+      },
+      {
+        "type": "met",
+        "actor": "lily"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "agreement",
+        "value": "exclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "raven",
+        "text": "On a trouvé quelques textes pour la soirée. Il reste à choisir la musique. Vous voulez regarder la liste avec nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "Je voulais demander à Lily ce qu'elle pense du passage qu'on vient de lire.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "raven",
+        "text": "Ça me plaît, ce genre de moment. Chacun apporte sa petite touche et personne ne décide pour les autres.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "lily",
+        "text": "Avec plaisir. Je te montrerai le passage qui m'intéresse.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "raven",
+        "text": "Allez-y. Je me sens un peu en retrait aujourd'hui, mais je ne vais pas décider à votre place.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "raven",
+        "text": "Bien sûr. Passe une bonne soirée, on se retrouvera une autre fois.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.raven.shared-moment.nonexclusive",
+    "family": "social.raven.shared-moment",
+    "title": "Entre deux morceaux",
+    "kind": "group",
+    "partner": "raven",
+    "participants": [
+      "raven",
+      "noah",
+      "lily"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.bar.trio",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "noah"
+      },
+      {
+        "type": "met",
+        "actor": "lily"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "agreement",
+        "value": "nonexclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "raven",
+        "text": "On a trouvé quelques textes pour la soirée. Il reste à choisir la musique. Vous voulez regarder la liste avec nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "Je voulais demander à Lily ce qu'elle pense du passage qu'on vient de lire.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "raven",
+        "text": "Ça me plaît, ce genre de moment. Chacun apporte sa petite touche et personne ne décide pour les autres.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "lily",
+        "text": "Avec plaisir. Je te montrerai le passage qui m'intéresse.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "raven",
+        "text": "Je vous laisse en parler. Petit pincement de mon côté, rien qui vous oblige à changer de programme.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "raven",
+        "text": "Bien sûr. Passe une bonne soirée, on se retrouvera une autre fois.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.raven.shared-moment-feelings",
+    "title": "Reparler de ce moment",
+    "kind": "talk",
+    "partner": "raven",
+    "participants": [
+      "raven"
+    ],
+    "locations": [
+      "restaurant"
+    ],
+    "periods": [
+      2,
+      3
+    ],
+    "priority": 34,
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 4,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "memory",
+        "actor": "raven",
+        "key": "shared-moment-feeling",
+        "test": "value",
+        "value": "uneasy"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "raven",
+        "text": "Au bar, j'ai eu un petit pincement en vous voyant discuter. Je préfère te le dire plutôt que faire semblant. Ça ne veut pas dire que tu dois changer tes fréquentations.",
+        "choices": [
+          {
+            "id": "listen",
+            "text": "Merci de me le dire. Je veux qu'on puisse parler de nos ressentis librement.",
+            "next": "heard"
+          },
+          {
+            "id": "later",
+            "text": "J'aimerais en reparler une autre fois.",
+            "next": "later"
+          }
+        ]
+      },
+      "heard": {
+        "speaker": "raven",
+        "text": "Merci de m'avoir écoutée. On garde nos libertés, et on peut toujours se parler.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "repair",
+            "value": "heard",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "raven",
+        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.noah.shared-moment.exclusive",
+    "family": "social.noah.shared-moment",
+    "title": "Une table pour trois",
+    "kind": "group",
+    "partner": "noah",
+    "participants": [
+      "noah",
+      "raven"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.cafe.raven-noah",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "agreement",
+        "value": "exclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "noah",
+        "text": "Raven m'aide à choisir les boissons de la prochaine soirée. On s'est gardé une table près de la fenêtre. Tu veux te joindre à nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "J'aimerais surtout parler de la programmation avec Raven.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "noah",
+        "text": "Je suis content qu'on puisse profiter de cette table ensemble. Ça change de mes journées derrière le comptoir.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "raven",
+        "text": "Ça marche, je te montre les deux idées qui me restent.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "noah",
+        "text": "Bien sûr. J'avais envie de passer un peu de temps avec toi, mais on trouvera un autre moment. Continuez.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "noah",
+        "text": "Pas de souci. Prends soin de toi.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.noah.shared-moment.nonexclusive",
+    "family": "social.noah.shared-moment",
+    "title": "Une table pour trois",
+    "kind": "group",
+    "partner": "noah",
+    "participants": [
+      "noah",
+      "raven"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.cafe.raven-noah",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "agreement",
+        "value": "nonexclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "noah",
+        "text": "Raven m'aide à choisir les boissons de la prochaine soirée. On s'est gardé une table près de la fenêtre. Tu veux te joindre à nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "J'aimerais surtout parler de la programmation avec Raven.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "noah",
+        "text": "Je suis content qu'on puisse profiter de cette table ensemble. Ça change de mes journées derrière le comptoir.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "raven",
+        "text": "Ça marche, je te montre les deux idées qui me restent.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "noah",
+        "text": "Je vous laisse discuter. J'espérais partager ce moment avec toi aussi, mais je préfère te le dire plus tard tranquillement.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "noah",
+        "text": "Pas de souci. Prends soin de toi.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.noah.shared-moment-feelings",
+    "title": "Reparler de ce moment",
+    "kind": "talk",
+    "partner": "noah",
+    "participants": [
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      0,
+      1
+    ],
+    "priority": 34,
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 4,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "noah",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "memory",
+        "actor": "noah",
+        "key": "shared-moment-feeling",
+        "test": "value",
+        "value": "uneasy"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "noah",
+        "text": "Au café, j'avais envie de partager un moment avec toi. J'ai eu un peu de mal à le dire. Ce n'est pas à toi de renoncer à tes amis pour me rassurer.",
+        "choices": [
+          {
+            "id": "listen",
+            "text": "Merci de me le dire. Je veux qu'on puisse parler de nos ressentis librement.",
+            "next": "heard"
+          },
+          {
+            "id": "later",
+            "text": "J'aimerais en reparler une autre fois.",
+            "next": "later"
+          }
+        ]
+      },
+      "heard": {
+        "speaker": "noah",
+        "text": "Merci. Je vais essayer de dire ce que je ressens plus simplement, sans en faire une obligation pour toi.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "repair",
+            "value": "heard",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "noah",
+        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.lily.shared-moment.exclusive",
+    "family": "social.lily.shared-moment",
+    "title": "Les mots autour d'un café",
+    "kind": "group",
+    "partner": "lily",
+    "participants": [
+      "lily",
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      1
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.cafe.lily-noah",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "noah"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "agreement",
+        "value": "exclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "lily",
+        "text": "Noah et moi avons apporté quelques idées pour la lecture. Il y a un texte sur les voyages qui me plaît beaucoup. Tu veux le découvrir avec nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "J'aimerais parler avec Noah de l'ambiance de cette soirée.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "lily",
+        "text": "J'aime beaucoup quand une conversation prend cette forme. On découvre les choses ensemble, sans avoir à trouver les mots parfaits.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "noah",
+        "text": "Volontiers. J'avais justement une idée à te montrer.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "lily",
+        "text": "D'accord. J'avais imaginé qu'on lirait ce texte ensemble, mais je ne veux pas te retenir. On aura d'autres occasions.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "lily",
+        "text": "Bien sûr. Je garde le texte pour une autre fois, si tu en as envie.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.lily.shared-moment.nonexclusive",
+    "family": "social.lily.shared-moment",
+    "title": "Les mots autour d'un café",
+    "kind": "group",
+    "partner": "lily",
+    "participants": [
+      "lily",
+      "noah"
+    ],
+    "locations": [
+      "cafe"
+    ],
+    "periods": [
+      1
+    ],
+    "priority": 12,
+    "manual": true,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "after",
+        "scene": "social.cafe.lily-noah",
+        "minSlots": 4
+      },
+      {
+        "type": "met",
+        "actor": "noah"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "agreement",
+        "value": "nonexclusive"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearConflict",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "clearBoundary",
+        "value": true
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "lily",
+        "text": "Noah et moi avons apporté quelques idées pour la lecture. Il y a un texte sur les voyages qui me plaît beaucoup. Tu veux le découvrir avec nous ?",
+        "choices": [
+          {
+            "id": "together",
+            "text": "Oui, partageons ce moment ensemble.",
+            "next": "together"
+          },
+          {
+            "id": "other",
+            "text": "J'aimerais parler avec Noah de l'ambiance de cette soirée.",
+            "next": "other"
+          },
+          {
+            "id": "later",
+            "text": "Pas aujourd'hui, je dois y aller.",
+            "next": "later"
+          }
+        ]
+      },
+      "together": {
+        "speaker": "lily",
+        "text": "J'aime beaucoup quand une conversation prend cette forme. On découvre les choses ensemble, sans avoir à trouver les mots parfaits.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "other": {
+        "speaker": "noah",
+        "text": "Volontiers. J'avais justement une idée à te montrer.",
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "lily",
+        "text": "Bien sûr. Je me sens un peu à côté de la conversation, mais je sais que ça ne dit rien de ce qui compte entre nous.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "lily",
+        "text": "Bien sûr. Je garde le texte pour une autre fois, si tu en as envie.",
+        "end": true,
+        "effects": []
+      }
+    }
+  },
+  {
+    "id": "social.lily.shared-moment-feelings",
+    "title": "Reparler de ce moment",
+    "kind": "talk",
+    "partner": "lily",
+    "participants": [
+      "lily"
+    ],
+    "locations": [
+      "books"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "priority": 34,
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 4,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "lily",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "memory",
+        "actor": "lily",
+        "key": "shared-moment-feeling",
+        "test": "value",
+        "value": "uneasy"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "lily",
+        "text": "Au café, je me suis sentie un peu en retrait. J'ai tendance à imaginer ce que les autres pensent au lieu de demander. Je voulais simplement te dire ce que j'ai ressenti.",
+        "choices": [
+          {
+            "id": "listen",
+            "text": "Merci de me le dire. Je veux qu'on puisse parler de nos ressentis librement.",
+            "next": "heard"
+          },
+          {
+            "id": "later",
+            "text": "J'aimerais en reparler une autre fois.",
+            "next": "later"
+          }
+        ]
+      },
+      "heard": {
+        "speaker": "lily",
+        "text": "Merci de m'avoir écoutée. C'est plus simple de parler que d'essayer de deviner.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "shared-moment-feeling",
+            "category": "repair",
+            "value": "heard",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "lily",
+        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "end": true,
+        "effects": []
+      }
+    }
   }
 ];

@@ -84,3 +84,6 @@ B10-R03 lot 3 vert sur dev 2fa0cba (moteur 47355436684, portrait 47355437077, Mi
 
 ## B10-R04 — lot 3
 Accords : moteur vert sur cc88a07 (47357881745), portrait vert sur le code précédent identique (47357749448). Réactions à l'atelier selon accord et choix observé, 5 scènes supplémentaires, sans conflit ni omniscience. Tests moteur ajoutés dans les suites sociales et rendez-vous. Cache V39 ; CI à confirmer, main inchangée.
+
+## B10-R04 — lot 4
+Lot 3 promu et trois workflows verts sur main 7f2c4f5, arbre identique à dev 4387887. Lot 4 : neuf scènes d'émotions situées (Raven, Noah, Lily) et tests de groupe/suivi privé ; cache V40, CI à confirmer. Pas de nouvelle règle d'accord ni de sanction.

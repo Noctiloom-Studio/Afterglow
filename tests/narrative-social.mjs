@@ -132,3 +132,58 @@ for(const mode of ["exclusive","nonexclusive"]){
  }
 }
 console.log("Atelier agreement variants: all branches, private follow-up and existing relationship preserved");
+
+// B10-R04 lot 4: additional group moments, same real-world cast and schedule.
+// Only the partner expressing the feeling records it; no score or conflict.
+for(const spec of [{"actor":"raven","base":"social.bar.trio","loc":"restaurant","participants":["raven","noah","lily"]},{"actor":"noah","base":"social.cafe.raven-noah","loc":"cafe","participants":["noah","raven"]},{"actor":"lily","base":"social.cafe.lily-noah","loc":"cafe","participants":["lily","noah"]}]){
+ const {actor,base,loc,participants}=spec;
+ let n={...initial,met:[...participants]};
+ for(const [action,extra] of [["closeness",{value:"familiar"}],["closeness",{value:"close"}],["contact",{value:true}],["intent",{side:"player",value:"romantic"}],["intent",{side:"npc",value:"romantic"}],["commit",{}]])n=applyRelationEffect(n,{actor,action,...extra});
+ const next=(state,id,start)=>{
+  const def=C.find(x=>x.id===id);
+  for(let i=0;i<56;i++){
+   const time=W.advanceClock(start.day,start.period,i);
+   for(const loc of def.locations){const found=W.worldCandidates(C,state,{loc,...time}).find(x=>x.scene.id===id);if(found)return found}
+  }
+  throw Error("unreachable "+id);
+ };
+ const prior=next(n,base,{day:2,period:0});
+ const firstId="social."+actor+".shared-moment.";
+ const choice=({raven:"music",noah:"support",lily:"help"})[actor];
+ const groupDone=play(n,prior.context,base,[choice]),after=W.advanceClock(prior.context.day,prior.context.period,4);
+ for(const mode of ["exclusive","nonexclusive"]){
+  const state=applyRelationEffect(groupDone,{actor,action:"agreement",value:mode});
+  const candidate=next(state,firstId+mode,after),ctx=candidate.context;
+  assert.equal(E.eligibleScenes(C,state,ctx).filter(x=>x.family==="social."+actor+".shared-moment").length,1);
+  assert.equal(E.eligibleScenes(C,groupDone,ctx).some(x=>x.id.startsWith(firstId)),false,"legacy undefined agreement");
+  assert.equal(E.eligibleScenes(C,state,{...ctx,participants:ctx.participants.filter(k=>k!==actor),partner:null}).some(x=>x.id.startsWith(firstId)),false);
+  assert.deepEqual(E.cancelScene(E.beginScene(C,state,ctx,candidate.scene.id)),state);
+  const snapshot=JSON.stringify(state);
+  for(const answer of ["together","other","later"]){
+   const done=play(state,ctx,candidate.scene.id,[answer]);
+   assert.deepEqual(done.relations,state.relations);assert.deepEqual(done.social,state.social);assert.deepEqual(done.knowledge,state.knowledge);
+   const memory=M.latestMemory(done,actor,"shared-moment-feeling");
+   assert.equal(memory?.value??null,({together:"shared-joy",other:"uneasy",later:null})[answer]);
+   for(const other of ["esteban","raven","noah","lily"].filter(k=>k!==actor))assert.equal(M.latestMemory(done,other,"shared-moment-feeling"),null);
+   assert.equal(E.eligibleScenes(C,done,{...ctx,day:ctx.day+7}).some(x=>x.id.startsWith(firstId)),false);
+   const follow="social."+actor+".shared-moment-feelings";
+   if(answer==="other"){
+    const meeting=next(done,follow,W.advanceClock(ctx.day,ctx.period));
+    const waited=play(done,meeting.context,follow,["later"]);
+    assert.equal(M.latestMemory(waited,actor,"shared-moment-feeling").value,"uneasy");
+    assert.deepEqual(waited.relations,done.relations);
+    assert.equal(E.eligibleScenes(C,waited,meeting.context).some(x=>x.id===follow),false);
+    const retry=next(waited,follow,W.advanceClock(meeting.context.day,meeting.context.period,4));
+    const heard=play(waited,retry.context,follow,["listen"]);
+    assert.equal(M.latestMemory(heard,actor,"shared-moment-feeling").value,"heard");
+    assert.deepEqual(heard.relations,done.relations);assert.deepEqual(heard.social,done.social);
+    assert.equal(E.eligibleScenes(C,heard,{...retry.context,day:retry.context.day+7}).some(x=>x.id===follow),false);
+   }else{
+    const followDef=C.find(x=>x.id===follow);
+    assert.equal(E.eligibleScenes(C,done,{kind:"talk",partner:actor,participants:[actor],loc:followDef.locations[0],day:ctx.day+7,period:followDef.periods[0]}).some(x=>x.id===follow),false);
+   }
+   assert.equal(JSON.stringify(state),snapshot);
+  }
+ }
+ console.log(actor+": both agreements, three observed choices, privacy and optional follow-up passed");
+}
