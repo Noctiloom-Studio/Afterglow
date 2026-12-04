@@ -31,5 +31,15 @@ Les quatre décors intérieurs sont validés par le responsable du projet le 04/
 
 PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.restaurant et au manifeste. Les anciens WebP sont conservés jusqu'à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
 
+## B10-R06.03 — Les Ateliers Valdés
+Les quatre décors du studio photographique d'Esteban sont validés le 04/12/2026. La version du soir est la référence artistique : deux fenêtres cintrées sur la côte de Lunéa, canapé en cuir à gauche, bureau, étagère d'appareils photo, trois photographies encadrées, trépied et fond de shooting à droite, espace central libre. Les variantes conservent la composition générale ; seules les ambiances lumineuses évoluent, avec de légères variations de détails dues à la génération. Les essais hors sujet et planches groupées sont écartés.
+
+- Matin : `assets/scenes/atelier-morning.png`.
+- Après-midi : `assets/scenes/atelier-afternoon.png`.
+- Soir (référence) : `assets/scenes/atelier-evening.png`.
+- Nuit : `assets/scenes/atelier-night.png`.
+
+PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.atelier et au manifeste. Les anciens WebP sont conservés jusqu'à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
+
 ## Ordre des lots suivants
-03 Ateliers Valdés ; 04 L'Encre de Lune ; 05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+04 L'Encre de Lune ; 05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.

@@ -204,6 +204,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "db9dc1955fbf30f32545f5fa102cdf1f0abf2f6c"
+    },
+    {
+      "id": "atelier-morning",
+      "path": "assets/scenes/atelier-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.03-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "f4ab9cf9c28bbfdd7cc753083809314b92261071"
+    },
+    {
+      "id": "atelier-afternoon",
+      "path": "assets/scenes/atelier-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.03-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "d1c466f7246c0545138df4528d0957192d9839ca"
+    },
+    {
+      "id": "atelier-evening",
+      "path": "assets/scenes/atelier-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.03-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "6843c2ad47b98fa63e26107bbb204fe105d344fb"
+    },
+    {
+      "id": "atelier-night",
+      "path": "assets/scenes/atelier-night.png",
+      "status": "approved",
+      "origin": "B10-R06.03-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "96521a64122762690ba69d87818596e9f1923035"
     }
   ],
   "icons": [
