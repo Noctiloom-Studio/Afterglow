@@ -292,6 +292,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "d833625a75ef472d5b6276e076ca7e638093b175"
+    },
+    {
+      "id": "beach-morning",
+      "path": "assets/scenes/beach-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.05-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "5cf87a34ad0ee260684dd2f4a813fdc30e935f98"
+    },
+    {
+      "id": "beach-afternoon",
+      "path": "assets/scenes/beach-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.05-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "25aa14f7538433464663370df834f7fa615f88c2"
+    },
+    {
+      "id": "beach-evening",
+      "path": "assets/scenes/beach-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.05-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "31e02b69f4c7c546cc0a20fe1269f2d080891e0b"
+    },
+    {
+      "id": "beach-night",
+      "path": "assets/scenes/beach-night.png",
+      "status": "approved",
+      "origin": "B10-R06.05-2026-12-04",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "28bc05ba5615c9d84895153c2b53e0c902292764"
     }
   ],
   "icons": [

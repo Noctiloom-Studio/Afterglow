@@ -51,5 +51,15 @@ Les quatre décors de la librairie de Lily sont validés le 04/12/2026. La versi
 
 PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les sources. Raccordement à timedScenes.books et au manifeste. Les anciens WebP sont conservés jusqu’à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
 
+## B10-R06.05 — Plage de Lunéa
+Les quatre décors de la plage de Lunéa sont validés le 04/12/2026. La version du soir est la référence artistique : promenade en bois, palmier, café fleuri, plage et ville côtière. Les variantes conservent le cadrage général et déclinent les ambiances lumineuses.
+
+- Matin : `assets/scenes/beach-morning.png`.
+- Après-midi : `assets/scenes/beach-afternoon.png`.
+- Soir (référence originale) : `assets/scenes/beach-evening.png`.
+- Nuit : `assets/scenes/beach-night.png`.
+
+PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les fichiers transférés. Raccordement à timedScenes.beach et au manifeste. Les anciens WebP sont conservés jusqu’à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
+
 ## Ordre des lots suivants
-05 Plage ; 06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
