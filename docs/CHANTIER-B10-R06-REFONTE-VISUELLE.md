@@ -61,5 +61,15 @@ Les quatre décors de la plage de Lunéa sont validés le 04/12/2026. La version
 
 PNG originaux 1024 × 1536, sans conversion ni perte ; empreintes Git vérifiées contre les fichiers transférés. Raccordement à timedScenes.beach et au manifeste. Les anciens WebP sont conservés jusqu’à la recette graphique. ARTWORK_ENABLED=false reste inchangé ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
 
+## B10-R06.06 — Appartement : Cuivre
+Les quatre ambiances temporelles Cuivre sont validées le 04/12/2026. Décor paysage natif 1672 × 941, proche du 16:9 ; originaux préservés, pas de rééchantillonnage artificiel. Cible 1920 × 1080 et bandeau 1200 × 400 à vérifier lors de la recette. Le PNG après-midi est réencodé sans perte pour la limite de transfert ; pixels identiques, original préservé en transit privé.
+
+- morning : `assets/scenes/apartment-copper-morning.png` (Git 586ded48ce96b5452c6db75fd1551168b11672f7).
+- afternoon : `assets/scenes/apartment-copper-afternoon.png` (Git 2ddee2ca120374cdf52365b51e523ef2afc4d7cf).
+- evening : `assets/scenes/apartment-copper-evening.png` (Git 86914b01ef78deff842757060ef219066ed9ba03).
+- night : `assets/scenes/apartment-copper-night.png` (Git 8e369a2fe67a306d7bddf934f28bb7bd90dc3ed6).
+
+Sélection par thème équipé et période pour room et apartment ; bandeau Moi utilise la même sélection. Les autres thèmes (Lavande, Minuit, Maison du littoral, Atelier bohème) gardent leur illustration de repli historique en attendant leurs quatre variantes respectives. ARTWORK_ENABLED reste false ; anciens fichiers conservés. Aucun changement de gameplay. Recette CI et rendu graphique à vérifier.
+
 ## Ordre des lots suivants
-06 Appartement ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+06 Appartement (quatre thèmes restants) ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.

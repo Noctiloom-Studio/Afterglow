@@ -336,6 +336,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "28bc05ba5615c9d84895153c2b53e0c902292764"
+    },
+    {
+      "id": "apartment-copper-morning",
+      "path": "assets/scenes/apartment-copper-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-04",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "586ded48ce96b5452c6db75fd1551168b11672f7"
+    },
+    {
+      "id": "apartment-copper-afternoon",
+      "path": "assets/scenes/apartment-copper-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-04",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "2ddee2ca120374cdf52365b51e523ef2afc4d7cf"
+    },
+    {
+      "id": "apartment-copper-evening",
+      "path": "assets/scenes/apartment-copper-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-04",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "86914b01ef78deff842757060ef219066ed9ba03"
+    },
+    {
+      "id": "apartment-copper-night",
+      "path": "assets/scenes/apartment-copper-night.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-04",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "8e369a2fe67a306d7bddf934f28bb7bd90dc3ed6"
     }
   ],
   "icons": [
