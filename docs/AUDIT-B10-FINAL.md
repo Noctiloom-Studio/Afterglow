@@ -60,3 +60,6 @@ Le chantier 13-01 avait déjà retiré le bouton Rejoindre lorsqu'une scène est
 
 ## Suivi du 04/12 — B10-R05, lot 1 (sur dev)
 R01 : trois workflows verts au commit 8a0c402. R05 : nouvelle recette Chromium dédiée sur neuf tailles, prologue réel, premières rencontres des quatre personnages, reprise des scènes actives, rendez-vous accepté via fixture moteur, intégralité des commandes et contrôle de géométrie des textes, confirmation de réinitialisation sans effet (clavier et inert). La pagination revient à la première page à chaque nouvelle réplique. Cache V30. Le rapport est archivé dans qa-captures/active-story-audit.json. CI en attente ; ce lot ne couvre pas encore les quatre arcs profonds en navigateur ni les sessions longues multipersonnages. Aucune modification du canon, de la DA, des prix ou du format de sauvegarde.
+
+### B10-R05.1 — Synchronisation de la recette (04/12)
+Premier run 47345659146 : 6/9 formats, 90 répliques et 6 modales validés ; trois échecs « missing continue » à 768×1024, 1024×768 et 1366×768 sans erreur JS. Midnight signature, parcours narratif historique et Portrait smoke verts. Le test attend désormais le bouton Continuer visible après rechargement asynchrone, comme la recette historique, avant de vérifier strictement la reprise de scène. Aucun contrôle supprimé, aucun changement de jeu ni de cache. Nouvelle CI à confirmer.

@@ -94,7 +94,11 @@ try{
     if(width===390||height===390)await page.screenshot({path:"qa-captures/"+label+"-"+scenario.id+".png"});
     await click("nChoice:"+scenario.choice);
     const snapshot=await page.evaluate(()=>JSON.stringify(s.narrative.active));
-    await page.reload();await click("continue");
+    await page.reload();
+    // The title is rendered asynchronously after the narrative module and save load.
+    // Wait for the actual Continue control, not a fixed delay or a count on an empty DOM.
+    await page.locator('[data-act="continue"]').waitFor({state:"visible"});
+    await click("continue");
     assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative.active)),snapshot);
     await complete(scenario.choice);
    }
