@@ -81,3 +81,6 @@ B10-R02 V2 : moteur après correction 47352664167, Midnight UI 47352664094 et Po
 
 ## 04/12 — B10-R04, état de référence
 B10-R03 lot 3 vert sur dev 2fa0cba (moteur 47355436684, portrait 47355437077, Midnight UI 47355437076). B10-R04 : nouvelle recette des six paires dans les deux ordres et de quatre engagements, confidentialité et effets ciblés. Proposition d'accords explicites dans docs/CHANTIER-B10-R04-ACCORDS.md. Aucun arbitrage d'exclusivité activé, aucun changement de jeu/cache. Main préservée sur demande. CI de référence à confirmer.
+
+## B10-R04 — lot 3
+Accords : moteur vert sur cc88a07 (47357881745), portrait vert sur le code précédent identique (47357749448). Réactions à l'atelier selon accord et choix observé, 5 scènes supplémentaires, sans conflit ni omniscience. Tests moteur ajoutés dans les suites sociales et rendez-vous. Cache V39 ; CI à confirmer, main inchangée.

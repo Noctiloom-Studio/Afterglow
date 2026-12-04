@@ -131,3 +131,30 @@ for(const [state,suffix] of [[accepted,"first"],[hostFamiliar,"known"],[hostInte
  }
 }
 console.log("Studio appointment: six contextual variants x three choices, consent, memories and preserved relationships passed");
+
+ // New agreement-aware host variants: the friendly date remains friendly.
+let bonded=applyRelationEffect(hostFamiliar,{actor:"esteban",action:"closeness",value:"close"});
+bonded=applyRelationEffect(bonded,{actor:"esteban",action:"contact",value:true});
+bonded=applyRelationEffect(bonded,{actor:"esteban",action:"intent",side:"player",value:"romantic"});
+bonded=applyRelationEffect(bonded,{actor:"esteban",action:"intent",side:"npc",value:"romantic"});
+bonded=applyRelationEffect(bonded,{actor:"esteban",action:"commit"});
+for(const mode of ["exclusive","nonexclusive"]){
+ const state=applyRelationEffect(bonded,{actor:"esteban",action:"agreement",value:mode});
+ for(const choice of ["share","quiet","ask"]){
+  const before=JSON.stringify(state);let a=A.beginAppointment(C,state,id,target);
+  assert.equal(a.active.scene,"date.studio-visit."+mode);
+  assert.deepEqual(E.cancelScene(a),state);
+  while(!E.currentBeat(C,a).terminal)a=E.advanceScene(C,a,E.currentBeat(C,a).choices.length?choice:null);
+  const done=E.finishScene(C,a);
+  assert.equal(A.appointmentList(done)[0].status,"completed");
+  assert.equal(M.latestMemory(done,"esteban","atelier-agreement-reaction").value,({share:"shared-joy",quiet:"uneasy",ask:"photo-welcome"})[choice]);
+  for(const k of ["raven","noah","lily"])assert.equal(M.latestMemory(done,k,"atelier-agreement-reaction"),null);
+  assert.deepEqual(done.relations,state.relations);assert.deepEqual(done.social,state.social);assert.deepEqual(done.knowledge,state.knowledge);
+  assert.equal(JSON.stringify(state),before);
+ }
+ const conflict={...state,social:{...state.social,links:{"raven:esteban":{rapport:0,tension:4}}}};
+ assert.equal(A.appointmentCandidates(C,conflict,id,target)[0].scene.id,"date.studio-visit.strained");
+ const promise=M.applyMemoryEffect(state,{action:"promise",key:"review-together",from:"player",to:"esteban"},{day:5,period:0,loc:"atelier",participants:["esteban"]},"social.esteban.plan","yes");
+ assert.equal(A.appointmentCandidates(C,promise,id,target)[0].scene.id,"date.studio-visit.hesitant");
+}
+console.log("Studio agreement variants: six branches, private emotional memory, no sanction and priority passed");

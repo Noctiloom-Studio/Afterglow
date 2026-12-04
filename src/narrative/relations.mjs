@@ -49,6 +49,7 @@ export function validateRelationRequirement(r){
     case "mutual":case "contact":case "clearConflict":case "clearBoundary":case "bonded":relationAssert(typeof r.value==="boolean","boolean required");break;
     case "boundary":case "conflict":relationAssert(relationId(r.key)&&typeof r.value==="boolean","invalid fact key");break;
     case "bond":relationAssert(["none","couple","deep"].includes(r.value),"invalid bond");break;
+    case "agreement":relationAssert(["undecided","exclusive","nonexclusive"].includes(r.value),"invalid agreement requirement");break;
     default:relationAssert(false,"unknown requirement");
   }
   return true;
@@ -70,6 +71,7 @@ export function relationMatches(state,r){
     case "conflict":return v.met&&v.conflicts.includes(r.key)===r.value;
     case "bond":return v.met&&v.bond===r.value;
     case "bonded":return v.met&&(v.bond!=="none")===r.value;
+    case "agreement":return v.met&&(v.agreement??"undecided")===r.value;
   }
 }
 

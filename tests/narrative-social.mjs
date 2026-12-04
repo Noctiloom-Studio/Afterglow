@@ -105,3 +105,30 @@ const alternative=play(known,barPair,"social.bar.deadline",["option"]);
 assert.ok(!E.eligibleScenes(C,alternative,{...barPair,day:10}).some(x=>x.id==="social.bar.repair"));
 for(const scene of socialScenes)assert.ok(Array.from({length:7},(_,i)=>i+1).some(d=>scene.periods.some(p=>scene.locations.some(loc=>scene.participants.every(k=>W.availableAt(loc,d,p).includes(k))))),"no schedule: "+scene.id);
 console.log("Social: directed links, 4 mutually exclusive atelier variants, witness isolation, promise follow-up, group/trio scenes and weekly reachability passed");
+
+ // Same distinction during an unscheduled group encounter.
+let bondedHost=applyRelationEffect(known,{actor:"esteban",action:"closeness",value:"close"});
+bondedHost=applyRelationEffect(bondedHost,{actor:"esteban",action:"intent",side:"player",value:"romantic"});
+bondedHost=applyRelationEffect(bondedHost,{actor:"esteban",action:"intent",side:"npc",value:"romantic"});
+bondedHost=applyRelationEffect(bondedHost,{actor:"esteban",action:"commit"});
+for(const mode of ["exclusive","nonexclusive"]){
+ const state=applyRelationEffect(bondedHost,{actor:"esteban",action:"agreement",value:mode});
+ assert.equal(E.eligibleScenes(C,state,atelier)[0].id,"social.atelier."+mode);
+ assert.equal(E.eligibleScenes(C,state,atelier).filter(x=>x.family==="atelier.visit").length,1);
+ for(const choice of ["art","raven","ask"]){
+  const done=play(state,atelier,"social.atelier."+mode,[choice]);
+  const reaction=M.latestMemory(done,"esteban","atelier-agreement-reaction");
+  assert.equal(reaction.value,({art:"shared-joy",raven:"uneasy",ask:"photo-welcome"})[choice]);
+  assert.deepEqual(done.relations,state.relations);
+  for(const k of ["raven","noah","lily"])assert.equal(M.latestMemory(done,k,"atelier-agreement-reaction"),null);
+  const ctx= {kind:"talk",loc:"atelier",day:8,period:1,partner:"esteban",participants:["esteban"]};
+  const id="social.esteban.atelier-feelings";
+  assert.equal(E.eligibleScenes(C,done,ctx).some(x=>x.id===id),choice==="raven");
+  if(choice==="raven"){
+   const wait=play(done,ctx,id,["later"]);assert.deepEqual(wait.relations,done.relations);assert.equal(M.latestMemory(wait,"esteban","atelier-agreement-reaction").value,"uneasy");
+   const resolved=play(done,ctx,id,["listen"]);assert.deepEqual(resolved.relations,done.relations);assert.equal(M.latestMemory(resolved,"esteban","atelier-agreement-reaction").value,"heard");
+   assert.equal(E.eligibleScenes(C,resolved,{...ctx,day:9}).some(x=>x.id===id),false);
+  }
+ }
+}
+console.log("Atelier agreement variants: all branches, private follow-up and existing relationship preserved");

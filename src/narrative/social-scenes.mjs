@@ -1746,5 +1746,574 @@ export const socialScenes = [
         ]
       }
     }
+  },
+  {
+    "family": "atelier.visit",
+    "title": "Un regard à trois",
+    "kind": "group",
+    "partner": "raven",
+    "host": "esteban",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      1
+    ],
+    "start": "arrival",
+    "id": "social.atelier.exclusive",
+    "priority": 18,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "closenessAtLeast",
+        "value": "familiar"
+      },
+      {
+        "type": "met",
+        "actor": "esteban"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "agreement",
+        "value": "exclusive"
+      }
+    ],
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven s'arrête devant quelques tirages. Esteban relève la tête en vous apercevant.",
+        "next": "est"
+      },
+      "est": {
+        "speaker": "esteban",
+        "text": "Raven, bonjour. Et toi aussi. Je suis heureux de te voir. Je ne savais pas que vous aviez prévu de passer ensemble.",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "Les tirages, éventuellement. On ne t'a rien promis pour la pause.",
+        "next": "explain"
+      },
+      "explain": {
+        "speaker": "esteban",
+        "text": "Dans ce cas, prenez votre temps. Rien n'est prévu d'avance.",
+        "choices": [
+          {
+            "id": "art",
+            "text": "J'aimerais découvrir les photos avec vous deux.",
+            "next": "art"
+          },
+          {
+            "id": "raven",
+            "text": "Je voulais surtout passer du temps avec Raven. On peut revenir.",
+            "next": "private"
+          },
+          {
+            "id": "ask",
+            "text": "Est-ce qu'on peut faire une photo ensemble, si vous en avez envie ?",
+            "next": "ask"
+          }
+        ]
+      },
+      "art": {
+        "speaker": "raven",
+        "text": "D'accord. Mais tu nous expliques la photo, pas tout le contenu de ton appareil.",
+        "next": "art-end"
+      },
+      "art-end": {
+        "speaker": "esteban",
+        "text": "Ça me plaît de partager ce moment tous les trois. Nos amitiés ont toute leur place, même quand on est en couple.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "shared-art",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "shared-art",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "esteban",
+            "to": "raven",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "shared-art"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "raven",
+            "to": "esteban",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "shared-art"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "private": {
+        "speaker": "raven",
+        "text": "Ça me va. Esteban, on te laisse travailler ?",
+        "next": "private-end"
+      },
+      "private-end": {
+        "speaker": "esteban",
+        "text": "Je vous laisse ce moment. Je me sens un peu à l'écart aujourd'hui, mais je sais que notre accord ne remet pas tes amitiés en cause.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "time-with-raven",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "time-with-raven",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "ask": {
+        "speaker": "raven",
+        "text": "Une seule, alors. Et je veux voir le résultat avant que tu en fasses quoi que ce soit.",
+        "next": "ask-end"
+      },
+      "ask-end": {
+        "speaker": "esteban",
+        "text": "Bien sûr, si chacun souhaite être sur la photo. Une photo entre amis, c'est un beau souvenir.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "photo-discussed",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "photo-discussed",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "photo-welcome",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "family": "atelier.visit",
+    "title": "Un regard à trois",
+    "kind": "group",
+    "partner": "raven",
+    "host": "esteban",
+    "participants": [
+      "raven",
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      1
+    ],
+    "start": "arrival",
+    "id": "social.atelier.nonexclusive",
+    "priority": 18,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "met",
+        "actor": "raven"
+      },
+      {
+        "type": "relation",
+        "actor": "raven",
+        "test": "closenessAtLeast",
+        "value": "familiar"
+      },
+      {
+        "type": "met",
+        "actor": "esteban"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "bonded",
+        "value": true
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "agreement",
+        "value": "nonexclusive"
+      }
+    ],
+    "nodes": {
+      "arrival": {
+        "speaker": "narrator",
+        "text": "Raven s'arrête devant quelques tirages. Esteban relève la tête en vous apercevant.",
+        "next": "est"
+      },
+      "est": {
+        "speaker": "esteban",
+        "text": "Raven ! Et toi aussi. Je ne m'attendais pas à vous voir ensemble. Ça me fait plaisir, même si j'ai parfois encore besoin de trouver ma place.",
+        "next": "raven"
+      },
+      "raven": {
+        "speaker": "raven",
+        "text": "Les tirages, éventuellement. On ne t'a rien promis pour la pause.",
+        "next": "explain"
+      },
+      "explain": {
+        "speaker": "esteban",
+        "text": "Dans ce cas, prenez votre temps. Rien n'est prévu d'avance.",
+        "choices": [
+          {
+            "id": "art",
+            "text": "J'aimerais découvrir les photos avec vous deux.",
+            "next": "art"
+          },
+          {
+            "id": "raven",
+            "text": "Je voulais surtout passer du temps avec Raven. On peut revenir.",
+            "next": "private"
+          },
+          {
+            "id": "ask",
+            "text": "Est-ce qu'on peut faire une photo ensemble, si vous en avez envie ?",
+            "next": "ask"
+          }
+        ]
+      },
+      "art": {
+        "speaker": "raven",
+        "text": "D'accord. Mais tu nous expliques la photo, pas tout le contenu de ton appareil.",
+        "next": "art-end"
+      },
+      "art-end": {
+        "speaker": "esteban",
+        "text": "Ça fait du bien de vous voir apprécier les mêmes images. Je suis heureux qu'on puisse partager ce moment.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "shared-art",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "shared-art",
+            "tone": "positive",
+            "source": "observed"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "esteban",
+            "to": "raven",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "shared-art"
+          },
+          {
+            "type": "social",
+            "action": "adjust",
+            "from": "raven",
+            "to": "esteban",
+            "dimension": "rapport",
+            "delta": 2,
+            "reason": "shared-art"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "shared-joy",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      },
+      "private": {
+        "speaker": "raven",
+        "text": "Ça me va. Esteban, on te laisse travailler ?",
+        "next": "private-end"
+      },
+      "private-end": {
+        "speaker": "esteban",
+        "text": "D'accord. J'éprouve un petit pincement, je l'avoue. Notre accord n'efface pas toutes les émotions ; je respecte votre envie de passer du temps ensemble.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "time-with-raven",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "time-with-raven",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "uneasy",
+            "tone": "mixed",
+            "source": "observed"
+          }
+        ]
+      },
+      "ask": {
+        "speaker": "raven",
+        "text": "Une seule, alors. Et je veux voir le résultat avant que tu en fasses quoi que ce soit.",
+        "next": "ask-end"
+      },
+      "ask-end": {
+        "speaker": "esteban",
+        "text": "Avec plaisir, si chacun en a envie. On choisira ensemble avant de conserver quoi que ce soit.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "photo-discussed",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "atelier-visit",
+            "category": "observation",
+            "value": "photo-discussed",
+            "tone": "neutral",
+            "source": "observed"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "observation",
+            "value": "photo-welcome",
+            "tone": "positive",
+            "source": "observed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "social.esteban.atelier-feelings",
+    "title": "Reparler du moment à l'atelier",
+    "kind": "talk",
+    "partner": "esteban",
+    "participants": [
+      "esteban"
+    ],
+    "locations": [
+      "atelier"
+    ],
+    "periods": [
+      0,
+      1,
+      2
+    ],
+    "manual": true,
+    "repeat": "cooldown",
+    "cooldown": 4,
+    "priority": 34,
+    "requires": [
+      {
+        "type": "completed",
+        "scene": "prologue.arrival"
+      },
+      {
+        "type": "relation",
+        "actor": "esteban",
+        "test": "contact",
+        "value": true
+      },
+      {
+        "type": "memory",
+        "actor": "esteban",
+        "key": "atelier-agreement-reaction",
+        "test": "value",
+        "value": "uneasy"
+      }
+    ],
+    "start": "intro",
+    "nodes": {
+      "intro": {
+        "speaker": "esteban",
+        "text": "À l'atelier, j'ai ressenti un peu de jalousie. Ce n'est pas un reproche. Je crois que j'avais besoin de mettre des mots sur ce sentiment.",
+        "choices": [
+          {
+            "id": "listen",
+            "text": "Merci de me le dire. On peut en parler sans remettre en cause nos libertés.",
+            "next": "listen"
+          },
+          {
+            "id": "later",
+            "text": "J'aimerais en reparler un autre jour.",
+            "next": "later"
+          }
+        ]
+      },
+      "listen": {
+        "speaker": "esteban",
+        "text": "Merci de m'avoir écouté. Je ne veux pas que tu changes tes amitiés pour me rassurer. Je me sens mieux d'avoir pu en parler.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "atelier-agreement-reaction",
+            "category": "repair",
+            "value": "heard",
+            "tone": "positive",
+            "source": "experienced"
+          }
+        ]
+      },
+      "later": {
+        "speaker": "esteban",
+        "text": "D'accord. Je respecte ton choix. On pourra y revenir.",
+        "end": true,
+        "effects": []
+      }
+    }
   }
 ];
