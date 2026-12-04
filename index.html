@@ -378,11 +378,25 @@ const paidButton=(label,action,price,cls='',icon='')=>{
  const reason=N.activityBlock(s,price);
  return reason?'<button class="btn ghost" disabled title="'+esc(reason)+'">'+(icon?ico(icon):'')+esc(paidLabel(label,price))+'</button>':btn(paidLabel(label,price),action,cls,icon);
 };
+function appointmentBlock(a){
+ const check=N.A.appointmentReadiness(N.catalog,s.narrative,a.id,timeNow());
+ if(!check.ok)return ({
+  relationship:'Ce rendez-vous n’est plus compatible avec votre relation actuelle.',
+  'not-familiar':'Votre relation actuelle ne permet plus cette sortie.',
+  'group-only':'Cette sortie ne permet pas de rendez-vous romantique.',
+  'venue-hours':'Le lieu n’est pas disponible à ce créneau.',
+  'partner-busy':'Votre partenaire n’est plus disponible à ce créneau.',
+  'host-unavailable':'L’hôte du lieu n’est plus disponible.',
+  reserved:'Ce créneau est déjà occupé.',
+  'scene-active':'Terminez d’abord la scène en cours.',
+  'no-scene':'Aucune scène de rendez-vous n’est disponible actuellement.'
+ })[check.reason]||'Ce rendez-vous n’est pas accessible actuellement.';
+ return N.activityBlock(s,N.ECONOMY[a.purpose==='romantic'?'romantic':'friendly']);
+}
 function appointmentJoin(a,label){
+ const reason=appointmentBlock(a);
+ if(reason)return '<p class="sub">'+esc(reason)+'</p>'+(route==='destination'?btn('Mon agenda','go:agenda','ghost','calendar'):'')+'<p class="sub">Annulation possible depuis l’agenda, sans débit.</p>';
  const price=N.ECONOMY[a.purpose==='romantic'?'romantic':'friendly'];
- const reason=N.activityBlock(s,price);
- if(reason)return '<p class="sub">'+esc(reason)+'</p>';
- if(!N.A.appointmentCandidates(N.catalog,s.narrative,a.id,timeNow()).length)return '<p class="sub">Ce rendez-vous n’est plus compatible. Vous pouvez l’annuler depuis l’agenda.</p>';
  return btn(paidLabel(label,price),'nAttend:'+a.id,'primary','calendar');
 }
 
@@ -441,7 +455,7 @@ function messagesHTML(){
 }
 function agendaHTML(){
  const aps=N.A.appointmentList(s.narrative).filter(x=>['accepted','proposed'].includes(x.status)),current=N.W.worldSlot(s.day,s.period);
- const rows=aps.map(x=>'<div class="panel stack"><strong>'+esc(P[x.partner].name+' · '+activityName(x.activity))+'</strong><span class="sub">'+esc(humanTime(x.day,x.period))+' · '+(x.status==='accepted'?'Accepté':'En attente')+'</span>'+(x.status==='accepted'&&x.slot===current?appointmentJoin(x,'Rejoindre'):x.status==='accepted'?'<p class="sub">Accessible au créneau prévu.</p>':btn('Voir les messages','msg:'+x.partner,'ghost'))+btn('Annuler','nCancelDate:'+x.id,'ghost')+'</div>').join('');
+ const rows=aps.map(x=>'<div class="panel stack"><strong>'+esc(P[x.partner].name+' · '+activityName(x.activity))+'</strong><span class="sub">'+esc(humanTime(x.day,x.period))+' · '+(x.status==='accepted'?'Accepté':'En attente')+'</span>'+(x.status==='accepted'&&x.slot===current?appointmentJoin(x,'Rejoindre'):x.status==='accepted'?'<p class="sub">Disponibilité à confirmer au créneau prévu.</p>':btn('Voir les messages','msg:'+x.partner,'ghost'))+btn('Annuler','nCancelDate:'+x.id,'ghost')+'</div>').join('');
  const events=N.City.eventCalendar(s.day,365).filter(x=>N.W.worldSlot(x.day,x.period)>=current).slice(0,6);
  return title('Agenda')+'<div class="stack agenda-layout">'+panel('Votre journée','<p>'+esc(humanTime(s.day,s.period))+'</p>'+'<p class="sub">'+(s.sleptDay===s.day?'Repos effectué aujourd’hui.':N.sleepRequired(s)?'Sommeil obligatoire maintenant.':'Prévoyez une période de sommeil.')+'</p>')+panel('Rendez-vous',rows||'<p>Aucun rendez-vous prévu.</p>')+panel('Événements de Lunéa',events.map(e=>'<div class="panel stack"><strong>'+esc(e.title)+'</strong><span class="sub">'+esc(humanTime(e.day,e.period)+' · '+locationName(e.loc))+'</span>'+(e.day===s.day&&e.period===s.period?btn('Y aller','guVisit:'+e.loc,'primary'):'')+'</div>').join(''))+btn('Planifier un rendez-vous','go:dates','primary','calendar')+'</div>';
 }
@@ -504,7 +518,7 @@ function previewImport(raw){const next=parseSave(raw);pendingImport=next;confirm
 
 function act(action){if(!N)return;if(s.narrative.active&&!/^(nNext|nChoice:|nFinish|nCancel|back|page:|continue|fullscreen$)/.test(action)){toast('Une scène est en cours.');return}captureDraft();if(action.startsWith('page:')){$('main').mobileTurn?.(Number(action.slice(5)));return}if(/^(nGreeting|nReply:|nClose:|nRespond:|nCounter:)/.test(action))mobileLastReply=true;;const [a,...rest]=action.split(':'),v=rest.join(':');let i=Number(v),p=person();switch(a){
 case 'nVisit':guarded(()=>{const [loc,id]=v.split(':');openScene(loc,id)});break;
- case 'nNext':case 'nChoice':guarded(()=>{applyNarrative(N.E.advanceScene(N.catalog,s.narrative,a==='nNext'?null:v));render()});break;
+ case 'nNext':case 'nChoice':guarded(()=>{applyNarrative(N.E.advanceScene(N.catalog,s.narrative,a==='nNext'?null:v));mobileIndex=0;render()});break;
  case 'nFinish':guarded(()=>{const prologue=s.narrative.active.scene==='prologue.arrival',before=s.narrative;s=N.finish(s);save();if(prologue)resumeGame();else go('companion',true);notifyReceived(before,'Scène enregistrée')});break;
  case 'nCancel':cancelNarrative();break;
  case 'nPurpose':{const activity=N.A.activityList().filter(a=>a.partner===s.focus)[dateIndex];if(v==='romantic'&&(!activity||activity.host||!N.R.interactionAllowed(s.narrative,{kind:'date',partner:s.focus,interaction:'romantic'})))break;datePurpose=v==='romantic'?'romantic':'friendly';dateSlotIndex=0;render();break;}

@@ -117,6 +117,30 @@ try{
  assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,id),"missed");
  // Restore only the test fixture to exercise the other branch of the confirmation.
  await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
+ // Isolated fixture: a real accepted romantic invitation becomes incompatible after a boundary.
+ const blockedId=await page.evaluate(id=>{
+  const original=N.A.appointmentList(s.narrative).find(x=>x.id===id);
+  const created={day:Math.floor(original.createdSlot/4)+1,period:original.createdSlot%4};
+  let n={...s.narrative,appointments:{...s.narrative.appointments,items:s.narrative.appointments.items.filter(x=>x.id!==id)}};
+  n=N.R.applyRelationEffect(n,{actor:"noah",action:"intent",side:"player",value:"romantic"});
+  n=N.R.applyRelationEffect(n,{actor:"noah",action:"intent",side:"npc",value:"romantic"});
+  n=N.A.propose(n,{activityId:original.activity,purpose:"romantic",time:{day:original.day,period:original.period}},created);
+  const key=N.A.appointmentList(n).at(-1).id;
+  n=N.A.respond(n,key,"noah","accept",created);
+  n=N.R.applyRelationEffect(n,{actor:"noah",action:"boundary",key:"no-romance-now",value:true});
+  s={...s,narrative:n};render();return key;
+ },id);
+ const blockedBefore=await page.evaluate(()=>({coins:s.coins,day:s.day,period:s.period}));
+ await click("dialog");
+ assert.match(await page.locator("main").textContent(),/relation actuelle/);
+ assert.equal(await page.locator('[data-act="nAttend:'+blockedId+'"]').count(),0);
+ await click("go:agenda");
+ assert.match(await page.locator("main").textContent(),/relation actuelle/);
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,blockedId),"accepted");
+ await click("nCancelDate:"+blockedId);
+ assert.equal(await page.evaluate(id=>N.A.appointmentList(s.narrative).find(x=>x.id===id).status,blockedId),"cancelled");
+ assert.deepEqual(await page.evaluate(()=>({coins:s.coins,day:s.day,period:s.period})),blockedBefore);
+ await page.evaluate(raw=>{s=parseSave(raw);save();go("companion",true)},dueSnapshot);
  // The shortcut now respects the accepted appointment's actual venue.
  await click("dialog");
  assert.equal(await page.evaluate(()=>route),"destination");
