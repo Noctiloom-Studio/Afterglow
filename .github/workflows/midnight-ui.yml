@@ -23,6 +23,8 @@ jobs:
         if: always()
       - run: node tests/deep-arcs-browser.mjs
         if: always()
+      - run: node tests/multi-contact-browser.mjs
+        if: always()
       - name: Archive real portrait screenshots
         if: always()
         uses: actions/upload-artifact@v4
