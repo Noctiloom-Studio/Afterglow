@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {lifeScenes} from "../src/narrative/life-scenes.mjs";
 import {messageTopics} from "../src/narrative/message-content.mjs";
+import * as T from "../src/narrative/messaging.mjs";
+import {applyRelationEffect} from "../src/narrative/relations.mjs";
 import {catalog,E,W} from "../src/narrative/runtime.mjs";
 const actors=["esteban","raven","noah","lily"];
 const lifeTopics=messageTopics.filter(t=>/^sms-/.test(t.id));
@@ -15,7 +17,8 @@ for(const a of actors){
  assert.ok(sc.length>=15,a+" : au moins 15 scènes vivantes");
  assert.ok(sm.length>=18,a+" : au moins 18 SMS vivants");
  assert.ok(sc.some(x=>x.requires.some(r=>r.test==="closenessAtLeast")),a+" : contenu réservé aux proches");
- assert.ok(sm.some(x=>x.repeat),a+" : au moins un SMS répétable");
+ assert.ok(sm.every(x=>x.repeat==null),a+" : SMS non répétables");
+ assert.equal(sm.filter(x=>!x.after).length,1,a+" : un seul SMS de départ");
 }
 // aucune réplique prononcée par deux protagonistes différents, aucun doublon dans un même contenu
 const owner=new Map(),LONG=25;
@@ -62,4 +65,26 @@ for(let day=2;day<=40;day++)for(let period=0;period<4;period++)for(const loc of 
  }
 }
 for(const a of actors){assert.ok(order[a].length>=8,a+" : l'histoire avance");assert.equal(new Set(order[a]).size,order[a].length,a+" : aucune répétition")}
+// SMS : au plus un sujet par personnage et par jour, dans l'ordre de la chaîne, sans répétition.
+let m={...E.createNarrativeState(),met:actors};
+for(const actor of actors){m=applyRelationEffect(m,{actor,action:"closeness",value:"familiar"});m=applyRelationEffect(m,{actor,action:"closeness",value:"close"});m=applyRelationEffect(m,{actor,action:"contact",value:true})}
+const seenSms={esteban:[],raven:[],noah:[],lily:[]},perDay={};
+for(let slot=8;slot<8+4*60;slot++){
+ const now={day:Math.floor(slot/4)+1,period:slot%4};
+ m=T.tickMessaging(m,now,{spontaneous:true});
+ for(const a of actors){
+  const open=T.thread(m,a).filter(x=>x.awaiting).at(-1);
+  const opts=open?T.replyOptions(m,a,open.id):[];
+  if(opts.length&&!T.pendingConversation(m,a))m=T.reply(m,a,open.id,opts[0].id,now);
+ }
+}
+for(const u of m.messaging.used){
+ if(!u.topic.startsWith("sms-"))continue;
+ seenSms[u.actor].push(u.topic);const key=u.actor+":"+Math.floor(u.slot/4);perDay[key]=(perDay[key]??0)+1;
+}
+for(const [k,v] of Object.entries(perDay))assert.equal(v,1,"un SMS vivant par personnage et par jour : "+k);
+for(const a of actors){
+ assert.ok(seenSms[a].length>=12,a+" : les SMS avancent ("+seenSms[a].length+")");
+ assert.equal(new Set(seenSms[a]).size,seenSms[a].length,a+" : aucune répétition");
+}
 console.log("narrative-life ok");

@@ -43,17 +43,23 @@ export function buildLifeScenes(actor,list){
  });
 }
 
+// Même principe pour les SMS : une chaîne par personnage (sans condition, « familier », « proche »), chaque sujet
+// n'arrive qu'après le précédent et une seule fois ; le moteur n'en ouvre qu'un par personnage et par jour.
 export function buildLifeMessages(actor,list){
- return list.map(sp=>({
-  id:"sms-"+actor+"-"+sp.id,actor,priority:(sp.p??3)/10,repeat:sp.repeat??null,
-  ...(sp.min?{relation:[{test:"closenessAtLeast",value:sp.min}]}:{}),
-  ...(sp.per?{periods:sp.per}:{}),
-  ...(sp.after?{after:"sms-"+actor+"-"+sp.after}:{}),
-  incoming:sp.incoming,
-  options:sp.options.map(([text,reply,value],k)=>({
-   id:["a","b","c"][k],text,reply,
-   ...(value?{memory:{key:"sms-"+actor+"-"+sp.id,value}}:{})
-  }))
- }));
+ const order=list.map((sp,i)=>[RANK[sp.min],i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
+ return list.map((sp,i)=>{
+  const rank=order.indexOf(i),prev=rank>0?list[order[rank-1]].id:null;
+  return {
+   id:"sms-"+actor+"-"+sp.id,actor,priority:(sp.p??3)/10,repeat:null,
+   ...(sp.min?{relation:[{test:"closenessAtLeast",value:sp.min}]}:{}),
+   // sp.per (moment de la journée) n'est plus une condition : avec une chaîne stricte, une période jamais disponible bloquerait tout.
+   ...(prev?{after:"sms-"+actor+"-"+prev}:{}),
+   incoming:sp.incoming,
+   options:sp.options.map(([text,reply,value],k)=>({
+    id:["a","b","c"][k],text,reply,
+    ...(value?{memory:{key:"sms-"+actor+"-"+sp.id,value}}:{})
+   }))
+  };
+ });
 }
 export {CLOSENESS};
