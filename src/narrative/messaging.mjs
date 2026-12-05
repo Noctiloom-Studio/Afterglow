@@ -46,7 +46,7 @@ export function greetingStatus(s,actor,now){
  if(conversationalPending(s,actor))return "pending";
  if(thread(s,actor).some(x=>x.awaiting))return "exchange";
  const last=thread(s,actor).filter(x=>x.from==="player"&&x.kind==="greeting").at(-1);
- if(last&&slot-last.slot<8)return "cooldown";
+ if(last&&slot-last.slot<4)return "cooldown";
  return nextReply(actor,slot)===null?"unavailable":"ready";
 }
 export function pendingConversation(s,actor){return conversationalPending(s,actor)}
@@ -68,7 +68,7 @@ export function incomingTopics(s,now){
  return actors.flatMap(a=>{
  if(!contact(s,a)||!canText(a,slot)||busyThread(s,a))return [];
  const last=box(s).used.filter(x=>x.actor===a).at(-1);
- if(last&&slot-last.slot<8)return [];
+ if(last&&slot-last.slot<4)return [];
  const t=messageTopics.filter(t=>t.actor===a&&eligibleTopic(s,t,slot)).sort((x,y)=>y.priority-x.priority||mix(x.id,slot)-mix(y.id,slot))[0];
  return t?[{actor:a,topic:t.id}]:[];
  });

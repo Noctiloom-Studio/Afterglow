@@ -12,7 +12,7 @@ Ce document complète `PASSATION-NARRATIVE-CLAUDE.md`. Le moteur narratif reste 
 - Aucun accord au féminin ou au masculin pour le joueur.
 - Une scène : 2 à 3 choix, chaque fin enregistre un souvenir et un petit gain de relation.
 - Priorité des scènes : 3 (au-dessus du quotidien de base à 1, sous les arcs et les souvenirs), chaque scène exige la précédente de la chaîne (sans condition, puis « familier », puis « proche »), ne se rejoue pas, et `world.mjs` n’en propose qu’une par personnage et par jour (elle remplace alors le quotidien de base).
-- Priorité des SMS : sous celle des SMS d'origine (les salutations et rappels passent d'abord).
+- SMS : même chaîne par personnage (sans condition, « familier », « proche ») ; chaque sujet arrive après le précédent, une seule fois, et le moteur n'en ouvre qu'un par personnage et par jour (intervalle de 4 créneaux au lieu de 8). Les moments de la journée (`per`) ne sont plus des conditions : une chaîne stricte serait bloquée par une période jamais disponible.
 
 ## Extensions du moteur de SMS (`messaging.mjs`)
 Champs facultatifs d'un sujet : `relation` (liste de tests de proximité), `periods`, `after` (sujet déjà utilisé), réponse en liste (plusieurs bulles) et `memory` sur une option. Les anciens sujets fonctionnent sans changement.
