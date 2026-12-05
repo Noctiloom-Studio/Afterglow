@@ -11,7 +11,7 @@ Ce document complète `PASSATION-NARRATIVE-CLAUDE.md`. Le moteur narratif reste 
 - Vouvoiement tant que le lien est « connu » ; tutoiement seulement dans les contenus réservés aux liens proches (`min:"close"`).
 - Aucun accord au féminin ou au masculin pour le joueur.
 - Une scène : 2 à 3 choix, chaque fin enregistre un souvenir et un petit gain de relation.
-- Priorité des scènes : 3 (au-dessus du quotidien de base à 1, sous les arcs et les souvenirs), repos de 36 créneaux pour ne pas se répéter.
+- Priorité des scènes : 3 (au-dessus du quotidien de base à 1, sous les arcs et les souvenirs), chaque scène exige la précédente de la chaîne (sans condition, puis « familier », puis « proche »), ne se rejoue pas, et `world.mjs` n’en propose qu’une par personnage et par jour (elle remplace alors le quotidien de base).
 - Priorité des SMS : sous celle des SMS d'origine (les salutations et rappels passent d'abord).
 
 ## Extensions du moteur de SMS (`messaging.mjs`)

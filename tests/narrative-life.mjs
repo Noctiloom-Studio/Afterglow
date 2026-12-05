@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {lifeScenes} from "../src/narrative/life-scenes.mjs";
 import {messageTopics} from "../src/narrative/message-content.mjs";
-import {catalog,E} from "../src/narrative/runtime.mjs";
+import {catalog,E,W} from "../src/narrative/runtime.mjs";
 const actors=["esteban","raven","noah","lily"];
 const lifeTopics=messageTopics.filter(t=>/^sms-/.test(t.id));
 const TU=/(?<![\p{L}'’-])((tu|toi|ton|ta|tes)(?![\p{L}-])|t['’]\p{L})/iu;
@@ -41,4 +41,25 @@ for(const t of lifeTopics){
  const all=[t.incoming,...t.options.flatMap(o=>[o.text,...[].concat(o.reply)])];
  for(const x of all){assert.ok(!/\(e\)/.test(x),t.id);if(!close)assert.ok(!TU.test(x),t.id+" : tutoiement avant le lien proche : "+x)}
 }
+// Histoire chronologique : chaque scène se joue une fois, après la précédente de la chaîne ; une seule par personnage et par jour.
+for(const a of actors){
+ const sc=lifeScenes.filter(x=>x.partner===a);
+ assert.ok(sc.every(x=>x.repeat==="once"),a+" : scènes non répétables");
+ assert.equal(sc.filter(x=>!x.requires.some(r=>r.type==="completed"&&r.scene.startsWith("life."))).length,1,a+" : une seule scène de départ");
+}
+let n={...E.createNarrativeState(),met:actors,history:[{scene:"prologue.arrival",slot:0,context:{kind:"first"}}]};
+const order={esteban:[],raven:[],noah:[],lily:[]};
+for(let day=2;day<=40;day++)for(let period=0;period<4;period++)for(const loc of ["atelier","beach","jetty","gallery","restaurant","cafe","books","market","garden"]){
+ const offers=W.worldCandidates(catalog,n,{loc,day,period}).filter(x=>x.scene.id.startsWith("life."));
+ const per={};for(const x of offers){per[x.scene.partner]=(per[x.scene.partner]??0)+1}
+ for(const k of Object.values(per))assert.equal(k,1,"une seule scène vivante par personnage");
+ const pick=offers[0];
+ if(pick&&!n.history.some(h=>h.slot===(day-1)*4+period)){
+  assert.ok(!n.history.some(h=>h.scene.startsWith("life."+pick.scene.partner+".")&&Math.floor(h.slot/4)+1===day),"une par jour");
+  n=E.beginScene(catalog,n,pick.context,pick.scene.id);
+  while(!E.currentBeat(catalog,n).terminal){const b=E.currentBeat(catalog,n);n=E.advanceScene(catalog,n,b.choices.length?b.choices[0].id:null)}
+  n=E.finishScene(catalog,n);order[pick.scene.partner].push(pick.scene.id);
+ }
+}
+for(const a of actors){assert.ok(order[a].length>=8,a+" : l'histoire avance");assert.equal(new Set(order[a]).size,order[a].length,a+" : aucune répétition")}
 console.log("narrative-life ok");
