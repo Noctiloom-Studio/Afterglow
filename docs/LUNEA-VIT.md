@@ -4,7 +4,7 @@ Ce document complète `PASSATION-NARRATIVE-CLAUDE.md`. Le moteur narratif reste 
 
 ## Contenu
 - `src/narrative/life-kit.mjs` : outils d'écriture. `L(...)` décrit une scène, `M(...)` un échange de SMS.
-- `life-esteban.mjs`, `life-raven.mjs`, `life-noah.mjs`, `life-lily.mjs` : 10 à 11 scènes et 12 SMS par protagoniste, avec humour, souvenirs et références entre personnages.
+- `life-esteban.mjs`, `life-raven.mjs`, `life-noah.mjs`, `life-lily.mjs` : 15 à 16 scènes et 18 SMS par protagoniste (second souffle dans `life-more.mjs`), avec humour, souvenirs et références entre personnages.
 - `life-scenes.mjs` : réunit le tout (`lifeScenes`, `lifeMessages`). Les scènes entrent dans le catalogue de `runtime.mjs`, les SMS s'ajoutent à `messageTopics` dans `message-content.mjs`.
 
 ## Règles respectées

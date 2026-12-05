@@ -12,8 +12,8 @@ assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
 assert.equal(new Set(messageTopics.map(x=>x.id)).size,messageTopics.length);
 for(const a of actors){
  const sc=lifeScenes.filter(x=>x.partner===a),sm=lifeTopics.filter(x=>x.actor===a);
- assert.ok(sc.length>=10,a+" : au moins 10 scènes vivantes");
- assert.ok(sm.length>=12,a+" : au moins 12 SMS vivants");
+ assert.ok(sc.length>=15,a+" : au moins 15 scènes vivantes");
+ assert.ok(sm.length>=18,a+" : au moins 18 SMS vivants");
  assert.ok(sc.some(x=>x.requires.some(r=>r.test==="closenessAtLeast")),a+" : contenu réservé aux proches");
  assert.ok(sm.some(x=>x.repeat),a+" : au moins un SMS répétable");
 }
