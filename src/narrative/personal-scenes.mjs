@@ -4515,8 +4515,17 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "esteban",
-        "atLeast": 1,
-        "atMost": 1
+        "atLeast": 1
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.esteban.stage-2"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.esteban.stage-3"
       },
       {
         "type": "after",
@@ -4604,8 +4613,12 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "esteban",
-        "atLeast": 2,
-        "atMost": 2
+        "atLeast": 2
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.esteban.stage-3"
       },
       {
         "type": "after",
@@ -4692,8 +4705,17 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "raven",
-        "atLeast": 1,
-        "atMost": 1
+        "atLeast": 1
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.raven.stage-2"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.raven.stage-3"
       },
       {
         "type": "after",
@@ -4780,8 +4802,12 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "raven",
-        "atLeast": 2,
-        "atMost": 2
+        "atLeast": 2
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.raven.stage-3"
       },
       {
         "type": "after",
@@ -4868,8 +4894,17 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "noah",
-        "atLeast": 1,
-        "atMost": 1
+        "atLeast": 1
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.noah.stage-2"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.noah.stage-3"
       },
       {
         "type": "after",
@@ -4956,8 +4991,12 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "noah",
-        "atLeast": 2,
-        "atMost": 2
+        "atLeast": 2
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.noah.stage-3"
       },
       {
         "type": "after",
@@ -5045,8 +5084,17 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "lily",
-        "atLeast": 1,
-        "atMost": 1
+        "atLeast": 1
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.lily.stage-2"
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.lily.stage-3"
       },
       {
         "type": "after",
@@ -5134,8 +5182,12 @@ export const personalScenes = [
       {
         "type": "arc",
         "actor": "lily",
-        "atLeast": 2,
-        "atMost": 2
+        "atLeast": 2
+      },
+      {
+        "type": "notKnows",
+        "actor": "player",
+        "fact": "arc.lily.stage-3"
       },
       {
         "type": "after",
