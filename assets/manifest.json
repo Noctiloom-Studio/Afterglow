@@ -380,6 +380,50 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "8e369a2fe67a306d7bddf934f28bb7bd90dc3ed6"
+    },
+    {
+      "id": "apartment-lavender-morning",
+      "path": "assets/scenes/apartment-lavender-morning.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-05",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "757fbb852dee3a5c0f1fb01b30163c73340fa035"
+    },
+    {
+      "id": "apartment-lavender-afternoon",
+      "path": "assets/scenes/apartment-lavender-afternoon.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-05",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "563e2568f77d46543db2d5839fdb6d23440bc78c"
+    },
+    {
+      "id": "apartment-lavender-evening",
+      "path": "assets/scenes/apartment-lavender-evening.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-05",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "651f69045c099b173bcfe7dbf2f92a687deb0ec7"
+    },
+    {
+      "id": "apartment-lavender-night",
+      "path": "assets/scenes/apartment-lavender-night.png",
+      "status": "approved",
+      "origin": "B10-R06.06-2026-12-05",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "gitBlob": "a0cf871948383afc884310de25d2661526ff5f01"
     }
   ],
   "icons": [

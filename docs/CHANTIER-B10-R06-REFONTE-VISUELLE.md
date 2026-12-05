@@ -69,7 +69,17 @@ Les quatre ambiances temporelles Cuivre sont validées le 04/12/2026. Décor pay
 - evening : `assets/scenes/apartment-copper-evening.png` (Git 86914b01ef78deff842757060ef219066ed9ba03).
 - night : `assets/scenes/apartment-copper-night.png` (Git 8e369a2fe67a306d7bddf934f28bb7bd90dc3ed6).
 
-Sélection par thème équipé et période pour room et apartment ; bandeau Moi utilise la même sélection. Les autres thèmes (Lavande, Minuit, Maison du littoral, Atelier bohème) gardent leur illustration de repli historique en attendant leurs quatre variantes respectives. ARTWORK_ENABLED reste false ; anciens fichiers conservés. Aucun changement de gameplay. Recette CI et rendu graphique à vérifier.
+Sélection par thème équipé et période pour room et apartment ; bandeau Moi utilise la même sélection. Les autres thèmes (Minuit, Maison du littoral, Atelier bohème) gardent leur illustration de repli historique en attendant leurs quatre variantes respectives. ARTWORK_ENABLED reste false ; anciens fichiers conservés. Aucun changement de gameplay. Recette CI et rendu graphique à vérifier.
+
+## B10-R06.06 — Appartement : Lavande
+Les quatre ambiances sont validées le 05/12/2026. Décor paysage natif 1672 × 941, palette lavande, crème et bois ; même composition et mobilier pour les quatre périodes, variations lumineuses et légères variations de texture issues de la génération. PNG originaux transférés sans conversion ni perte ; empreintes Git identiques aux sources.
+
+- morning : `assets/scenes/apartment-lavender-morning.png` (Git 757fbb852dee3a5c0f1fb01b30163c73340fa035).
+- afternoon : `assets/scenes/apartment-lavender-afternoon.png` (Git 563e2568f77d46543db2d5839fdb6d23440bc78c).
+- evening : `assets/scenes/apartment-lavender-evening.png` (Git 651f69045c099b173bcfe7dbf2f92a687deb0ec7).
+- night : `assets/scenes/apartment-lavender-night.png` (Git a0cf871948383afc884310de25d2661526ff5f01).
+
+Sélection par thème équipé et période pour room et apartment, y compris le bandeau Moi. ARTWORK_ENABLED reste false ; aucun changement de gameplay. Recette CI et rendu graphique à vérifier avant promotion.
 
 ## Ordre des lots suivants
-06 Appartement (quatre thèmes restants) ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
+06 Appartement (trois thèmes restants) ; 07 autres destinations ; 08 titre ; 09 portraits/sprites ; 10 illustrations narratives.
