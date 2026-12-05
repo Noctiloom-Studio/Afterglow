@@ -1698,7 +1698,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "raven",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Je suis derrière le comptoir si tu passes. Évite de demander un morceau avant que j’aie fini mon café.",
         "end": true,
         "effects": [
           {
@@ -1709,7 +1709,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "raven",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Bonne promenade. Et si tu entends quelqu’un se plaindre de ma musique, indique-lui le bar d’en face.",
         "end": true,
         "effects": [
           {
@@ -1779,7 +1779,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "lily",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Si vous voyez la lampe allumée à la librairie, entrez. Il y a toujours un livre à feuilleter sur la table.",
         "end": true,
         "effects": [
           {
@@ -1790,7 +1790,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "lily",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Je vous laisse à votre café. Au plaisir de vous revoir entre les étagères.",
         "end": true,
         "effects": [
           {
@@ -1860,7 +1860,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "esteban",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Vous me verrez sans doute traîner vers l’atelier. S’il y a de la lumière, on peut parler des images.",
         "end": true,
         "effects": [
           {
@@ -1871,7 +1871,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "esteban",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Le quartier est agréable à cette heure. Vous aurez le temps de revenir sur vos pas si quelque chose vous plaît.",
         "end": true,
         "effects": [
           {
@@ -1941,7 +1941,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "esteban",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Je laisse souvent un tirage à Lily. Le prochain, regardez-le avant de lui demander ce qu’elle en pense. J’aimerais avoir deux avis.",
         "end": true,
         "effects": [
           {
@@ -1952,7 +1952,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "esteban",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Bien sûr. J’étais venu regarder les tirages moi-même. Je vais essayer de penser à rendre la place devant la vitrine.",
         "end": true,
         "effects": [
           {

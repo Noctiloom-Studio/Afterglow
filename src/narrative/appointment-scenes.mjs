@@ -106,27 +106,32 @@ export const appointmentScenes = [
       "arrival": {
         "speaker": "narrator",
         "text": "Esteban range son appareil pour marcher à votre rythme.",
-        "next": "hello"
+        "next": "setup"
       },
       "hello": {
         "speaker": "esteban",
-        "text": "J'apprécie de passer ce moment avec vous, sans avoir à produire une image.",
+        "text": "J’avais prévu de vous montrer la dernière lumière sur les vitres. Si vous avez déjà trouvé mieux, je vous suis.",
         "choices": [
           {
             "id": "talk",
-            "text": "Parlons un peu de ce qui nous entoure.",
-            "next": "talk"
+            "text": "On pourrait chercher ensemble un endroit où revenir.",
+            "next": "talk-reply"
           },
           {
             "id": "quiet",
-            "text": "Profitons simplement de ce moment.",
-            "next": "quiet"
+            "text": "Je préfère qu’on marche encore un peu, tranquillement.",
+            "next": "quiet-reply"
+          },
+          {
+            "id": "share",
+            "text": "J’ai passé du temps à chercher un endroit où j’aurais envie de rester. Toi, tu en as trouvé un ?",
+            "next": "share-reply"
           }
         ]
       },
       "talk": {
         "speaker": "esteban",
-        "text": "J'aime bien ce que vous avez remarqué. Je n'aurais pas regardé cet endroit de la même façon.",
+        "text": "Là, près de ce banc ? D’accord. Je viendrai sans regarder la météo.",
         "end": true,
         "effects": [
           {
@@ -144,7 +149,7 @@ export const appointmentScenes = [
       },
       "quiet": {
         "speaker": "esteban",
-        "text": "Alors laissons l'appareil dans le sac un moment.",
+        "text": "Si on se perd, tant mieux. J’aime bien pouvoir marcher avec vous sans me demander ce que je vais en rapporter.",
         "end": true,
         "effects": [
           {
@@ -157,6 +162,100 @@ export const appointmentScenes = [
             "value": "shared-quiet",
             "tone": "positive",
             "source": "experienced"
+          }
+        ]
+      },
+      "setup": {
+        "speaker": "esteban",
+        "text": "J’ai laissé l’appareil dans son étui. Pour cette promenade, j’aimerais que vous puissiez voir ce que je regarde quand je ne travaille pas.",
+        "next": "hello"
+      },
+      "talk-reply": {
+        "speaker": "esteban",
+        "text": "Promis, je peux prendre un chemin que je n’ai pas repéré. J’ai même envie que vous le choisissiez.",
+        "next": "talk"
+      },
+      "quiet-reply": {
+        "speaker": "esteban",
+        "text": "Bien sûr. Je ralentis. Au retour, on verra l’ombre des maisons reculer dans l’autre sens.",
+        "next": "quiet"
+      },
+      "share": {
+        "speaker": "esteban",
+        "text": "J’aimerais pouvoir dire ça aussi. Il faut que je pense davantage à prendre des nouvelles en chemin.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "roots",
+            "tone": "neutral",
+            "source": "told"
+          }
+        ]
+      },
+      "share-reply": {
+        "speaker": "esteban",
+        "text": "Je ne le savais pas encore sur le moment. Quand je repartais d’ici enfant, la baie me paraissait encore tout près après plusieurs heures de route.",
+        "next": "share-followup"
+      },
+      "share-followup": {
+        "speaker": "esteban",
+        "text": "Aujourd’hui, je sais quand un endroit me manque. Je ne l’avais jamais vraiment dit à voix haute.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Je garde mes attaches même quand je pars loin.",
+            "next": "share"
+          },
+          {
+            "id": "b",
+            "text": "Pour moi, je sais que je suis chez moi quand j’ai quelqu’un à retrouver.",
+            "next": "share-other"
+          }
+        ]
+      },
+      "share-other": {
+        "speaker": "esteban",
+        "text": "J’ai envie de faire partie des gens qui comptent dans ce sens-là. Il faudra qu’on se laisse le temps.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "appointment-photo-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "esteban",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "roots",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       }
@@ -268,27 +367,32 @@ export const appointmentScenes = [
       "arrival": {
         "speaker": "narrator",
         "text": "Noah arrive sans tablier, les mains libres.",
-        "next": "hello"
+        "next": "setup"
       },
       "hello": {
         "speaker": "noah",
-        "text": "Merci pour cette parenthèse. J'avais besoin de ralentir.",
+        "text": "J’aime descendre jusqu’à l’eau après le service. Aujourd’hui, j’ai demandé de l’aide pour fermer à l’heure. J’avais envie de venir ici sans être en retard.",
         "choices": [
           {
             "id": "talk",
-            "text": "Parlons un peu de ce qui nous entoure.",
-            "next": "talk"
+            "text": "On regarde ce que tu as apporté et on partage ?",
+            "next": "talk-reply"
           },
           {
             "id": "quiet",
-            "text": "Profitons simplement de ce moment.",
-            "next": "quiet"
+            "text": "Je profiterais bien du paysage avant de manger.",
+            "next": "quiet-reply"
+          },
+          {
+            "id": "share",
+            "text": "Quand j’apprécie vraiment quelqu’un, j’ai du mal à demander du temps pour moi.",
+            "next": "share-reply"
           }
         ]
       },
       "talk": {
         "speaker": "noah",
-        "text": "C'est agréable de parler d'autre chose que du travail.",
+        "text": "Ça me plaît de vous le faire goûter ici. Je passe trop de temps à attendre qu’on ait fini pour demander si c’était bon.",
         "end": true,
         "effects": [
           {
@@ -306,7 +410,7 @@ export const appointmentScenes = [
       },
       "quiet": {
         "speaker": "noah",
-        "text": "On peut aussi marcher sans parler. Ça me convient.",
+        "text": "Regardez, le premier bateau a déjà allumé ses feux. On peut attendre le deuxième si vous voulez.",
         "end": true,
         "effects": [
           {
@@ -319,6 +423,100 @@ export const appointmentScenes = [
             "value": "shared-quiet",
             "tone": "positive",
             "source": "experienced"
+          }
+        ]
+      },
+      "setup": {
+        "speaker": "noah",
+        "text": "Le sac paraît lourd car j’ai emporté de quoi goûter. J’ai aussi pensé qu’on pourrait décider en marchant de ce qui nous fait envie.",
+        "next": "hello"
+      },
+      "talk-reply": {
+        "speaker": "noah",
+        "text": "Volontiers. J’ai coupé le gâteau de travers. La plus grosse moitié est pour la personne qui s’en aperçoit.",
+        "next": "talk"
+      },
+      "quiet-reply": {
+        "speaker": "noah",
+        "text": "On peut prendre nos chaises imaginaires et s’asseoir sur le sable. Je crois que j’ai surtout apporté le sac pour me donner une contenance.",
+        "next": "quiet"
+      },
+      "share": {
+        "speaker": "noah",
+        "text": "On peut se le dire simplement quand ça arrive. Si je te propose une promenade, tu as le droit de vouloir la faire toi-même.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "alone-time",
+            "tone": "neutral",
+            "source": "told"
+          }
+        ]
+      },
+      "share-reply": {
+        "speaker": "noah",
+        "text": "Je comprends ce que tu veux dire. Il m’a fallu du temps pour oser dire que je voulais garder un soir libre avant de le remplir de quelque chose.",
+        "next": "share-followup"
+      },
+      "share-followup": {
+        "speaker": "noah",
+        "text": "Si on a besoin d’un soir chacun, on peut en parler pendant qu’on a encore envie de se revoir.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "J’ai besoin d’un soir de libre de temps en temps.",
+            "next": "share"
+          },
+          {
+            "id": "b",
+            "text": "J’ai surtout besoin de pouvoir dire que je suis fatigué sans inquiéter l’autre.",
+            "next": "share-other"
+          }
+        ]
+      },
+      "share-other": {
+        "speaker": "noah",
+        "text": "Je comprends. Si tu me dis que tu as besoin de repos, je te croirai. On se retrouvera quand tu auras récupéré.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "appointment-seaside-break",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "noah",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "alone-time",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       }
@@ -430,27 +628,32 @@ export const appointmentScenes = [
       "arrival": {
         "speaker": "narrator",
         "text": "Lily tient un livre sous le bras mais le garde fermé.",
-        "next": "hello"
+        "next": "setup"
       },
       "hello": {
         "speaker": "lily",
-        "text": "J'aime pouvoir partager ce silence avec vous.",
+        "text": "J’ai répété une question en marchant, puis j’ai oublié laquelle en te voyant. Il y avait une barque qui grinçait exactement au bon moment.",
         "choices": [
           {
             "id": "talk",
-            "text": "Parlons un peu de ce qui nous entoure.",
-            "next": "talk"
+            "text": "J’aimerais savoir ce que tu aurais eu envie de me demander.",
+            "next": "talk-reply"
           },
           {
             "id": "quiet",
-            "text": "Profitons simplement de ce moment.",
-            "next": "quiet"
+            "text": "On peut laisser la question revenir toute seule.",
+            "next": "quiet-reply"
+          },
+          {
+            "id": "share",
+            "text": "Je me rappelle souvent d’un lieu à cause de la personne avec qui j’y étais.",
+            "next": "share-reply"
           }
         ]
       },
       "talk": {
         "speaker": "lily",
-        "text": "J'aime cette façon de voir les choses. On pourrait imaginer la suite.",
+        "text": "Maintenant, je choisirais peut-être le moment où j’ai perdu ma question. Il me plaît, ce silence avant de se reconnaître.",
         "end": true,
         "effects": [
           {
@@ -468,7 +671,7 @@ export const appointmentScenes = [
       },
       "quiet": {
         "speaker": "lily",
-        "text": "Oui, le bruit des vagues suffit parfois.",
+        "text": "J’aurais du mal à raconter ça à quelqu’un qui n’était pas là. Ça me donne envie d’en garder une phrase, rien que pour moi.",
         "end": true,
         "effects": [
           {
@@ -481,6 +684,100 @@ export const appointmentScenes = [
             "value": "shared-quiet",
             "tone": "positive",
             "source": "experienced"
+          }
+        ]
+      },
+      "setup": {
+        "speaker": "lily",
+        "text": "J’ai apporté un livre sans marque-page. J’ai eu envie de voir si je pouvais revenir ici sans avoir une citation toute prête.",
+        "next": "hello"
+      },
+      "talk-reply": {
+        "speaker": "lily",
+        "text": "Je crois que c’était : qu’est-ce que tu aurais envie de garder de cette journée ? Je ne savais pas très bien comment le dire sans avoir l’air de la terminer.",
+        "next": "talk"
+      },
+      "quiet-reply": {
+        "speaker": "lily",
+        "text": "D’accord. On peut écouter encore un peu la barque. Si quelqu’un nous entend, on dira que c’était du temps très bien employé.",
+        "next": "quiet"
+      },
+      "share": {
+        "speaker": "lily",
+        "text": "Je peux t’en laisser la première phrase. On verra plus tard si je me souviens de la même façon que toi.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "shared-places",
+            "tone": "neutral",
+            "source": "told"
+          }
+        ]
+      },
+      "share-reply": {
+        "speaker": "lily",
+        "text": "Je comprends. Je cherchais le meilleur point de vue pour ce soir et je n’ai même pas vérifié où le soleil se couchait en arrivant.",
+        "next": "share-followup"
+      },
+      "share-followup": {
+        "speaker": "lily",
+        "text": "Je saurai quand même très bien vous dire de quel bout de la plage je parle.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Je garde ces souvenirs par écrit.",
+            "next": "share"
+          },
+          {
+            "id": "b",
+            "text": "Je préfère laisser les souvenirs revenir d’eux-mêmes.",
+            "next": "share-other"
+          }
+        ]
+      },
+      "share-other": {
+        "speaker": "lily",
+        "text": "Alors je te laisserai les retrouver. J’aime ce que tu remarques quand je n’ai pas encore eu le temps de te raconter ma version.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "appointment-reading-walk",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "lily",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "shared-places",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       }
@@ -592,27 +889,32 @@ export const appointmentScenes = [
       "arrival": {
         "speaker": "narrator",
         "text": "Raven arrive sans avoir à surveiller le comptoir.",
-        "next": "hello"
+        "next": "setup"
       },
       "hello": {
         "speaker": "raven",
-        "text": "J'avais envie de passer du temps avec vous, tout simplement.",
+        "text": "Ça m’a fait bizarre de prendre cette rue sans avoir une caisse à fermer. Pour une fois, j’ai envie de voir où on en arrive sans regarder l’heure.",
         "choices": [
           {
             "id": "talk",
-            "text": "Parlons un peu de ce qui nous entoure.",
-            "next": "talk"
+            "text": "J’aime les sorties où on peut changer d’avis en chemin.",
+            "next": "talk-reply"
           },
           {
             "id": "quiet",
-            "text": "Profitons simplement de ce moment.",
-            "next": "quiet"
+            "text": "J’ai envie qu’on s’assoie et qu’on regarde la mer.",
+            "next": "quiet-reply"
+          },
+          {
+            "id": "share",
+            "text": "Je vais te confier quelque chose : j’ai eu le trac avant de venir.",
+            "next": "share-reply"
           }
         ]
       },
       "talk": {
         "speaker": "raven",
-        "text": "Ça me plaît. On change d'air un peu.",
+        "text": "Le muret me plaît. On peut s’y poser ? Je peux enfin entendre ce que tu dis à moins de deux mètres.",
         "end": true,
         "effects": [
           {
@@ -630,7 +932,7 @@ export const appointmentScenes = [
       },
       "quiet": {
         "speaker": "raven",
-        "text": "Bonne idée. Pas besoin de remplir chaque minute.",
+        "text": "Je pensais que le silence me gênerait. Là, je pourrais rester un bon moment.",
         "end": true,
         "effects": [
           {
@@ -643,6 +945,100 @@ export const appointmentScenes = [
             "value": "shared-quiet",
             "tone": "positive",
             "source": "experienced"
+          }
+        ]
+      },
+      "setup": {
+        "speaker": "raven",
+        "text": "J’ai laissé les clés à mon équipe. Je les ai vérifiées deux fois dans ma poche avant de comprendre que j’étais libre.",
+        "next": "hello"
+      },
+      "talk-reply": {
+        "speaker": "raven",
+        "text": "Très bien. J’avais élaboré un plan en deux points : marcher, puis jeter mon plan. On a déjà bien avancé.",
+        "next": "talk"
+      },
+      "quiet-reply": {
+        "speaker": "raven",
+        "text": "Je prends le côté vent. J’ai la veste pour ça. Et si je me plains, je saurai à qui m’en prendre.",
+        "next": "quiet"
+      },
+      "share": {
+        "speaker": "raven",
+        "text": "Alors je garde ma blague sur la veste pour la prochaine sortie. Elle gagnera à avoir un peu de recul.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "date-nerves",
+            "tone": "neutral",
+            "source": "told"
+          }
+        ]
+      },
+      "share-reply": {
+        "speaker": "raven",
+        "text": "Attends. Ça me soulage de l’entendre. J’ai changé de veste trois fois et je n’ai trouvé personne à qui raconter ça.",
+        "next": "share-followup"
+      },
+      "share-followup": {
+        "speaker": "raven",
+        "text": "La prochaine fois, on pourra simplement se dire qu’on a le trac. Je viendrai quand même.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Je me détends quand on peut rire ensemble.",
+            "next": "share"
+          },
+          {
+            "id": "b",
+            "text": "Je suis à l’aise quand je sais que je peux te dire ce que je ressens.",
+            "next": "share-other"
+          }
+        ]
+      },
+      "share-other": {
+        "speaker": "raven",
+        "text": "Tu peux commencer même si c’est maladroit. Je viens de te parler de ma veste trois fois, tu vois ce que ça donne.",
+        "end": true,
+        "effects": [
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "appointment-sunset-raven",
+            "category": "moment",
+            "value": "shared-conversation",
+            "tone": "positive",
+            "source": "experienced"
+          },
+          {
+            "type": "memory",
+            "action": "record",
+            "actor": "raven",
+            "subject": "player",
+            "key": "date-disclosure",
+            "category": "preference",
+            "value": "date-nerves",
+            "tone": "neutral",
+            "source": "told"
           }
         ]
       }

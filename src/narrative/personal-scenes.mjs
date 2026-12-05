@@ -40,7 +40,7 @@ export const personalScenes = [
         "atLeast": 0
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -102,6 +102,11 @@ export const personalScenes = [
             "fact": "arc.esteban.stage-0"
           }
         ]
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "J’ai couvert le mur de tirages de la baie. Quand j’en enlève un, j’ai l’impression de perdre le chemin par lequel je suis arrivé au suivant.",
+        "next": "hello"
       }
     }
   },
@@ -155,7 +160,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -198,6 +203,11 @@ export const personalScenes = [
         "text": "Bien sûr. Je préfère que chacun garde son rythme.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Je vous ai laissé une chaise près de la table des tirages. Je m’en suis aperçu en rentrant hier. C’est la première fois que je ne la replie pas.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -265,7 +275,7 @@ export const personalScenes = [
         "fact": "arc.esteban.confidence"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -323,6 +333,11 @@ export const personalScenes = [
         "text": "Pas de problème. Il y a des choses qu'on peut laisser de côté.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "On me demande parfois pourquoi je voyage autant. J’ai de bonnes réponses pour le travail. Pour le reste, je les ai longtemps rangées avec les photos.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -403,7 +418,7 @@ export const personalScenes = [
         "fact": "arc.esteban.separated"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -411,18 +426,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui. J'aimerais explorer cette relation avec vous.",
+            "text": "J’ai envie d’essayer. J’aimerais qu’on se dise quand on a besoin d’espace.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je tiens à vous, mais je préfère une amitié.",
+            "text": "J’aime le temps qu’on passe ensemble, et je le vois comme une amitié.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je ne suis pas encore prêt à décider.",
+            "text": "J’ai besoin de temps pour savoir quelle place j’ai envie de te faire.",
             "next": "wait"
           }
         ]
@@ -500,7 +515,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "esteban",
-        "text": "D'accord. Je n'ai pas envie de transformer cette conversation en ultimatum.",
+        "text": "Je peux attendre. On peut encore partager une balade sans savoir ce qui viendra après.",
         "end": true,
         "effects": [
           {
@@ -511,6 +526,11 @@ export const personalScenes = [
             "value": "romantic"
           }
         ]
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Quand quelque chose me plaît, je me débrouille d’habitude pour qu’on puisse croire que je suis là par hasard. Avec vous, ça devient un peu ridicule.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -588,7 +608,7 @@ export const personalScenes = [
         "since": "romance"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -662,7 +682,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "esteban",
-        "text": "D'accord. Je n'ai pas envie de transformer cette conversation en ultimatum.",
+        "text": "Restons-en là pour aujourd’hui. J’ai dit ce que j’avais besoin de vous dire.",
         "end": true,
         "effects": []
       },
@@ -712,6 +732,11 @@ export const personalScenes = [
             "source": "experienced"
           }
         ]
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Je n’ai pas arrêté de penser à mon prochain déplacement. J’ai surtout envie qu’on puisse parler de ce qui se passe entre les deux retours.",
+        "next": "hello"
       }
     },
     "interaction": "romantic",
@@ -777,7 +802,7 @@ export const personalScenes = [
         "since": "separation"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -827,9 +852,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "esteban",
-        "text": "D'accord. Je n'ai pas envie de transformer cette conversation en ultimatum.",
+        "text": "C’était important de le demander. Prenons le temps de voir ce qui nous ferait du bien.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Je me suis surpris à vous raconter mes dates avant de réserver le billet. Il me plaît de savoir quand je vais vous revoir.",
+        "next": "hello"
       }
     },
     "interaction": "couple",
@@ -919,7 +949,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "esteban",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "Très bien. S’il y a autre chose à dire, on le dira sans se cacher derrière un départ.",
         "end": true,
         "effects": []
       }
@@ -983,7 +1013,7 @@ export const personalScenes = [
       },
       "end": {
         "speaker": "esteban",
-        "text": "Je ne vais pas prétendre que ça ne me touche pas. Mais je respecte votre décision. Prenons chacun le temps dont nous avons besoin.",
+        "text": "J’ai besoin qu’on se quitte en se disant les choses une seule fois, clairement. Je vais marcher de mon côté.",
         "end": true,
         "effects": [
           {
@@ -1011,7 +1041,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "esteban",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "Je tiens encore à nous. Je voudrais comprendre ce qui nous a éloignés avant qu’on fasse d’autres projets.",
         "end": true,
         "effects": []
       }
@@ -1069,7 +1099,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "esteban",
@@ -1121,6 +1151,11 @@ export const personalScenes = [
             "fact": "arc.esteban.stage-3"
           }
         ]
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Sur la dernière photo, j’ai finalement écrit le prénom de la vendeuse comme elle me l’a demandé. Son fils l’a reconnu à l’autre bout de la salle.",
+        "next": "hello"
       }
     }
   },
@@ -1163,7 +1198,7 @@ export const personalScenes = [
         "atLeast": 0
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1225,6 +1260,11 @@ export const personalScenes = [
             "fact": "arc.raven.stage-0"
           }
         ]
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "Je fais jouer les morceaux au bar avant de répondre aux groupes. Je veux savoir si je lèverais la tête en étant assise au fond.",
+        "next": "hello"
       }
     }
   },
@@ -1277,7 +1317,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1320,6 +1360,11 @@ export const personalScenes = [
         "text": "Aucun problème. Je ne vais pas vous demander de signer un contrat d'amitié.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "D’habitude je sais exactement quoi dire à quelqu’un qui traîne au comptoir. Vous, je me surprends à vous écouter jusqu’au bout.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -1386,7 +1431,7 @@ export const personalScenes = [
         "fact": "arc.raven.confidence"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1444,6 +1489,11 @@ export const personalScenes = [
         "text": "Ça me va. Je n'ai rien à prouver en racontant ça.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "Je peux vous raconter cent soirées au Raven. Il y en a une poignée sur lesquelles je change de sujet dès qu’on pose la bonne question.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -1523,7 +1573,7 @@ export const personalScenes = [
         "fact": "arc.raven.separated"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1531,18 +1581,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui. J'aimerais explorer cette relation avec vous.",
+            "text": "Tu me plais aussi. On se le dit si l’un de nous a un doute ?",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je tiens à vous, mais je préfère une amitié.",
+            "text": "Je tiens à toi. Pour moi, c’est de l’amitié.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je ne suis pas encore prêt à décider.",
+            "text": "Je ne sais pas encore. J’aimerais pouvoir te le dire quand j’en serai sûr.",
             "next": "wait"
           }
         ]
@@ -1620,7 +1670,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "raven",
-        "text": "D'accord. Vous n'avez pas à répondre pour me faire plaisir.",
+        "text": "Ça marche. Je ne vais pas te demander un verdict avant la fermeture.",
         "end": true,
         "effects": [
           {
@@ -1631,6 +1681,11 @@ export const personalScenes = [
             "value": "romantic"
           }
         ]
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "J’allais faire une vanne pour régler ça. J’ai essayé dans ma tête. Ça ressemblait surtout à une façon de vous faire répondre en premier.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -1707,7 +1762,7 @@ export const personalScenes = [
         "since": "romance"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1781,7 +1836,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "raven",
-        "text": "D'accord. Vous n'avez pas à répondre pour me faire plaisir.",
+        "text": "On s’arrête là pour ce soir. Je préfère que tu puisses rentrer l’esprit tranquille.",
         "end": true,
         "effects": []
       },
@@ -1831,6 +1886,11 @@ export const personalScenes = [
             "source": "experienced"
           }
         ]
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "Je ne veux pas qu’on se retrouve à deviner des règles au détour d’une mauvaise soirée. On peut les dire pendant que tout va bien.",
+        "next": "hello"
       }
     },
     "interaction": "romantic",
@@ -1895,7 +1955,7 @@ export const personalScenes = [
         "since": "separation"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -1945,9 +2005,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "raven",
-        "text": "D'accord. Vous n'avez pas à répondre pour me faire plaisir.",
+        "text": "D’accord. On a réussi à se dire quelque chose d’important. Ça suffit pour aujourd’hui.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "La dernière fois que j’ai eu une journée de travers, j’ai failli annuler. Je suis venue quand même. Vous m’avez laissée finir mon verre en paix.",
+        "next": "hello"
       }
     },
     "interaction": "couple",
@@ -2036,7 +2101,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "raven",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "Très bien. On ne met rien sous le tapis. On choisira un moment où on peut vraiment écouter.",
         "end": true,
         "effects": []
       }
@@ -2099,7 +2164,7 @@ export const personalScenes = [
       },
       "end": {
         "speaker": "raven",
-        "text": "Je préfère une réponse claire à une histoire qu'on prolonge par peur. Je vais avoir besoin d'un peu d'espace.",
+        "text": "J’entends ta décision. Je vais rentrer seule. Demain, je m’occupe du bar et de moi.",
         "end": true,
         "effects": [
           {
@@ -2127,7 +2192,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "raven",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "D’accord. Si on reste ensemble, je veux qu’on se reparle de ce qui vient de se passer. Je suis encore prête à écouter.",
         "end": true,
         "effects": []
       }
@@ -2184,7 +2249,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "raven",
@@ -2236,6 +2301,11 @@ export const personalScenes = [
             "fact": "arc.raven.stage-3"
           }
         ]
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "J’ai passé la soirée à guetter les gens qui n’étaient venus pour personne en particulier. Deux d’entre eux ont demandé le nom du groupe.",
+        "next": "hello"
       }
     }
   },
@@ -2284,7 +2354,7 @@ export const personalScenes = [
         "atLeast": 0
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -2346,6 +2416,11 @@ export const personalScenes = [
             "fact": "arc.noah.stage-0"
           }
         ]
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "Je croyais pouvoir recopier mes vieilles fiches un dimanche. J’ai passé l’après-midi à retrouver pour quelle personne j’avais griffonné les quantités.",
+        "next": "hello"
       }
     }
   },
@@ -2398,7 +2473,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -2441,6 +2516,11 @@ export const personalScenes = [
         "text": "Bien sûr. Il n'y a pas d'urgence.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’ai fermé le café un peu plus tôt pour venir. Je me suis aperçu que je vous attendais depuis le matin. C’était agréable d’avoir ça dans la journée.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -2507,7 +2587,7 @@ export const personalScenes = [
         "fact": "arc.noah.confidence"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -2565,6 +2645,11 @@ export const personalScenes = [
         "text": "D'accord. On peut tout à fait parler d'autre chose.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "Quand je suis revenu, des gens me demandaient comment j’allais pendant que je servais. J’ai fini par répondre sincèrement à la seule personne qui avait attendu.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -2644,7 +2729,7 @@ export const personalScenes = [
         "fact": "arc.noah.separated"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -2652,18 +2737,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui. J'aimerais explorer cette relation avec vous.",
+            "text": "Je me surprends à attendre ces moments aussi. J’aimerais voir où ça nous mène.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je tiens à vous, mais je préfère une amitié.",
+            "text": "J’aimerais continuer à venir prendre un café et te retrouver comme ami.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je ne suis pas encore prêt à décider.",
+            "text": "J’ai besoin de quelques jours avant de savoir ce que je ressens.",
             "next": "wait"
           }
         ]
@@ -2741,7 +2826,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "noah",
-        "text": "Prenez le temps qu'il vous faut. Vous ne me devez aucune réponse.",
+        "text": "On peut laisser cette question se poser un peu. Ça ne retire rien aux moments que j’ai aimés.",
         "end": true,
         "effects": [
           {
@@ -2752,6 +2837,11 @@ export const personalScenes = [
             "value": "romantic"
           }
         ]
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’ai apporté deux tasses en sortant du café. À mi-chemin, j’ai compris que j’essayais encore de trouver un prétexte pour vous voir.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -2828,7 +2918,7 @@ export const personalScenes = [
         "since": "romance"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -2902,7 +2992,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "noah",
-        "text": "Prenez le temps qu'il vous faut. Vous ne me devez aucune réponse.",
+        "text": "Alors gardons-nous du temps pour y réfléchir chacun de notre côté.",
         "end": true,
         "effects": []
       },
@@ -2952,6 +3042,11 @@ export const personalScenes = [
             "source": "experienced"
           }
         ]
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’aime les soirs où je vous parle de quelque chose qui ne s’est pas passé au café. J’aimerais savoir quelle place on a envie de se faire.",
+        "next": "hello"
       }
     },
     "interaction": "romantic",
@@ -3016,7 +3111,7 @@ export const personalScenes = [
         "since": "separation"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -3066,9 +3161,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "noah",
-        "text": "Prenez le temps qu'il vous faut. Vous ne me devez aucune réponse.",
+        "text": "D’accord. Je tiens à ce qu’on puisse se voir demain sans avoir à refaire cette conversation.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’ai refusé une chose cette semaine pour pouvoir faire la mienne. En vous le racontant, je me suis dit que j’avais enfin envie de prendre ces habitudes au sérieux.",
+        "next": "hello"
       }
     },
     "interaction": "couple",
@@ -3157,7 +3257,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "noah",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "Je veux bien qu’on reste ici un moment. Ensuite, il faudra choisir quand on pourra reprendre cette discussion.",
         "end": true,
         "effects": []
       }
@@ -3220,7 +3320,7 @@ export const personalScenes = [
       },
       "end": {
         "speaker": "noah",
-        "text": "C'est difficile à entendre, mais je respecte votre décision. Il me faudra du temps pour retrouver mes repères.",
+        "text": "J’ai compris. J’irai jusqu’au bout du quai. Je crois que marcher un peu me fera du bien ce soir.",
         "end": true,
         "effects": [
           {
@@ -3248,7 +3348,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "noah",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "J’ai encore envie qu’on cherche une façon de continuer. Je crois qu’on aura besoin de temps pour trouver laquelle.",
         "end": true,
         "effects": []
       }
@@ -3305,7 +3405,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "noah",
@@ -3357,6 +3457,11 @@ export const personalScenes = [
             "fact": "arc.noah.stage-3"
           }
         ]
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "Avant de le remettre à l’éditrice, j’ai remplacé une feuille couverte de farine. Puis j’ai glissé l’original dans la chemise. On ne se refait pas.",
+        "next": "hello"
       }
     }
   },
@@ -3406,7 +3511,7 @@ export const personalScenes = [
         "atLeast": 0
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -3468,6 +3573,11 @@ export const personalScenes = [
             "fact": "arc.lily.stage-0"
           }
         ]
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "Je garde cette histoire sous le comptoir. Il y a des jours où elle avance d’un paragraphe entre deux clients. Je me souviens exactement de la personne qui est arrivée après chaque phrase.",
+        "next": "hello"
       }
     }
   },
@@ -3521,7 +3631,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -3564,6 +3674,11 @@ export const personalScenes = [
         "text": "D'accord. Il y a de belles histoires qui commencent lentement.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’ai relu un passage juste avant de vous retrouver. Je cherchais quelque chose à vous montrer, puis j’ai compris que j’avais simplement envie de vous voir.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -3631,7 +3746,7 @@ export const personalScenes = [
         "fact": "arc.lily.confidence"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -3689,6 +3804,11 @@ export const personalScenes = [
         "text": "Bien sûr. On peut laisser cette page fermée pour aujourd'hui.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’ai plusieurs façons de raconter certains souvenirs. Dans la version courte, les gens changent de sujet avant que j’arrive à ce qui m’a touchée.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -3769,7 +3889,7 @@ export const personalScenes = [
         "fact": "arc.lily.separated"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -3777,18 +3897,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui. J'aimerais explorer cette relation avec vous.",
+            "text": "J’ai commencé à imaginer la suite, moi aussi. J’aimerais qu’on la découvre ensemble.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je tiens à vous, mais je préfère une amitié.",
+            "text": "Ce que je ressens pour toi, c’est de l’amitié, et ça compte beaucoup pour moi.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je ne suis pas encore prêt à décider.",
+            "text": "J’aimerais répondre avec mes propres mots. Je ne les ai pas encore trouvés.",
             "next": "wait"
           }
         ]
@@ -3866,7 +3986,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "lily",
-        "text": "Bien sûr. On n'a pas besoin de connaître la fin tout de suite.",
+        "text": "Je suis contente d’avoir trouvé les mots. Tu peux te laisser le temps de trouver les tiens.",
         "end": true,
         "effects": [
           {
@@ -3877,6 +3997,11 @@ export const personalScenes = [
             "value": "romantic"
           }
         ]
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’avais commencé à écrire ce que j’allais vous dire. Sur le papier, ça avait l’air beaucoup plus simple que devant vous.",
+        "next": "hello"
       }
     },
     "repeat": "cooldown",
@@ -3954,7 +4079,7 @@ export const personalScenes = [
         "since": "romance"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -4028,7 +4153,7 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "lily",
-        "text": "Bien sûr. On n'a pas besoin de connaître la fin tout de suite.",
+        "text": "Je vais laisser la question comme elle est. On pourra y revenir avec un peu de recul.",
         "end": true,
         "effects": []
       },
@@ -4078,6 +4203,11 @@ export const personalScenes = [
             "source": "experienced"
           }
         ]
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’ai tourné un mot et son contraire pendant tout le trajet. J’aimerais vous entendre avant de décider lequel me convient.",
+        "next": "hello"
       }
     },
     "interaction": "romantic",
@@ -4143,7 +4273,7 @@ export const personalScenes = [
         "since": "separation"
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -4193,9 +4323,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "lily",
-        "text": "Bien sûr. On n'a pas besoin de connaître la fin tout de suite.",
+        "text": "D’accord. J’avais besoin de dire ça à haute voix, et ça m’a déjà fait du bien.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "D’habitude, je corrige les phrases où je dis « plus tard ». Celle que j’ai en tête me plaît, même si je ne sais pas à quoi on ressemblera d’ici là.",
+        "next": "hello"
       }
     },
     "interaction": "couple",
@@ -4285,7 +4420,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "lily",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "Je veux bien rester un peu. Mettons des mots précis sur ce qui nous a amenés ici avant une autre fois.",
         "end": true,
         "effects": []
       }
@@ -4349,7 +4484,7 @@ export const personalScenes = [
       },
       "end": {
         "speaker": "lily",
-        "text": "J'aurais aimé une autre fin. Mais je préfère que vous me disiez ce que vous ressentez vraiment. Je vais prendre un peu de recul.",
+        "text": "Je t’ai entendu. Je vais prendre une autre rue pour rentrer. Il me faut un peu de calme avant de pouvoir en reparler.",
         "end": true,
         "effects": [
           {
@@ -4377,7 +4512,7 @@ export const personalScenes = [
       },
       "keep": {
         "speaker": "lily",
-        "text": "D'accord. On peut continuer à parler de ce qui nous importe.",
+        "text": "J’aimerais rester avec toi. Il faudra qu’on trouve les mots pour ce qui risque de nous ramener à cette conversation.",
         "end": true,
         "effects": []
       }
@@ -4435,7 +4570,7 @@ export const personalScenes = [
         "minSlots": 4
       }
     ],
-    "start": "hello",
+    "start": "opening",
     "nodes": {
       "hello": {
         "speaker": "lily",
@@ -4487,6 +4622,11 @@ export const personalScenes = [
             "fact": "arc.lily.stage-3"
           }
         ]
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "Pendant la lecture, quelqu’un a ri exactement à l’endroit où je croyais avoir écrit mon passage le plus sérieux. J’ai failli rire avec elle.",
+        "next": "hello"
       }
     }
   },
@@ -5331,7 +5471,7 @@ export const personalScenes = [
         "minSlots": 28
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "esteban",
@@ -5339,12 +5479,12 @@ export const personalScenes = [
         "choices": [
           {
             "id": "friend",
-            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "text": "Je voudrais retrouver le plaisir de parler avec toi, sans prévoir la suite.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère garder encore un peu de distance.",
+            "text": "Je préfère garder un peu de distance. Je te ferai signe si ça change.",
             "next": "wait"
           }
         ]
@@ -5383,9 +5523,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "esteban",
-        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "text": "D’accord. Si nos chemins se recroisent, on pourra commencer par un signe de la main.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "J’ai recommencé à prendre le chemin le long de la baie. La première fois que je vous y ai aperçu, je n’ai pas su si je pouvais faire signe.",
+        "next": "intro"
       }
     }
   },
@@ -5472,7 +5617,7 @@ export const personalScenes = [
         "since": "friendship"
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "esteban",
@@ -5480,18 +5625,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "text": "J’ai envie d’essayer. J’aimerais qu’on se dise quand on a besoin d’espace.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je préfère préserver notre amitié.",
+            "text": "J’aime le temps qu’on passe ensemble, et je le vois comme une amitié.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère prendre encore du temps.",
+            "text": "J’ai besoin de temps pour savoir quelle place j’ai envie de te faire.",
             "next": "wait"
           }
         ]
@@ -5562,9 +5707,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "esteban",
-        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "text": "Prends le temps. Je saurai apprécier la prochaine promenade, quelle que soit ta réponse.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "esteban",
+        "text": "Cette fois, je sais ce que j’apprécie dans nos silences. Je voulais vous en parler avant de me cacher derrière un voyage.",
+        "next": "intro"
       }
     }
   },
@@ -5648,7 +5798,7 @@ export const personalScenes = [
         "minSlots": 28
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "raven",
@@ -5656,12 +5806,12 @@ export const personalScenes = [
         "choices": [
           {
             "id": "friend",
-            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "text": "On peut repartir sur une sortie entre amis, tranquille.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère garder encore un peu de distance.",
+            "text": "J’ai encore besoin d’espace. Je préfère être clair avec toi.",
             "next": "wait"
           }
         ]
@@ -5700,9 +5850,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "raven",
-        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "text": "Entendu. Je ne vais pas t’envoyer des messages sous prétexte de te faire écouter un disque.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "J’ai failli vous envoyer un morceau trois fois. À la quatrième, j’ai compris que je cherchais simplement une excuse pour parler.",
+        "next": "intro"
       }
     }
   },
@@ -5788,7 +5943,7 @@ export const personalScenes = [
         "since": "friendship"
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "raven",
@@ -5796,18 +5951,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "text": "Tu me plais aussi. On se le dit si l’un de nous a un doute ?",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je préfère préserver notre amitié.",
+            "text": "Je tiens à toi. Pour moi, c’est de l’amitié.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère prendre encore du temps.",
+            "text": "Je ne sais pas encore. J’aimerais pouvoir te le dire quand j’en serai sûr.",
             "next": "wait"
           }
         ]
@@ -5878,9 +6033,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "raven",
-        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "text": "Marché conclu. Aucune échéance cachée. Je saurai attendre que tu aies quelque chose à me dire.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "raven",
+        "text": "J’aime être votre amie. C’est précisément pour ça que ça m’agace de vous voir repartir avant de vous avoir dit ce que je pense.",
+        "next": "intro"
       }
     }
   },
@@ -5964,7 +6124,7 @@ export const personalScenes = [
         "minSlots": 28
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "noah",
@@ -5972,12 +6132,12 @@ export const personalScenes = [
         "choices": [
           {
             "id": "friend",
-            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "text": "J’aimerais qu’on puisse s’asseoir ensemble et reprendre contact doucement.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère garder encore un peu de distance.",
+            "text": "Je crois que je rentrerais avec trop de questions. J’ai encore besoin de temps.",
             "next": "wait"
           }
         ]
@@ -6016,9 +6176,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "noah",
-        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "text": "Je comprends. Tu pourras venir prendre un café quand ça te conviendra, on pourra garder les choses simples.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’ai changé le trajet de mes promenades un moment. C’était plus facile de compter les rues que d’admettre que j’ignorais ce qu’on pouvait encore se dire.",
+        "next": "intro"
       }
     }
   },
@@ -6104,7 +6269,7 @@ export const personalScenes = [
         "since": "friendship"
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "noah",
@@ -6112,18 +6277,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "text": "Je me surprends à attendre ces moments aussi. J’aimerais voir où ça nous mène.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je préfère préserver notre amitié.",
+            "text": "J’aimerais continuer à venir prendre un café et te retrouver comme ami.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère prendre encore du temps.",
+            "text": "J’ai besoin de quelques jours avant de savoir ce que je ressens.",
             "next": "wait"
           }
         ]
@@ -6194,9 +6359,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "noah",
-        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "text": "Je préfère que tu me le dises quand tu auras eu le temps d’y penser. On se voit pour la promenade comme prévu.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "noah",
+        "text": "J’ai passé une bonne journée après notre sortie. Je m’en suis aperçu au café, le lendemain, quand j’ai mis le même disque pour la troisième fois.",
+        "next": "intro"
       }
     }
   },
@@ -6281,7 +6451,7 @@ export const personalScenes = [
         "minSlots": 28
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "lily",
@@ -6289,12 +6459,12 @@ export const personalScenes = [
         "choices": [
           {
             "id": "friend",
-            "text": "Oui, j'aimerais reconstruire une amitié.",
+            "text": "Je serais d’accord pour une promenade, si on y va comme deux amis.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère garder encore un peu de distance.",
+            "text": "Je ne trouverais pas les bons mots aujourd’hui. Laissons passer un peu de temps.",
             "next": "wait"
           }
         ]
@@ -6333,9 +6503,14 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "lily",
-        "text": "D'accord. Je respecte ce choix. Rien ne nous oblige à reprendre notre relation.",
+        "text": "Je peux laisser le livre de côté. Tu sauras où le trouver si tu as envie qu’on reparle.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’ai gardé le livre que je vous avais promis. Plusieurs fois, j’ai remis le marque-page à sa place. Je crois qu’on peut encore choisir de se le rendre.",
+        "next": "intro"
       }
     }
   },
@@ -6422,7 +6597,7 @@ export const personalScenes = [
         "since": "friendship"
       }
     ],
-    "start": "intro",
+    "start": "opening",
     "nodes": {
       "intro": {
         "speaker": "lily",
@@ -6430,18 +6605,18 @@ export const personalScenes = [
         "choices": [
           {
             "id": "romance",
-            "text": "Oui, j'aimerais explorer ces sentiments avec toi.",
+            "text": "J’ai commencé à imaginer la suite, moi aussi. J’aimerais qu’on la découvre ensemble.",
             "next": "romance",
             "agreementChoice": "romance"
           },
           {
             "id": "friend",
-            "text": "Je préfère préserver notre amitié.",
+            "text": "Ce que je ressens pour toi, c’est de l’amitié, et ça compte beaucoup pour moi.",
             "next": "friend"
           },
           {
             "id": "wait",
-            "text": "Je préfère prendre encore du temps.",
+            "text": "J’aimerais répondre avec mes propres mots. Je ne les ai pas encore trouvés.",
             "next": "wait"
           }
         ]
@@ -6512,10 +6687,135 @@ export const personalScenes = [
       },
       "wait": {
         "speaker": "lily",
-        "text": "Bien sûr. Tu n'as pas à prendre une décision maintenant.",
+        "text": "On peut finir cette promenade avant de songer à la suite. C’est ce que je préfère faire, là, tout de suite.",
         "end": true,
         "effects": []
+      },
+      "opening": {
+        "speaker": "lily",
+        "text": "J’aime bien l’amitié qu’on a retrouvée. Ces derniers jours, chaque fois que je me suis dit que ça me suffisait, j’ai eu envie de vous écrire.",
+        "next": "intro"
       }
     }
   }
 ];
+
+// These scenes give each relationship quieter moments between formal milestones.
+const relationshipScenes = {
+ esteban:[
+  ["Le portrait de dos",
+   "On m’a demandé un portrait pour une expo. J’ai accepté avant de comprendre qu’on voulait le mien.",
+   "Je leur ai envoyé un autoportrait de dos. La personne m’a téléphoné pour savoir si je m’étais trompé de fichier. Vous auriez fait quoi ?",
+   "J’aurais choisi une image où je me reconnais, même de dos.",
+   "Je garde celle-là, alors. La prochaine fois qu’on me verra de face, ce sera parce que j’aurai enfin choisi l’endroit.",
+   "J’aurais demandé un coup de main à quelqu’un de proche.",
+   "Si je vous tends un jour l’appareil, faites-moi signe de me retourner. Je me connais, je regarderai la lumière."],
+  ["Une adresse qu’on peut donner",
+   "On m’a demandé où me joindre en cas d’annulation. J’ai donné l’adresse de l’atelier avant celle de l’hôtel.",
+   "Je peux m’absenter quelques jours et vous prévenir. J’ai mis du temps à comprendre que je n’avais pas besoin d’attendre d’avoir tous les détails.",
+   "Un petit mot me suffit. Je peux continuer ma journée.",
+   "Alors je peux déjà vous dire que j’aurai le temps de faire un tour sur la plage en revenant. Ça me donne envie de choisir le retour du matin.",
+   "Je préfère savoir quand on peut se reparler.",
+   "Je peux vous écrire de la gare et vous proposer un moment au retour. J’ai envie qu’on ait le temps de se raconter ce qu’on a fait chacun de son côté."],
+  ["Le pied de la lampe",
+   "La lampe de l’atelier penche depuis des mois. Elle tient grâce à une enveloppe pliée en quatre.",
+   "J’ai enfin pris rendez-vous pour la faire réparer. Je me demande si je serai encore capable de travailler avec cette ombre parfaitement droite.",
+   "On peut lui trouver une autre place ensemble.",
+   "Près de la chaise que je t’ai laissée, peut-être. Je l’imagine très bien allumée quand je ferme la grande lumière.",
+   "J’aime bien ce coin comme il est. Tu peux reprendre ton temps.",
+   "Je veux la réparer. Pour le reste, on verra à quoi ressemble l’atelier quand on l’allume, sans se précipiter."]
+ ],
+ raven:[
+  ["Les choses qu’on demande",
+   "J’ai une liste de gens à rappeler et je repousse toujours le seul numéro qui pourrait m’aider.",
+   "Sous le numéro j’ai écrit « demander cinq minutes ». Ça a l’air minuscule sur le papier. Sur mon téléphone, mon pouce ne trouve plus le bouton.",
+   "Je peux rester à côté pendant que tu appelles.",
+   "Reste juste là, d’accord. Si j’ai besoin de quelque chose, je saurai que je peux le demander une deuxième fois.",
+   "Je peux te laisser le faire à ton rythme.",
+   "Merci. Je vais ranger le téléphone et garder la liste devant moi. Je veux encore me donner une chance aujourd’hui."],
+  ["Le ton qui vous échappe",
+   "Quand tu m’as demandé si je voulais parler, j’ai répondu « bien sûr » avec exactement la voix que je prends quand quelqu’un me demande une tournée offerte.",
+   "Si ça t’a donné envie de me laisser tranquille, je comprends. J’aurais dû te dire que j’étais contente de te voir et que j’avais la tête ailleurs.",
+   "J’aime mieux que tu me le dises comme maintenant.",
+   "D’accord. La prochaine fois, j’essaierai de te le dire avant de faire cette tête-là. Si tu la vois, tu as le droit de me poser la question.",
+   "Je veux bien qu’on reprenne quand tu en as envie.",
+   "J’en ai envie maintenant. Avant de recommencer, je vais juste aller chercher une chaise. Debout, on dirait encore que je bosse."],
+  ["Une heure sans les clés",
+   "J’ai mis une collègue en charge de la fermeture. À une heure du matin, j’ai regardé mon téléphone. Rien.",
+   "Je lui ai demandé le lendemain comment ça s’était passé. Elle m’a répondu qu’elle avait fermé la porte. Je ne sais pas à quoi je m’attendais.",
+   "Ça te dirait qu’on garde une de ces soirées pour nous ?",
+   "Oui. Une soirée, on choisit ensemble et on rentre quand on a envie. Je vais faire un effort pour laisser ma montre sur la table.",
+   "Cette heure-là peut aussi être pour toi toute seule.",
+   "Tu sais quoi ? J’aimerais bien les deux. Si j’ai une soirée pour moi et une autre avec toi, je n’aurai pas besoin de choisir sur le trottoir."]
+ ],
+ noah:[
+  ["Le carnet de commandes",
+   "J’ai demandé à quelqu’un de prendre les commandes pendant que je goûtais ma recette. J’ai quand même failli me relever à chaque fois que la porte s’ouvrait.",
+   "J’ai finalement tenu jusqu’à la fin de mon assiette. Ça faisait un moment que je n’avais pas goûté quelque chose préparé pour moi.",
+   "Tu pourrais en faire une habitude une fois par semaine.",
+   "Je peux écrire « déjeuner » en toutes lettres sur le planning de mardi. J’y inscris bien la livraison du lait.",
+   "Qu’est-ce que tu as pensé de ton plat ?",
+   "J’ai enfin remarqué que je le faisais trop salé. Ça valait la peine de le manger assis."],
+  ["Une invitation à recevoir",
+   "Je t’invite souvent à goûter ou à marcher. Je me suis rendu compte que je deviens bête quand quelqu’un me dit juste de venir.",
+   "Je suis très bon pour apporter de quoi nourrir six personnes en arrivant. Il faudrait peut-être que j’essaie avec les mains vides.",
+   "Ça me ferait plaisir de prévoir quelque chose pour toi.",
+   "Alors demande-moi de venir. J’essaierai de dire oui tout de suite et de tenir la promesse jusqu’à la porte.",
+   "Tu peux apporter une seule chose si ça te met à l’aise.",
+   "Une seule. J’apporterai les mandarines et je vous laisserai choisir ce qu’on fait du reste de l’après-midi."],
+  ["La première case du calendrier",
+   "J’ai ouvert le calendrier pour y noter mes livraisons. Sur la première ligne, j’ai écrit notre prochaine promenade.",
+   "D’habitude je me dis que je calerai le reste si je trouve de la place. Cette fois, la place est déjà prise.",
+   "J’aimerais qu’on garde aussi du temps pour chacun.",
+   "Moi aussi. Je peux protéger mon mercredi et te proposer un autre jour. J’aimerais qu’on soit tous les deux contents quand on se retrouve.",
+   "J’aime l’idée d’avoir quelque chose qu’on attend ensemble.",
+   "Moi aussi. Je ne sais pas encore ce qu’on fera après le quai. J’aime pouvoir laisser une partie de la journée vide."]
+ ],
+ lily:[
+  ["La marge assez large",
+   "Une lectrice m’a dit qu’elle aurait choisi une autre fin à mon histoire. J’ai voulu lui expliquer la mienne avant même d’entendre la sienne.",
+   "Puis je lui ai donné le crayon. Il y avait assez de marge pour sa fin et pour mes objections au-dessous.",
+   "Je serais curieux de lire vos deux versions.",
+   "Alors je vous les montrerai dans l’ordre où elles ont été écrites. Quand on lit la mienne d’abord, je suis un peu moins tentée de défendre chaque mot.",
+   "Je trouve difficile de montrer quelque chose que j’ai écrit.",
+   "Moi aussi. Je peux vous montrer une toute petite page, et vous n’aurez pas besoin d’en dire quoi que ce soit si vous voulez juste la lire."],
+  ["L’invitation en une phrase",
+   "J’ai passé du temps à écrire une invitation. Je lui ai trouvé deux débuts différents, et j’ai fini par oublier ce que je proposais.",
+   "Alors voilà : est-ce que ça vous dirait de passer un moment tranquille ensemble un de ces jours ? On pourra laisser le programme pour après.",
+   "Oui, appelle-moi quand tu auras une idée.",
+   "Merci. La première idée qui m’est venue, c’est de marcher jusqu’à la rue où il y a toujours des chats aux fenêtres. On pourrait commencer par là.",
+   "Oui, et j’aimerais pouvoir te proposer quelque chose aussi.",
+   "Dis-le dès que tu en as envie. Je n’ai pas besoin de faire tenir ma première idée dans une invitation absolument parfaite."],
+  ["La dernière ligne",
+   "À chaque fois que j’achève une histoire, je garde l’ancienne dernière ligne sur un bout de papier. Je sais à peu près qui j’étais quand elle me plaisait.",
+   "Cette semaine j’ai relu une des premières. Elle disait que les gens ne se disaient jamais ce qu’ils espéraient. J’ai souri. On s’en sort un peu mieux.",
+   "J’aimerais qu’on continue à se demander ce qu’on espère.",
+   "Je peux commencer doucement. J’espère que tu me diras quand tu auras envie de repartir de la librairie, et quand tu voudras rester avec moi.",
+   "Parfois, il me faut du temps pour dire ce que j’espère.",
+   "Tu peux me dire ça en attendant. Je connais bien le temps que ça prend entre le premier et le dernier mot."]
+ ]
+};
+
+const interludePlaces = {esteban:["atelier",[0,1,2]],raven:["restaurant",[2,3]],noah:["cafe",[0,1]],lily:["books",[0,1,2]]};
+for(const [actor,entries] of Object.entries(relationshipScenes)){
+ const [loc,periods]=interludePlaces[actor];
+ for(const [index,[title,opening,question,a,replyA,b,replyB]] of entries.entries()){
+  const id="arc."+actor+".interlude-"+(index+1);
+  const gate=index===0
+   ? {type:"relation",actor,test:"contact",value:true}
+   : {type:"relation",actor,test:index===1?"closenessAtLeast":"bonded",value:index===1?"close":true};
+  const reply=(text,choice)=>({speaker:actor,text,end:true,effects:[
+   {type:"memory",action:"record",actor,subject:"player",key:id,category:"moment",value:choice,tone:"neutral",source:"experienced"}
+  ]});
+  personalScenes.push({
+   id,title,kind:"talk",partner:actor,participants:[actor],locations:[loc],periods,priority:4,
+   requires:[{type:"completed",scene:"prologue.arrival"},gate,
+    {type:"relation",actor,test:"clearConflict",value:true},{type:"relation",actor,test:"clearBoundary",value:true}],
+   start:"opening",nodes:{
+    opening:{speaker:actor,text:opening,next:"hello"},
+    hello:{speaker:actor,text:question,choices:[{id:"a",text:a,next:"a"},{id:"b",text:b,next:"b"}]},
+    a:reply(replyA,"first"),b:reply(replyB,"second")
+   }
+  });
+ }
+}

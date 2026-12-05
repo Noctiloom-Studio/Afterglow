@@ -2678,7 +2678,7 @@ export const socialScenes = [
       },
       "later": {
         "speaker": "raven",
-        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "text": "On range la question pour ce soir. J’ai encore envie de passer du temps avec toi.",
         "end": true,
         "effects": []
       }
@@ -3036,7 +3036,7 @@ export const socialScenes = [
       },
       "later": {
         "speaker": "noah",
-        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "text": "On peut finir de se promener et laisser ça pour une autre fois. Prends le temps de voir ce qui te convient.",
         "end": true,
         "effects": []
       }
@@ -3395,7 +3395,7 @@ export const socialScenes = [
       },
       "later": {
         "speaker": "lily",
-        "text": "D'accord. On pourra en reparler quand tu le souhaites.",
+        "text": "On peut garder la question en suspens. J’aime assez finir la journée en sachant qu’on pourra y revenir.",
         "end": true,
         "effects": []
       }

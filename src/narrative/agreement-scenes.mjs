@@ -21,6 +21,28 @@ const voices={
     "open": "D'accord. Je souhaite aussi une relation non exclusive, tant que nous parlons sincèrement de nos autres engagements."
   }
 };
+const responses={
+  "esteban": [
+    "Très bien. Je tenais à vérifier qu’on parlait encore du même accord.",
+    "J’aime le temps qu’on partage. Je suis d’accord pour qu’il reste celui de deux amis.",
+    "Je peux rentrer avec cette question entière. On pourra décider de la reprendre un autre jour."
+  ],
+  "raven": [
+    "Entendu. On garde l’accord qu’on a posé, et on rentre l’esprit tranquille.",
+    "Je préfère que tu me le dises comme ça. On peut être amis sans jouer à deviner la suite.",
+    "Ça marche. Je ne t’attendrai pas avec une réponse préparée au prochain verre."
+  ],
+  "noah": [
+    "Alors je garde les choses comme elles sont. Ça me fait du bien de savoir qu’on peut en parler même quand on est bien.",
+    "C’est entendu. J’aimerais garder une place pour nos promenades, en amis.",
+    "Je peux attendre. On a encore beaucoup de choses à se raconter quand on se retrouve."
+  ],
+  "lily": [
+    "Je garde les mots qu’on avait choisis ensemble. Merci d’avoir pris le temps de vérifier avec moi.",
+    "Je comprends ce que tu me dis. Je tiens aussi à ce qu’on puisse rester amis.",
+    "Je laisse cette conversation ouverte. On saura où la reprendre si on en a envie."
+  ]
+};
 const places={esteban:["atelier",[0,1,2]],raven:["restaurant",[2,3]],noah:["cafe",[0,1]],lily:["books",[0,1,2]]};
 export const agreementScenes=Object.entries(voices).flatMap(([actor,v])=>{
  const [loc,periods]=places[actor],base={kind:"talk",partner:actor,participants:[actor],locations:[loc],periods,manual:true,repeat:"cooldown",cooldown:4};
@@ -34,15 +56,15 @@ export const agreementScenes=Object.entries(voices).flatMap(([actor,v])=>{
    intro:{speaker:actor,text:v.intro,choices:[{id:"exclusive",text:"Je souhaite que notre couple soit exclusif.",next:"exclusive",agreementChoice:"exclusive"},{id:"nonexclusive",text:"Je souhaite une relation non exclusive et sincère.",next:"nonexclusive",agreementChoice:"nonexclusive"},{id:"wait",text:"Je préfère conserver notre accord actuel.",next:"wait"}]},
    exclusive:{speaker:actor,text:v.exclusive,end:true,effects:[effect("agreement",{value:"exclusive"}),remember("exclusive")]},
    nonexclusive:{speaker:actor,text:v.open,end:true,effects:[effect("agreement",{value:"nonexclusive"}),remember("nonexclusive")]},
-   wait:{speaker:actor,text:"D'accord. Nous n'avons rien changé à notre accord.",end:true,effects:[]}
+   wait:{speaker:actor,text:responses[actor][0],end:true,effects:[]}
   }
  },{
   ...base,id:"agreement."+actor+".end-approach",title:"Revenir à une amitié",priority:-4,
   requires:[...common,{type:"relation",actor,test:"bond",value:"none"},{type:"relation",actor,test:"intent",side:"player",value:"romantic"}],
   start:"intro",nodes:{
    intro:{speaker:"player",text:"J'aimerais clarifier notre rapprochement. Je ne veux pas entretenir d'attentes que je ne pourrai pas partager.",choices:[{id:"friend",text:"Je préfère que nous restions amis.",next:"friend"},{id:"wait",text:"Je préfère ne rien changer aujourd'hui.",next:"wait"}]},
-   friend:{speaker:actor,text:"Merci de me le dire clairement. Je respecte ton choix. Nous pouvons garder notre amitié.",end:true,effects:[effect("intent",{side:"player",value:"friendly"}),effect("intent",{side:"npc",value:"friendly"}),remember("approach-ended")]},
-   wait:{speaker:actor,text:"D'accord, nous pourrons en reparler.",end:true,effects:[]}
+   friend:{speaker:actor,text:responses[actor][1],end:true,effects:[effect("intent",{side:"player",value:"friendly"}),effect("intent",{side:"npc",value:"friendly"}),remember("approach-ended")]},
+   wait:{speaker:actor,text:responses[actor][2],end:true,effects:[]}
   }
  }];
 });

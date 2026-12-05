@@ -11,7 +11,7 @@ import {appointmentScenes} from "../src/narrative/appointment-scenes.mjs";
 import {personalScenes} from "../src/narrative/personal-scenes.mjs";
 const C=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes];
 assert.equal(E.validateCatalog(C),true);
-assert.equal(personalScenes.length,52);
+assert.equal(personalScenes.length,64);
 const original=E.createNarrativeState();
 const ctx=(kind,loc,period,partner=null,day=1)=>({kind,loc,period,partner,participants:partner?[partner]:[],day});
 function finish(s,answers){let i=0;while(!E.currentBeat(C,s).terminal){const b=E.currentBeat(C,s);s=E.advanceScene(C,s,b.choices.length?answers[i++]:null)}assert.equal(i,answers.length);return E.finishScene(C,s)}

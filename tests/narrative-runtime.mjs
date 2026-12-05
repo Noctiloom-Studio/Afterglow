@@ -142,7 +142,8 @@ for(const [opening,reply,actor] of [
 ]){
  let run=finish(finish(N.start(s),opening),reply);
  const seen=[];
- for(let i=0;i<8;i++){
+ const topics=N.catalog.filter(scene=>scene.id.startsWith("daily."+actor+".")).length;
+ for(let i=0;i<=topics;i++){
   let encounter;
   while(!encounter){
    const {loc,access}=N.W.scheduleAt(actor,run.day,run.period);
@@ -162,9 +163,37 @@ for(const [opening,reply,actor] of [
    if(loc&&access==="public")assert.ok(!N.W.worldCandidates(N.catalog,run.narrative,{loc,day,period}).some(x=>x.scene.id.startsWith("daily."+actor+".")));
   }
  }
- assert.equal(new Set(seen.slice(0,7)).size,7);
- assert.equal(seen[7],seen[0]);
+ assert.equal(new Set(seen.slice(0,topics)).size,topics);
+ assert.equal(seen[topics],seen[0]);
  assert.deepEqual(run.narrative.met,[actor]);
  N.validateNarrative(JSON.parse(JSON.stringify(run.narrative)),run.day,run.period);
 }
-console.log("Daily scenes: actor-specific disclosures, one per civil day and seven unique scenes before rotation passed");
+console.log("Daily scenes: actor-specific disclosures, one per civil day and all scenes unique before rotation passed");
+
+const dialogueOwners=new Map();
+for(const scene of N.catalog)for(const beat of Object.values(scene.nodes)){
+ if(["player","narrator"].includes(beat.speaker))continue;
+ const normalized=beat.text.toLocaleLowerCase("fr").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ assert.equal(dialogueOwners.get(normalized)??beat.speaker,beat.speaker,"shared protagonist line: "+beat.text);
+ dialogueOwners.set(normalized,beat.speaker);
+}
+for(const date of N.catalog.filter(scene=>scene.purpose==="romantic")){
+ for(const followup of ["a","b"]){
+  const [loc]=date.locations,[period]=date.periods;
+  let fixture={...N.E.createNarrativeState(),active:{
+   scene:date.id,node:date.start,choices:[],
+   context:{kind:"date",partner:date.partner,participants:date.participants,loc,period,day:1}
+  }};
+  const heard=[];
+  while(!N.E.currentBeat(N.catalog,fixture).terminal){
+   const beat=N.E.currentBeat(N.catalog,fixture);
+   if(beat.speaker===date.partner)heard.push(beat.text);
+   fixture=N.E.advanceScene(N.catalog,fixture,beat.choices.length?(fixture.active.node==="hello"?"share":followup):null);
+  }
+  assert.equal(heard.length,4);
+  assert.deepEqual(fixture.active.choices.map(x=>x.id),["share",followup]);
+  const ending=date.nodes[fixture.active.node];
+  assert.ok(ending.effects.some(effect=>effect.type==="memory"&&effect.subject==="player"));
+ }
+}
+console.log("Protagonist voices are distinct and romantic disclosures lead through a second player choice");

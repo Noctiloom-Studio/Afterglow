@@ -869,7 +869,7 @@ export const cityScenes = [
       },
       "support": {
         "speaker": "esteban",
-        "text": "Merci. Beaucoup de travail a précédé cette soirée.",
+        "text": "Merci. Si vous avez le temps, regardez le dernier tirage. Je l’ai accroché à la dernière minute, au moment où j’ai cessé d’hésiter.",
         "end": true,
         "effects": [
           {
@@ -906,7 +906,7 @@ export const cityScenes = [
       },
       "observe": {
         "speaker": "esteban",
-        "text": "Profitez bien de votre visite.",
+        "text": "Faites le tour à votre rythme. Les portraits près de la porte changent presque de couleur quand le jour baisse.",
         "end": true,
         "effects": [
           {
@@ -987,7 +987,7 @@ export const cityScenes = [
       },
       "support": {
         "speaker": "esteban",
-        "text": "Merci. Beaucoup de travail a précédé cette soirée.",
+        "text": "Merci. Si vous avez le temps, regardez le dernier tirage. Je l’ai accroché à la dernière minute, au moment où j’ai cessé d’hésiter.",
         "end": true,
         "effects": [
           {
@@ -1020,7 +1020,7 @@ export const cityScenes = [
       },
       "observe": {
         "speaker": "esteban",
-        "text": "Profitez bien de votre visite.",
+        "text": "Faites le tour à votre rythme. Les portraits près de la porte changent presque de couleur quand le jour baisse.",
         "end": true,
         "effects": [
           {
@@ -1097,7 +1097,7 @@ export const cityScenes = [
       },
       "support": {
         "speaker": "raven",
-        "text": "Merci. Beaucoup de travail a précédé cette soirée.",
+        "text": "Alors je transmets au groupe. Ils étaient persuadés qu’on leur demanderait de jouer plus bas dès le premier morceau.",
         "end": true,
         "effects": [
           {
@@ -1134,7 +1134,7 @@ export const cityScenes = [
       },
       "observe": {
         "speaker": "raven",
-        "text": "Profitez bien de votre visite.",
+        "text": "Passez du côté gauche de la scène, on entend mieux la basse. Si ça ne vous plaît pas, je ne vous ai rien dit.",
         "end": true,
         "effects": [
           {
@@ -1215,7 +1215,7 @@ export const cityScenes = [
       },
       "support": {
         "speaker": "raven",
-        "text": "Merci. Beaucoup de travail a précédé cette soirée.",
+        "text": "Alors je transmets au groupe. Ils étaient persuadés qu’on leur demanderait de jouer plus bas dès le premier morceau.",
         "end": true,
         "effects": [
           {
@@ -1248,7 +1248,7 @@ export const cityScenes = [
       },
       "observe": {
         "speaker": "raven",
-        "text": "Profitez bien de votre visite.",
+        "text": "Passez du côté gauche de la scène, on entend mieux la basse. Si ça ne vous plaît pas, je ne vous ai rien dit.",
         "end": true,
         "effects": [
           {
