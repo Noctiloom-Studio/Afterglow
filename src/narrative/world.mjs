@@ -349,13 +349,17 @@ export function worldCandidates(catalog,state,{loc,day,period}){
   if(kind==="talk"){
    const prefix="daily."+partner+".";
    const daily=eligible.filter(scene=>scene.id.startsWith(prefix));
+   // « Lunéa vit » : une seule scène du quotidien par personnage et par jour, dans l'ordre de l'histoire (chaîne de life-kit).
+   const lifePrefix="life."+partner+".";
+   const life=eligible.filter(scene=>scene.id.startsWith(lifePrefix));
    const lastPlayed=new Map();
-   for(const h of state.history)if(h.scene.startsWith(prefix))lastPlayed.set(h.scene,h.slot);
+   for(const h of state.history)if(h.scene.startsWith(prefix)||h.scene.startsWith(lifePrefix))lastPlayed.set(h.scene,h.slot);
    if(![...lastPlayed.values()].some(slot=>Math.floor(slot/4)+1===day)){
     daily.sort((a,b)=>(lastPlayed.get(a.id)??-1)-(lastPlayed.get(b.id)??-1));
-    if(daily[0])result.push({scene:daily[0],context});
+    if(life[0])result.push({scene:life[0],context});
+    else if(daily[0])result.push({scene:daily[0],context});
    }
-   for(const scene of eligible)if(!scene.id.startsWith(prefix))result.push({scene,context});
+   for(const scene of eligible)if(!scene.id.startsWith(prefix)&&!scene.id.startsWith(lifePrefix))result.push({scene,context});
   }else{
    for(const scene of eligible)result.push({scene,context});
   }

@@ -11,7 +11,15 @@ export const L=(title,nar,setup,hello,answers,o={})=>({title,nar,setup,hello,ans
 // M(id, texte entrant, [[réponse joueur, réponse du personnage (texte ou liste de bulles), souvenir?]×2-3], options)
 export const M=(id,incoming,options,o={})=>({id,incoming,options,...o});
 
+// Ordre d'histoire : les scènes sans condition d'abord, puis celles réservées aux liens « familiers », puis « proches »
+// (à rang égal, l'ordre d'écriture). Chaque scène exige la précédente de la chaîne : une seule est proposée à la fois,
+// et elle ne se rejoue pas (repeat:"once"). Les identifiants restent liés à l'ordre d'écriture.
+const RANK={undefined:0,familiar:1,close:2};
+export function lifeChain(actor,list){
+ return list.map((sp,i)=>[RANK[sp.min],i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>"life."+actor+"."+(x[1]+1));
+}
 export function buildLifeScenes(actor,list){
+ const chain=lifeChain(actor,list);
  return list.map((sp,i)=>{
   const id="life."+actor+"."+(i+1);
   const nodes={},ids=["a","b","c"];
@@ -28,9 +36,10 @@ export function buildLifeScenes(actor,list){
    else nodes[ids[k]]={...end,text:react};
   });
   const requires=[{type:"completed",scene:"prologue.arrival"},{type:"met",actor}];
+  const rank=chain.indexOf(id);if(rank>0)requires.push({type:"completed",scene:chain[rank-1]});
   if(sp.min)requires.push({type:"relation",actor,test:"closenessAtLeast",value:sp.min});
   return {id,title:sp.title,kind:"talk",partner:actor,participants:[actor],priority:3,
-   locations:sp.loc??HOME,periods:sp.per??[0,1,2,3],repeat:"cooldown",cooldown:sp.cooldown??36,requires,start,nodes};
+   locations:sp.loc??HOME,periods:sp.per??[0,1,2,3],repeat:"once",requires,start,nodes};
  });
 }
 
