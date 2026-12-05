@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {lifeScenes} from "../src/narrative/life-scenes.mjs";
+import {messageTopics} from "../src/narrative/message-content.mjs";
+import {catalog,E} from "../src/narrative/runtime.mjs";
+const actors=["esteban","raven","noah","lily"];
+const lifeTopics=messageTopics.filter(t=>/^sms-/.test(t.id));
+const TU=/(?<![\p{L}'’-])((tu|toi|ton|ta|tes)(?![\p{L}-])|t['’]\p{L})/iu;
+const lines=n=>Object.values(n.nodes).filter(x=>x.speaker&&x.speaker!=="narrator"&&x.speaker!=="player").map(x=>x.text);
+// catalogue valide et identifiants uniques
+E.validateCatalog(catalog);
+assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
+assert.equal(new Set(messageTopics.map(x=>x.id)).size,messageTopics.length);
+for(const a of actors){
+ const sc=lifeScenes.filter(x=>x.partner===a),sm=lifeTopics.filter(x=>x.actor===a);
+ assert.ok(sc.length>=10,a+" : au moins 10 scènes vivantes");
+ assert.ok(sm.length>=12,a+" : au moins 12 SMS vivants");
+ assert.ok(sc.some(x=>x.requires.some(r=>r.test==="closenessAtLeast")),a+" : contenu réservé aux proches");
+ assert.ok(sm.some(x=>x.repeat),a+" : au moins un SMS répétable");
+}
+// aucune réplique prononcée par deux protagonistes différents, aucun doublon dans un même contenu
+const owner=new Map(),LONG=25;
+for(const s of lifeScenes)for(const t of lines(s).filter(x=>x.length>=LONG)){const o=owner.get(t);assert.ok(!o||o===s.partner,"réplique partagée : "+t);owner.set(t,s.partner)}
+for(const t of lifeTopics){
+ for(const x of [t.incoming,...t.options.flatMap(o=>[].concat(o.reply))].filter(x=>x.length>=LONG)){const o=owner.get(x);assert.ok(!o||o===t.actor,"réplique partagée : "+x);owner.set(x,t.actor)}
+}
+// longueur raisonnable pour l'interface, 2 ou 3 choix, pas d'accord au féminin/masculin du joueur
+for(const s of lifeScenes){
+ for(const n of Object.values(s.nodes)){
+  assert.ok(n.text.length<=420,s.id+" : texte trop long");
+  assert.ok(!/\(e\)|\(ée\)/.test(n.text),s.id+" : accord du joueur");
+  if(n.choices){assert.ok(n.choices.length>=2&&n.choices.length<=3);for(const c of n.choices)assert.ok(c.text.length<=140,s.id+" : choix trop long")}
+ }
+ const close=s.requires.some(r=>r.test==="closenessAtLeast"&&r.value==="close");
+ if(!close)for(const n of Object.values(s.nodes))if(n.speaker!=="narrator")assert.ok(!TU.test(n.text),s.id+" : tutoiement avant le lien proche : "+n.text);
+}
+for(const t of lifeTopics){
+ assert.ok(t.options.length>=2&&t.options.length<=3,t.id);
+ assert.ok(t.priority<1,t.id+" : doit rester sous les SMS de base");
+ assert.ok(t.incoming.length<=300,t.id);
+ const close=t.relation?.some(r=>r.value==="close");
+ const all=[t.incoming,...t.options.flatMap(o=>[o.text,...[].concat(o.reply)])];
+ for(const x of all){assert.ok(!/\(e\)/.test(x),t.id);if(!close)assert.ok(!TU.test(x),t.id+" : tutoiement avant le lien proche : "+x)}
+}
+console.log("narrative-life ok");

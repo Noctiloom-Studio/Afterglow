@@ -79,7 +79,8 @@ assert.equal(T.thread(reminder,"raven").filter(m=>m.kind==="reminder").length,1)
 let auto=T.tickMessaging(raven,dateNow,{spontaneous:true});
 assert.equal(T.thread(auto,"raven").length,1);
 assert.deepEqual(T.tickMessaging(auto,dateNow,{spontaneous:true}),auto);
-assert.equal(new Set(messageTopics.map(x=>x.id)).size,8);
+assert.equal(new Set(messageTopics.map(x=>x.id)).size,messageTopics.length);
+assert.ok(messageTopics.length>=56);
 console.log("Messaging: private threads, contacts, delayed responses, memory, no score farming, invitations, reminders, expiration, save roundtrip and idempotence passed");
 
  // An appointment answer and a conversational reply are independent queues.

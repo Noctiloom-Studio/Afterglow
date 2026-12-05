@@ -1,0 +1,21 @@
+# Lunéa vit — scènes du quotidien et SMS supplémentaires
+
+Ce document complète `PASSATION-NARRATIVE-CLAUDE.md`. Le moteur narratif reste celui d'origine ; seul du contenu a été ajouté.
+
+## Contenu
+- `src/narrative/life-kit.mjs` : outils d'écriture. `L(...)` décrit une scène, `M(...)` un échange de SMS.
+- `life-esteban.mjs`, `life-raven.mjs`, `life-noah.mjs`, `life-lily.mjs` : 10 à 11 scènes et 12 SMS par protagoniste, avec humour, souvenirs et références entre personnages.
+- `life-scenes.mjs` : réunit le tout (`lifeScenes`, `lifeMessages`). Les scènes entrent dans le catalogue de `runtime.mjs`, les SMS s'ajoutent à `messageTopics` dans `message-content.mjs`.
+
+## Règles respectées
+- Vouvoiement tant que le lien est « connu » ; tutoiement seulement dans les contenus réservés aux liens proches (`min:"close"`).
+- Aucun accord au féminin ou au masculin pour le joueur.
+- Une scène : 2 à 3 choix, chaque fin enregistre un souvenir et un petit gain de relation.
+- Priorité des scènes : 3 (au-dessus du quotidien de base à 1, sous les arcs et les souvenirs), repos de 36 créneaux pour ne pas se répéter.
+- Priorité des SMS : sous celle des SMS d'origine (les salutations et rappels passent d'abord).
+
+## Extensions du moteur de SMS (`messaging.mjs`)
+Champs facultatifs d'un sujet : `relation` (liste de tests de proximité), `periods`, `after` (sujet déjà utilisé), réponse en liste (plusieurs bulles) et `memory` sur une option. Les anciens sujets fonctionnent sans changement.
+
+## Vérification
+`tests/narrative-life.mjs` contrôle le catalogue, les volumes, l'unicité des répliques longues entre protagonistes, la longueur des textes et le tutoiement. Il est lancé par la CI avec les autres tests narratifs.
