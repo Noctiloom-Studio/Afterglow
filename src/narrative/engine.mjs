@@ -118,7 +118,7 @@ export function validateCatalog(catalog) {
         assertNarrative(n.effects==null,"effects only at terminal nodes");
         if(n.next!=null)visit(n.next);
         else {
-          assertNarrative(Array.isArray(n.choices)&&n.choices.length>=2&&n.choices.length<=3,"two or three choices required");
+          assertNarrative(Array.isArray(n.choices)&&n.choices.length>=2&&n.choices.length<=(scene.kind==="prologue"?4:3),"invalid number of choices");
           const choices=new Set();
           for(const c of n.choices) {
             assertNarrative(validId(c.id)&&!choices.has(c.id)&&typeof c.text==="string"&&c.text.trim(),"invalid choice: "+id);

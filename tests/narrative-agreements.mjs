@@ -47,7 +47,8 @@ for(const a of cast)for(const b of cast.filter(k=>k!==a)){
  assert.equal(N.R.agreementMode(legacy,a),"undecided");
  // Actual authored intent choice is absent and direct invocation rejected.
  const intent=N.catalog.find(x=>x.id==="arc."+b+".intent");
- const fixture={...exclusive,active:{scene:intent.id,node:intent.start,choices:[],context:{kind:"talk",partner:b,participants:[b],loc:intent.locations[0],day:3,period:intent.periods[0]}}};
+ const opening={...exclusive,active:{scene:intent.id,node:intent.start,choices:[],context:{kind:"talk",partner:b,participants:[b],loc:intent.locations[0],day:3,period:intent.periods[0]}}};
+ const fixture=N.E.advanceScene(N.catalog,opening);
  assert.deepEqual(N.E.currentBeat(N.catalog,fixture).choices.map(x=>x.id),["friend","wait"]);
  assert.throws(()=>N.E.advanceScene(N.catalog,fixture,"romance"),/invalid choice/);
 }

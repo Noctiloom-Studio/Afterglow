@@ -1,7 +1,7 @@
 import {formatCivilTime} from "./civil-calendar.mjs";
 import {voices,messageTopics} from "./message-content.mjs";
 import {scheduleAt,worldSlot,advanceClock} from "./world.mjs";
-import {relationView} from "./relations.mjs";
+import {relationView,relationMatches} from "./relations.mjs";
 import {latestMemory,applyMemoryEffect} from "./memory.mjs";
 import {propose,respond,npcResponse,offerFromNpc,npcInitiatives,appointmentList,activityList,settleAppointments,cancelAppointment} from "./appointments.mjs";
 
@@ -36,6 +36,8 @@ export function markRead(s,actor){
  return update(s,{threads:{...box(s).threads,[actor]:thread(s,actor).map(x=>({...x,read:true}))}});
 }
 const topic=id=>messageTopics.find(x=>x.id===id);
+// Deterministic pseudo-random order for equal priorities: same state, same answer, no stored randomness.
+const mix=(id,slot)=>{let h=2166136261^slot;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const conversationalPending=(s,a)=>box(s).pending.some(x=>x.actor===a&&x.kind!=="appointment");
 const busyThread=(s,a)=>conversationalPending(s,a)||thread(s,a).some(x=>x.topic&&x.awaiting);
 export function greetingStatus(s,actor,now){
@@ -54,6 +56,10 @@ export function receivedSince(before,after){
 }
 function eligibleTopic(s,t,slot){
  if(t.require&&latestMemory(s,t.actor,t.require.key)?.value!==t.require.value)return false;
+ // Optional authored gates for the lively catalog: relation, time of day, earlier topic.
+ if(t.relation&&!t.relation.every(r=>relationMatches(s,{actor:t.actor,...r})))return false;
+ if(t.periods&&!t.periods.includes(time(slot).period))return false;
+ if(t.after&&!box(s).used.some(x=>x.topic===t.after))return false;
  const seen=box(s).used.filter(x=>x.topic===t.id);
  return !seen.length||(t.repeat!=null&&slot-seen.at(-1).slot>=t.repeat);
 }
@@ -63,7 +69,7 @@ export function incomingTopics(s,now){
  if(!contact(s,a)||!canText(a,slot)||busyThread(s,a))return [];
  const last=box(s).used.filter(x=>x.actor===a).at(-1);
  if(last&&slot-last.slot<8)return [];
- const t=messageTopics.filter(t=>t.actor===a&&eligibleTopic(s,t,slot)).sort((a,b)=>b.priority-a.priority)[0];
+ const t=messageTopics.filter(t=>t.actor===a&&eligibleTopic(s,t,slot)).sort((x,y)=>y.priority-x.priority||mix(x.id,slot)-mix(y.id,slot))[0];
  return t?[{actor:a,topic:t.id}]:[];
  });
 }
@@ -150,7 +156,8 @@ export function tickMessaging(s,now,{spontaneous=false}={}){
    next=append(next,a,{from:a,text:voices[a].greeting,slot:job.due,kind:"greeting"});
   }else{
    const t=topic(job.topic),c=t?.options.find(x=>x.id===job.choice);assert(c,"unknown queued reply");
-   next=append(next,a,{from:a,text:c.reply,slot:job.due,kind:"conversation",topic:t.id});
+   for(const line of [].concat(c.reply))next=append(next,a,{from:a,text:line,slot:job.due,kind:"conversation",topic:t.id});
+   if(c.memory)next=applyMemoryEffect(next,{action:"record",actor:a,subject:"player",key:c.memory.key,category:c.memory.category??"preference",value:c.memory.value,tone:c.memory.tone??"neutral",source:"told"},{...time(job.due),loc:"phone",participants:[a]},t.id,"reply");
    if(c.id==="interest")next=applyMemoryEffect(next,{action:"record",actor:a,subject:"player",key:"sms-"+t.id,category:"attention",value:"interest-confirmed",tone:"positive",source:"told"},{...time(job.due),loc:"phone",participants:[a]},t.id,"reply");
   }
  }

@@ -25,28 +25,33 @@ export const openingScenes = [
       },
       "choice": {
         "speaker": "narrator",
-        "text": "Les cartons peuvent attendre. Ou peut-être pas. Par quoi aimeriez-vous commencer ?",
+        "text": "Votre première journée à Lunéa commence. Quel endroit vous donne envie de sortir ?",
         "choices": [
           {
             "id": "coffee",
-            "text": "Découvrir le littoral et prendre un café.",
+            "text": "Prendre un café sur le littoral.",
             "next": "coffee"
           },
           {
             "id": "town",
-            "text": "Me perdre un peu dans les rues de la Vieille Ville.",
+            "text": "Entrer dans la librairie de la Vieille Ville.",
             "next": "town"
           },
           {
             "id": "home",
-            "text": "Prendre le temps de m'installer.",
+            "text": "Descendre jusqu’à la plage pour respirer.",
             "next": "stay"
+          },
+          {
+            "id": "music",
+            "text": "Attendre le soir et écouter de la musique.",
+            "next": "music"
           }
         ]
       },
       "coffee": {
         "speaker": "narrator",
-        "text": "La promenade maritime semble être un bon point de départ. Le Café Littoral n'est qu'à quelques rues.",
+        "text": "Les cartons attendront. Vous longez la baie jusqu’au Café Littoral, où l’on vient de retourner la pancarte sur la porte.",
         "end": true,
         "effects": [
           {
@@ -58,7 +63,7 @@ export const openingScenes = [
       },
       "town": {
         "speaker": "narrator",
-        "text": "Les vitrines et les ruelles anciennes de la Vieille Ville vous intriguent. Il y aura sûrement quelque chose à découvrir.",
+        "text": "Dans la Vieille Ville, la vitrine de L’Encre de Lune vous arrête. Un livre y est ouvert, avec une petite note manuscrite glissée entre ses pages.",
         "end": true,
         "effects": [
           {
@@ -70,7 +75,7 @@ export const openingScenes = [
       },
       "stay": {
         "speaker": "narrator",
-        "text": "Vous ouvrez un premier carton. Il n'y a aucune urgence à tout découvrir aujourd'hui. Lunéa sera encore là demain.",
+        "text": "Vous déballez juste de quoi vous installer. Puis vous glissez la clé de l’appartement dans votre poche et descendez jusqu’à la plage.",
         "end": true,
         "effects": [
           {
@@ -79,6 +84,11 @@ export const openingScenes = [
             "fact": "arrival.wants-home"
           }
         ]
+      },
+      "music": {
+        "speaker": "narrator",
+        "text": "Vous passez l’après-midi à ouvrir vos cartons. À la tombée du jour, les premières notes de musique vous attirent vers un bar des Lanternes.",
+        "end": true
       }
     }
   },
@@ -121,7 +131,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "art",
-            "text": "J'aime beaucoup la lumière de cette photo.",
+            "text": "Je photographie aussi, surtout des détails que les gens ne voient pas.",
             "next": "art"
           },
           {
@@ -138,7 +148,7 @@ export const openingScenes = [
       },
       "art": {
         "speaker": "esteban",
-        "text": "C'est le reflet sur les pavés qui m'a arrêté. Je suis Esteban, au fait.",
+        "text": "J’ai remonté cette rue trois fois sans voir le reflet. La quatrième, il ne restait que ça. Esteban Valdés. Vous me montrerez un jour ce que vous voyez, vous.",
         "end": true,
         "effects": [
           {
@@ -245,7 +255,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "art",
-            "text": "Vous photographiez souvent la mer ?",
+            "text": "Je prends des photos quand je veux me souvenir d’un lieu.",
             "next": "art"
           },
           {
@@ -262,7 +272,7 @@ export const openingScenes = [
       },
       "art": {
         "speaker": "esteban",
-        "text": "Plutôt ce que la lumière en fait. Esteban, enchanté.",
+        "text": "Je fais pareil au premier passage. À force de revenir, je finis par chercher ce qui a changé. Esteban Valdés. Demain, la mer aura déjà effacé mon cadrage.",
         "end": true,
         "effects": [
           {
@@ -450,8 +460,6 @@ export const openingScenes = [
       1,
       2
     ],
-    "repeat": "cooldown",
-    "cooldown": 8,
     "requires": [
       {
         "type": "completed",
@@ -510,7 +518,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "music",
-            "text": "Oui, la musique m'a donné envie d'entrer.",
+            "text": "J’aime les concerts où on entend encore les gens autour de soi.",
             "next": "music"
           },
           {
@@ -527,7 +535,7 @@ export const openingScenes = [
       },
       "music": {
         "speaker": "raven",
-        "text": "Bon choix. Ici, on fait attention à ce qu'on passe. Moi, c'est Raven.",
+        "text": "Alors attendez le deuxième morceau. Je baisse un peu le son quand la salle se remplit. Raven, au fait. C’est moi qui choisis ce qu’on passe ici.",
         "end": true,
         "effects": [
           {
@@ -634,7 +642,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "music",
-            "text": "Je viens pour l'ambiance et la musique.",
+            "text": "Je sors parfois tard juste pour écouter de la musique.",
             "next": "music"
           },
           {
@@ -651,7 +659,7 @@ export const openingScenes = [
       },
       "music": {
         "speaker": "raven",
-        "text": "Alors vous avez choisi le bon endroit. Raven, enchantée.",
+        "text": "Vous êtes pile à l’heure pour mon morceau préféré. Je le garde pour la fin, quand la salle respire enfin. Raven. Enchantée.",
         "end": true,
         "effects": [
           {
@@ -837,8 +845,6 @@ export const openingScenes = [
       2,
       3
     ],
-    "repeat": "cooldown",
-    "cooldown": 8,
     "requires": [
       {
         "type": "completed",
@@ -897,7 +903,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "coffee",
-            "text": "Un café noir, s'il vous plaît.",
+            "text": "J’aime prendre mon café au calme avant de commencer la journée.",
             "next": "coffee"
           },
           {
@@ -914,7 +920,7 @@ export const openingScenes = [
       },
       "coffee": {
         "speaker": "noah",
-        "text": "Un café noir, bien sûr. Je m'appelle Noah. Bienvenue au Littoral.",
+        "text": "Dans ce cas, prenez la table près de la vitre. J’y bois le mien avant d’ouvrir, avec les bateaux pour seule distraction. Moi, c’est Noah.",
         "end": true,
         "effects": [
           {
@@ -1021,7 +1027,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "coffee",
-            "text": "Non, un café noir me ferait plaisir.",
+            "text": "Je fais souvent une pause café quand j’ai besoin de couper.",
             "next": "coffee"
           },
           {
@@ -1038,7 +1044,7 @@ export const openingScenes = [
       },
       "coffee": {
         "speaker": "noah",
-        "text": "Avec plaisir. Moi, c'est Noah. Je vous prépare ça.",
+        "text": "Alors je vous sers ici, loin de la porte. Quand j’ai besoin de couper, je traverse la rue et je vais regarder les bateaux. Noah, au fait.",
         "end": true,
         "effects": [
           {
@@ -1224,8 +1230,6 @@ export const openingScenes = [
       0,
       1
     ],
-    "repeat": "cooldown",
-    "cooldown": 8,
     "requires": [
       {
         "type": "completed",
@@ -1285,7 +1289,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "books",
-            "text": "J'aime les histoires qui font voyager.",
+            "text": "J’aime les romans qui me font découvrir un autre endroit.",
             "next": "books"
           },
           {
@@ -1302,7 +1306,7 @@ export const openingScenes = [
       },
       "books": {
         "speaker": "lily",
-        "text": "Alors je devrais pouvoir vous trouver quelque chose. Lily, au fait.",
+        "text": "Alors regardez l’étagère au fond. J’y range les romans qui m’ont donné envie de chercher une ville sur une carte. Lily, au fait.",
         "end": true,
         "effects": [
           {
@@ -1409,7 +1413,7 @@ export const openingScenes = [
         "choices": [
           {
             "id": "books",
-            "text": "Je cherche une histoire qui fasse voyager.",
+            "text": "Je relis les romans qui m’ont fait découvrir un endroit.",
             "next": "books"
           },
           {
@@ -1426,7 +1430,7 @@ export const openingScenes = [
       },
       "books": {
         "speaker": "lily",
-        "text": "Il me reste quelques idées. Moi, c'est Lily.",
+        "text": "J’en garde un sous le comptoir depuis des années. J’ai fini par prendre le train pour voir si la gare du livre existait. Moi, c’est Lily.",
         "end": true,
         "effects": [
           {
@@ -1614,8 +1618,6 @@ export const openingScenes = [
       1,
       2
     ],
-    "repeat": "cooldown",
-    "cooldown": 8,
     "requires": [
       {
         "type": "completed",
@@ -1696,7 +1698,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "raven",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Je suis derrière le comptoir si tu passes. Évite de demander un morceau avant que j’aie fini mon café.",
         "end": true,
         "effects": [
           {
@@ -1707,7 +1709,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "raven",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Bonne promenade. Et si tu entends quelqu’un se plaindre de ma musique, indique-lui le bar d’en face.",
         "end": true,
         "effects": [
           {
@@ -1777,7 +1779,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "lily",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Si vous voyez la lampe allumée à la librairie, entrez. Il y a toujours un livre à feuilleter sur la table.",
         "end": true,
         "effects": [
           {
@@ -1788,7 +1790,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "lily",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Je vous laisse à votre café. Au plaisir de vous revoir entre les étagères.",
         "end": true,
         "effects": [
           {
@@ -1858,7 +1860,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "esteban",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Vous me verrez sans doute traîner vers l’atelier. S’il y a de la lumière, on peut parler des images.",
         "end": true,
         "effects": [
           {
@@ -1869,7 +1871,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "esteban",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Le quartier est agréable à cette heure. Vous aurez le temps de revenir sur vos pas si quelque chose vous plaît.",
         "end": true,
         "effects": [
           {
@@ -1939,7 +1941,7 @@ export const openingScenes = [
       },
       "hello": {
         "speaker": "esteban",
-        "text": "Au plaisir de vous recroiser à Lunéa.",
+        "text": "Je laisse souvent un tirage à Lily. Le prochain, regardez-le avant de lui demander ce qu’elle en pense. J’aimerais avoir deux avis.",
         "end": true,
         "effects": [
           {
@@ -1950,7 +1952,7 @@ export const openingScenes = [
       },
       "quiet": {
         "speaker": "esteban",
-        "text": "Bonne journée à vous. À une prochaine fois.",
+        "text": "Bien sûr. J’étais venu regarder les tirages moi-même. Je vais essayer de penser à rendre la place devant la vitrine.",
         "end": true,
         "effects": [
           {

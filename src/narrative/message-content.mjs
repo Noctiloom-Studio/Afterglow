@@ -1,4 +1,5 @@
 // 12-08 — French text only; authored voice and topics, no external AI.
+import {lifeMessages} from "./life-scenes.mjs";
 export const voices = {
   "esteban": {
     "greeting": "Bonjour. Vous avez eu le temps de découvrir un peu plus Lunéa ?",
@@ -41,7 +42,7 @@ export const voices = {
     "invite": "Ça vous dirait de marcher un peu ensemble ?"
   }
 };
-export const messageTopics = [
+const baseTopics = [
   {
     "id": "hello-esteban",
     "actor": "esteban",
@@ -211,3 +212,5 @@ export const messageTopics = [
     ]
   }
 ];
+// Base catalog (greetings, recalls) followed by the lively catalog, same exchange format.
+export const messageTopics = [...baseTopics,...lifeMessages];

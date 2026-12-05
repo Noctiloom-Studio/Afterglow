@@ -24,6 +24,36 @@ const privacyVoices=[
  ["noah","Il y a des choses de ma famille que je préfère garder pour moi. Je n'ai pas envie de les raconter maintenant.","Merci de respecter ça. Ça compte beaucoup pour moi.","J'espérais que tu respecterais mon refus. J'ai besoin de distance, sans geste romantique ni photo ensemble.","J'aimerais être sûr de pouvoir dire non sans devoir me justifier.","Merci de m'avoir écouté. Laisse-moi encore un peu de temps.","J'ai pris le temps dont j'avais besoin. Je suis prêt à retrouver notre proximité, sans obligation."],
  ["lily","Mon carnet contient des textes que je ne veux pas montrer. Je préfère qu'ils restent privés.","Merci. J'apprécie que tu me laisses choisir.","Je ne me sens plus à l'aise. J'ai besoin d'espace, sans rapprochement romantique ni photo ensemble pour l'instant.","J'avais besoin que tu respectes ma décision de garder mon carnet privé.","Merci. Je me sens entendue, mais j'ai encore besoin de temps.","Je me sens de nouveau à l'aise. J'aimerais que nous retrouvions notre proximité, si tu le souhaites."]
 ];
+const privacyResponses={
+  "esteban": [
+    "Alors je range la boîte de tirages. On a bien d’autres choses à regarder.",
+    "J’entends que tu as besoin de réfléchir. Je garde mes portraits pour moi et je ne te demande pas de réponse maintenant.",
+    "Quand je dis que je garde quelque chose pour moi, j’ai besoin que la question s’arrête là.",
+    "On peut retrouver notre proximité. Je te dirai toujours ce que je souhaite garder privé.",
+    "On ne rattrape rien à la minute près. On pourra en reparler lors d’une autre promenade."
+  ],
+  "raven": [
+    "Ça marche. Je fermerai la porte de mon bureau, et on parlera de ce qu’on veut au comptoir.",
+    "Entendu. Je laisse la question en repos. Ma réponse sur ma vie privée tient toujours.",
+    "J’ai dit non. J’attends que tu l’entendes, même si tu ne comprends pas toute l’histoire.",
+    "On peut se rapprocher si on garde cette règle simple : quand l’un dit stop, l’autre s’arrête.",
+    "Pas de problème. On ne fixe pas de date limite pour avoir envie de se rapprocher."
+  ],
+  "noah": [
+    "Merci. Ça me fait du bien de remettre cette histoire de côté pour aujourd’hui.",
+    "Pensons-y chacun de notre côté. J’aimerais avoir le temps de savoir ce qui me ferait du bien ensuite.",
+    "Ces souvenirs comptent pour moi. Je t’ai dit que je voulais les garder et j’ai toujours besoin que tu le respectes.",
+    "D’accord. On peut faire de nouveau des choses ensemble en continuant à se demander ce qui convient à chacun.",
+    "Je comprends. Prenons le temps qui nous permet de revenir tous les deux sereinement."
+  ],
+  "lily": [
+    "Je vais refermer mon carnet. On pourra parler d’autre chose quand on aura envie de reprendre.",
+    "Je vais y réfléchir aussi. Pour l’instant, le carnet reste fermé.",
+    "Je choisis encore ce que je montre de ce texte. Cette page-là reste à moi.",
+    "J’ai envie de retrouver cette proximité. Je te dirai quand j’ai besoin que le carnet reste fermé.",
+    "On peut s’arrêter à cette phrase pour aujourd’hui. Elle suffit."
+  ]
+};
 for(const [actor,loc,periods] of voices){
  const [,intro,respect,press,repairIntro,apology,release]=privacyVoices.find(v=>v[0]===actor);
  const initialId="boundary."+actor+".privacy",repairId="repair."+actor+".privacy",reviewId="boundary."+actor+".review";
@@ -38,7 +68,7 @@ for(const [actor,loc,periods] of voices){
   start:"intro",nodes:{
    intro:{speaker:actor,text:intro,choices:[{id:"respect",text:"Bien sûr. Tu n'as pas à m'en parler.",next:"respect"},{id:"space",text:"Parlons d'autre chose une autre fois.",next:"space"},{id:"press",text:"Insister malgré son refus.",next:"press"}]},
    respect:{speaker:actor,text:respect,end:true,effects:[memory("observation","respected","positive")]},
-   space:{speaker:actor,text:"D'accord. Nous n'avons aucune obligation d'en parler.",end:true,effects:[]},
+   space:{speaker:actor,text:privacyResponses[actor][0],end:true,effects:[]},
    press:{speaker:actor,text:press,end:true,effects:[flag("conflict","privacy-pressure",true),flag("boundary","need-space",true),memory("hurt","pressured","negative")]}
   }
  },{
@@ -47,16 +77,16 @@ for(const [actor,loc,periods] of voices){
   start:"intro",nodes:{
    intro:{speaker:actor,text:repairIntro,choices:[{id:"listen",text:"Je n'aurais pas dû insister. Je respecterai tes limites.",next:"repair"},{id:"time",text:"J'ai besoin d'un peu de temps pour réfléchir.",next:"wait"},{id:"minimize",text:"Je ne vois pas pourquoi c'est important.",next:"unresolved"}]},
    repair:{speaker:actor,text:apology,end:true,effects:[flag("conflict","privacy-pressure",false),memory("repair","acknowledged","positive")]},
-   wait:{speaker:actor,text:"D'accord. Nous en reparlerons quand tu voudras.",end:true,effects:[]},
-   unresolved:{speaker:actor,text:"Mon refus reste valable. Je ne veux pas aller plus loin pour l'instant.",end:true,effects:[]}
+   wait:{speaker:actor,text:privacyResponses[actor][1],end:true,effects:[]},
+   unresolved:{speaker:actor,text:privacyResponses[actor][2],end:true,effects:[]}
   }
  },{
   ...base,id:reviewId,title:"Reparler de la distance",priority:41,repeat:"cooldown",cooldown:4,
   requires:[...common,relation("conflict","privacy-pressure",false),relation("boundary","need-space",true),{type:"after",scene:repairId,minSlots:4},{type:"memory",actor,key:"personal-privacy",test:"value",value:"acknowledged"}],
   start:"intro",nodes:{
    intro:{speaker:actor,text:release,choices:[{id:"ready",text:"D'accord. Continuons à notre rythme.",next:"release"},{id:"wait",text:"Je préfère prendre encore un peu de temps.",next:"wait"}]},
-   release:{speaker:actor,text:"Alors nous pouvons laisser cette distance derrière nous. Nos limites restent importantes.",end:true,effects:[flag("boundary","need-space",false),memory("repair","space-lifted","positive")]},
-   wait:{speaker:actor,text:"Bien sûr. Rien ne presse.",end:true,effects:[]}
+   release:{speaker:actor,text:privacyResponses[actor][3],end:true,effects:[flag("boundary","need-space",false),memory("repair","space-lifted","positive")]},
+   wait:{speaker:actor,text:privacyResponses[actor][4],end:true,effects:[]}
   }
  });
 }

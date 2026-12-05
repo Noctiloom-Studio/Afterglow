@@ -50,3 +50,10 @@ body{background:#101722;color:#F3F0EA}
 @media(prefers-reduced-motion:reduce){#app *{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){#app .identity-chip{background:var(--gh-surface-bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(forced-colors:active){#app :is(.btn,.panel,.tile,.appicon){background:Canvas;color:CanvasText;border:1px solid CanvasText}#app nav.gh-nav-bar button.active{color:Highlight}#app :is(.orb,.appicon,.tile) svg{color:ButtonText}}
+
+#app :is(.hub-dock,.profile-body) .stat .row {color:var(--gh-text);gap:4px;}
+#app .hub-dock .stat .row {font-size:clamp(11px,calc(3 * var(--app-vw, 1vw)),14px);}
+#app :is(.hub-dock,.profile-body) .stat .sub {color:var(--gh-text);font-variant-numeric:tabular-nums;}
+#app.gh-romance :is(.hub-dock,.profile-body) .stat .meter {height:8px;background:#283747;border:1px solid #71879b;}
+#app.gh-romance :is(.hub-dock,.profile-body) .stat .meter span {display:block;height:100%;background:#e7c49b;}
+#app.gh-romance :is(.hub-dock,.profile-body) .stat:nth-child(2) .meter span {background:#9cd8de;}
