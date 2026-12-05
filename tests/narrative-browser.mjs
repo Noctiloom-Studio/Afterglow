@@ -62,6 +62,10 @@ try{
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);
  assert.equal(await page.evaluate(()=>s.narrative.relations.noah.contact),false);
  assert.equal(await page.evaluate(()=>s.period),1);
+ for(const [label,value] of [["Affinité","3"],["Confiance","0"]]){
+  const gauge=page.locator('.hub-dock [role="meter"][aria-label="'+label+'"]');
+  assert.equal(await gauge.getAttribute("aria-valuenow"),value);
+ }
  await click("nav:phone");await click("go:contacts");
  assert.equal(await page.locator(".contact-entry").count(),0);
  await click("nav:companion");
@@ -197,29 +201,18 @@ try{
  await page.reload();await page.locator('[data-act="continue"]').waitFor();await click("continue");
  assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),saved);
  // Replay the remaining opening routes in isolated fresh test saves.
- for(const branch of [{choice:"town",route:"guide",loc:"books",scene:"first.lily.day",actor:"lily",answer:"books",period:0},{choice:"home",route:"apartment",loc:"beach",scene:"first.esteban.beach",actor:"esteban",answer:"art",period:0},{choice:"home",route:"apartment",loc:"restaurant",scene:"first.raven.evening",actor:"raven",answer:"music",period:2}]){
+ for(const branch of [
+  {choice:"town",scene:"first.lily.day",actor:"lily",answer:"books",period:0},
+  {choice:"home",scene:"first.esteban.beach",actor:"esteban",answer:"art",period:0},
+  {choice:"music",scene:"first.raven.evening",actor:"raven",answer:"music",period:2}
+ ]){
   await page.evaluate(()=>localStorage.removeItem(SAVE_KEY));
   await page.reload();await click("new");await click("gender:f");await click("go:custom");await click("start");
   await complete(branch.choice);
-  assert.equal(await page.evaluate(()=>route),branch.route);
+  assert.equal(await page.evaluate(()=>route),"dialog");
   await page.reload();await click("continue");
-  assert.equal(await page.evaluate(()=>route),branch.route);
+  assert.equal(await page.evaluate(()=>s.narrative.active.scene),branch.scene);
   assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
-  await click("nav:encounters");await click("choose:"+branch.actor);
-  if(branch.actor==="raven"){
-   const snapshot=await page.evaluate(()=>JSON.stringify(s));
-   await click("dialog");
-   assert.match(await page.locator("#modal").textContent(),/Rencontre indisponible/);
-   assert.match(await page.locator("#modal").textContent(),/The Raven/);
-   assert.match(await page.locator("#modal").textContent(),/Soirée/i);
-   await page.locator('#modal [data-act="closeModal"]').click();
-   assert.equal(await page.evaluate(()=>JSON.stringify(s)),snapshot);
-  }
-  while(await page.evaluate(()=>s.period)<branch.period)await advanceDay();
-  await click("dialog");
-  assert.equal(await page.evaluate(()=>route),"destination");
-  assert.equal(await page.evaluate(()=>destinationId),branch.loc);
-  await click("nVisit:"+branch.loc+":"+branch.scene);
   assert.doesNotMatch(await page.locator("main .heading").textContent(),new RegExp(branch.actor,"i"));
   await click("nNext");
   assert.match(await page.locator(".speaker").textContent(),/^Inconnu(e)?$/);
