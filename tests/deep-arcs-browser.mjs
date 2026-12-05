@@ -156,9 +156,9 @@ try{
   try{
    await page.goto(url);await page.locator('[data-act="new"]').waitFor();
    await click("new");await click("gender:f");await click("go:custom");await click("start");
-   await complete("home");
+   await complete(({esteban:"home",raven:"music",noah:"coffee",lily:"town"})[actor]);
    assert.equal((await clock()).coins,300);
-   await visit("first."+actor+"."+first,answer);
+   await complete(answer);
    await visit("return."+actor+".contact","contact");
    assert.equal((await relation()).contact,true);
    await date("friendly");
@@ -179,6 +179,7 @@ try{
    await date("romantic");
    await visit(arc+".commit","yes");assert.equal((await relation()).stage,"couple");
    assert.equal((await relation()).agreement,"nonexclusive");
+   await visit(arc+".update-1","support");
    await visit(arc+".update-2","support");
    assert.equal(await page.evaluate(actor=>N.P.visibleArc(s.narrative,actor,s.day).stage,actor),2);
    await visit(arc+".deep","yes");assert.equal((await relation()).stage,"deep");

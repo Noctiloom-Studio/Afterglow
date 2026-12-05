@@ -56,11 +56,12 @@ for(const [actor,first,answer,activity] of [
  const closeness=v;
  const supported=visit(v.state,base+".project",v.slot+1,"support");
  assert.equal(P.visibleArc(supported.state,actor,28).stage,0);
- const progress=visit(supported.state,base+".update-2",Math.max(supported.slot+1,52),"support");
+ const draft=visit(supported.state,base+".update-1",Math.max(supported.slot+4,24),"support");
+ const progress=visit(draft.state,base+".update-2",Math.max(draft.slot+4,52),"support");
  assert.equal(P.visibleArc(progress.state,actor,28).stage,2);
  const update=C.find(x=>x.id===base+".update-2");
  assert.ok(!E.eligibleScenes(C,supported.state,ctx("talk",update.locations[0],update.periods[0],actor,28)).some(x=>x.id===update.id));
- const result=visit(progress.state,base+".result",Math.max(progress.slot+1,108),"congrats");
+ const result=visit(progress.state,base+".result",Math.max(progress.slot+4,108),"congrats");
  assert.equal(P.visibleArc(result.state,actor,40).stage,3);
  assert.equal(relationView(result.state,actor).bond,"none");
  const skip=visit(closeness.state,base+".confidence",closeness.slot+4,"skip");

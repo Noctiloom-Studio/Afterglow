@@ -343,10 +343,21 @@ export function worldCandidates(catalog,state,{loc,day,period}){
  const result=[];
  const probe=(kind,partner,participants)=>{
   const context={kind,loc,day,period,partner,participants};
-  for(const scene of eligibleScenes(catalog,state,context)){
-   // Returning conversations cannot occur on the very same day as an introduction.
-   if(kind==="talk"&&state.history.some(h=>Math.floor(h.slot/4)+1===day&&catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects?.some(e=>e.type==="meet"&&e.actor===partner)))continue;
-   result.push({scene,context});
+  // Returning conversations cannot occur on the day the player met this person.
+  if(kind==="talk"&&state.history.some(h=>Math.floor(h.slot/4)+1===day&&catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects?.some(e=>e.type==="meet"&&e.actor===partner)))return;
+  const eligible=eligibleScenes(catalog,state,context);
+  if(kind==="talk"){
+   const prefix="daily."+partner+".";
+   const daily=eligible.filter(scene=>scene.id.startsWith(prefix));
+   const lastPlayed=new Map();
+   for(const h of state.history)if(h.scene.startsWith(prefix))lastPlayed.set(h.scene,h.slot);
+   if(![...lastPlayed.values()].some(slot=>Math.floor(slot/4)+1===day)){
+    daily.sort((a,b)=>(lastPlayed.get(a.id)??-1)-(lastPlayed.get(b.id)??-1));
+    if(daily[0])result.push({scene:daily[0],context});
+   }
+   for(const scene of eligible)if(!scene.id.startsWith(prefix))result.push({scene,context});
+  }else{
+   for(const scene of eligible)result.push({scene,context});
   }
  };
  if(loc==="apartment"&&day===1&&period===0)probe("prologue",null,[]);

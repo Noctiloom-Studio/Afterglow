@@ -63,7 +63,7 @@ try{
    assert.equal(data.text,beat.text);
    assert.deepEqual(data.issues,[],label+" "+beat.title+" "+JSON.stringify(data.issues));
    for(const action of expected)assert.ok(data.actions.includes(action),label+" missing "+action);
-   if(await page.evaluate(()=>s.narrative.active.context.kind!=="prologue"))assert.ok(data.actions.includes("nCancel"));
+   if(await page.evaluate(()=>!N.openingInProgress(s.narrative)))assert.ok(data.actions.includes("nCancel"));
    beats++;
    return beat;
   }
@@ -77,18 +77,16 @@ try{
   try{
    await page.goto(url);await page.locator('[data-act="new"]').waitFor();
    await click("new");await click("gender:f");await click("go:custom");await click("start");
-   await complete("coffee");
    const base=await page.evaluate(()=>JSON.stringify(s));
    for(const scenario of [
-    {loc:"cafe",id:"first.noah.morning",period:0,choice:"coffee"},
-    {loc:"beach",id:"first.esteban.beach",period:0,choice:"art"},
-    {loc:"books",id:"first.lily.day",period:0,choice:"books"},
-    {loc:"restaurant",id:"first.raven.evening",period:2,choice:"music"}
+    {id:"first.noah.morning",opening:"coffee",choice:"coffee"},
+    {id:"first.esteban.beach",opening:"home",choice:"art"},
+    {id:"first.lily.day",opening:"town",choice:"books"},
+    {id:"first.raven.evening",opening:"music",choice:"music"}
    ]){
-    await page.evaluate(({base,scenario})=>{
-     s=parseSave(base);while(s.period<scenario.period)s=N.tick(s,"work");
-     s=N.visit(s,scenario.loc,scenario.id);save();go("dialog",true);
-    },{base,scenario});
+    await page.evaluate(base=>{s=parseSave(base);save();go("dialog",true)},base);
+    await complete(scenario.opening);
+    assert.equal(await page.evaluate(()=>s.narrative.active.scene),scenario.id);
     await click("nNext");
     await inspectBeat();
     if(width===390||height===390)await page.screenshot({path:"qa-captures/"+label+"-"+scenario.id+".png"});

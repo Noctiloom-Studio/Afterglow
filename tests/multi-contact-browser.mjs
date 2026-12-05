@@ -231,8 +231,9 @@ function selectSpec(k){const spec=actors.find(a=>a.actor===k);actor=k;activity=s
  try{
   await page.goto(url);await page.locator('[data-act="new"]').waitFor();await click("new");await click("gender:f");await click("go:custom");await click("start");
   await complete("home");assert.equal((await clock()).coins,300);
+  await complete("art");
   for(const spec of actors){
-   selectSpec(spec.actor);await visit("first."+actor+"."+spec.first,spec.answer);await visit("return."+actor+".contact","contact");assert.equal((await relation()).contact,true);
+   selectSpec(spec.actor);if(actor!=="esteban")await visit("first."+actor+"."+spec.first,spec.answer);await visit("return."+actor+".contact","contact");assert.equal((await relation()).contact,true);
   }
   assert.deepEqual((await page.evaluate(()=>s.narrative.met)).sort(),actors.map(a=>a.actor).sort());
   await click("nav:phone");await click("go:contacts");assert.equal(await page.locator(".contact-entry").count(),4);

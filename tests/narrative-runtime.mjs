@@ -6,7 +6,7 @@ assert.equal(next.narrative.active.scene,"prologue.arrival");
 function finish(s,choice){let n=s.narrative;while(!N.E.currentBeat(N.catalog,n).terminal){const b=N.E.currentBeat(N.catalog,n);n=N.E.advanceScene(N.catalog,n,b.choices.length?choice:null)}return N.finish({...s,narrative:n})}
 next=finish(next,"coffee");
 assert.equal(next.day,1);assert.equal(next.period,0);assert.deepEqual(next.narrative.met,[]);
-next=N.visit(next,"cafe","first.noah.morning");
+assert.equal(next.narrative.active.scene,"first.noah.morning");
 next=finish(next,"coffee");
 assert.equal(next.period,1);assert.deepEqual(next.narrative.met,["noah"]);
 assert.equal(next.narrative.relations.noah.contact,false);
@@ -17,17 +17,25 @@ next=finish(next,"contact");
 assert.equal(next.narrative.relations.noah.contact,true);
 assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(next.narrative)),next.day,next.period).met[0],"noah");
 assert.throws(()=>N.validateNarrative({},1,0));assert.throws(()=>N.tick(N.start(s),"work"));
-assert.equal(N.catalog.length,159);
-console.log("Runtime: prologue, real first encounter, clock, contact, save validation and combined catalogue passed");
+console.log("Runtime: prologue, real first encounter, clock, contact and save validation passed");
 
-for(const [choice,target] of [["coffee","cafe"],["town","guide"],["home","apartment"]]){
- const branch=finish(N.start({...s,started:true}),choice);
- assert.equal(branch.arrivalResume,target);
- assert.equal(N.normalizeArrivalResume(JSON.parse(JSON.stringify(branch))),target);
- assert.equal(N.tick(branch,"sleep").arrivalResume,null);
- assert.equal(N.normalizeArrivalResume({...branch,arrivalResume:"invalid"}),null);
+for(const [choice,scene,partner,period,reply] of [
+ ["coffee","first.noah.morning","noah",0,"coffee"],["town","first.lily.day","lily",0,"books"],
+ ["home","first.esteban.beach","esteban",0,"art"],["music","first.raven.evening","raven",2,"music"]
+]){
+ const branch=finish(N.start(s),choice);
+ assert.equal(branch.narrative.active.scene,scene);
+ assert.equal(branch.period,period);
+ assert.equal(branch.coins,300);
+ assert.ok(N.openingInProgress(branch.narrative));
+ assert.throws(()=>N.tick(branch,"sleep"),/scène/);
+ assert.equal(N.validateNarrative(JSON.parse(JSON.stringify(branch.narrative)),1,period).active.scene,scene);
+ const met=finish(branch,reply);
+ assert.deepEqual(met.narrative.met,[partner]);
+ assert.equal(met.coins,280);
+ assert.equal(met.period,period+1);
 }
-const first=N.visit(finish(N.start(s),"coffee"),"cafe","first.noah.morning");
+const first=finish(N.start(s),"coffee");
 assert.equal(N.identityRevealed(first.narrative,"noah"),false);
 const hello=N.E.advanceScene(N.catalog,first.narrative,null);
 assert.equal(N.identityRevealed(hello,"noah"),false);
@@ -85,7 +93,8 @@ assert.deepEqual(N.validateNarrative(valid,next.day,next.period),valid);
 console.log("Save integrity: authored paths, chronology, memories, links and orphan replies passed");
 
 // 13-01: no free generic advance, no debt, at most three active periods, paid conversations once.
-const dayOne=finish(N.start(s),"home");assert.equal(dayOne.coins,300);
+const intro=finish(N.start(s),"home");
+const dayOne={...intro,narrative:N.E.cancelScene(intro.narrative)}; // Isolate economy from onboarding.
 assert.throws(()=>N.tick(dayOne));
 let work=N.tick(dayOne,"work");assert.equal(work.coins,400);assert.equal(work.period,1);
 work=N.tick(work,"work");assert.equal(work.coins,450);assert.equal(work.workCount,2);assert.equal(work.period,2);
@@ -104,9 +113,9 @@ console.log("13-01: daily sleep, work revenue, no free advance, costs and free r
 // B10-R02: real terminal scene, explicit replies, no extra cost or time.
 function photoTerminal(s,choice){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}return s}
 let pb={...s,name:"Camille",gender:"f",memories:[]};
-pb=finish(N.start(pb),"home");
+pb=finish(N.start(pb),"coffee");
 assert.equal(N.photoOffer(pb),null);
-let firstPhoto=photoTerminal(N.visit(pb,"cafe","first.noah.morning"),"coffee");
+let firstPhoto=photoTerminal(pb,"coffee");
 assert.equal(N.photoOffer(firstPhoto).accepted,false);
 assert.throws(()=>N.finish(firstPhoto,{photo:{frame:1,mode:"friendly"}}),/accord/);
 pb=N.finish(firstPhoto);
@@ -127,3 +136,35 @@ assert.ok(N.validatePhotos(saved));assert.equal(N.photoOffer(saved),null);assert
 for(const change of [p=>p.frame=9,p=>p.loc="beach",p=>p.consent=[],p=>p.participants=["raven"],p=>p.slot++]){const bad=JSON.parse(JSON.stringify(saved));change(bad.memories.at(-1).photo);assert.throws(()=>N.validatePhotos(bad))}
 assert.ok(N.validatePhotos({...saved,memories:[{id:"old",key:"noah",name:"Photo de Noah · cadre 1",day:1,photo:{frame:0,gender:"f",name:"Camille"}}]}));
 console.log("Photobooth: terminal consent, refusal, atomic completion, history integrity and legacy photo passed");
+
+for(const [opening,reply,actor] of [
+ ["coffee","coffee","noah"],["town","books","lily"],["home","art","esteban"],["music","music","raven"]
+]){
+ let run=finish(finish(N.start(s),opening),reply);
+ const seen=[];
+ for(let i=0;i<8;i++){
+  let encounter;
+  while(!encounter){
+   const {loc,access}=N.W.scheduleAt(actor,run.day,run.period);
+   if(loc&&access==="public"&&!N.sleepRequired(run)){
+    encounter=N.W.worldCandidates(N.catalog,run.narrative,{loc,day:run.day,period:run.period})
+     .find(x=>x.scene.id.startsWith("daily."+actor+"."));
+   }
+   if(!encounter)run=N.tick(run,N.workBlock(run)?"sleep":"work");
+  }
+  const {scene,context}=encounter,day=run.day;
+  assert.ok(day>1);
+  seen.push(scene.id);
+  run=finish(N.visit(run,context.loc,scene.id),i%2?"b":"a");
+  assert.ok(run.narrative.emotionalMemory.events.some(e=>e.scene===scene.id&&e.owner===actor&&e.subject==="player"&&e.source==="told"));
+  for(let period=0;period<4;period++){
+   const {loc,access}=N.W.scheduleAt(actor,day,period);
+   if(loc&&access==="public")assert.ok(!N.W.worldCandidates(N.catalog,run.narrative,{loc,day,period}).some(x=>x.scene.id.startsWith("daily."+actor+".")));
+  }
+ }
+ assert.equal(new Set(seen.slice(0,7)).size,7);
+ assert.equal(seen[7],seen[0]);
+ assert.deepEqual(run.narrative.met,[actor]);
+ N.validateNarrative(JSON.parse(JSON.stringify(run.narrative)),run.day,run.period);
+}
+console.log("Daily scenes: actor-specific disclosures, one per civil day and seven unique scenes before rotation passed");

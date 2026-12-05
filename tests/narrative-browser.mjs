@@ -46,22 +46,17 @@ try{
   }throw Error("scene did not end");
  }
  await complete("coffee");
- assert.equal(await page.evaluate(()=>route),"destination");
+ assert.equal(await page.evaluate(()=>route),"dialog");
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),[]);
- // Opening destination survives reload without meeting Noah automatically.
  await page.reload();await click("continue");
- assert.equal(await page.evaluate(()=>route),"destination");
- assert.equal(await page.evaluate(()=>destinationId),"cafe");
- await click("nVisit:cafe:first.noah.morning");
+ assert.equal(await page.evaluate(()=>s.narrative.active.scene),"first.noah.morning");
  assert.doesNotMatch(await page.locator("main .heading").textContent(),/Noah/);
  await click("nNext");
  assert.equal(await page.locator(".speaker").textContent(),"Inconnu");
  assert.equal(await page.locator(".cast-sprite").getAttribute("alt"),"Inconnu");
- const beforeCancel=await page.evaluate(()=>JSON.stringify({...s.narrative,active:null}));
- await click("nCancel");
- assert.equal(await page.evaluate(()=>route),"destination");
- assert.equal(await page.evaluate(()=>JSON.stringify(s.narrative)),beforeCancel);
- await click("nVisit:cafe:first.noah.morning");
+ assert.equal(await page.locator('[data-act="nCancel"]').count(),0);
+ await page.keyboard.press("Escape");
+ assert.equal(await page.evaluate(()=>s.narrative.active.scene),"first.noah.morning");
  await complete("coffee");
  assert.equal(await page.evaluate(()=>s.coins),280);
  assert.deepEqual(await page.evaluate(()=>s.narrative.met),["noah"]);

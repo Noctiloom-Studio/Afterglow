@@ -5,7 +5,8 @@ const E=N.ECONOMY;
 assert.deepEqual(E,{currency:"Glow",initial:300,work:100,workSecond:50,workLimit:2,sleep:0,talk:20,group:25,solo:30,friendly:50,romantic:80,greeting:5});
 const start={started:true,coins:E.initial,sleptDay:0,day:1,period:0,focus:"esteban",memories:[],flags:{},narrative:N.E.createNarrativeState()};
 function finish(s,choice){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}return N.finish(s)}
-const base=finish(N.start(start),"home");
+const opening=finish(N.start(start),"home");
+const base={...opening,narrative:N.E.cancelScene(opening.narrative)}; // Start clock tests at slot zero.
 function runReal(pattern,days){
  let s=base,spent=0,earned=0;
  for(let d=0;d<days;d++){

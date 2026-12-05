@@ -8,6 +8,7 @@ import * as R from "./relations.mjs";
 import * as C from "./civil-calendar.mjs";
 import * as City from "./city-calendar.mjs";
 import * as P from "./arcs.mjs";
+import {dailyScenes} from "./daily-scenes.mjs";
 import {openingScenes} from "./opening.mjs";
 import {memoryScenes} from "./memory-scenes.mjs";
 import {socialScenes} from "./social-scenes.mjs";
@@ -16,7 +17,7 @@ import {personalScenes} from "./personal-scenes.mjs";
 import {cityScenes} from "./city-scenes.mjs";
 import {conflictScenes} from "./conflict-scenes.mjs";
 import {agreementScenes} from "./agreement-scenes.mjs";
-export const catalog=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...cityScenes,...conflictScenes,...agreementScenes];
+export const catalog=[...openingScenes,...dailyScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...cityScenes,...conflictScenes,...agreementScenes];
 E.validateCatalog(catalog);
 export {E,W,A,M,R,C,City,P};
 export const now=s=>({day:s.day,period:s.period});
@@ -71,6 +72,18 @@ export function start(s){
  const ctx={kind:"prologue",loc:"apartment",day:1,period:0,partner:null,participants:[]};
  return sync({...s,day:1,period:0,sleptDay:0,workCount:0,arrivalResume:null,narrative:E.beginScene(catalog,E.createNarrativeState(),ctx,"prologue.arrival")});
 }
+const openingEncounters={
+ coffee:{id:"first.noah.morning",loc:"cafe",period:0},
+ town:{id:"first.lily.day",loc:"books",period:0},
+ stay:{id:"first.esteban.beach",loc:"beach",period:0},
+ music:{id:"first.raven.evening",loc:"restaurant",period:2}
+};
+export function openingInProgress(n){
+ const first=n.history[0];
+ return n.active?.scene==="prologue.arrival"||(n.history.length===1&&
+  first?.scene==="prologue.arrival"&&n.active?.context.day===1&&
+  n.active?.scene===openingEncounters[first.ending]?.id);
+}
 export function visit(s,loc,id=null){
  const n=W.beginWorldScene(catalog,s.narrative,{loc,...now(s)},id);
  if(n.active.context.kind!=="prologue")requireActivity(s,sceneCost(n.active.context));
@@ -82,7 +95,10 @@ export function finish(s,{photo=null}={}){
  const shot=photo?preparePhoto(s,photo):null;
  if(active.context.kind!=="prologue")requireActivity(s,price);
  let next=sync({...s,coins:s.coins-price,narrative:E.finishScene(catalog,s.narrative)});
- if(active.context.kind==="prologue")return {...next,arrivalResume:active.node==="coffee"?"cafe":active.node==="town"?"guide":"apartment",focus:active.node==="coffee"?"noah":next.focus};
+ if(active.context.kind==="prologue"){
+  const {loc,id,period}=openingEncounters[active.node];
+  return visit({...next,period,arrivalResume:null},loc,id);
+ }
  if(active.context.kind!=="prologue"){
   const k=active.context.partner;
   if(k&&(active.context.kind==="date"||scene.id.startsWith("arc."))){

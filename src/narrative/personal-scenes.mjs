@@ -44,23 +44,23 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "Mon projet Les Visages de Lunéa est né d'une envie : photographier les habitants sans réduire leur histoire à un visage. C'est cette idée qui guide mes portraits.",
+        "text": "J’ai appelé cette série Les Visages de Lunéa. Pour mon premier portrait, une vendeuse du marché a continué à trier ses pommes. C’est quand elle a oublié l’appareil que j’ai compris ce que je cherchais.",
         "choices": [
           {
             "id": "support",
-            "text": "J'aimerais savoir comment ce projet avance.",
+            "text": "J’aime les portraits où l’on devine le quotidien.",
             "next": "support"
           },
           {
             "id": "distance",
-            "text": "Je vous souhaite de réussir ce projet.",
+            "text": "Je remarque surtout l’expression du visage.",
             "next": "distance"
           }
         ]
       },
       "support": {
         "speaker": "esteban",
-        "text": "C'est exactement ce que je cherche. Des regards différents, pas une liste de personnes à faire poser.",
+        "text": "Alors cherchez ses mains, ici. Elle a gardé une pomme à part pour son fils.",
         "end": true,
         "effects": [
           {
@@ -88,7 +88,7 @@ export const personalScenes = [
       },
       "distance": {
         "speaker": "esteban",
-        "text": "Je comprends. Je vais continuer à chercher mon propre angle.",
+        "text": "J’ai failli choisir celui où elle sourit. Sur celui-ci, elle pense à quelque chose, et j’ignore quoi. Ça me plaît davantage.",
         "end": true,
         "effects": [
           {
@@ -1062,29 +1062,34 @@ export const personalScenes = [
       {
         "type": "completed",
         "scene": "arc.esteban.project"
+      },
+      {
+        "type": "after",
+        "scene": "arc.esteban.update-2",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "L'exposition est ouverte. Les portraits ont trouvé leur place. Je suis heureux d'avoir mené ce projet jusqu'au bout.",
+        "text": "La vendeuse du marché est venue hier. Elle a montré ses mains sur la photo à son fils. Il lui a dit qu’il reconnaissait sa façon de tenir les pommes.",
         "choices": [
           {
             "id": "congrats",
-            "text": "Félicitations pour tout ce travail.",
+            "text": "C’est ce détail que je retiendrais aussi.",
             "next": "congrats"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir donné de vos nouvelles.",
+            "text": "Vous aviez imaginé leur réaction ?",
             "next": "listen"
           }
         ]
       },
       "congrats": {
         "speaker": "esteban",
-        "text": "Merci. Je tenais à aller jusqu'au bout de cette étape.",
+        "text": "Je me souviendrai du moment où elle a repris sa main dans la sienne. L’exposition pouvait bien continuer sans moi cinq minutes.",
         "end": true,
         "effects": [
           {
@@ -1107,7 +1112,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "esteban",
-        "text": "Merci d'avoir pris le temps de m'écouter.",
+        "text": "J’avais surtout peur qu’elle ne s’y reconnaisse pas. Je lui ai proposé de lui faire un tirage pour chez elle.",
         "end": true,
         "effects": [
           {
@@ -1162,23 +1167,23 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "L'idée derrière Les Nuits du Raven, c'est de faire de ce bar un vrai lieu pour les groupes indépendants. Pas juste un endroit où on vient boire un verre.",
+        "text": "Je prépare quelques soirées pour des groupes du coin. J’ai reçu un enregistrement fait dans un garage. On entend la porte grincer au milieu, mais leur bassiste m’a fait rembobiner deux fois.",
         "choices": [
           {
             "id": "support",
-            "text": "J'aimerais savoir comment ce projet avance.",
+            "text": "J’aime entendre ce genre de prise imparfaite.",
             "next": "support"
           },
           {
             "id": "distance",
-            "text": "Je vous souhaite de réussir ce projet.",
+            "text": "Je voudrais les entendre jouer ensemble en salle.",
             "next": "distance"
           }
         ]
       },
       "support": {
         "speaker": "raven",
-        "text": "Voilà. Des gens qui ont quelque chose à dire, même s'ils ne remplissent pas encore des salles.",
+        "text": "Je garde le grincement pour moi. Je leur ai écrit pour savoir s’ils voulaient essayer la scène.",
         "end": true,
         "effects": [
           {
@@ -1206,7 +1211,7 @@ export const personalScenes = [
       },
       "distance": {
         "speaker": "raven",
-        "text": "Ça marche. Je ne manque pas d'idées, de toute façon.",
+        "text": "C’est mon idée aussi. Ils n’ont jamais joué ici. Je leur laisserai un créneau avant l’ouverture.",
         "end": true,
         "effects": [
           {
@@ -2172,29 +2177,34 @@ export const personalScenes = [
       {
         "type": "completed",
         "scene": "arc.raven.project"
+      },
+      {
+        "type": "after",
+        "scene": "arc.raven.update-2",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "La programmation est lancée. Les premiers groupes ont joué. Ça fait du bien de voir le bar devenir ce que j'avais en tête.",
+        "text": "Pendant le premier concert, j’ai raté un couplet en apportant une carafe. Quand je me suis retournée, trois personnes du fond s’étaient rapprochées de la scène.",
         "choices": [
           {
             "id": "congrats",
-            "text": "Félicitations pour tout ce travail.",
+            "text": "C’est souvent comme ça que je sais que j’accroche.",
             "next": "congrats"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir donné de vos nouvelles.",
+            "text": "Est-ce que vous avez pu écouter un morceau entier ?",
             "next": "listen"
           }
         ]
       },
       "congrats": {
         "speaker": "raven",
-        "text": "Merci. Je tenais à aller jusqu'au bout de cette étape.",
+        "text": "Je les ai vus chercher où poser leurs verres avant de bouger. Ça m’a fait sourire plus longtemps que je veux l’admettre.",
         "end": true,
         "effects": [
           {
@@ -2217,7 +2227,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "raven",
-        "text": "Merci d'avoir pris le temps de m'écouter.",
+        "text": "Le dernier. J’ai demandé à quelqu’un de prendre le comptoir. La chanteuse a commencé sans regarder le sol.",
         "end": true,
         "effects": [
           {
@@ -2278,23 +2288,23 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "Je rassemble depuis longtemps des recettes et des souvenirs du café familial. Mon envie est d'en faire un livre. Je n'en parle pas beaucoup.",
+        "text": "Je rassemble des recettes du café familial. Sur la plus vieille fiche, quelqu’un a barré « servir chaud » et écrit « attendre que tout le monde soit là ». C’est cette version que j’ai envie de garder.",
         "choices": [
           {
             "id": "support",
-            "text": "J'aimerais savoir comment ce projet avance.",
+            "text": "Chez moi, j’aime attendre que tout le monde soit à table.",
             "next": "support"
           },
           {
             "id": "distance",
-            "text": "Je vous souhaite de réussir ce projet.",
+            "text": "Je garde surtout le souvenir de la cuisine.",
             "next": "distance"
           }
         ]
       },
       "support": {
         "speaker": "noah",
-        "text": "Merci. J'aimerais m'accorder du temps pour ce projet, même quand le café est très occupé.",
+        "text": "Je vais laisser les deux phrases dans le livre. Elles disent très bien pourquoi le gâteau arrivait parfois tiède.",
         "end": true,
         "effects": [
           {
@@ -2322,7 +2332,7 @@ export const personalScenes = [
       },
       "distance": {
         "speaker": "noah",
-        "text": "Je vais continuer à mon rythme. C'est déjà important pour moi d'en avoir parlé.",
+        "text": "Je pourrais écrire ce que j’entendais depuis la cuisine. Les chaises raclaient avant que qui que ce soit m’appelle.",
         "end": true,
         "effects": [
           {
@@ -3288,29 +3298,34 @@ export const personalScenes = [
       {
         "type": "completed",
         "scene": "arc.noah.project"
+      },
+      {
+        "type": "after",
+        "scene": "arc.noah.update-2",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "J'ai présenté mon projet de livre à un éditeur. Je ne sais pas encore ce qu'il en fera, mais j'ai enfin osé franchir cette étape.",
+        "text": "J’ai remis le manuscrit à une éditrice. Sur le chemin du retour, je me suis retrouvé à acheter les ingrédients du premier gâteau. Ça faisait des semaines que je ne l’avais pas fait pour le plaisir.",
         "choices": [
           {
             "id": "congrats",
-            "text": "Félicitations pour tout ce travail.",
+            "text": "J’aimerais le goûter quand vous en referez.",
             "next": "congrats"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir donné de vos nouvelles.",
+            "text": "Vous arrivez à penser à autre chose en attendant ?",
             "next": "listen"
           }
         ]
       },
       "congrats": {
         "speaker": "noah",
-        "text": "Merci. Je tenais à aller jusqu'au bout de cette étape.",
+        "text": "Passez un matin. Il faut le laisser refroidir un peu, mais je vous mettrai une part de côté.",
         "end": true,
         "effects": [
           {
@@ -3333,7 +3348,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "noah",
-        "text": "Merci d'avoir pris le temps de m'écouter.",
+        "text": "Pour l’instant, oui. J’ai taché la nouvelle copie de beurre en cuisinant. Ça m’a fait du bien.",
         "end": true,
         "effects": [
           {
@@ -3395,23 +3410,23 @@ export const personalScenes = [
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "J'écris aussi, depuis plusieurs années. Un roman. Je n'en parle pas souvent. J'ai dû apprendre à avancer au lieu de recommencer sans cesse les premiers chapitres.",
+        "text": "J’écris l’histoire d’une femme qui attend une lettre qu’elle n’a jamais demandée. C’est pour ça que les trois premières pages se passent devant une boîte aux lettres, et je ne sais toujours pas si elle va l’ouvrir.",
         "choices": [
           {
             "id": "support",
-            "text": "J'aimerais savoir comment ce projet avance.",
+            "text": "J’aime quand une histoire me laisse hésiter avec le personnage.",
             "next": "support"
           },
           {
             "id": "distance",
-            "text": "Je vous souhaite de réussir ce projet.",
+            "text": "J’aurais envie de savoir de qui vient la lettre.",
             "next": "distance"
           }
         ]
       },
       "support": {
         "speaker": "lily",
-        "text": "Merci. Je crois que je dois accepter qu'un texte puisse être imparfait et tout de même exister.",
+        "text": "Je vais lui laisser le temps de monter l’escalier. On verra ce qu’elle imagine avant de tourner l’enveloppe.",
         "end": true,
         "effects": [
           {
@@ -3439,7 +3454,7 @@ export const personalScenes = [
       },
       "distance": {
         "speaker": "lily",
-        "text": "Je comprends. Je vais continuer à écrire, de toute façon.",
+        "text": "Elle reconnaît l’écriture. Ça pourrait être le premier détail que je donne, sans dire encore de qui il s’agit.",
         "end": true,
         "effects": [
           {
@@ -4413,29 +4428,34 @@ export const personalScenes = [
       {
         "type": "completed",
         "scene": "arc.lily.project"
+      },
+      {
+        "type": "after",
+        "scene": "arc.lily.update-2",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "J'ai envoyé mon manuscrit à un éditeur. Rien n'est encore décidé, mais je suis fière d'avoir arrêté de le garder dans un tiroir.",
+        "text": "J’ai fait lire le texte à quelques personnes. Une lectrice m’a dit qu’elle avait appelé sa sœur en rentrant. Je n’avais pas pensé qu’on puisse faire ça après avoir lu mon histoire.",
         "choices": [
           {
             "id": "congrats",
-            "text": "Félicitations pour tout ce travail.",
+            "text": "Certains livres me donnent aussi envie d’écrire à quelqu’un.",
             "next": "congrats"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir donné de vos nouvelles.",
+            "text": "Vous lui avez demandé ce qu’elle avait retenu ?",
             "next": "listen"
           }
         ]
       },
       "congrats": {
         "speaker": "lily",
-        "text": "Merci. Je tenais à aller jusqu'au bout de cette étape.",
+        "text": "Je lui ai demandé si la conversation s’était bien passée. On en a parlé une minute entre deux passages en caisse.",
         "end": true,
         "effects": [
           {
@@ -4458,7 +4478,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "lily",
-        "text": "Merci d'avoir pris le temps de m'écouter.",
+        "text": "La sœur, justement. Je pensais qu’on me parlerait surtout de la lettre. Ça me donne envie de relire ce chapitre.",
         "end": true,
         "effects": [
           {
@@ -4497,29 +4517,34 @@ export const personalScenes = [
         "actor": "esteban",
         "atLeast": 1,
         "atMost": 1
+      },
+      {
+        "type": "after",
+        "scene": "arc.esteban.project",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "J'ai sélectionné les premiers portraits. Certains ne sont pas techniquement parfaits, mais ils racontent quelque chose de plus juste.",
+        "text": "Une des personnes que j’ai photographiées n’aime pas son portrait. Elle dit qu’on dirait qu’elle attend qu’on lui donne la parole. Je lui ai proposé de refaire la séance.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "À sa place, j’aimerais choisir avec vous.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "Je lui demanderais ce qu’elle voudrait montrer.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "esteban",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Je vais lui donner les épreuves. Elle pourra garder celles qui lui ressemblent, même si elles finissent dans un tiroir.",
         "end": true,
         "effects": [
           {
@@ -4542,7 +4567,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "esteban",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Elle m’a déjà parlé de son balcon. Je lui demanderai si on peut commencer là la prochaine fois.",
         "end": true,
         "effects": [
           {
@@ -4581,29 +4606,34 @@ export const personalScenes = [
         "actor": "esteban",
         "atLeast": 2,
         "atMost": 2
+      },
+      {
+        "type": "after",
+        "scene": "arc.esteban.update-1",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "esteban",
-        "text": "Les tirages sont prêts. J'ai passé du temps à les disposer pour que chacun puisse respirer à côté du suivant.",
+        "text": "Il me reste deux tirages pour un seul emplacement. Sur l’un, la baie est superbe. Sur l’autre, on voit surtout deux voisins qui discutent dans le cadre d’une porte.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "J’irais voir de plus près les deux voisins.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "Je commencerais par la baie, pour situer le quartier.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "esteban",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Je vais essayer de l’accrocher à hauteur des yeux. Leurs visages sont petits. Il faudra s’approcher.",
         "end": true,
         "effects": [
           {
@@ -4626,7 +4656,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "esteban",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Alors je pourrais déplacer la baie près de l’entrée. Elle donne envie de chercher ce qui se passe dans les rues derrière.",
         "end": true,
         "effects": [
           {
@@ -4664,29 +4694,34 @@ export const personalScenes = [
         "actor": "raven",
         "atLeast": 1,
         "atMost": 1
+      },
+      {
+        "type": "after",
+        "scene": "arc.raven.project",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "J'ai retenu quelques groupes. Il reste à trouver un équilibre entre les styles et les disponibilités de chacun.",
+        "text": "Le premier groupe veut jouer tard parce qu’il a peur de faire la salle vide. L’autre veut rentrer avant le dernier bus. J’essaie d’écrire un ordre que tout le monde puisse tenir.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "Je viens volontiers dès le début d’un concert.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "À leur place, le dernier bus compterait beaucoup.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "raven",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Ça m’aide de l’entendre. Je vais mettre l’heure du premier morceau sur l’affiche, en gros.",
         "end": true,
         "effects": [
           {
@@ -4709,7 +4744,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "raven",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Je vais vérifier les horaires avec eux avant d’imprimer une seule affiche.",
         "end": true,
         "effects": [
           {
@@ -4747,29 +4782,34 @@ export const personalScenes = [
         "actor": "raven",
         "atLeast": 2,
         "atMost": 2
+      },
+      {
+        "type": "after",
+        "scene": "arc.raven.update-1",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "raven",
-        "text": "Les dates se précisent. On prépare le son et les répétitions. J'ai hâte de voir ce que ça donnera, mais je ne veux pas brûler les étapes.",
+        "text": "À la répétition, la chanteuse a demandé qu’on éloigne la première table. Elle entendait chaque verre posé. On l’a déplacée de vingt centimètres. Elle a repris tout le morceau.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "Les petits bruits me déconcentrent aussi.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "J’aime bien quand la salle reste proche.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "raven",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Je ferai les balances porte fermée. Elle pourra m’expliquer ce qu’elle entend, sans devoir hausser la voix.",
         "end": true,
         "effects": [
           {
@@ -4792,7 +4832,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "raven",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Je préfère aussi voir les visages. On a éloigné la table juste assez pour qu’elle puisse entendre son retour.",
         "end": true,
         "effects": [
           {
@@ -4830,29 +4870,34 @@ export const personalScenes = [
         "actor": "noah",
         "atLeast": 1,
         "atMost": 1
+      },
+      {
+        "type": "after",
+        "scene": "arc.noah.project",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "J'ai commencé à écrire les histoires qui accompagnent les recettes. Ce n'est pas facile de choisir ce que je veux raconter.",
+        "text": "J’ai écrit trois pages sur la soupe de mon père. En les relisant, je me suis aperçu que je n’avais pas noté quand on met les oignons. Ça ferait un drôle de livre de cuisine.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "Je lirais quand même l’histoire avant de cuisiner.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "J’aime savoir d’un coup d’œil où reprendre la recette.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "noah",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Alors je vais les garder sur la page de gauche. À droite, on pourra mettre les doigts pleins de farine sans rien rater.",
         "end": true,
         "effects": [
           {
@@ -4875,7 +4920,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "noah",
-        "text": "Merci de m'avoir écouté.",
+        "text": "C’est vrai. On retourne moins facilement les pages avec une cuillère à la main. Je vais essayer deux pages côte à côte.",
         "end": true,
         "effects": [
           {
@@ -4913,29 +4958,34 @@ export const personalScenes = [
         "actor": "noah",
         "atLeast": 2,
         "atMost": 2
+      },
+      {
+        "type": "after",
+        "scene": "arc.noah.update-1",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "noah",
-        "text": "Le livre est relu. Il y a encore des détails à régler, mais pour une fois je n'ai pas abandonné mon projet en cours de route.",
+        "text": "Une amie a testé le gâteau de mon carnet. Elle n’a pas le même moule que moi. Le sien est sorti tout pâle et elle l’a terminé au four pendant le dîner.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "Je cuisine souvent avec ce que j’ai sous la main.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "J’aurais aimé qu’on me dise à quoi il doit ressembler.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "noah",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Je vais essayer dans mon vieux plat à gratin. Si ça marche, j’ajoute les deux temps de cuisson.",
         "end": true,
         "effects": [
           {
@@ -4958,7 +5008,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "noah",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Je vais décrire le bord du gâteau. C’est lui qui dore en premier, avant que le milieu ait l’air cuit.",
         "end": true,
         "effects": [
           {
@@ -4997,29 +5047,34 @@ export const personalScenes = [
         "actor": "lily",
         "atLeast": 1,
         "atMost": 1
+      },
+      {
+        "type": "after",
+        "scene": "arc.lily.project",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "J'ai avancé dans les chapitres au lieu de recommencer encore le début. Ce n'est pas une révolution, mais pour moi ça compte.",
+        "text": "J’ai enfin écrit ce qu’il y avait dans la lettre. Maintenant, j’ai un chapitre entier où mon personnage fait semblant de lire le journal devant sa sœur.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "Je reconnais la façon de faire comme si de rien n’était.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "J’aurais plus envie d’entendre la sœur parler.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "lily",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Alors je vais laisser un peu plus de place aux gestes. Elle est en train de tourner les pages à l’envers.",
         "end": true,
         "effects": [
           {
@@ -5042,7 +5097,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "lily",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Elle demande juste si elle peut ouvrir la fenêtre. Je crois que je vais garder ça au lieu de lui faire expliquer ce qu’elle a compris.",
         "end": true,
         "effects": [
           {
@@ -5081,29 +5136,34 @@ export const personalScenes = [
         "actor": "lily",
         "atLeast": 2,
         "atMost": 2
+      },
+      {
+        "type": "after",
+        "scene": "arc.lily.update-1",
+        "minSlots": 4
       }
     ],
     "start": "hello",
     "nodes": {
       "hello": {
         "speaker": "lily",
-        "text": "J'ai terminé le roman. Je l'ai relu et j'ai accepté de laisser certaines imperfections. Maintenant, il faut que je décide à qui le montrer.",
+        "text": "J’ai lu la fin à voix haute hier. J’avais ajouté deux pages pour dire ce que chacune avait compris. Je me suis entendue les lire et je les ai enlevées.",
         "choices": [
           {
             "id": "support",
-            "text": "C'est une belle étape. Bon courage pour la suite.",
+            "text": "J’aime garder un peu de place pour ma propre lecture.",
             "next": "support"
           },
           {
             "id": "listen",
-            "text": "Merci de m'avoir raconté comment cela avance.",
+            "text": "Je tiens à savoir où en sont les personnages à la fin.",
             "next": "listen"
           }
         ]
       },
       "support": {
         "speaker": "lily",
-        "text": "Merci. Je vais continuer à mon rythme.",
+        "text": "Je leur laisse le dernier geste. La phrase qui l’expliquait me faisait moins d’effet chaque fois que je la lisais.",
         "end": true,
         "effects": [
           {
@@ -5126,7 +5186,7 @@ export const personalScenes = [
       },
       "listen": {
         "speaker": "lily",
-        "text": "Merci de m'avoir écouté.",
+        "text": "Je vais relire les dernières lignes avec ça en tête. Leur façon de se quitter doit suffire pour qu’on les situe.",
         "end": true,
         "effects": [
           {

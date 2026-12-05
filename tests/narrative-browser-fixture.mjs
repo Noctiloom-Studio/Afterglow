@@ -4,7 +4,7 @@ export async function seedNarrative(page,{activeDate=false}={}){
  await page.evaluate(activeDate=>{
  s=N.start({...defaults(),started:true,focus:"noah"});
  function complete(choice,photo=null){while(!N.E.currentBeat(N.catalog,s.narrative).terminal){const b=N.E.currentBeat(N.catalog,s.narrative);s={...s,narrative:N.E.advanceScene(N.catalog,s.narrative,b.choices.length?choice:null)}}s=N.finish(s,{photo})}
- complete("coffee");s=N.visit(s,"cafe","first.noah.morning");complete("coffee");
+ complete("coffee");complete("coffee");
  while(s.day<2)s=N.tick(s,N.workBlock(s)?"sleep":"work");
  s=N.visit(s,"cafe","return.noah.contact");complete("contact");
  const now=N.now(s),time=N.A.nextOptions(s.narrative,"seaside-break","friendly",now,{limit:7}).find(t=>N.M.canReceiveInvitationReply("noah",now,t));
