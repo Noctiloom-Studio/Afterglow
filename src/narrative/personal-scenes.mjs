@@ -145,11 +145,6 @@ export const personalScenes = [
         "value": "familiar"
       },
       {
-        "type": "arc",
-        "actor": "esteban",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "return.esteban.contact",
         "minSlots": 4
@@ -157,7 +152,7 @@ export const personalScenes = [
       {
         "type": "after",
         "scene": "date.photo-walk.friendly",
-        "minSlots": 4
+        "minSlots": 8
       }
     ],
     "start": "opening",
@@ -390,11 +385,6 @@ export const personalScenes = [
         "value": true
       },
       {
-        "type": "arc",
-        "actor": "esteban",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "arc.esteban.close",
         "minSlots": 8
@@ -604,7 +594,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "esteban",
         "event": "romantic-date",
-        "minSlots": 4,
+        "minSlots": 8,
         "since": "romance"
       }
     ],
@@ -788,11 +778,6 @@ export const personalScenes = [
         "actor": "esteban",
         "test": "clearBoundary",
         "value": true
-      },
-      {
-        "type": "arc",
-        "actor": "esteban",
-        "atLeast": 2
       },
       {
         "type": "afterEvent",
@@ -1302,11 +1287,6 @@ export const personalScenes = [
         "value": "familiar"
       },
       {
-        "type": "arc",
-        "actor": "raven",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "return.raven.contact",
         "minSlots": 4
@@ -1314,7 +1294,7 @@ export const personalScenes = [
       {
         "type": "after",
         "scene": "date.sunset-raven.friendly",
-        "minSlots": 4
+        "minSlots": 8
       }
     ],
     "start": "opening",
@@ -1545,11 +1525,6 @@ export const personalScenes = [
         "value": true
       },
       {
-        "type": "arc",
-        "actor": "raven",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "arc.raven.close",
         "minSlots": 8
@@ -1758,7 +1733,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "raven",
         "event": "romantic-date",
-        "minSlots": 4,
+        "minSlots": 8,
         "since": "romance"
       }
     ],
@@ -1941,11 +1916,6 @@ export const personalScenes = [
         "actor": "raven",
         "test": "clearBoundary",
         "value": true
-      },
-      {
-        "type": "arc",
-        "actor": "raven",
-        "atLeast": 2
       },
       {
         "type": "afterEvent",
@@ -2458,11 +2428,6 @@ export const personalScenes = [
         "value": "familiar"
       },
       {
-        "type": "arc",
-        "actor": "noah",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "return.noah.contact",
         "minSlots": 4
@@ -2470,7 +2435,7 @@ export const personalScenes = [
       {
         "type": "after",
         "scene": "date.seaside-break.friendly",
-        "minSlots": 4
+        "minSlots": 8
       }
     ],
     "start": "opening",
@@ -2701,11 +2666,6 @@ export const personalScenes = [
         "value": true
       },
       {
-        "type": "arc",
-        "actor": "noah",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "arc.noah.close",
         "minSlots": 8
@@ -2914,7 +2874,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "noah",
         "event": "romantic-date",
-        "minSlots": 4,
+        "minSlots": 8,
         "since": "romance"
       }
     ],
@@ -3097,11 +3057,6 @@ export const personalScenes = [
         "actor": "noah",
         "test": "clearBoundary",
         "value": true
-      },
-      {
-        "type": "arc",
-        "actor": "noah",
-        "atLeast": 2
       },
       {
         "type": "afterEvent",
@@ -3616,11 +3571,6 @@ export const personalScenes = [
         "value": "familiar"
       },
       {
-        "type": "arc",
-        "actor": "lily",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "return.lily.contact",
         "minSlots": 4
@@ -3628,7 +3578,7 @@ export const personalScenes = [
       {
         "type": "after",
         "scene": "date.reading-walk.friendly",
-        "minSlots": 4
+        "minSlots": 8
       }
     ],
     "start": "opening",
@@ -3861,11 +3811,6 @@ export const personalScenes = [
         "value": true
       },
       {
-        "type": "arc",
-        "actor": "lily",
-        "atLeast": 1
-      },
-      {
         "type": "after",
         "scene": "arc.lily.close",
         "minSlots": 8
@@ -4075,7 +4020,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "lily",
         "event": "romantic-date",
-        "minSlots": 4,
+        "minSlots": 8,
         "since": "romance"
       }
     ],
@@ -4259,11 +4204,6 @@ export const personalScenes = [
         "actor": "lily",
         "test": "clearBoundary",
         "value": true
-      },
-      {
-        "type": "arc",
-        "actor": "lily",
-        "atLeast": 2
       },
       {
         "type": "afterEvent",
