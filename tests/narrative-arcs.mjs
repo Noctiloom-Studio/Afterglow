@@ -144,10 +144,24 @@ for(const [actor,first,answer,activity] of [
   annual=visit(annual.state,chapter,threshold,i%2?"b":"a");
  }
  assert.deepEqual(relationView(annual.state,actor),relationView(friend.state,actor));
+ // Interludes use the same timeline and can be completed in friendship without changing it.
+ for(const [i,days] of [49,126,210,310].entries()){
+  const id=base+".between-"+(i+1), threshold=closeness.slot+4*days;
+  assert.equal(offeredBetween(friend.state,id,threshold,threshold+3),false);
+  assert.equal(offeredBetween(annual.state,id,threshold-4,threshold-1),false);
+  assert.equal(offeredBetween(annual.state,id,threshold,threshold+3),true);
+  const event=visit(annual.state,id,annual.slot+1,i%2?"b":"a");
+  assert.deepEqual(relationView(event.state,actor),relationView(annual.state,actor));
+  assert.ok(event.state.emotionalMemory.events.some(e=>e.owner===actor&&e.key===id));
+ }
+
  assert.equal(annual.state.emotionalMemory.events.filter(e=>e.owner===actor&&e.key.startsWith(base+".year-")).length,5);
  const late=visit(friend.state,base+".year-1",closeness.slot+4*400,"b");
  assert.equal(offeredBetween(late.state,base+".year-2",late.slot+1,late.slot+27),false);
  assert.equal(offeredBetween(late.state,base+".year-2",late.slot+28,late.slot+31),true);
+ assert.equal(offeredBetween(late.state,base+".between-1",late.slot+1,late.slot+27),false);
+ assert.equal(offeredBetween(late.state,base+".between-1",late.slot+28,late.slot+31),true);
+
  const friendDate=date(friend.state,activity,"friendly",friend.slot+1);
  assert.equal(eligible(friendDate.state,reconsider,friend.slot+12),false,"seven days of friendship");
  const declined=visit(friendDate.state,reconsider,Math.max(friend.slot+28,friendDate.slot+1),"friend");

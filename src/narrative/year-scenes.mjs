@@ -359,3 +359,114 @@ for(const [actor,route] of Object.entries(annualPreferences)){
   }
  }
 }
+
+// Optional scenes between the five main chapters. The dates are measured from
+// the same relationship milestone and the preceding chapter can be caught up later.
+const intervalDays=[49,126,210,310];
+const betweenChapters={
+ esteban:[
+  ["Le tirage gondolé","J’ai retrouvé une photo entre deux livres. Elle a pris l’humidité. Le coin s’est recourbé sur le seul visage que je reconnaissais.",
+   "Je peux la remettre à plat, ou la laisser comme ça. J’ai envie de savoir ce que tu y vois avant de décider.",
+   ["Je la garderais dans cet état. La photo a aussi vécu depuis qu’elle a été prise.","Alors je vais la sortir du livre. Elle pourra enfin gondoler au grand jour.","garder-tirage"],
+   ["Essaie de la remettre à plat. J’aimerais voir tout le visage.","Je vais mettre une planche dessus. Si ça marche, je te montrerai ce que j’avais oublié de ce regard.","restaurer-tirage"],
+   ["J’ai trouvé la photo en rangeant mon sac après une promenade improvisée. J’avais pris ce sac-là parce que je pouvais partir tout de suite.","Le tirage était dans le livre que j’avais prévu de te prêter jeudi. J’avais pourtant vérifié deux fois que j’apportais le bon."]],
+  ["La fenêtre d’en face","Depuis mon premier atelier, je voyais une fenêtre où l’on déplaçait des plantes à chaque saison. À force, j’attendais ce petit changement.",
+   "J’ai mis longtemps à m’apercevoir que je passais moi aussi devant la même fenêtre. Cette semaine, j’ai photographié mon reflet dedans pour la première fois.",
+   ["J’aimerais voir ce que ça donne quand tu es dans le cadre.","Je te le montrerai. Je ne me tiens pas très droit, mais je reconnais enfin quelqu’un qui a le temps de regarder.","voir-reflet"],
+   ["J’aime que tu aies eu un endroit à retrouver aussi loin de chez toi.","Il me manque un peu. J’ai arrêté de croire qu’il fallait choisir un seul endroit auquel tenir.","lieux-comptent"]],
+  ["La valise qu’on ne défait pas","J’ai laissé ma valise fermée trois jours après mon retour. Je l’ouvrais juste assez pour attraper une chemise. On aurait dit que je me préparais encore à partir.",
+   "Ce matin, j’ai tout rangé. L’appareil est sorti en dernier. J’ai pris une photo du lit sans la valise avant d’aller travailler.",
+   ["Tu peux avoir envie de repartir et défaire ta valise quand même.","J’apprends. Je peux même laisser une chemise propre dans le tiroir pour le prochain retour.","defaire-valise"],
+   ["Ça me fait plaisir de t’entendre parler de ton retour comme ça.","C’était presque jour pour jour la première fois où mon atelier m’a manqué sur la route. Ça m’est revenu en fermant le tiroir.","gout-retour"]],
+  ["Le retard du modèle","J’ai attendu quelqu’un pour un portrait. Il est arrivé en courant, alors je lui ai donné le temps de se rasseoir. La meilleure photo est celle où il se met à regarder dehors.",
+   "J’ai imprimé deux versions. Je vais lui laisser choisir celle qu’il veut montrer. Si sa préférée reste dans un tiroir, je lui ferai quand même un beau tirage.",
+   ["J’aime l’idée que ce soit lui qui choisisse ce qu’il montre.","Je crois que j’aurais aimé qu’on me demande aussi. J’apprends à le faire avant de trouver l’image trop belle pour attendre.","choisir-image"],
+   ["Je me demande ce qu’il regardait par la fenêtre.","Un chat sur le toit d’en face. Je l’avais complètement raté avant de voir la photo.","chat-toit"]]
+ ],
+ raven:[
+  ["Les pièces de monnaie","On a trouvé des pièces dans la fente d’un vieux tabouret. La personne qui les y avait glissées devait aimer avoir du change à portée de main.",
+   "J’en ai cassé une pour remettre le tabouret d’aplomb. Il en reste une que j’ai posée sur le comptoir. Quelqu’un m’a déjà demandé si c’était à nous de payer pour s’asseoir.",
+   ["Garde-la. Ça a presque l’air d’un porte-bonheur.","D’accord. Si je la retrouve dans le tabouret la semaine prochaine, je saurai que le bar a ses propres idées.","garder-piece"],
+   ["On pourrait laisser de quoi payer un verre à quelqu’un qu’on ne connaît pas.","Je vais en ajouter quelques-unes. La prochaine personne qui ne sait pas trop si elle peut rester aura le droit de prendre son temps.","verre-offert"],
+   ["J’ai trouvé les pièces un lundi où je m’étais promis de ne passer que pour chercher ma veste. J’ai réparé un tabouret et, miracle, j’ai quand même réussi à sortir.","Je voulais te montrer pourquoi cette chaise ne bascule plus quand tu viens pour un concert. J’ai trouvé de la monnaie dedans avant de retrouver la vis."]],
+  ["Au milieu du refrain","Un soir j’ai passé un morceau qui a fait taire deux habitués. Je pensais leur avoir gâché la soirée. Ils ont attendu la fin pour demander si je pouvais le remettre.",
+   "J’ai mis la version qui grésille, celle que je connaissais avant de tenir le bar. Ils ont entendu le refrain autrement. Maintenant, j’ai deux façons d’aimer le même disque.",
+   ["J’aimerais entendre la version qui grésille.","Je te la passerai un soir calme. Au début, on entend quelqu’un bouger une chaise. J’ai toujours attendu ce bruit avant de chanter.","version-grisaille"],
+   ["J’aime aussi découvrir qu’un morceau compte pour d’autres gens.","La prochaine fois qu’ils viendront, je demanderai où ils ont entendu ça. Peut-être que j’aurai une troisième version à chercher.","morceaux-partages"]],
+  ["Le dernier bus des Lanternes","J’ai couru après le dernier bus, et je l’ai raté. Avant, j’aurais rappelé quelqu’un pour me ramener. Hier j’ai décidé de rentrer à pied.",
+   "J’ai traversé les Lanternes sans voir personne qui avait besoin de moi. Sur la place, quelqu’un répétait une chanson fenêtre ouverte. Je suis restée jusqu’à la fin.",
+   ["Ça ressemble au genre de soirée qu’on ne sait pas prévoir.","Oui. J’ai même fermé mon appli d’horaires. J’aimerais apprendre à faire ça avant que le bus me parte sous le nez.","soir-imprevu"],
+   ["Un autre soir, tu peux me dire que tu rentres à pied. Je peux marcher avec toi.","Je veux bien. On pourra décider si on coupe par la place. Je ne garantis pas que la fenêtre sera ouverte.","marcher-ensemble"]],
+  ["Le groupe arrivé tôt","Le groupe de ce soir est arrivé avec une heure d’avance. J’ai dit qu’on pouvait prendre l’air avant les balances. L’un d’eux a voulu savoir qui gardait la porte.",
+   "Je leur ai dit que la porte était fermée et qu’on avait tous le droit d’aller manger. Au retour, on a eu le meilleur début de concert depuis des mois.",
+   ["J’aimerais les entendre rejouer un soir.","Je leur demanderai. J’aimerais bien les laisser revenir quand ils auront de nouveaux morceaux à risquer.","rejouer"],
+   ["Tu te serais accordé la même pause il y a quelques mois ?","J’aurais probablement mangé debout à côté des câbles. C’était mieux d’avoir enfin quelqu’un à qui passer les frites.","pause-au-bar"]]
+ ],
+ noah:[
+  ["Le sachet retrouvé","Quelqu’un a ramené un sachet que j’avais rempli de sablés. Il y restait une miette et un dessin d’un poisson avec des lunettes.",
+   "J’ai accroché le dessin près des reçus. Maintenant je sais qui l’a fait, mais j’aime mieux la version où un poisson est venu payer son café.",
+   ["Il lui faut une tasse à sa taille.","Je crois que j’ai la bonne. Celle qui s’est ébréchée ressemble déjà à une tasse sortie de l’eau.","tasse-poisson"],
+   ["Je garderais surtout le sachet. On peut encore y offrir quelque chose.","Je vais le plier proprement. La prochaine fois qu’il voyagera, j’aimerais savoir ce que quelqu’un aura envie d’y mettre.","partager-sachet"],
+   ["Je préparais ton sachet quand celui des sablés est revenu avec un dessin à l’intérieur. J’ai oublié une seconde ce que j’avais prévu de te donner.","J’avais prévu de remplir un sachet pour quelqu’un quand on m’en a rendu un avec un dessin. Il m’a fallu un instant pour comprendre qu’on m’avait aussi apporté quelque chose."]],
+  ["La recette sur deux pages","Pour la première fois j’ai recopié une recette sur deux pages. Celle de gauche tient debout. Sur celle de droite, j’ai laissé les remarques de ceux qui l’ont goûtée.",
+   "Une personne a dit que ça lui rappelait un plat qu’elle n’aimait pas. D’habitude je crois que j’aurais rayé sa phrase. Cette fois je l’ai laissée tout en haut.",
+   ["Ça me plairait de goûter et de laisser ma propre remarque.","Je peux te donner une petite assiette et un crayon. Tu me rendras seulement ce que tu auras envie de montrer.","commenter-recette"],
+   ["J’aime goûter sans chercher quoi en dire.","Alors on pourra manger. Je n’ai pas besoin de transformer chaque part en séance de travail.","gouter-calme"]],
+  ["La sieste de vingt minutes","J’ai fait une sieste au lieu de ranger le placard. À mon réveil, le placard était toujours en désordre. Ça m’a presque vexé que mes inquiétudes aient si peu servi.",
+   "Ensuite j’ai choisi une seule étagère. C’est la première fois que j’arrive à y poser un bol sans déplacer les autres.",
+   ["J’aime bien choisir une petite chose quand tout paraît lourd.","Je vais essayer de m’en souvenir. Même assis, je peux choisir quelle étagère attendra demain.","une-chose"],
+   ["J’espère que tu pourras faire une sieste même quand tout est rangé.","La prochaine, je la ferai avant d’avoir trouvé une raison. J’ai déjà de quoi me couvrir.","pause-simple"]],
+  ["Le plat à rapporter","J’ai emporté un plat au déjeuner de quelqu’un. Au moment où tout le monde rangeait, j’ai demandé s’il restait de quoi m’en rapporter une part.",
+   "On m’a tendu la boîte tout de suite. Toute la fin du trajet, elle m’a chauffé la main. Je ne pensais pas pouvoir me souvenir d’une demande si simple.",
+   ["La prochaine fois, tu pourrais même demander une deuxième part.","Je vais commencer par vérifier que j’ai encore faim. Pour une fois, ce sera la seule chose qui décidera.","encore-une-part"],
+   ["J’aime l’idée qu’il te reste un peu du repas en rentrant.","J’ai posé la boîte près de la fenêtre. J’avais l’impression que je pouvais retrouver la journée en l’ouvrant.","garder-repas"]]
+ ],
+ lily:[
+  ["Le nom dans la marge","J’ai donné une page à relire et je l’ai récupérée avec juste un prénom dans la marge. La personne avait reconnu quelqu’un qui n’existait pas dans mon histoire.",
+   "J’ai résisté à l’envie de lui demander qui c’était. J’aime que cette page puisse appartenir un moment à quelqu’un d’autre.",
+   ["Je laisserais le prénom là. J’aimerais tomber dessus en relisant.","Alors je vais le recopier au crayon. Je saurai d’où il vient, même si je ne saurai jamais à qui il appartient.","garder-prenom"],
+   ["J’aimerais savoir à quel passage la personne a pensé à ce prénom.","Je peux lui demander ça. Et si elle préfère garder l’histoire qui lui est venue, j’aurai au moins appris où la mienne s’est ouverte.","chercher-passage"],
+   ["Je cherchais un papier pour te laisser un mot quand j’ai retrouvé cette page avec un prénom dans la marge. Quelqu’un l’avait lu à ma place pendant un moment.","En revenant d’une promenade, j’ai repris cette page pour retrouver ce dont j’avais envie de parler. J’y ai trouvé un prénom que je n’avais pas écrit."]],
+  ["La phrase du libraire","Un libraire m’a dit un jour qu’il ne lisait jamais les dédicaces. Je lui ai demandé pourquoi. Il m’a répondu qu’il aimait pouvoir les découvrir par hasard après avoir fini le livre.",
+   "J’ai pensé à lui en écrivant trois mots pour quelqu’un. Pour une fois, je n’ai pas eu besoin de décider du moment où ils seraient lus.",
+   ["J’aime la surprise de découvrir un mot en rouvrant un livre.","Alors je vais essayer de ne pas t’indiquer le bon rayon la prochaine fois. Tu sauras très bien choisir où regarder.","surprise-page"],
+   ["Je lirais tout de suite. J’aime savoir à qui j’ai affaire.","Alors tu verras sûrement avant moi si la personne qui a écrit le mot est encore la même à la fin.","lire-tout-suite"]],
+  ["La marche après la pluie","La marche devant la librairie était mouillée d’un côté seulement. Je me suis assise sur l’autre. En me levant, j’ai vu que j’avais posé mon carnet exactement où coulait l’eau.",
+   "L’encre a bougé sur un mot. J’ai attendu de me souvenir duquel avant de comprendre que j’aimais mieux ce qu’on ne pouvait plus lire.",
+   ["Je ne devinerais même pas le mot. Je garderais la trace.","Je l’ai posée à sécher sur une pile de livres. Elle ressemble de plus en plus à une petite carte sans itinéraire.","garder-trace"],
+   ["Je peux te tenir le carnet la prochaine fois qu’il pleut.","Avec plaisir. En échange, je tâcherai de choisir la moitié sèche de la marche avant de m’asseoir.","tenir-carnet"]],
+  ["La dernière chaise","Il restait une chaise devant la librairie en fin de journée. J’allais la rentrer. Puis j’ai passé un moment à me demander quand j’avais commencé à considérer qu’il fallait toujours finir la journée en rangeant tout.",
+   "Je l’ai gardée dehors. Au moment où je fermais, quelqu’un m’a fait signe depuis la rue. J’ai repoussé la chaise vers la porte.",
+   ["Ça me plaît de pouvoir s’asseoir encore un peu après la fermeture.","Je vais la laisser jusqu’à ce qu’on ait envie de bouger. Ça me donne le droit de regarder la rue deux minutes de plus.","rester-chaise"],
+   ["On peut la rentrer et aller finir la conversation en marchant.","D’accord. Je prendrai le chemin où on peut entendre chaque fenêtre se fermer l’une après l’autre.","finir-dehors"]]
+ ]
+};
+
+for(const [actor,scenes] of Object.entries(betweenChapters)){
+ const {loc,periods}=routes[actor],prefix="arc."+actor+".";
+ const preferenceConfig=actor==="raven"
+  ? {key:ravenPreference,values:["outside","bar"]}
+  : annualPreferences[actor];
+ for(const [i,[title,text,prompt,a,b,variants]] of scenes.entries()){
+  const id=prefix+"between-"+(i+1),opening={speaker:actor,text,next:"choice"};
+  if(variants) opening.textVariants=variants.map((line,j)=>({
+   memory:{actor,key:preferenceConfig.key,test:"value",value:preferenceConfig.values[j]},text:line
+  }));
+  const ending=([,reply,value])=>({speaker:actor,text:reply,end:true,effects:[
+   {type:"memory",action:"record",actor,subject:"player",key:id,category:"preference",value,tone:"neutral",source:"told"}
+  ]});
+  yearScenes.push({
+   id,title,kind:"talk",partner:actor,participants:[actor],locations:[loc],periods,priority:6,
+   requires:[
+    {type:"relation",actor,test:"contact",value:true},
+    {type:"relation",actor,test:"closenessAtLeast",value:"close"},
+    {type:"relation",actor,test:"clearConflict",value:true},
+    {type:"relation",actor,test:"clearBoundary",value:true},
+    {type:"after",scene:prefix+"close",minSlots:4*intervalDays[i]},
+    {type:"after",scene:prefix+"year-"+(i+1),minSlots:28}
+   ],
+   start:"opening",
+   nodes:{opening,choice:{speaker:actor,text:prompt,choices:[{id:"a",text:a[0],next:"a"},{id:"b",text:b[0],next:"b"}]},a:ending(a),b:ending(b)}
+  });
+ }
+}
