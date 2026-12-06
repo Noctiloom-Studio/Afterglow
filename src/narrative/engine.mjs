@@ -87,7 +87,7 @@ export function validateCatalog(catalog) {
       if(r.type==="social")validateSocialRequirement(r);
       if(r.type==="arc")validateArcRequirement(r);
       if(r.type==="city")validateCityRequirement(r);
-      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
+      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=365*4,"invalid elapsed requirement");
       if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event)&&(r.firstAfter===undefined||r.firstAfter===true&&r.since!==undefined),"invalid relationship timeline requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");

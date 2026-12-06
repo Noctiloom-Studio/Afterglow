@@ -784,7 +784,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "esteban",
         "event": "commit",
-        "minSlots": 12,
+        "minSlots": 84,
         "since": "separation"
       }
     ],
@@ -1923,7 +1923,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "raven",
         "event": "commit",
-        "minSlots": 12,
+        "minSlots": 84,
         "since": "separation"
       }
     ],
@@ -3065,7 +3065,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "noah",
         "event": "commit",
-        "minSlots": 12,
+        "minSlots": 84,
         "since": "separation"
       }
     ],
@@ -4213,7 +4213,7 @@ export const personalScenes = [
         "type": "afterEvent",
         "actor": "lily",
         "event": "commit",
-        "minSlots": 12,
+        "minSlots": 84,
         "since": "separation"
       }
     ],

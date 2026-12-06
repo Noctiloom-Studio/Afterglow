@@ -8,9 +8,10 @@ import {openingScenes} from "../src/narrative/opening.mjs";
 import {memoryScenes} from "../src/narrative/memory-scenes.mjs";
 import {socialScenes} from "../src/narrative/social-scenes.mjs";
 import {appointmentScenes} from "../src/narrative/appointment-scenes.mjs";
+import {yearScenes} from "../src/narrative/year-scenes.mjs";
 import {characterScenes} from "../src/narrative/character-scenes.mjs";
 import {personalScenes} from "../src/narrative/personal-scenes.mjs";
-const C=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...characterScenes];
+const C=[...openingScenes,...memoryScenes,...socialScenes,...appointmentScenes,...personalScenes,...characterScenes,...yearScenes];
 assert.equal(E.validateCatalog(C),true);
 assert.equal(personalScenes.length,64);
 const original=E.createNarrativeState();
@@ -106,7 +107,8 @@ for(const [actor,first,answer,activity] of [
  assert.equal(offeredBetween(secondDate.state,base+".commit",ready,Math.max(ready,secondDate.slot+7)),true);
  const coupled=visit(romantic.state,base+".commit",romantic.slot+8,"yes");
  assert.equal(relationView(coupled.state,actor).stage,"couple");
- const deep=visit(coupled.state,base+".deep",coupled.slot+12,"yes");
+ assert.equal(offeredBetween(coupled.state,base+".deep",coupled.slot+1,coupled.slot+83),false);
+ const deep=visit(coupled.state,base+".deep",coupled.slot+84,"yes");
  assert.equal(relationView(deep.state,actor).stage,"deep");
  const separated=visit(deep.state,base+".separate-deep",deep.slot+1,"end");
  assert.equal(relationView(separated.state,actor).bond,"none");
@@ -134,6 +136,18 @@ for(const [actor,first,answer,activity] of [
  const calmer=visit(candid.state,base+".character-3",candid.slot+12,"c");
  assert.deepEqual(relationView(calmer.state,actor),relationView(friend.state,actor));
  assert.equal(calmer.state.emotionalMemory.events.filter(e=>e.owner===actor&&e.key.startsWith(base+".character-")).length,3);
+ let annual=friend;
+ for(const [i,days] of [28,84,168,252,365].entries()){
+  const chapter=base+".year-"+(i+1), threshold=closeness.slot+4*days;
+  assert.equal(offeredBetween(annual.state,chapter,threshold-4,threshold-1),false);
+  assert.equal(offeredBetween(annual.state,chapter,threshold,threshold+3),true);
+  annual=visit(annual.state,chapter,threshold,i%2?"b":"a");
+ }
+ assert.deepEqual(relationView(annual.state,actor),relationView(friend.state,actor));
+ assert.equal(annual.state.emotionalMemory.events.filter(e=>e.owner===actor&&e.key.startsWith(base+".year-")).length,5);
+ const late=visit(friend.state,base+".year-1",closeness.slot+4*400,"b");
+ assert.equal(offeredBetween(late.state,base+".year-2",late.slot+1,late.slot+27),false);
+ assert.equal(offeredBetween(late.state,base+".year-2",late.slot+28,late.slot+31),true);
  const friendDate=date(friend.state,activity,"friendly",friend.slot+1);
  assert.equal(eligible(friendDate.state,reconsider,friend.slot+12),false,"seven days of friendship");
  const declined=visit(friendDate.state,reconsider,Math.max(friend.slot+28,friendDate.slot+1),"friend");
@@ -164,7 +178,7 @@ for(const [actor,first,answer,activity] of [
  assert.equal(relationView(renewed.state,actor).stage,"couple");
  assert.equal(relationView(renewed.state,actor).agreement,"exclusive");
  assert.equal(eligible(renewed.state,base+".deep",renewed.slot+4),false,"previous deep history cannot skip the fresh commitment delay");
- const renewedDeep=visit(renewed.state,base+".deep",renewed.slot+12,"yes");
+ const renewedDeep=visit(renewed.state,base+".deep",renewed.slot+84,"yes");
  assert.equal(relationView(renewedDeep.state,actor).stage,"deep");
  const again=visit(renewedDeep.state,base+".separate-deep",renewedDeep.slot+1,"end");
  assert.equal(eligible(again.state,reconnect,again.slot+12),false,"latest separation resets delay");
