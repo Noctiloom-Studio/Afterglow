@@ -173,9 +173,11 @@ console.log("Daily scenes: actor-specific disclosures, one per civil day and all
 const dialogueOwners=new Map();
 for(const scene of N.catalog)for(const beat of Object.values(scene.nodes)){
  if(["player","narrator"].includes(beat.speaker))continue;
- const normalized=beat.text.toLocaleLowerCase("fr").replace(/[^\p{L}\p{N}]+/gu," ").trim();
- assert.equal(dialogueOwners.get(normalized)??beat.speaker,beat.speaker,"shared protagonist line: "+beat.text);
- dialogueOwners.set(normalized,beat.speaker);
+ for(const {text} of [beat,...(beat.textVariants??[])]){
+  const normalized=text.toLocaleLowerCase("fr").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  assert.equal(dialogueOwners.get(normalized)??beat.speaker,beat.speaker,"shared protagonist line: "+text);
+  dialogueOwners.set(normalized,beat.speaker);
+ }
 }
 for(const date of N.catalog.filter(scene=>scene.purpose==="romantic")){
  for(const followup of ["a","b"]){
@@ -197,3 +199,60 @@ for(const date of N.catalog.filter(scene=>scene.purpose==="romantic")){
  }
 }
 console.log("Protagonist voices are distinct and romantic disclosures lead through a second player choice");
+
+// Raven remembers the player's preference, including after a saved-game round trip.
+function ravenChapter(state,index,node="opening"){
+ const definition=N.catalog.find(s=>s.id==="arc.raven.year-"+index);
+ return {...state,active:{scene:definition.id,node,context:{kind:"talk",partner:"raven",participants:["raven"],loc:"restaurant",day:100+index*70,period:2},choices:[]}};
+}
+const legacy=N.E.createNarrativeState();
+const legacyLine=N.E.currentBeat(N.catalog,ravenChapter(legacy,2)).text;
+const paths=["a","b"].map(choice=>{
+ let n=ravenChapter(legacy,1);
+ n=N.E.advanceScene(N.catalog,n);
+ n=N.E.advanceScene(N.catalog,n,choice);
+ return JSON.parse(JSON.stringify(N.E.finishScene(N.catalog,n)));
+});
+for(const [i,state] of paths.entries()){
+ const beat=N.E.currentBeat(N.catalog,ravenChapter(state,2));
+ assert.notEqual(beat.text,legacyLine);
+ assert.match(beat.text,i===0?/lundi/:/sans ampli/);
+ let fourth=ravenChapter(state,4);
+ fourth=N.E.advanceScene(N.catalog,fourth);
+ fourth=N.E.advanceScene(N.catalog,fourth,i===0?"b":"a");
+ const revised=N.E.finishScene(N.catalog,fourth);
+ const finale=N.E.currentBeat(N.catalog,ravenChapter(revised,5));
+ assert.match(finale.text,i===0?/près de la scène/:/sur le quai/);
+}
+console.log("Raven: year-long dialogue remembers both preferences, supports changing one's mind and preserves existing stories");
+
+
+// The other three paths use the same memory reader with independently written outcomes.
+for(const [actor,key,review,first,second] of [
+ ["esteban","esteban-shared-time",3,/quai/,/agenda/],
+ ["noah","noah-care-together",4,/petite boîte/,/gardé une chaise/],
+ ["lily","lily-shared-words",4,/enveloppe|livre/,/pont/]
+]){
+ const chapter=(state,index)=>{
+  const scene=N.catalog.find(s=>s.id==="arc."+actor+".year-"+index);
+  return {...state,active:{scene:scene.id,node:scene.start,choices:[],context:{
+   kind:scene.kind,loc:scene.locations[0],partner:actor,participants:[actor],day:100+index*70,period:scene.periods[0]
+  }}};
+ };
+ function complete(state,index,choice){
+  let active=chapter(state,index);
+  active=N.E.advanceScene(N.catalog,active);
+  active=N.E.advanceScene(N.catalog,active,choice);
+  return JSON.parse(JSON.stringify(N.E.finishScene(N.catalog,active)));
+ }
+ const line=(n,index)=>N.E.currentBeat(N.catalog,chapter(n,index)).text;
+ const legacy=N.E.createNarrativeState(),early=complete(legacy,1,"a"),other=complete(legacy,1,"b");
+ assert.notEqual(line(early,2),line(legacy,2));
+ assert.match(line(early,2),first);
+ assert.match(line(other,2),second);
+ const switched=complete(early,review,"b");
+ assert.equal(line(switched,5),line(other,5));
+ assert.notEqual(line(switched,5),line(early,5));
+ assert.equal(switched.emotionalMemory.events.filter(e=>e.owner===actor&&e.key===key).length,2);
+}
+console.log("Esteban, Noah and Lily: independent histories and revised preferences change the last chapter");

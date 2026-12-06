@@ -34,12 +34,13 @@ function validateContext(ctx) {
 const relationshipEvents=["friendship","romance","separation","commit","friendly-date","romantic-date"];
 // Only completed, authored events count. Use the latest occurrence rather than
 // the first, so a previous relationship cannot satisfy a new courtship.
-function latestRelationshipEvent(catalog,state,actor,event){
- let latest=-1;
+function relationshipEventSlot(catalog,state,actor,event,{after=-1,first=false}={}){
+ let matched=-1;
+ const record=slot=>{matched=matched<0?slot:(first?Math.min(matched,slot):Math.max(matched,slot))};
  for(const h of state.history){
-  if(h.context.partner!==actor)continue;
+  if(h.context.partner!==actor||h.slot<=after)continue;
   if(event==="friendly-date"||event==="romantic-date"){
-   if(h.context.kind==="date"&&h.context.purpose===event.slice(0,-5))latest=Math.max(latest,h.slot);
+   if(h.context.kind==="date"&&h.context.purpose===event.slice(0,-5))record(h.slot);
    continue;
   }
   const effects=catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects??[];
@@ -47,9 +48,18 @@ function latestRelationshipEvent(catalog,state,actor,event){
    event==="friendship"?e.action==="intent"&&e.side==="player"&&e.value==="friendly":
    event==="romance"?e.action==="intent"&&e.side==="player"&&e.value==="romantic":
    event==="separation"?e.action==="separate":
-   event==="commit"?e.action==="commit":false)))latest=Math.max(latest,h.slot);
+   event==="commit"?e.action==="commit":false)))record(h.slot);
  }
- return latest;
+ return matched;
+}
+
+function validateTextVariants(line,participants){
+  if(line.textVariants===undefined)return;
+  assertNarrative(Array.isArray(line.textVariants)&&line.textVariants.length>0,"invalid text variants");
+  for(const {memory,text} of line.textVariants){
+    validateMemoryRequirement(memory);
+    assertNarrative(participants.includes(memory.actor)&&memory.test==="value"&&typeof text==="string"&&text.trim(),"invalid remembered line");
+  }
 }
 
 export function validateCatalog(catalog) {
@@ -86,8 +96,8 @@ export function validateCatalog(catalog) {
       if(r.type==="social")validateSocialRequirement(r);
       if(r.type==="arc")validateArcRequirement(r);
       if(r.type==="city")validateCityRequirement(r);
-      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
-      if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event),"invalid relationship timeline requirement");
+      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=365*4&&(r.whenBonded===undefined||r.whenBonded===true&&isCharacter(scene.partner)),"invalid elapsed requirement");
+      if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event)&&(r.firstAfter===undefined||r.firstAfter===true&&r.since!==undefined),"invalid relationship timeline requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -102,6 +112,7 @@ export function validateCatalog(catalog) {
       const n=scene.nodes[id];
       assertNarrative(n&&typeof n.text==="string"&&n.text.trim(),"missing node text: "+id);
       assertNarrative(["narrator","player",...scene.participants].includes(n.speaker),"absent speaker: "+id);
+      validateTextVariants(n,scene.participants);
       const forms=Number(n.end===true)+Number(n.next!=null)+Number(n.choices!=null);
       assertNarrative(forms===1,"exactly one transition required: "+id);
       if(n.end===true) {
@@ -121,6 +132,7 @@ export function validateCatalog(catalog) {
           assertNarrative(Array.isArray(n.choices)&&n.choices.length>=2&&n.choices.length<=(scene.kind==="prologue"?4:3),"invalid number of choices");
           const choices=new Set();
           for(const c of n.choices) {
+            validateTextVariants(c,scene.participants);
             assertNarrative(validId(c.id)&&!choices.has(c.id)&&typeof c.text==="string"&&c.text.trim(),"invalid choice: "+id);
             assertNarrative(c.agreementChoice===undefined||(scene.partner!=null&&["romance","exclusive","nonexclusive","commit-exclusive","commit-nonexclusive"].includes(c.agreementChoice)),"invalid agreement choice");
             choices.add(c.id);visit(c.next);
@@ -148,10 +160,12 @@ export function eligibleScenes(catalog,state,context) {
       case "social":return socialMatches(state,r);
       case "arc":return arcMatches(r,context.day);
       case "city":return cityMatches(r,context);
-      case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
+      case "after":return (r.whenBonded===true&&!relationMatches(state,{actor:context.partner,test:"bonded",value:true}))||
+        state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
       case "afterEvent":{
-        const latest=latestRelationshipEvent(catalog,state,r.actor,r.event);
-        return latest>=0&&slot-latest>=r.minSlots&&(r.since===undefined||latest>latestRelationshipEvent(catalog,state,r.actor,r.since));
+        const after=r.since===undefined?-1:relationshipEventSlot(catalog,state,r.actor,r.since);
+        const matched=relationshipEventSlot(catalog,state,r.actor,r.event,{after,first:r.firstAfter});
+        return matched>=0&&slot-matched>=r.minSlots;
       }
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
@@ -198,7 +212,9 @@ export function currentBeat(catalog,state) {
   const scene=catalog.find(s=>s.id===state.active.scene);
   assertNarrative(scene&&Object.hasOwn(scene.nodes,state.active.node),"active scene missing");
   const n=scene.nodes[state.active.node];
-  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:n.text,choices:(n.choices??[]).filter(c=>agreementChoiceAllowed(state,scene.partner,c.agreementChoice)).map(c=>({id:c.id,text:c.text})),terminal:n.end===true};
+  const slot=(state.active.context.day-1)*4+state.active.context.period;
+  const text=line=>line.textVariants?.find(v=>memoryMatches(state,v.memory,slot))?.text??line.text;
+  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:text(n),choices:(n.choices??[]).filter(c=>agreementChoiceAllowed(state,scene.partner,c.agreementChoice)).map(c=>({id:c.id,text:text(c)})),terminal:n.end===true};
 }
 
 export function advanceScene(catalog,state,choiceId=null) {
