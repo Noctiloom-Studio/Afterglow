@@ -96,7 +96,7 @@ export function validateCatalog(catalog) {
       if(r.type==="social")validateSocialRequirement(r);
       if(r.type==="arc")validateArcRequirement(r);
       if(r.type==="city")validateCityRequirement(r);
-      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=365*4,"invalid elapsed requirement");
+      if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=365*4&&(r.whenBonded===undefined||r.whenBonded===true&&isCharacter(scene.partner)),"invalid elapsed requirement");
       if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event)&&(r.firstAfter===undefined||r.firstAfter===true&&r.since!==undefined),"invalid relationship timeline requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
@@ -160,7 +160,8 @@ export function eligibleScenes(catalog,state,context) {
       case "social":return socialMatches(state,r);
       case "arc":return arcMatches(r,context.day);
       case "city":return cityMatches(r,context);
-      case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
+      case "after":return (r.whenBonded===true&&!relationMatches(state,{actor:context.partner,test:"bonded",value:true}))||
+        state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
       case "afterEvent":{
         const after=r.since===undefined?-1:relationshipEventSlot(catalog,state,r.actor,r.since);
         const matched=relationshipEventSlot(catalog,state,r.actor,r.event,{after,first:r.firstAfter});

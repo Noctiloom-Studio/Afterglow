@@ -110,6 +110,22 @@ for(const [actor,first,answer,activity] of [
  assert.equal(offeredBetween(coupled.state,base+".deep",coupled.slot+1,coupled.slot+83),false);
  const deep=visit(coupled.state,base+".deep",coupled.slot+84,"yes");
  assert.equal(relationView(deep.state,actor).stage,"deep");
+ // Every couple has four continuations, each recalling the choice from the previous scene.
+ let lasting=deep;
+ for(const [i,days] of [28,84,168,252,365].entries()){
+  const chapter=base+".year-"+(i+1), threshold=closeness.slot+4*days;
+  const start=Math.max(lasting.slot+1,threshold);
+  lasting=visit(lasting.state,chapter,start,"a");
+  if(i===4)break;
+  const gap=base+".between-"+(i+1), story=base+".couple-story-"+(i+1), next=base+".year-"+(i+2);
+  assert.equal(offeredBetween(lasting.state,next,lasting.slot+1500,lasting.slot+1503),false);
+  const event=visit(lasting.state,gap,Math.max(lasting.slot+28,closeness.slot+[49,126,210,310][i]*4),i%2?"b":"a");
+  assert.equal(offeredBetween(event.state,story,event.slot+1,event.slot+27),false);
+  lasting=visit(event.state,story,event.slot+28,"a");
+  assert.ok(lasting.state.emotionalMemory.events.some(e=>e.owner===actor&&e.key===story));
+ }
+ assert.deepEqual(relationView(lasting.state,actor),relationView(deep.state,actor));
+
  const separated=visit(deep.state,base+".separate-deep",deep.slot+1,"end");
  assert.equal(relationView(separated.state,actor).bond,"none");
  assert.equal(relationView(separated.state,actor).stage,"close");
