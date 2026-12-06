@@ -180,3 +180,182 @@ remembered(last.choice.choices[0],"J’aimerais qu’on retourne au quai ensembl
 remembered(last.choice.choices[1],"Pour la prochaine fois, j’aimerais te montrer un endroit que j’aime.","On peut aussi laisser une soirée au hasard et voir quel groupe on découvre.");
 remembered(last.a,"Je ferai fermer sans moi. Et si j’arrive quand le café est déjà froid, tu auras le droit de me le faire remarquer.","Viens. Je te laisse choisir la chaise. Cette fois je connais le nom du groupe, mais je vais attendre qu’on l’ait entendu avant de commencer à en parler.");
 remembered(last.b,"Ça me dit. J’aime que tu aies aussi des coins à me montrer. Je viendrai sans avoir besoin de connaître la rue à l’avance.","Marché conclu. Quelqu’un d’autre choisit le programme, et pour une fois je pourrai te demander ce que tu penses de la musique pendant qu’elle joue.");
+
+// Each pair is specific to the history of this character and can be revised later.
+const annualPreferences={
+ esteban:{
+  key:"esteban-shared-time",values:["spontaneous","planned"],review:2,
+  opening:[
+   "Le train arrive à dix-sept heures. J’ai envie de te revoir quand je descends, mais je ne sais pas si tu préfères que je t’écrive en arrivant ou qu’on se garde un soir.",
+   "Écris-moi en arrivant. J’aime décider sur le moment quand c’est possible.",
+   "J’aime bien l’idée de savoir que je pourrai te demander si tu veux marcher. S’il pleut, on pourra même changer d’idée ensemble.",
+   "Réservons un moment. Ça me plaît d’avoir quelque chose à attendre.",
+   "Je garde le jeudi. Je vais l’écrire avant d’ouvrir mes mails, sinon le travail va gagner par habitude."
+  ],
+  reviewText:[
+   "Mon prochain séjour va durer plus longtemps que prévu. J’aimerais savoir ce que tu attends de moi quand je reviens. Ça a peut-être changé depuis la dernière fois.",
+   "Dis-moi quand tu rentres. On verra sur le moment pour se revoir.",
+   "D’accord. Tu auras quand même la date de retour. J’ai appris à faire la différence entre garder une soirée libre et disparaître du calendrier.",
+   "J’aimerais qu’on choisisse un moment, même si on doit le déplacer ensuite.",
+   "Je te propose le premier soir où j’aurai vraiment le temps. Si ça bouge, j’essaierai de te le dire avant d’avoir trouvé une solution parfaite."
+  ],
+  branches:{
+   1:[
+    ["J’ai attendu d’être sur le quai pour t’écrire. À la descente du train, je n’avais encore rien décidé. J’avais pris deux sandwichs au buffet, au cas où.",
+     "Après ton message, j’ai repéré un escalier qui descend vers la mer. Ça me plaît de pouvoir changer mes plans en sortant de la gare.",
+     "Allons voir où il mène.", "Je laisse mon sac ici ? J’ai suffisamment fait le tour de la ville avec lui.",
+     "Je préfère passer mon tour aujourd’hui.", "D’accord. Je garderai l’escalier pour une autre promenade. Je suis content de t’avoir écrit."],
+    ["J’ai vu le jeudi sur mon agenda en préparant mon retour. Pour faire rentrer un client, j’ai commencé par déplacer sa demande au vendredi.",
+     "Ça m’a étonné que ce soit aussi simple. J’ai encore envie de garder le jeudi pour nous. On peut décider ensemble ce qu’on en fait.",
+     "On se retrouve à la sortie du train ?", "Volontiers. J’aurai de quoi te montrer deux tirages avant la nuit.",
+     "Je préfère qu’on se retrouve plus tard dans la soirée.", "Alors je rentrerai me changer et je t’attendrai devant l’atelier. J’ai déjà pensé à laisser la lampe allumée."]
+   ],
+   3:[
+    ["Je savais que je pouvais t’écrire en rentrant. Je ne t’ai rien demandé pendant le trajet. J’ai retrouvé le plaisir de me demander ce que j’allais faire une fois ici.",
+     "Un client a essayé de me garder un soir de plus. J’ai pris le train quand même. J’avais envie de revoir la baie, caser quelque chose ou simplement passer chez moi.",
+     "J’aime savoir que tu avais envie de rentrer pour toi aussi.", "Moi aussi. Cette fois, le retour faisait partie du voyage dans ma tête.",
+     "Tu as envie de marcher maintenant ?", "Oui. Je pourrais te montrer l’endroit où je ralentis quand je reviens avec mon sac."],
+    ["Mon client a proposé de me garder un jour de plus. Je lui ai dit qu’on avait déjà choisi de se retrouver à Lunéa. Il a regardé son agenda, puis déplacé sa demande.",
+     "Ça m’a fait rire de voir qu’on pouvait tous les deux bouger une case. Avant, j’aurais annoncé après coup que je rentrais le lendemain.",
+     "Ça compte pour moi que tu aies tenu ce moment.", "Je vais essayer de le faire aussi les semaines où je manque de marge. C’est souvent là que j’oublie le plus facilement.",
+     "Si tu dois un jour déplacer un rendez-vous, dis-le-moi tôt.", "Je peux faire ça. On pourra décider ensemble de ce qui tient encore."]
+   ],
+   4:[
+    ["J’ai trouvé deux billets de train dans la poche de la même veste. L’un date d’avant notre première promenade imprévue. Je reconnais les heures sans avoir à lire le mois.",
+     "Maintenant, quand je rentre, je regarde d’abord où j’ai envie d’aller. Certaines fois je t’écris, certaines fois je me promène seul et je te raconte après.",
+     "On verra où nous mène ton prochain retour.", "Oui. J’espère juste que j’aurai pensé à manger avant de descendre du train.",
+     "J’aimerais garder le souvenir de l’un de ces trajets.", "Alors prends le billet du soir. Ce jour-là, j’ai pris l’escalier dont je t’avais parlé."],
+    ["Il y a encore un jeudi barré sur mon agenda. C’est celui où mon train n’est jamais arrivé. J’ai retrouvé ton message qui disait qu’on avait encore le vendredi.",
+     "J’aime que nous ayons commencé à nous réserver du temps. Ça m’a appris qu’on pouvait le déplacer sans le perdre.",
+     "Gardons une date pour notre prochaine promenade.", "Je te propose le jeudi en fin d’après-midi. Je vérifierai les horaires de train aujourd’hui, pour une fois.",
+     "J’aimerais qu’on choisisse aussi un jour où personne ne travaille.", "Oui. J’en vois un sur le mois qui vient. Je vais le garder ouvert jusqu’à ce qu’on se décide."]
+   ]
+  }
+ },
+ noah:{
+  key:"noah-care-together",values:["attentions","reciprocal"],review:3,
+  opening:[
+   "Je t’ai laissé une part. En la coupant, je me suis demandé si ce que j’apporte te fait du bien ou si ça prend parfois toute la place.",
+   "Ces petites attentions me touchent. J’aime quand tu penses à moi comme ça.",
+   "Alors je continuerai quand ça me vient. Et je te demanderai peut-être quelle part tu veux au lieu de choisir la plus grosse pour toi.",
+   "J’aimerais pouvoir prendre soin de toi aussi, à ma façon.",
+   "Tu peux commencer en me demandant ce que j’ai envie de manger. J’ai l’habitude de répondre pour la table entière."
+  ],
+  reviewText:[
+   "J’ai encore préparé le repas en avance. Je peux le ranger et te laisser choisir ce dont tu as envie. Qu’est-ce qui te ferait plaisir pour les prochaines fois ?",
+   "J’aime que tu aies préparé un petit quelque chose. Tu peux continuer si ça te fait plaisir.",
+   "Oui. Je vais en profiter aussi. J’ai déjà sorti de quoi m’asseoir avec toi.",
+   "J’aimerais prendre le relais de temps en temps. Dis-moi ce qui te ferait du bien.",
+   "Un repas où quelqu’un d’autre choisit le menu. Si tu veux, je mets simplement la table."
+  ],
+  branches:{
+   1:[
+    ["J’ai préparé une petite boîte pour toi. Il y a de quoi manger et une pomme. J’avais commencé à prévoir le reste de la journée avant de fermer le couvercle.",
+     "Si tu en veux, elle est là. Je vais m’asseoir pour manger la mienne pendant qu’elle est encore chaude.",
+     "On ouvre les deux ensemble ?", "Oui. Je ne me suis pas rappelé à temps que la mienne avait aussi droit à une part de tarte, alors on partagera la tienne si tu veux.",
+     "Je vais la garder pour plus tard.", "Je te laisse choisir le moment. La pomme attendra très bien sans nous."],
+    ["Je t’ai gardé une chaise à la table, sans rien poser devant. Quand tu m’as dit que tu voulais aussi t’occuper de moi, j’ai commencé à chercher comment t’en donner l’occasion.",
+     "Aujourd’hui j’aimerais sortir pendant qu’il fait encore clair. Si tu veux décider où on va, je me laisse guider.",
+     "On peut aller marcher et acheter quelque chose en route.", "Je vais prendre seulement ma veste. Si je reviens avec un panier, tu peux me le rappeler.",
+     "Restons là un moment. Je peux te servir quelque chose.", "Un thé, alors. Je vais essayer de ne pas me lever pendant que tu le prépares."]
+   ],
+   2:[
+    ["J’ai failli te faire livrer un repas le jour où tu avais surtout envie de dormir. J’ai relu ton message et j’ai finalement laissé le téléphone sur la table.",
+     "J’ai envie que mes attentions te fassent plaisir quand elles arrivent. Si je me trompe d’idée, tu peux me le dire.",
+     "Une petite chose me touche, même si je ne la prends pas tout de suite.", "Alors la prochaine fois, je te dirai qu’elle est là. Tu n’as rien à en faire dans l’instant.",
+     "Quand j’ai besoin de repos, je préfère que tu me laisses venir à toi.", "Je ferai ça. En attendant je peux aussi manger le repas que j’ai préparé."],
+    ["J’ai essayé de demander de l’aide un mardi où j’étais vraiment fatigué. Je me suis entendu commencer par « si ça ne t’ennuie pas trop », puis je suis revenu au début de la phrase.",
+     "J’ai dit qu’il me fallait une heure. Je l’ai eue. Ensuite je ne savais plus quoi faire avec mes mains pendant les dix premières minutes.",
+     "Qu’est-ce que tu as fait quand tu as arrêté de regarder l’heure ?", "J’ai dormi un peu, puis j’ai mangé du pain directement sur la planche. C’était une bonne heure.",
+     "La prochaine fois, je peux prendre le relais si tu le souhaites.", "J’aimerais bien. Je vais essayer de t’appeler avant d’avoir déjà tiré sur la corde toute la journée."]
+   ],
+   4:[
+    ["J’ai ressorti la petite boîte. Elle ferme toujours mal. Je sais maintenant quels jours tu aimes emporter quelque chose et quand tu préfères choisir sur place.",
+     "Aujourd’hui j’ai de quoi manger pour deux. Je vais te demander si ça te tente avant de chercher à remplir ton assiette.",
+     "Je veux bien. On choisit ce qu’on partage ?", "Oui. J’ai coupé deux morceaux du gâteau. J’espère que tu ne seras pas à cheval sur la symétrie.",
+     "Gardons-la pour une autre fois et restons simplement ici.", "D’accord. Je peux la mettre au frais, puis je reviens. Je n’ai rien d’autre à préparer."],
+    ["Je t’ai demandé ce que tu voulais apporter, et j’ai attendu ta réponse avant d’aller acheter quoi que ce soit. Tu ne peux pas imaginer le nombre de fois où j’ai rouvert mon téléphone.",
+     "J’ai maintenant envie d’une soirée où chacun peut faire sa part s’il le souhaite. Et où on a aussi le droit de venir les mains vides.",
+     "Je choisis le repas cette fois, et toi tu choisis où on s’assoit.", "Alors près de la fenêtre. Je vais la nettoyer et m’arrêter là, promis.",
+     "Prenons quelque chose en chemin, à deux.", "Oui. Je vais laisser mon sac de provisions ici. On a réussi à décider de manger avant même d’avoir préparé quoi que ce soit."]
+   ]
+  }
+ },
+ lily:{
+  key:"lily-shared-words",values:["written","spoken"],review:3,
+  opening:[
+   "J’ai commencé à t’écrire ce que j’avais envie de te dire. Puis je me suis demandé sous quelle forme tu aimerais recevoir ce genre de choses.",
+   "J’aime pouvoir relire tes mots au calme.",
+   "Alors je t’écrirai. Si je laisse une phrase ouverte, tu pourras choisir quand tu veux y répondre.",
+   "J’aime mieux quand on peut se parler. Même si on cherche un peu nos mots.",
+   "On pourrait aller marcher. J’ai déjà de quoi me perdre dans une phrase, il me faut juste une rue assez longue."
+  ],
+  reviewText:[
+   "J’ai la même chose à te dire trois fois, et j’ai commencé par l’écrire. J’aimerais te demander ce qui te conviendrait aujourd’hui.",
+   "Écris-la-moi. Je préfère avoir le temps de relire.",
+   "Je te laisse l’enveloppe. Si tu veux que je sois là quand tu la liras, tu pourras revenir me chercher.",
+   "Dis-le-moi maintenant. Je peux attendre que tu trouves comment commencer.",
+   "D’accord. Je replie ce que j’ai écrit. Si je cale, je te dirai où au lieu de chercher une autre phrase."
+  ],
+  branches:{
+   1:[
+    ["J’ai glissé un mot dans ton livre et je l’ai retiré avant que tu partes. Je m’étais rendu compte que je n’avais pas envie qu’il te tombe dessus par surprise.",
+     "Je l’ai gardé dans cette enveloppe. C’est une chose assez simple que j’avais envie de te dire. Tu pourras l’ouvrir quand tu en auras envie.",
+     "Je vais le lire tranquillement chez moi.", "Prends ton temps. Je l’ai écrit un dimanche et je n’ai pas besoin de savoir tout de suite quel jour tu l’auras lu.",
+     "J’aimerais bien le lire ici, si tu es d’accord.", "Bien sûr. Je vais me mettre à ranger cet étalage, histoire de ne pas regarder tes sourcils."],
+    ["J’ai été jusqu’au pont pour répéter la première phrase. Sur le retour, je me suis rappelé que tu m’avais proposé qu’on parle ensemble.",
+     "J’aimerais te raconter un souvenir que j’essaie toujours d’arranger quand j’écris. Je ne vais pas te demander d’en faire une histoire.",
+     "Marchons. Je t’écoute quand tu voudras commencer.", "Merci. Je vais probablement commencer au milieu. Tu pourras m’arrêter si tu veux savoir ce qui s’est passé avant.",
+     "On peut rester ici si c’est plus simple.", "Oui. J’avais prévu toute une promenade parce que je croyais devoir occuper mes mains. Je peux aussi tenir ma tasse."]
+   ],
+   2:[
+    ["J’ai retrouvé le brouillon de la lettre que je t’ai donnée. J’avais rayé une question sur la fin. Pendant quelques semaines, je me suis demandé si elle te serait venue quand même.",
+     "La question est encore là. J’aimerais te demander si tu veux que je l’écrive pour toi, ou que je la garde un peu plus longtemps.",
+     "Écris-la-moi quand tu en auras envie.", "Je vais la mettre sur une feuille à part. Tu n’auras pas besoin de relire tout le reste pour savoir où je voulais en venir.",
+     "Tu as le droit de garder ce brouillon pour toi.", "C’est vrai. Et si j’en ai vraiment besoin un autre jour, je peux encore te poser la question."],
+    ["Je me suis rappelée le silence que tu m’as laissé sur le pont. Dans ma tête, je devais enchaîner tout de suite, et puis j’ai vu que tu regardais le fleuve.",
+     "Depuis, j’arrive à laisser un peu plus de place quand j’ai quelque chose de difficile à te dire. Est-ce que ça te va toujours, de chercher les mots en marchant ?",
+     "Oui. Tu peux aussi changer de sujet et y revenir.", "Je crois que j’aurais aimé qu’on me dise ça bien plus tôt. On peut commencer par aller voir où mène cette rue.",
+     "J’aimerais aussi pouvoir prendre mon temps quand c’est à moi de parler.", "D’accord. Je ferai attention à ne pas compléter tes phrases. Même si je crois savoir comment je les finirais."]
+   ],
+   4:[
+    ["J’ai gardé les mots déjà échangés dans mon carnet. Ils font une drôle d’histoire quand on les consulte dans le désordre. On peut croire qu’il nous a fallu six mois pour nous dire bonjour.",
+     "La page suivante, j’aimerais te la laisser. Tu peux y écrire quelque chose demain ou y glisser un papier qu’on a déjà partagé.",
+     "Je vais garder une place pour une phrase qui me viendra plus tard.", "Le carnet ferme encore très bien même s’il reste des pages blanches. Je te le laisse pour le temps qu’il faudra.",
+     "J’aimerais qu’on relise un de nos mots ensemble.", "Oui. Choisis lequel. Je me demande si je me souviens davantage de l’écriture ou du jour où je l’ai reçu."],
+    ["J’ai ouvert le carnet et j’ai voulu écrire quelque chose sur les conversations qu’on a eues. Ce que j’ai retrouvé le plus vite, c’est le son de ta voix quand tu m’as demandé de recommencer.",
+     "J’aimerais faire un tour avec toi après la fermeture. J’ai une chose à te dire et, pour une fois, ce ne sera pas la première phrase que j’aurai répétée.",
+     "Allons marcher. On peut garder le carnet fermé.", "Je prends juste ma veste. Si je commence en parlant de la vitrine, laisse-moi faire, je trouverai mon chemin.",
+     "J’aimerais te raconter quelque chose aussi.", "Alors je t’écoute d’abord. Je connais déjà ce que j’avais envie de te dire. Ce que tu me réserves, je ne le sais pas encore."]
+   ]
+  }
+ }
+};
+
+for(const [actor,route] of Object.entries(annualPreferences)){
+ const chapters=yearScenes.filter(scene=>scene.partner===actor).map(scene=>scene.nodes);
+ for(const [index,lines] of [[0,route.opening],[route.review,route.reviewText]]){
+  const n=chapters[index];
+  const [prompt,a,replyA,b,replyB]=lines;
+  n.choice.text=prompt;
+  n.choice.choices[0].text=a;
+  n.choice.choices[1].text=b;
+  n.a.text=replyA;
+  n.b.text=replyB;
+  for(const [i,id] of ["a","b"].entries()){
+   n[id].effects.push({
+    type:"memory",action:"record",actor,subject:"player",key:route.key,
+    category:"preference",value:route.values[i],tone:"neutral",source:"told"
+   });
+  }
+ }
+ for(const [index,alternatives] of Object.entries(route.branches)){
+  const n=chapters[index];
+  const lines=[n.opening,n.choice,n.choice.choices[0],n.a,n.choice.choices[1],n.b];
+  for(const [i,line] of lines.entries()){
+   line.textVariants=alternatives.map((texts,j)=>({
+    memory:{actor,key:route.key,test:"value",value:route.values[j]},text:texts[i]
+   }));
+  }
+ }
+}
