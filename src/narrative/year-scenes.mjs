@@ -112,3 +112,71 @@ export const yearScenes=Object.entries(routes).flatMap(([actor,{loc,periods,chap
   }};
  })
 );
+
+// Raven remembers what the player wanted more of. Existing completed chapters keep
+// their original memories and receive the default dialogue until a new choice is made.
+const ravenPreference="raven-time-together";
+const preference=value=>({
+ type:"memory",action:"record",actor:"raven",subject:"player",key:ravenPreference,
+ category:"preference",value,tone:"neutral",source:"told"
+});
+const ravenChapters=yearScenes.filter(scene=>scene.partner==="raven");
+const [first,second,third,fourth,last]=ravenChapters.map(scene=>scene.nodes);
+first.choice.text="J’aime te retrouver même quand je travaille. Mais dis-moi un truc : est-ce que tu aimerais qu’on se voie plus ailleurs, ou est-ce que ça te plaît qu’on se retrouve ici ?";
+first.choice.choices[0].text="J’aimerais te voir ailleurs de temps en temps, juste tous les deux.";
+first.choice.choices[1].text="J’aime te retrouver ici. J’aimerais découvrir davantage tes soirées.";
+first.a.text="Je peux essayer de garder un lundi. Si j’ai du mal à quitter le bar, ce sera à moi de trouver comment faire.";
+first.b.text="Ça me fait plaisir. La prochaine fois que je programme une soirée un peu bizarre, je t’en parle avant d’en parler aux habitués.";
+first.a.effects.push(preference("outside"));
+first.b.effects.push(preference("bar"));
+
+function remembered(line,outside,bar){
+ line.textVariants=[
+  {memory:{actor:"raven",test:"value",key:ravenPreference,value:"outside"},text:outside},
+  {memory:{actor:"raven",test:"value",key:ravenPreference,value:"bar"},text:bar}
+ ];
+}
+
+remembered(second.opening,
+ "Tu voulais qu’on se voie ailleurs. J’ai enfin gardé un lundi. J’avais prévu de faire une course en passant par le bar et j’ai dû m’écouter dire ça pour comprendre ce que je faisais.",
+ "Tu voulais entendre les groupes dont je te parle. J’en ai trouvé un qui joue presque sans ampli. J’ai commencé à te garder le meilleur siège avant de me demander ce que tu avais envie d’entendre.");
+remembered(second.choice,
+ "Le kiosque du quai fait encore des cafés quand le soleil se couche. On peut aller jusque-là ou commencer par marcher et décider après.",
+ "On peut les écouter à cette table, ou je peux te présenter l’équipe avant la balance. Tu as le droit de venir pour le concert, sans finir à porter des caisses.");
+remembered(second.choice.choices[0],"Le café au bout du quai me tente.","J’aimerais entendre le groupe depuis la salle, avec toi.");
+remembered(second.choice.choices[1],"Marchons sans décider où on s’arrête.","Présente-moi l’équipe. Ça m’intéresse de voir comment ça se prépare.");
+remembered(second.a,"Alors je garde les mains libres et je laisse la clé ici. Je te rejoins devant la porte.","Je te garde la chaise à côté de la mienne. Si quelqu’un veut me parler du travail entre deux morceaux, il attendra.");
+remembered(second.b,"Je te suis. Et si je me mets à donner des horaires, demande-moi ce que je compte ouvrir exactement.","D’accord. Si je te tends une caisse sur le trajet, tu me la rends. Tu viens voir, et je tiens à ce que tu puisses profiter de ta soirée.");
+
+remembered(third.opening,
+ "J’ai bien aimé qu’on parle d’autre chose que du Raven. Ça m’a fait bizarre de découvrir combien de choses j’avais remises à plus tard sous prétexte qu’il fallait ouvrir.",
+ "J’ai failli te demander d’arriver tôt pour m’aider pendant les balances. J’ai arrêté d’écrire au milieu du message. Tu commençais à apparaître dans mon planning comme si je pouvais compter ton temps.");
+remembered(third.choice,
+ "L’équipe a mis un message pendant mon jour de repos et je n’ai pas répondu jusqu’au soir. J’ai besoin d’apprendre à faire ça sans te rendre responsable de me changer les idées.",
+ "J’aime bien t’avoir ici. Je veux savoir si tu aimes toujours y venir quand je suis occupée, et si je te demande trop quand tu passes.");
+remembered(third.choice.choices[0],"Ça me plaît de se retrouver ailleurs. On peut aussi garder certains soirs chacun de son côté.","Je viens pour te voir. Je préfère que tu me demandes franchement si tu as besoin d’aide.");
+remembered(third.choice.choices[1],"J’aimerais qu’on se demande avant de réserver une soirée entière.","Il m’arrive d’aimer aider. Je veux pouvoir choisir quand.");
+remembered(third.a,"D’accord. La prochaine fois, je te proposerai un soir. Tu pourras dire que tu as déjà des plans, même si le plan c’est d’être tranquille.","Tu as raison. Je vais te dire le jour où j’ai besoin d’aide et te demander séparément quand tu as envie de me voir.");
+remembered(third.b,"Tu peux compter là-dessus. Je vais déjà commencer par arrêter d’appeler le lundi « notre lundi » sans t’en avoir parlé.","Alors je poserai la question. Si tu dis non, je peux encore avoir envie que tu restes pour le dernier morceau.");
+
+remembered(fourth.opening,
+ "J’ai fermé le bar un lundi et je me suis rendu compte que je n’avais pas encore parlé de notre prochaine sortie. Ça m’a plu de pouvoir la proposer sans d’abord négocier avec mon planning.",
+ "Je vais demander à quelqu’un de prendre le comptoir avant le dernier morceau. J’ai envie de m’asseoir avec toi. Tout le bar a l’air de trouver ça faisable, à part moi quand je me mets à y réfléchir.");
+fourth.choice.text="Ça peut changer, tu sais. En ce moment, tu as plutôt envie qu’on se retrouve loin du bar ou qu’on partage un peu plus ce qui s’y passe ?";
+fourth.choice.choices[0].text="J’ai surtout envie de garder du temps à deux hors du bar.";
+fourth.choice.choices[1].text="J’ai envie de continuer à partager certaines de tes soirées au bar.";
+fourth.a.text="Alors je poserai la question plus tôt cette fois. J’ai même une idée, et je n’ai besoin d’ouvrir aucune porte pour la mettre en route.";
+fourth.b.text="D’accord. Je peux te laisser choisir la soirée qui te plaît. Je m’arrangerai pour en écouter une partie avec toi.";
+fourth.a.effects.push(preference("outside"));
+fourth.b.effects.push(preference("bar"));
+
+remembered(last.opening,
+ "L’équipe a trouvé une table au calme sur le quai. J’ai demandé comment ils savaient que je cherchais ça. Ils ont dit que j’en avais parlé assez souvent pour que tout le monde soit au courant.",
+ "J’ai fait mettre deux chaises près de la scène. J’en ai vu une troisième et j’ai failli la retirer. Finalement, je l’ai repoussée vers l’équipe. Il y a de la place pour chacun ce soir.");
+remembered(last.choice,
+ "J’aimerais qu’on y aille un de ces soirs. Si on a envie de se retrouver ailleurs après, on aura toute la soirée pour le décider.",
+ "Je vais écouter le dernier morceau avec toi avant de revenir au comptoir. Je me souviens très bien du genre de soirée que tu m’as dit vouloir partager.");
+remembered(last.choice.choices[0],"J’aimerais qu’on retourne au quai ensemble.","Gardons ces places pour le dernier morceau.");
+remembered(last.choice.choices[1],"Pour la prochaine fois, j’aimerais te montrer un endroit que j’aime.","On peut aussi laisser une soirée au hasard et voir quel groupe on découvre.");
+remembered(last.a,"Je ferai fermer sans moi. Et si j’arrive quand le café est déjà froid, tu auras le droit de me le faire remarquer.","Viens. Je te laisse choisir la chaise. Cette fois je connais le nom du groupe, mais je vais attendre qu’on l’ait entendu avant de commencer à en parler.");
+remembered(last.b,"Ça me dit. J’aime que tu aies aussi des coins à me montrer. Je viendrai sans avoir besoin de connaître la rue à l’avance.","Marché conclu. Quelqu’un d’autre choisit le programme, et pour une fois je pourrai te demander ce que tu penses de la musique pendant qu’elle joue.");

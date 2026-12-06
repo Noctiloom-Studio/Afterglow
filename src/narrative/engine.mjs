@@ -53,6 +53,15 @@ function relationshipEventSlot(catalog,state,actor,event,{after=-1,first=false}=
  return matched;
 }
 
+function validateTextVariants(line,participants){
+  if(line.textVariants===undefined)return;
+  assertNarrative(Array.isArray(line.textVariants)&&line.textVariants.length>0,"invalid text variants");
+  for(const {memory,text} of line.textVariants){
+    validateMemoryRequirement(memory);
+    assertNarrative(participants.includes(memory.actor)&&memory.test==="value"&&typeof text==="string"&&text.trim(),"invalid remembered line");
+  }
+}
+
 export function validateCatalog(catalog) {
   assertNarrative(Array.isArray(catalog),"catalog must be an array");
   const ids=new Set(),families=new Map();
@@ -103,6 +112,7 @@ export function validateCatalog(catalog) {
       const n=scene.nodes[id];
       assertNarrative(n&&typeof n.text==="string"&&n.text.trim(),"missing node text: "+id);
       assertNarrative(["narrator","player",...scene.participants].includes(n.speaker),"absent speaker: "+id);
+      validateTextVariants(n,scene.participants);
       const forms=Number(n.end===true)+Number(n.next!=null)+Number(n.choices!=null);
       assertNarrative(forms===1,"exactly one transition required: "+id);
       if(n.end===true) {
@@ -122,6 +132,7 @@ export function validateCatalog(catalog) {
           assertNarrative(Array.isArray(n.choices)&&n.choices.length>=2&&n.choices.length<=(scene.kind==="prologue"?4:3),"invalid number of choices");
           const choices=new Set();
           for(const c of n.choices) {
+            validateTextVariants(c,scene.participants);
             assertNarrative(validId(c.id)&&!choices.has(c.id)&&typeof c.text==="string"&&c.text.trim(),"invalid choice: "+id);
             assertNarrative(c.agreementChoice===undefined||(scene.partner!=null&&["romance","exclusive","nonexclusive","commit-exclusive","commit-nonexclusive"].includes(c.agreementChoice)),"invalid agreement choice");
             choices.add(c.id);visit(c.next);
@@ -200,7 +211,9 @@ export function currentBeat(catalog,state) {
   const scene=catalog.find(s=>s.id===state.active.scene);
   assertNarrative(scene&&Object.hasOwn(scene.nodes,state.active.node),"active scene missing");
   const n=scene.nodes[state.active.node];
-  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:n.text,choices:(n.choices??[]).filter(c=>agreementChoiceAllowed(state,scene.partner,c.agreementChoice)).map(c=>({id:c.id,text:c.text})),terminal:n.end===true};
+  const slot=(state.active.context.day-1)*4+state.active.context.period;
+  const text=line=>line.textVariants?.find(v=>memoryMatches(state,v.memory,slot))?.text??line.text;
+  return {scene:scene.id,title:scene.title,partner:state.active.context.partner,host:state.active.context.host??null,participants:[...state.active.context.participants],speaker:n.speaker,text:text(n),choices:(n.choices??[]).filter(c=>agreementChoiceAllowed(state,scene.partner,c.agreementChoice)).map(c=>({id:c.id,text:text(c)})),terminal:n.end===true};
 }
 
 export function advanceScene(catalog,state,choiceId=null) {

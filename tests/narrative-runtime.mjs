@@ -197,3 +197,29 @@ for(const date of N.catalog.filter(scene=>scene.purpose==="romantic")){
  }
 }
 console.log("Protagonist voices are distinct and romantic disclosures lead through a second player choice");
+
+// Raven remembers the player's preference, including after a saved-game round trip.
+function ravenChapter(state,index,node="opening"){
+ const definition=N.catalog.find(s=>s.id==="arc.raven.year-"+index);
+ return {...state,active:{scene:definition.id,node,context:{kind:"talk",partner:"raven",participants:["raven"],loc:"restaurant",day:100+index*70,period:2},choices:[]}};
+}
+const legacy=N.E.createNarrativeState();
+const legacyLine=N.E.currentBeat(N.catalog,ravenChapter(legacy,2)).text;
+const paths=["a","b"].map(choice=>{
+ let n=ravenChapter(legacy,1);
+ n=N.E.advanceScene(N.catalog,n);
+ n=N.E.advanceScene(N.catalog,n,choice);
+ return JSON.parse(JSON.stringify(N.E.finishScene(N.catalog,n)));
+});
+for(const [i,state] of paths.entries()){
+ const beat=N.E.currentBeat(N.catalog,ravenChapter(state,2));
+ assert.notEqual(beat.text,legacyLine);
+ assert.match(beat.text,i===0?/lundi/:/sans ampli/);
+ let fourth=ravenChapter(state,4);
+ fourth=N.E.advanceScene(N.catalog,fourth);
+ fourth=N.E.advanceScene(N.catalog,fourth,i===0?"b":"a");
+ const revised=N.E.finishScene(N.catalog,fourth);
+ const finale=N.E.currentBeat(N.catalog,ravenChapter(revised,5));
+ assert.match(finale.text,i===0?/près de la scène/:/sur le quai/);
+}
+console.log("Raven: year-long dialogue remembers both preferences, supports changing one's mind and preserves existing stories");
