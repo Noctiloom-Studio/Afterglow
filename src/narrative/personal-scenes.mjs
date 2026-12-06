@@ -595,7 +595,8 @@ export const personalScenes = [
         "actor": "esteban",
         "event": "romantic-date",
         "minSlots": 8,
-        "since": "romance"
+        "since": "romance",
+        "firstAfter": true
       }
     ],
     "start": "opening",
@@ -1734,7 +1735,8 @@ export const personalScenes = [
         "actor": "raven",
         "event": "romantic-date",
         "minSlots": 8,
-        "since": "romance"
+        "since": "romance",
+        "firstAfter": true
       }
     ],
     "start": "opening",
@@ -2875,7 +2877,8 @@ export const personalScenes = [
         "actor": "noah",
         "event": "romantic-date",
         "minSlots": 8,
-        "since": "romance"
+        "since": "romance",
+        "firstAfter": true
       }
     ],
     "start": "opening",
@@ -4021,7 +4024,8 @@ export const personalScenes = [
         "actor": "lily",
         "event": "romantic-date",
         "minSlots": 8,
-        "since": "romance"
+        "since": "romance",
+        "firstAfter": true
       }
     ],
     "start": "opening",

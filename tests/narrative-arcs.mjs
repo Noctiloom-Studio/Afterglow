@@ -101,6 +101,9 @@ for(const [actor,first,answer,activity] of [
  const romantic=date(intent.state,activity,"romantic",intent.slot+1);
  assert.equal(offeredBetween(romantic.state,base+".commit",romantic.slot+1,romantic.slot+7),false);
  assert.equal(offeredBetween(romantic.state,base+".commit",romantic.slot+8,romantic.slot+11),true);
+ const secondDate=date(romantic.state,activity,"romantic",romantic.slot+5);
+ const ready=Math.max(romantic.slot+8,secondDate.slot+1);
+ assert.equal(offeredBetween(secondDate.state,base+".commit",ready,Math.max(ready,secondDate.slot+7)),true);
  const coupled=visit(romantic.state,base+".commit",romantic.slot+8,"yes");
  assert.equal(relationView(coupled.state,actor).stage,"couple");
  const deep=visit(coupled.state,base+".deep",coupled.slot+12,"yes");

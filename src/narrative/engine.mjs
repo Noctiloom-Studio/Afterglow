@@ -34,12 +34,13 @@ function validateContext(ctx) {
 const relationshipEvents=["friendship","romance","separation","commit","friendly-date","romantic-date"];
 // Only completed, authored events count. Use the latest occurrence rather than
 // the first, so a previous relationship cannot satisfy a new courtship.
-function latestRelationshipEvent(catalog,state,actor,event){
- let latest=-1;
+function relationshipEventSlot(catalog,state,actor,event,{after=-1,first=false}={}){
+ let matched=-1;
+ const record=slot=>{matched=matched<0?slot:(first?Math.min(matched,slot):Math.max(matched,slot))};
  for(const h of state.history){
-  if(h.context.partner!==actor)continue;
+  if(h.context.partner!==actor||h.slot<=after)continue;
   if(event==="friendly-date"||event==="romantic-date"){
-   if(h.context.kind==="date"&&h.context.purpose===event.slice(0,-5))latest=Math.max(latest,h.slot);
+   if(h.context.kind==="date"&&h.context.purpose===event.slice(0,-5))record(h.slot);
    continue;
   }
   const effects=catalog.find(s=>s.id===h.scene)?.nodes[h.ending]?.effects??[];
@@ -47,9 +48,9 @@ function latestRelationshipEvent(catalog,state,actor,event){
    event==="friendship"?e.action==="intent"&&e.side==="player"&&e.value==="friendly":
    event==="romance"?e.action==="intent"&&e.side==="player"&&e.value==="romantic":
    event==="separation"?e.action==="separate":
-   event==="commit"?e.action==="commit":false)))latest=Math.max(latest,h.slot);
+   event==="commit"?e.action==="commit":false)))record(h.slot);
  }
- return latest;
+ return matched;
 }
 
 export function validateCatalog(catalog) {
@@ -87,7 +88,7 @@ export function validateCatalog(catalog) {
       if(r.type==="arc")validateArcRequirement(r);
       if(r.type==="city")validateCityRequirement(r);
       if(r.type==="after")assertNarrative(validId(r.scene)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112,"invalid elapsed requirement");
-      if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event),"invalid relationship timeline requirement");
+      if(r.type==="afterEvent")assertNarrative(isCharacter(r.actor)&&relationshipEvents.includes(r.event)&&Number.isSafeInteger(r.minSlots)&&r.minSlots>=1&&r.minSlots<=112&&(r.since===undefined||relationshipEvents.includes(r.since)&&r.since!==r.event)&&(r.firstAfter===undefined||r.firstAfter===true&&r.since!==undefined),"invalid relationship timeline requirement");
       if(["met","notMet"].includes(r.type))assertNarrative(isCharacter(r.actor),"invalid met actor");
       if(["knows","notKnows"].includes(r.type))assertNarrative((isCharacter(r.actor)||r.actor==="player")&&validId(r.fact),"invalid knowledge requirement");
       if(["completed","notCompleted"].includes(r.type))assertNarrative(validId(r.scene),"invalid scene requirement");
@@ -150,8 +151,9 @@ export function eligibleScenes(catalog,state,context) {
       case "city":return cityMatches(r,context);
       case "after":return state.history.some(h=>h.scene===r.scene&&slot-h.slot>=r.minSlots);
       case "afterEvent":{
-        const latest=latestRelationshipEvent(catalog,state,r.actor,r.event);
-        return latest>=0&&slot-latest>=r.minSlots&&(r.since===undefined||latest>latestRelationshipEvent(catalog,state,r.actor,r.since));
+        const after=r.since===undefined?-1:relationshipEventSlot(catalog,state,r.actor,r.since);
+        const matched=relationshipEventSlot(catalog,state,r.actor,r.event,{after,first:r.firstAfter});
+        return matched>=0&&slot-matched>=r.minSlots;
       }
       case "met":return state.met.includes(r.actor);
       case "notMet":return !state.met.includes(r.actor);
