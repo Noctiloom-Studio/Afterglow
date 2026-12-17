@@ -148,18 +148,25 @@ def midnight(img, strength=.78):
 
 
 # ---- RV-04 : expressions dérivées des sprites (yeux clos, rougeur), sans redessiner ----
-# Coordonnées en pixels du sprite pixel HD. box = zone de l'œil ouvert (x0,y0,x1,y1, x1/y1 exclus),
-# lash = coin intérieur, milieu, coin extérieur de la paupière close.
+# Pour chaque œil : top / bottom = bord haut des cils et bord bas de la paupière (3 points chacun,
+# coin intérieur, milieu, coin extérieur) ; tout ce qui est entre les deux est refait.
+# lash = trait de la paupière close ; wing = pixels d'eye-liner ajoutés au coin extérieur.
 EXPR = {
-    "esteban": {"eyes": [{"box": (154, 36, 174, 46), "lash": [(155, 41), (164, 43), (173, 41)]}],
+    "esteban": {"eyes": [{"top": [(153, 39), (165, 38), (175, 36)], "bottom": [(153, 42), (162, 44), (175, 41)],
+                          "lash": [(155, 41), (164, 43), (174, 40)]}],
                 "cheeks": [(164, 50, 7, 3.2), (146, 52, 4.5, 3)]},
-    "raven": {"eyes": [{"box": (105, 47, 129, 58), "lash": [(106, 52), (117, 55), (128, 53)]}],
+    "raven": {"eyes": [{"top": [(104, 49), (115, 46), (130, 49)], "bottom": [(104, 53), (118, 58), (130, 56)],
+                        "lash": [(106, 52), (117, 55), (128, 53)], "wing": [(129, 52), (130, 51), (131, 51)], "shadow": True}],
               "cheeks": [(114, 63, 8, 3.4)]},
-    "noah": {"eyes": [{"box": (124, 45, 142, 55), "lash": [(125, 50), (133, 52), (141, 50)]},
-                      {"box": (152, 53, 167, 62), "lash": [(153, 58), (159, 60), (166, 57)]}],
+    "noah": {"eyes": [{"top": [(123, 49), (131, 47), (142, 50)], "bottom": [(123, 51), (133, 54), (142, 55)],
+                       "lash": [(125, 50), (133, 52), (141, 51)], "tone": "ring", "crease": False},
+                      {"top": [(152, 57), (160, 55), (168, 56)], "bottom": [(152, 59), (161, 62), (168, 62)],
+                       "lash": [(153, 58), (160, 60), (167, 58)], "tone": "ring", "crease": False}],
              "cheeks": [(129, 61, 8, 3.4), (155, 67, 5, 3)]},
-    "lily": {"eyes": [{"box": (99, 60, 119, 70), "lash": [(100, 65), (109, 68), (118, 66)]},
-                      {"box": (132, 67, 145, 76), "lash": [(133, 71), (138, 74), (144, 72)]}],
+    "lily": {"eyes": [{"top": [(98, 64), (109, 61), (119, 63)], "bottom": [(98, 66), (108, 69), (119, 67)],
+                       "lash": [(100, 65), (109, 68), (118, 66)], "wing": [(119, 66)]},
+                      {"top": [(133, 70), (137, 69), (141, 69)], "bottom": [(133, 74), (137, 75), (141, 74)],
+                       "lash": [(133, 72), (137, 74), (141, 72)]}],
              "cheeks": [(103, 82, 7, 3), (135, 87, 4, 2.5)]},
 }
 
@@ -167,53 +174,94 @@ lum = lambda c: (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255
 skinlike = lambda c: c[3] > 200 and lum(c) > 0.52 and c[0] >= c[2] + 25
 
 
-def median_color(cols):
-    return tuple(int(statistics.median(c[i] for c in cols)) for i in range(4))
-
-
 def curve(pts, x):
     (xa, ya), (xm, ym), (xb, yb) = pts
-    # parabole passant par les trois points (forme de Lagrange)
     l0 = (x - xm) * (x - xb) / ((xa - xm) * (xa - xb))
     l1 = (x - xa) * (x - xb) / ((xm - xa) * (xm - xb))
     l2 = (x - xa) * (x - xm) / ((xb - xa) * (xb - xm))
     return ya * l0 + ym * l1 + yb * l2
 
 
+def nearest(pal, c):
+    return min(pal, key=lambda p: (p[0] - c[0]) ** 2 * 3 + (p[1] - c[1]) ** 2 * 4 + (p[2] - c[2]) ** 2 * 2)
+
+
+skin_ok = lambda c: c[3] > 200 and lum(c) > .33 and c[0] > c[2] + 20 and not (lum(c) > .8 and max(c[:3]) - min(c[:3]) < 40)
+
+
+def _median(cols):
+    cols = sorted(cols, key=lum)
+    return cols[len(cols) // 2]
+
+
 def close_eyes(img, spec):
+    """Ferme les yeux comme le ferait un dessinateur : le contour de l'œil ouvert est repeint
+    dans le ton de base de la peau (pris sous l'œil), son bord est fondu sur trois pixels dans la peau
+    voisine, le tout ramené à la palette du visage ; puis un pli discret et le trait de cils."""
     im = img.copy(); px = im.load(); src = img.load()
     for eye in spec["eyes"]:
-        x0, y0, x1, y1 = eye["box"]
-        cx, cy, rx, ry = (x0 + x1 - 1) / 2, (y0 + y1 - 1) / 2, (x1 - x0) / 2 + .3, (y1 - y0) / 2 + .3
-        below = [src[x, y] for x in range(int(cx) - 4, int(cx) + 5) for y in range(y1, y1 + 4) if skinlike(src[x, y])]
-        lid = median_color(below) if below else (230, 170, 130, 255)
-        crease = tuple(int(v * .86) for v in lid[:3]) + (255,)
-        box = [src[x, y] for x in range(x0, x1) for y in range(y0, y1)]
-        darks = sorted(box, key=lum)[:12]
-        lash = median_color(darks)
-        xa, xb = eye["lash"][0][0], eye["lash"][2][0]
-        for x in range(x0, x1):
-            yc = curve(eye["lash"], min(max(x, xa), xb))
-            for y in range(y0, y1):
-                inside = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1
-                if not inside or skinlike(src[x, y]):
-                    continue
-                if y < yc - 1.5:
-                    px[x, y] = lid
-                elif y < yc - .5:
-                    px[x, y] = crease
-                elif y <= yc + .5:
-                    px[x, y] = lash
-                else:
-                    px[x, y] = lid
-        # trait de cils continu, épaissi au centre
-        for x in range(xa, xb + 1):
-            yc = curve(eye["lash"], x); t = (x - xa) / max(1, xb - xa)
-            px[x, round(yc)] = lash
-            if .2 < t < .85:
-                px[x, round(yc) + 1] = lash
-            if x == xb:
-                px[x, round(yc) - 1] = lash
+        xa0, xb0 = eye["top"][0][0], eye["top"][2][0]
+        mask = set()
+        for x in range(xa0, xb0 + 1):
+            for y in range(round(curve(eye["top"], x)), round(curve(eye["bottom"], x)) + 1):
+                mask.add((x, y))
+        ys = [y for _, y in mask]
+        ring = [src[x, y][:3] for x in range(xa0 - 4, xb0 + 5) for y in range(min(ys) - 4, max(ys) + 6)
+                if (x, y) not in mask and skin_ok(src[x, y])]
+        pal = sorted(set(ring))
+        under = [src[x, y][:3] for x in range(xa0 + 2, xb0 - 1) for y in range(round(curve(eye["bottom"], x)) + 2, round(curve(eye["bottom"], x)) + 5)
+                 if skin_ok(src[x, y])]
+        base = _median(ring) if eye.get("tone") == "ring" or not under else _median(under)
+        # ton de base partout, puis fondu de trois pixels vers la peau qui entoure l'œil
+        cur = {p: tuple(float(v) for v in base) for p in mask}
+        for _ in range(3):
+            nxt = {}
+            for (x, y), c in cur.items():
+                nb = []
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    q = (x + dx, y + dy)
+                    if q in cur:
+                        nb.append(cur[q])
+                    elif skin_ok(src[q]):
+                        nb.append(src[q][:3])
+                nxt[(x, y)] = c if not nb else tuple((c[i] + sum(n[i] for n in nb) / len(nb)) / 2 for i in range(3))
+            cur = nxt
+        for p, c in cur.items():
+            px[p] = nearest(pal, c) + (255,)
+        la, lb = eye["lash"][0][0], eye["lash"][2][0]
+        span = max(1, lb - la)
+        line = {x: round(curve(eye["lash"], x)) for x in range(la, lb + 1)}
+        darks = sorted((src[x, y] for (x, y) in mask if lum(src[x, y]) < .3), key=lum)
+        ink = darks[len(darks) // 10][:3] if darks else (40, 20, 30)
+        ink2 = darks[len(darks) // 3][:3] if darks else (70, 40, 45)
+        # pli de paupière : ton de peau chaud plus foncé, deux à trois pixels au-dessus du trait, au centre
+        warm = [p for p in pal if p[0] > p[2] + 45 and .68 * lum(base) < lum(p) < .86 * lum(base)]
+        if warm and not eye.get("shadow") and eye.get("crease", True):
+            crease = max(warm, key=lambda p: p[0] - p[2])
+            for x in range(la + 2, lb - 1):
+                if .25 < (x - la) / span < .75:
+                    px[x, line[x] - 3 if lb - la > 14 else line[x] - 2] = crease + (255,)
+        if eye.get("shadow"):
+            reds = sorted((src[x, y][:3] for (x, y) in mask if src[x, y][0] > src[x, y][1] + 60 and .22 < lum(src[x, y]) < .62), key=lum)
+            if reds:
+                sh = reds[len(reds) * 2 // 3]
+                for x in range(la + 1, lb):
+                    for d, a in ((1, .5), (2, .3), (3, .14)):
+                        y = line[x] - d
+                        if (x, y) in mask:
+                            c = px[x, y]
+                            px[x, y] = tuple(round(c[i] * (1 - a) + sh[i] * a) for i in range(3)) + (255,)
+        prev = None
+        for x in range(la, lb + 1):
+            t = (x - la) / span; y = line[x]
+            px[x, y] = (ink if .1 < t < .92 else ink2) + (255,)
+            if .3 < t < .76:
+                px[x, y + 1] = ink + (255,)
+            if prev is not None and abs(y - prev) > 1:
+                px[x, (y + prev) // 2] = ink + (255,)
+            prev = y
+        for (x, y) in eye.get("wing", []):
+            px[x, y] = ink + (255,)
     return im
 
 

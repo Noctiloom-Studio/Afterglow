@@ -14,7 +14,7 @@ Le responsable a choisi de commencer **sans crédit** : cette première partie t
 
 - **Expressions dérivées** pour Esteban, Raven, Noah et Lily, retouchées au pixel dans le sprite pixel HD, sans redessiner le personnage :
   - *rougeur* : voile rose et petites hachures sur les joues, limité à la peau (les lunettes de Lily, les cheveux et les traits ne sont pas touchés) ;
-  - *yeux clos* : la paupière descend jusqu'au cil inférieur, avec un trait de cils continu (l'eye-liner de Raven est conservé) ;
+  - *yeux clos* : l'œil ouvert (iris, blanc, reflets, cils) est entièrement repeint dans le ton de la peau voisine, fondu sur trois pixels et ramené à la palette du visage, puis fermé par un trait de cils courbe, plus épais au centre et effilé aux coins ; un pli de paupière discret pour Esteban, Raven garde son fard et son eye-liner, Lily son trait au coin extérieur ;
   - *radieux* : yeux clos et rougeur.
 - **Clignement** : les personnages en scène et au Compagnon clignent des yeux de temps en temps (désactivé si l'appareil demande moins d'animations). Un personnage qui rougit cligne sans perdre sa rougeur.
 - **Quand les expressions apparaissent** :
@@ -34,15 +34,21 @@ Mécaniques, tarifs, textes et sauvegardes inchangés. La mise en page Glass Hor
 | Bustes rougissants | `assets/pixel-hd/characters/<nom>-bust-blush.webp` | haut de l'expression `blush`, comme les bustes de RV-02 |
 | Ambiance Minuit | `assets/pixel-hd/scenes/apartment-midnight-<période>.webp` | `assets/scenes/apartment-lavender-<période>.png`, étalonnage `midnight()` avant la réduction de palette |
 
-Tout est produit par `python tools/pixel-hd.py` (Pillow seul, déterministe) ; les fichiers des lots précédents sont inchangés. Les zones retouchées (yeux, joues) sont décrites en coordonnées du sprite dans `EXPR` : à reprendre si un sprite est régénéré.
+Tout est produit par `python tools/pixel-hd.py` (Pillow seul, déterministe) ; les fichiers des lots précédents sont inchangés. Les zones retouchées sont décrites en coordonnées du sprite dans `EXPR` : pour chaque œil, le bord haut (`top`) et le bas (`bottom`) de l'œil ouvert et la ligne de fermeture (`lash`), trois points chacun (coin intérieur, milieu, coin extérieur) ; pour les joues, des ellipses. À reprendre si un sprite est régénéré.
 
 ## Hors ligne
 
-Cache PWA v54 : les 16 expressions et les 4 décors Minuit s'ajoutent au préchargement (environ 3,8 Mo).
+Cache PWA v54 : les 16 expressions et les 4 décors Minuit s'ajoutent au préchargement (environ 3,8 Mo). Cache v55 : yeux clos retouchés (voir plus bas).
 
 ## Tests ajustés
 
-- `pwa.mjs` : cache v54, expressions et décor Minuit disponibles hors ligne.
+- `pwa.mjs` : cache v55, expressions et décor Minuit disponibles hors ligne.
+
+## Correctif des yeux clos (17/12/2026)
+
+Le responsable a signalé un défaut aux yeux sur les quatre visages. Il touchait les versions *yeux clos* et *radieux*, donc chaque clignement et les plans d'événement : des pixels de l'œil ouvert restaient visibles (reflets, points d'iris lavande chez Lily), la paupière formait un aplat dont le contour se voyait, le trait de cils finissait par un crochet, et l'œil droit de Lily débordait sur la monture.
+
+La retouche est refaite : contour de chaque œil tracé à la main dans `EXPR`, comblement depuis la peau voisine avec fondu et palette du visage, trait de cils sans crochet. Seules les huit images `<nom>-blink` et `<nom>-glow` changent ; la rougeur, les bustes et les décors sont identiques.
 
 ## Reste à faire (seconde partie, crédits nécessaires)
 
