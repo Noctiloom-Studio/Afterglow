@@ -424,6 +424,237 @@
       "format": "PNG",
       "transparent": false,
       "gitBlob": "a0cf871948383afc884310de25d2661526ff5f01"
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-copper-afternoon",
+      "path": "assets/pixel-hd/scenes/apartment-copper-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-copper-evening",
+      "path": "assets/pixel-hd/scenes/apartment-copper-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-copper-morning",
+      "path": "assets/pixel-hd/scenes/apartment-copper-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-copper-night",
+      "path": "assets/pixel-hd/scenes/apartment-copper-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-lavender-afternoon",
+      "path": "assets/pixel-hd/scenes/apartment-lavender-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-lavender-evening",
+      "path": "assets/pixel-hd/scenes/apartment-lavender-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-lavender-morning",
+      "path": "assets/pixel-hd/scenes/apartment-lavender-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-lavender-night",
+      "path": "assets/pixel-hd/scenes/apartment-lavender-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/atelier-afternoon",
+      "path": "assets/pixel-hd/scenes/atelier-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/atelier-evening",
+      "path": "assets/pixel-hd/scenes/atelier-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/atelier-morning",
+      "path": "assets/pixel-hd/scenes/atelier-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/atelier-night",
+      "path": "assets/pixel-hd/scenes/atelier-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/beach-afternoon",
+      "path": "assets/pixel-hd/scenes/beach-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/beach-evening",
+      "path": "assets/pixel-hd/scenes/beach-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/beach-morning",
+      "path": "assets/pixel-hd/scenes/beach-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/beach-night",
+      "path": "assets/pixel-hd/scenes/beach-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/books-afternoon",
+      "path": "assets/pixel-hd/scenes/books-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/books-evening",
+      "path": "assets/pixel-hd/scenes/books-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/books-morning",
+      "path": "assets/pixel-hd/scenes/books-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/books-night",
+      "path": "assets/pixel-hd/scenes/books-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/cafe-afternoon",
+      "path": "assets/pixel-hd/scenes/cafe-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/cafe-evening",
+      "path": "assets/pixel-hd/scenes/cafe-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/cafe-morning",
+      "path": "assets/pixel-hd/scenes/cafe-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/cafe-night",
+      "path": "assets/pixel-hd/scenes/cafe-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/lunea-bay",
+      "path": "assets/pixel-hd/scenes/lunea-bay.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/restaurant-afternoon",
+      "path": "assets/pixel-hd/scenes/restaurant-afternoon.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/restaurant-evening",
+      "path": "assets/pixel-hd/scenes/restaurant-evening.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/restaurant-morning",
+      "path": "assets/pixel-hd/scenes/restaurant-morning.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/restaurant-night",
+      "path": "assets/pixel-hd/scenes/restaurant-night.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/characters/esteban",
+      "path": "assets/pixel-hd/characters/esteban.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily",
+      "path": "assets/pixel-hd/characters/lily.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah",
+      "path": "assets/pixel-hd/characters/noah.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven",
+      "path": "assets/pixel-hd/characters/raven.webp",
+      "status": "revamp-rv01-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
     }
   ],
   "icons": [
@@ -601,5 +832,12 @@
     }
   ],
   "iconTheme": "Glass Horizon — Signature Edition",
-  "iconRuntime": "SVG intégrés au HTML ; fichiers individuels conservés comme références de production."
+  "iconRuntime": "SVG intégrés au HTML ; fichiers individuels conservés comme références de production.",
+  "pixelHd": {
+    "status": "revamp-rv01-dev",
+    "generator": "tools/pixel-hd.py",
+    "manifest": "assets/pixel-hd/manifest.json",
+    "density": "1 pixel = 1 point (cadre portrait mobile)",
+    "note": "Dérivés pixel art HD des illustrations validées ; les masters restent dans assets/scenes et assets/characters/sprites."
+  }
 }

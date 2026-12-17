@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#151E2B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Afterglow"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/apple-touch-icon.png"><title>Afterglow — Beyond Midnight</title><link rel="stylesheet" href="assets/ui/tokens.css"><link rel="stylesheet" href="assets/ui/layout.css"><link rel="stylesheet" href="assets/ui/copper-midnight.css"><link rel="stylesheet" href="assets/ui/glass-horizon/controls/controls.css"><link rel="stylesheet" href="assets/ui/glass-horizon/surfaces/surfaces.css"><link rel="stylesheet" href="assets/ui/glass-horizon/navigation/navigation.css"><link rel="stylesheet" href="assets/ui/glass-horizon/runtime.css"><link rel="stylesheet" href="assets/ui/glass-horizon/romance/romance.css"><link rel="stylesheet" href="assets/ui/glass-horizon/signature/signature.css"><link rel="stylesheet" href="assets/gps/guide.css"><link rel="stylesheet" href="assets/ui/portrait-display.css"><style>/* Date civile intégrale, sans retour ni ellipse. */
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#151E2B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Afterglow"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/apple-touch-icon.png"><title>Afterglow — Beyond Midnight</title><link rel="stylesheet" href="assets/ui/tokens.css"><link rel="stylesheet" href="assets/ui/layout.css"><link rel="stylesheet" href="assets/ui/copper-midnight.css"><link rel="stylesheet" href="assets/ui/glass-horizon/controls/controls.css"><link rel="stylesheet" href="assets/ui/glass-horizon/surfaces/surfaces.css"><link rel="stylesheet" href="assets/ui/glass-horizon/navigation/navigation.css"><link rel="stylesheet" href="assets/ui/glass-horizon/runtime.css"><link rel="stylesheet" href="assets/ui/glass-horizon/romance/romance.css"><link rel="stylesheet" href="assets/ui/glass-horizon/signature/signature.css"><link rel="stylesheet" href="assets/gps/guide.css"><link rel="stylesheet" href="assets/ui/portrait-display.css">
+<link rel="stylesheet" href="assets/pixel-hd/scene.css"><style>/* Date civile intégrale, sans retour ni ellipse. */
 #app #header .meta{flex-wrap:nowrap;white-space:nowrap;align-items:center}
 #app #header .meta span{flex:none;white-space:nowrap}
 #app #header .meta .period{display:inline-block;max-width:none;white-space:nowrap}
@@ -11,7 +12,8 @@
  #app #header:not([data-title-only=true]) .meta .civil-date{font-size:9px}
  #app #header:not([data-title-only=true]) .meta span{padding-inline:3px}
 }
-.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style></head><body><div id="app" class="gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div><script>
+.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style></head><body><div id="app" class="gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div><script src="assets/pixel-hd/manifest.js"></script>
+<script>
 let N=null;const SAVE_KEY="afterglow-narrative-v2:"+location.pathname.replace(/index\.html$/,"");
 const SPRITES={"esteban":"assets/characters/sprites/esteban-valdes.png","raven":"assets/characters/sprites/raven-moreau.png","noah":"assets/characters/sprites/noah-bennett.png","lily":"assets/characters/sprites/lily-andersen.png"};
 const A={"esteban":"assets/characters/esteban.webp","raven":"assets/characters/raven.webp","noah":"assets/characters/noah.webp","lily":"assets/characters/lily.webp","cafe":"assets/scenes/cafe.webp","apartment":"assets/scenes/apartment.webp","atelier":"assets/scenes/atelier-afternoon.webp","roof":"assets/scenes/roof.webp","beach":"assets/scenes/beach.webp","books":"assets/scenes/books.webp","restaurant":"assets/scenes/restaurant.webp","city":"assets/scenes/city.webp","avatarM":"assets/characters/avatar-m.webp","avatarF":"assets/characters/avatar-f.webp","romance":"assets/scenes/romance.webp","room":"assets/scenes/room.webp"};
@@ -436,15 +438,80 @@ function arrivalRoute(){return s.arrivalResume==='cafe'?'destination':s.arrivalR
 function leaveArrival(next){const target=arrivalRoute();if(target&&route===target&&(next!==target||(target==='destination'&&destinationId!=='cafe'))){s.arrivalResume=null;save()}}
 function resumeGame(){if(s.narrative.active){if(s.narrative.active.context.partner)s.focus=s.narrative.active.context.partner;go(s.narrative.active.context.appointmentId?'scene':'dialog',true);return}const target=arrivalRoute();if(target==='destination'){destinationId='cafe';destinationPartner=s.focus;}go(target||'companion',true)}
 function cancelNarrative(){const ctx=s.narrative.active?.context;if(!ctx||N.openingInProgress(s.narrative))return;applyNarrative(N.E.cancelScene(s.narrative));if(ctx.appointmentId)go('agenda',true);else if(visitable(ctx.loc)){destinationId=ctx.loc;destinationPartner=s.focus;go('destination',true)}else go('companion',true)}
+// Revamp RV-01 — moteur de scène pixel art HD (décor plein cadre, personnages, éclairage, dialogue intégré).
+const PX_PERIODS=['morning','afternoon','evening','night'];
+const PX_DISTRICTS={littoral:'Le Littoral','vieille-ville':'La Vieille Ville',lanternes:'Les Lanternes',ateliers:'Les Ateliers',hauts:'Les Hauts de Lunéa',pointe:'La Pointe des Veilleurs',gare:'La Gare'};
+const PX_DIMS={affinity:'Affinité',trust:'Confiance',attraction:'Attirance',complicity:'Complicité',commitment:'Engagement'};
+let vnSplit=false;const vnMemo={beat:'',actors:'',scene:'',sceneAt:0};
+function vnDecor(loc,period){
+ const D=window.AG_PIXEL_HD?.decor;if(!D)return null;
+ const key=loc==='apartment'||loc==='room'?'apartment-'+(s.room==='Lavande'?'lavender':'copper'):loc;
+ const set=D[key]||D.bay;return set[PX_PERIODS[period]]||set.all||null;
+}
+function vnHearts(k){const v=s.stats?.[k]?.[0]??0,n=Math.max(0,Math.min(5,Math.ceil(v/20)));return '<span class="vn-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
+function vnEffects(effects,cast,slots,name){
+ const ups={},downs={},remember=[];
+ for(const e of effects||[]){
+  if(e.type==='relation'&&e.action==='score'&&cast.includes(e.actor)&&PX_DIMS[e.dimension]){(e.delta>0?ups:downs)[e.actor]=[...((e.delta>0?ups:downs)[e.actor]||[]),PX_DIMS[e.dimension]]}
+  if(e.type==='memory'&&e.action==='record'&&cast.includes(e.actor)&&e.subject==='player'&&!remember.includes(e.actor))remember.push(e.actor);
+ }
+ let out='',line='';
+ for(const k of Object.keys(ups)){const x=slots[cast.indexOf(k)]??50;for(let i=0;i<7;i++)out+='<i class="vn-heart" style="left:calc('+x+'% + '+((i*37)%60-30)+'px);top:'+(30+(i*13)%14)+'%;--x:'+((i*29)%80-40)+'px;--d:'+(i*.08).toFixed(2)+'s"></i>';line+='♥ '+esc(name(k))+' · '+esc(ups[k].join(', '))+' ▲'}
+ for(const k of Object.keys(downs))if(!ups[k])line+=(line?' · ':'')+esc(name(k))+' · '+esc(downs[k].join(', '))+' ▼';
+ if(line||remember.length)out+='<div class="vn-toast">'+(line||'Moment partagé')+(remember.length?'<small>'+esc(remember.map(name).join(' et '))+(remember.length>1?' s’en souviendront':' s’en souviendra')+'</small>':'')+'</div>';
+ return out;
+}
 function sceneHTML(){
  if(!s.narrative.active)return title('Rencontre')+btn('Retour','nav:companion','primary');
- const b=N.E.currentBeat(N.catalog,s.narrative),c=s.narrative.active.context;
- const actor=keys.includes(b.speaker)?b.speaker:c.partner||c.participants[0]||null;
- const name=k=>N.identityRevealed(s.narrative,k)?P[k].short:(k==='lily'||k==='raven'?'Inconnue':'Inconnu');
- const speaker=b.speaker==='narrator'?'Narration':b.speaker==='player'?s.name:keys.includes(b.speaker)?name(b.speaker):'';
- const art='<div class="dialogue story-art">'+(actor?stage(actor,'dialog-stage',c.loc,name(actor),N.identityRevealed(s.narrative,actor)?actor:name(actor)):'<div class="dialog-stage">'+img(c.loc,'','Décor')+'</div>')+'<span class="story-place">'+esc(locationName(c.loc))+'</span><div class="speech" aria-live="polite"><div class="speaker">'+esc(speaker)+'</div><p>'+esc(b.text)+'</p></div></div>';
- return title(b.title,c.participants.filter(k=>N.identityRevealed(s.narrative,k)).map(k=>P[k].short).join(' · '),false)+'<div class="cols story-layout">'+art+'<div class="stack story-choices" role="group" aria-label="Choix de dialogue">'+(b.terminal?btn(c.kind==='prologue'?'Terminer':paidLabel('Terminer',N.sceneCost(c)),'nFinish','primary','check'):b.choices.length?b.choices.map(x=>btn(x.text,'nChoice:'+x.id,'choice','message')).join(''):btn('Continuer','nNext','primary','arrow'))+(b.terminal&&N.photoOffer(s)?btn('Proposer une photo','nPhotoAsk','ghost','camera'):'')+(!N.openingInProgress(s.narrative)?btn('Quitter la scène','nCancel','ghost'):'')+'</div></div>';
+ const b=N.E.currentBeat(N.catalog,s.narrative),a=s.narrative.active,c=a.context;
+ const cast=c.participants.filter(k=>keys.includes(k)).slice(0,3);
+ const lead=keys.includes(b.speaker)&&cast.includes(b.speaker)?b.speaker:c.partner&&cast.includes(c.partner)?c.partner:cast[0]||null;
+ const known=k=>N.identityRevealed(s.narrative,k),name=k=>known(k)?P[k].short:(k==='lily'||k==='raven'?'Inconnue':'Inconnu');
+ const kind=b.speaker==='narrator'?'narrator':b.speaker==='player'?'player':'actor';
+ const speaker=kind==='narrator'?'Narration':kind==='player'?s.name:keys.includes(b.speaker)?name(b.speaker):'';
+ const period=c.period??s.period,d=vnDecor(c.loc,period),now=Date.now()/1000;
+ const beatKey=b.scene+':'+a.node+':'+(a.choices?.length??0)+':'+c.day+':'+c.period,fresh=vnMemo.beat!==beatKey;
+ const sceneKey=b.scene+':'+c.day+':'+c.period;if(vnMemo.scene!==sceneKey){vnMemo.scene=sceneKey;vnMemo.sceneAt=Date.now()}
+ const prev=fresh?vnMemo.actors.split(','):cast;vnMemo.actors=cast.join(',');vnMemo.beat=beatKey;
+ const since=(Date.now()-vnMemo.sceneAt)/1000,slots=cast.length===1?[50]:cast.length===2?[31,69]:[21,50,79];
+ const panT=d&&d.w>d.h?64:42;
+ const world=d?'<div class="vn-world" style="--dw:'+d.w+';--dh:'+d.h+';--pan-t:'+panT+'s;--pan-d:-'+(now%(panT*2)).toFixed(2)+'s"><img class="px" src="'+esc(d.file)+'" alt="" decoding="async" data-media-slot="Décor" data-media-key="'+esc(c.loc)+'" data-media-asset="'+esc(d.file)+'">'+(d.lights||[]).map((l,i)=>'<i class="vn-light" style="left:'+l.x+'%;top:'+l.y+'%;--c:'+l.c+';--s:'+(l.s*.8).toFixed(2)+';--r:'+(64+i*7)+';--d:-'+((now*.7+i*1.3)%3.6).toFixed(2)+'s"></i>').join('')+'</div>':'';
+ const motes=Array.from({length:18},(_,i)=>'<i style="left:'+((i*53)%97+1)+'%;top:'+(34+(i*37)%52)+'%;--m:'+(i%4?1:2)+';--x:'+((i*17)%40-20)+'px;--t:'+(6+(i*7)%6)+'s;--d:-'+((now+i*2.3)%12).toFixed(2)+'s"></i>').join('');
+ const C=window.AG_PIXEL_HD?.characters||{};
+ const actors=cast.map((k,i)=>{const ch=C[k];if(!ch)return '';return '<img class="vn-actor cast-sprite px '+(k===lead?'is-speaking':'is-idle')+(prev.includes(k)?'':' is-new')+'" data-k="'+k+'" src="'+esc(ch.file)+'" alt="'+esc(name(k))+'" style="--w:'+ch.w+';--h:'+ch.h+';--ax:'+slots[i]+'%" decoding="async" data-media-slot="Sprite" data-media-key="'+k+'" data-media-asset="'+esc(ch.file)+'">'}).join('');
+ const dest=destinationById(c.loc),district=PX_DISTRICTS[dest?.district]||'Lunéa',place=locationName(c.loc),intro=since<5;
+ const heading='<div class="heading vn-heading"><h1>'+esc(b.title)+'</h1><p>'+esc(cast.filter(known).map(k=>P[k].short).join(' · '))+'</p></div>';
+ const top='<div class="vn-top">'+heading+'<div class="vn-place">'+(intro?'<div class="vn-intro" style="--pd:-'+since.toFixed(2)+'s"><span class="k">'+esc(district)+'</span><strong>'+esc(place)+'</strong><em>'+esc(b.title)+'</em><span class="bar"></span></div>':'')+'<span class="vn-chip'+(intro?' is-late':'')+'" style="--pd:-'+since.toFixed(2)+'s">'+esc(place)+'</span></div>'+(!N.openingInProgress(s.narrative)?'<button class="btn ghost vn-quit" data-act="nCancel">Quitter</button>':'')+'</div>';
+ const words=String(b.text).split(/(\s+)/).map((w,i)=>!w||/^\s+$/.test(w)?esc(w):'<span class="w" style="--i:'+(i>>1)+'">'+esc(w)+'</span>').join(''),reveal=Math.min(2600,(String(b.text).split(/\s+/).length)*34+120);
+ const plate=speaker?'<div class="speaker">'+esc(speaker)+(kind==='actor'&&known(b.speaker)&&rel(b.speaker).met?vnHearts(b.speaker):'')+'</div>':'';
+ const box='<div class="speech vn-box is-'+kind+'" aria-live="polite" data-reveal="'+(fresh?reveal:0)+'">'+plate+'<p>'+words+'</p>'+(!b.terminal&&!b.choices.length?'<div class="vn-next-row"><button class="btn primary vn-next" data-act="nNext">Continuer</button></div>':'')+'</div>';
+ const cd=fresh?Math.min(1400,reveal):0;
+ const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?'Terminer':paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
+ const group=choices?'<div class="stack story-choices vn-choices" role="group" aria-label="Choix de dialogue">'+choices+'</div>':'';
+ const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
+ return '<div class="vn'+(fresh?'':' is-instant')+(vnSplit?' vn-split':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'+actors+'<div class="vn-shade"></div>'+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
 }
+function vnLayout(vn){
+ if(!vn)return;const W=vn.clientWidth,H=vn.clientHeight;if(!W||!H)return;
+ const world=vn.querySelector('.vn-world'),dw=+(world?.style.getPropertyValue('--dw')||600),dh=+(world?.style.getPropertyValue('--dh')||900);
+ const px=Math.max(W/dw,H/dh)*1.04;vn.style.setProperty('--px',px.toFixed(4));
+ if(world)world.style.setProperty('--pan',Math.max(0,Math.min((dw*px-W)/2-1,W*.16)).toFixed(1)+'px');
+ for(const a of vn.querySelectorAll('.vn-actor')){const h=+a.style.getPropertyValue('--h')*px;a.style.top=Math.round(Math.max(H*.05,H*.97-h))+'px'}
+ const reveal=+vn.dataset.reveal||0;if(reveal)setTimeout(()=>vn.classList.add('is-instant'),reveal+250);
+ vn.onclick=e=>{if(e.target.closest('[data-act]'))return;if(!vn.classList.contains('is-instant')){vn.classList.add('is-instant');return}vn.querySelector('[data-act="nNext"]')?.click()};
+}
+function vnSettle(vn){
+ vnLayout(vn);const panel=vn.querySelector('.vn-panel');if(!panel)return true;
+ const ok=()=>panel.scrollHeight<=panel.clientHeight+1&&panel.getBoundingClientRect().top>=vn.getBoundingClientRect().top+38;
+ let fit=false;for(let d=0;d<=2&&!fit;d++){vn.dataset.density=String(d);fit=ok()}
+ vn.style.setProperty('--panel-h',panel.offsetHeight+'px');return fit;
+}
+document.addEventListener('keydown',e=>{
+ if(!['dialog','scene'].includes(route)||!$('modal').classList.contains('hidden')||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select'))return;
+ const vn=$('main').querySelector('.vn');if(!vn)return;
+ if(/^[1-4]$/.test(e.key)){const b=$('main').querySelector('[data-key="'+e.key+'"]');if(b&&b.getClientRects().length){e.preventDefault();b.click()}}
+ else if((e.key===' '||e.key==='Enter')&&!e.target.closest?.('button')){e.preventDefault();vn.click()}
+});
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
 function openEncounter(){
  if(N.sleepRequired(s)){toast('Vous devez dormir avant la fin de la journée.');return}
@@ -521,7 +588,10 @@ function render(){$('app').dataset.ghPeriod=s.started&&!['title','create','custo
  default:html=title('Écran indisponible')+btn('Accueil','nav:companion');
  } $('main').className=route==='companion'?'hub screen-companion':route==='dialog'||route==='scene'?'screen-story screen-'+route:'screen-'+route;$('main').innerHTML=html;$('main').scrollTop=0;
  const main=$('main'),signature=['create','custom','companion','encounters','dialog','scene','dates','profile','phone','photo','wardrobe','settings'].includes(route);
- if(signature&&mobileMQ.matches){
+ const vnEl=(route==='dialog'||route==='scene')?main.querySelector(':scope > .vn'):null;if(vnEl)main.classList.add('vn-main');
+ if(vnEl&&vnSplit){mobilePaginate();const v=main.querySelector('.vn');vnLayout(v);v?.style.setProperty('--panel-h',(v.querySelector('.vn-panel')?.offsetHeight||0)+'px')}
+ else if(vnEl){if(vnSettle(vnEl)){mobileRoute=route;mobileIndex=0;main.mobileTurn=null}else{vnSplit=true;try{render()}finally{vnSplit=false}return}}
+ else if(signature&&mobileMQ.matches){
   const area=main.querySelector('.avatar-grid,.custom-layout,.hub-layout,.encounter-grid,.story-layout,.date-selector,.profile-layout,.phone-launcher,.photo-layout,.wardrobe-layout'),rect=main.getBoundingClientRect();
   const bounds=[...main.querySelectorAll('button,.panel,.hero,.character,.info,.hub-dock,.daystrip,.stat,.story-art,.speech,.date-controls,.date-showcase,.profile-body,.photo-print')].filter(e=>e.getClientRects().length);
   const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2||b.top<rect.top-1});
