@@ -463,11 +463,57 @@ setInterval(()=>{
   const pre=pxBlinkPre.get(el.dataset.blink);if(!pre?.complete||!pre.naturalWidth)continue;
   let n=pxBlinkAt.get(el);if(n===undefined){pxBlinkAt.set(el,t+1200+Math.random()*3200);continue}
   if(t<n)continue;
-  const open=el.getAttribute('src');el.setAttribute('src',el.dataset.blink);
-  setTimeout(()=>{if(el.getAttribute('src')===el.dataset.blink)el.setAttribute('src',open)},130);
+  const open=el.getAttribute('src');pxShow(el,el.dataset.blink);
+  setTimeout(()=>{if(el.getAttribute('src')===el.dataset.blink)pxShow(el,open)},130);
   pxBlinkAt.set(el,t+2600+Math.random()*4400);
  }
 },110);
+/* Netteté des personnages. Leur échelle d'affichage (--px, object-fit, densité de l'écran) tombe rarement
+   sur un nombre entier de pixels d'écran : en plus proche voisin, des rangées de pixels sautent ou doublent,
+   ce qui abîme surtout les yeux. Échelle entière : pixels nets tels quels. Réduction : lissage du navigateur.
+   Entre deux entiers : copie agrandie d'un facteur entier, pixels nets, que le navigateur réduit en lissant
+   (aucun pixel perdu ni doublé, bord d'un pixel d'écran au plus). L'attribut src et la mise en page ne changent pas. */
+const pxSharpURL=new Map(),pxSharpJob=new Map(),pxNat=new Map(),pxPending=new Set();
+/* Attendre la fin des copies nettes en cours (contrôles automatiques). */
+window.pxSettled=async()=>{while(pxPending.size)await Promise.allSettled([...pxPending])};
+function pxSharpen(f,k){
+ const key=f+'|'+k;if(pxSharpURL.has(key))return Promise.resolve(pxSharpURL.get(key));
+ if(!pxSharpJob.has(key))pxSharpJob.set(key,new Promise(res=>{const done=u=>{pxSharpURL.set(key,u);res(u)},im=new Image();im.decoding='async';
+  im.onload=()=>{try{pxNat.set(f,[im.naturalWidth,im.naturalHeight]);const c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,c.width,c.height);
+   c.toBlob(b=>{if(!b)return done('');const u=URL.createObjectURL(b),d=new Image();d.src=u;d.decode().catch(()=>{}).then(()=>done(u))},'image/png')}catch{done('')}};
+  im.onerror=()=>done('');im.src=f}));
+ return pxSharpJob.get(key);
+}
+/* Affiche f dans el ; en mode net, la copie agrandie remplace l'image (srcset, mêmes dimensions) et le lissage
+   ne s'active qu'une fois la copie chargée, pour ne jamais montrer l'image d'origine lissée. */
+function pxShow(el,f){
+ el.setAttribute('src',f);const k=+el.dataset.pxk||0,u=k>1&&pxSharpURL.get(f+'|'+k);
+ if(!u){el.removeAttribute('srcset');el.style.imageRendering=k===0?'auto':'';return}
+ if(el.getAttribute('srcset')?.startsWith(u+' '))return;
+ const was=el.currentSrc.startsWith('blob:');el.sizes=el.dataset.pxw+'px';el.srcset=u+' '+el.dataset.pxw*k+'w';
+ if(!was)el.addEventListener('load',()=>{if(el.currentSrc.startsWith('blob:'))el.style.imageRendering='auto'},{once:true});
+}
+function pxCrisp(root){
+ const dpr=window.devicePixelRatio||1;
+ for(const el of (root||document).querySelectorAll('img.vn-actor,img.px-actor,img.px-bust:not(.px-sil),img.px-face')){
+  const f=el.getAttribute('src');
+  if(!el.dataset.pxw){
+   const nat=el.complete&&el.naturalWidth&&!el.getAttribute('srcset')?[el.naturalWidth,el.naturalHeight]:pxNat.get(f);
+   if(!nat){el.addEventListener('load',()=>{if(el.isConnected&&!el.dataset.pxw)pxCrisp(el.parentNode)},{once:true});continue}
+   pxNat.set(f,nat);el.dataset.pxw=nat[0];el.dataset.pxh=nat[1];
+  }
+  const nw=+el.dataset.pxw,nh=+el.dataset.pxh,W=el.offsetWidth,H=el.offsetHeight;if(!W||!H)continue;
+  const fit=getComputedStyle(el).objectFit,sx=W/nw,sy=H/nh,sc=(fit==='contain'?Math.min(sx,sy):fit==='cover'?Math.max(sx,sy):sx)*dpr,n=Math.round(sc);
+  const k=n>=1&&Math.abs(sc-n)<.008?1:sc<1?0:Math.min(4,Math.ceil(sc));
+  if(el.dataset.pxk!==undefined&&+el.dataset.pxk===k)continue;
+  el.dataset.pxk=k;
+  if(k<=1){el.removeAttribute('srcset');el.style.imageRendering=k?'':'auto';continue}
+  const files=[f,el.dataset.blink].filter(Boolean);
+  if(files.every(x=>pxSharpURL.has(x+'|'+k))){pxShow(el,f);continue}
+  const job=Promise.all(files.map(x=>pxSharpen(x,k))).then(()=>{if(el.isConnected&&+el.dataset.pxk===k)pxShow(el,el.getAttribute('src'))}).finally(()=>pxPending.delete(job));
+  pxPending.add(job);
+ }
+}
 function vnHearts(k){const v=s.stats?.[k]?.[0]??0,n=Math.max(0,Math.min(5,Math.ceil(v/20)));return '<span class="vn-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
 function vnEffects(effects,cast,slots,name){
  const ups={},downs={},remember=[];
@@ -536,7 +582,7 @@ document.addEventListener('keydown',e=>{
 /* RV-02 — Compagnon, Rencontres et Profil en pixel art HD.
    Même moteur que les scènes : décor du lieu du personnage à la période courante,
    sprite ou buste à la densité des scènes (aucun rééchantillonnage des bustes). */
-const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(es=>{for(const e of es)pxFit(e.target)}):null;
+const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(es=>{for(const e of es){pxFit(e.target);pxCrisp(e.target)}}):null;
 const pxChar=k=>window.AG_PIXEL_HD?.characters?.[k]||null;
 function pxLights(d,now){return (d.lights||[]).map((l,i)=>'<i class="vn-light" style="left:'+l.x+'%;top:'+l.y+'%;--c:'+l.c+';--s:'+(l.s*.8).toFixed(2)+';--r:'+(64+i*7)+';--d:-'+((now*.7+i*1.3)%3.6).toFixed(2)+'s"></i>').join('')}
 function pxStage(k,cls){
@@ -620,7 +666,7 @@ function pxFit(el){
 function pxMount(root){
  pxRO?.disconnect();root.classList.toggle('px-ui',PX_UI_ROUTES.includes(route)&&!!window.AG_PIXEL_HD);
  for(const el of root.querySelectorAll('.px-scene,.px-window,.px-fit')){pxFit(el);pxRO?.observe(el)}
- pxBlinkPreload(root);
+ pxBlinkPreload(root);pxCrisp(root);
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
 function openEncounter(){

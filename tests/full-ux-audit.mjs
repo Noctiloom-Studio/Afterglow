@@ -95,7 +95,7 @@ try{
    for(const scenario of [...routes.map(route=>({route,variant:''})),{route:'profile',variant:'about'},{route:'profile',variant:'memories'},{route:'memory',variant:'photo'}]){
     const {route,variant}=scenario;
     await page.evaluate(({route:r,variant:v})=>{clearTimeout(toastTimer);$('toast').classList.add('hidden');trail=[];route=r;mobileRoute='';mobileIndex=0;if(r==='profile')profileTab=v||'relation';if(r==='memory'){memoryIndex=v==='photo'?s.memories.findIndex(m=>photoData(m)):s.memories.findIndex(m=>!photoData(m));if(memoryIndex<0)throw Error('Missing audit memory '+v)}render()},scenario);
-    await page.evaluate(async()=>{await Promise.all([...document.images].map(e=>e.decode().catch(()=>{})));await document.fonts.ready});
+    await page.evaluate(async()=>{await window.pxSettled?.();await Promise.all([...document.images].map(e=>e.decode().catch(()=>{})));await document.fonts.ready});
     await page.evaluate(()=>$('main').mobileTurn?.(-999));
     const pages=await page.locator('.mobile-page').count()||1;
     for(let index=0;index<pages;index++){

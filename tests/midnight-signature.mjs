@@ -30,7 +30,7 @@ try {
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url())});
   async function check(route,actions){
    await page.waitForFunction(r=>document.querySelector('main')?.classList.contains('screen-'+r),route);
-   await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));await document.fonts.ready});
+   await page.evaluate(async()=>{await window.pxSettled?.();await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));await document.fonts.ready});
    const seen=new Set();
    let index=0;
    while(true){
