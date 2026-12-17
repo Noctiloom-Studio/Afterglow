@@ -62,8 +62,9 @@ try {
   try{
    await page.goto(url);
    const frame=await page.locator('#app').evaluate(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top,hasWrapper:!!document.querySelector('#portrait-shell'),mobile:mobileMQ.matches}});
-   const expectedWidth=width>=700?Math.min(550,Math.max(320,height*.65)):width;
-   const expectedHeight=width>=700?height-24:height;
+   // Format téléphone unique : au-delà de 500 px de large, cadre 390 × 844 en proportions, 320 à 430 px de large.
+   const frameH=Math.min(height-24,932),expectedWidth=width>500?Math.min(430,Math.max(320,frameH*.4621)):width;
+   const expectedHeight=width>500?frameH:height;
    assert.ok(Math.abs(frame.width-expectedWidth)<=2,'app width '+label+' '+JSON.stringify(frame));
    assert.ok(Math.abs(frame.height-expectedHeight)<=2,'app height '+label);
    assert.ok(Math.abs(frame.left-(width-frame.width)/2)<=2,'app centered '+label);
