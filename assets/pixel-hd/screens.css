@@ -11,7 +11,8 @@
 .px-ui .px,.px-ui .px-bg,.px-actor,.px-bust{image-rendering:pixelated;image-rendering:crisp-edges}
 
 /* ---- Couches d'image : aucun habillage de maquette ---- */
-#app#app .px-ui .px-bust{object-fit:contain!important;object-position:center bottom!important;background:transparent!important;outline:0!important;position:relative;z-index:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+#app#app .px-ui .px-bust{object-fit:contain!important;object-position:center bottom!important;outline:0!important}
+#app#app .px-ui .px-bust:not(.px-fit){position:relative;z-index:0;background:transparent!important;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 #app#app .px-ui .px-scene img,#app#app .px-ui .px-window{outline:0!important}
 .wireframe-art .px-ui .px-scene[data-media-slot],.wireframe-art .px-ui .px-window[data-media-slot]{background-color:#0c0912}
 

@@ -12,7 +12,7 @@ déterministe et peut être relancé à tout moment :
 
     python tools/pixel-hd.py
 
-Il écrit assets/pixel-hd/ (WebP sans perte, bustes compris) et assets/pixel-hd/manifest.js
+Il écrit assets/pixel-hd/ (WebP sans perte, bustes et visages compris) et assets/pixel-hd/manifest.js
 (dimensions, sources, lumières détectées pour l'éclairage dynamique).
 """
 import hashlib
@@ -34,6 +34,10 @@ REFERENCE_FIGURE = 678
 # Buste (RV-02) : haut du sprite jusqu'à la taille, découpé sans rééchantillonnage
 # pour garder exactement la densité des scènes (cartes Rencontres, Profil).
 BUST = 0.40
+# Visage (RV-03) : carré de 110 px autour de la tête, pris dans le buste (miniatures
+# des messages, contacts et agenda). Coordonnées en pixels du sprite pixel HD.
+FACES = {"esteban": (114, 2, 224, 112), "raven": (80, 18, 190, 128),
+         "noah": (70, 6, 180, 116), "lily": (62, 32, 172, 142)}
 
 DECORS = {
     "cafe": "assets/scenes/cafe-{p}.png",
@@ -140,6 +144,10 @@ def main():
         bust_rel = f"assets/pixel-hd/characters/{key}-bust.webp"
         bust.save(os.path.join(ROOT, bust_rel), "WEBP", lossless=True, quality=100, method=4)
         manifest["characters"][key]["bust"] = {"file": bust_rel, "w": bust.width, "h": bust.height}
+        face = img.crop(FACES[key])
+        face_rel = f"assets/pixel-hd/characters/{key}-face.webp"
+        face.save(os.path.join(ROOT, face_rel), "WEBP", lossless=True, quality=100, method=4)
+        manifest["characters"][key]["face"] = {"file": face_rel, "w": face.width, "h": face.height}
 
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)

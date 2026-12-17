@@ -1368,6 +1368,11 @@
     "file": "assets/pixel-hd/characters/esteban-bust.webp",
     "w": 258,
     "h": 292
+   },
+   "face": {
+    "file": "assets/pixel-hd/characters/esteban-face.webp",
+    "w": 110,
+    "h": 110
    }
   },
   "raven": {
@@ -1381,6 +1386,11 @@
     "file": "assets/pixel-hd/characters/raven-bust.webp",
     "w": 226,
     "h": 271
+   },
+   "face": {
+    "file": "assets/pixel-hd/characters/raven-face.webp",
+    "w": 110,
+    "h": 110
    }
   },
   "noah": {
@@ -1394,6 +1404,11 @@
     "file": "assets/pixel-hd/characters/noah-bust.webp",
     "w": 245,
     "h": 287
+   },
+   "face": {
+    "file": "assets/pixel-hd/characters/noah-face.webp",
+    "w": 110,
+    "h": 110
    }
   },
   "lily": {
@@ -1407,6 +1422,11 @@
     "file": "assets/pixel-hd/characters/lily-bust.webp",
     "w": 224,
     "h": 260
+   },
+   "face": {
+    "file": "assets/pixel-hd/characters/lily-face.webp",
+    "w": 110,
+    "h": 110
    }
   }
  }

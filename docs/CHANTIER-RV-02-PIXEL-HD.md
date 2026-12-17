@@ -37,6 +37,6 @@ Voir le journal du studio pour le détail ; captures en 390 × 844, 320 × 568, 
 
 ## Suite proposée
 
-1. **RV-03** — Téléphone, Moi, Souvenirs et Album.
+1. **RV-03** — Téléphone, Moi, Souvenirs et Album : voir [RV-03](CHANTIER-RV-03-PIXEL-HD.md).
 2. **RV-04** — Expressions (environ six par personnage), avatars joueur, illustrations d'événements, décors des lieux manquants : production d'images nécessaire.
 3. **RV-05** — Ambiance sonore, transitions entre périodes, recette complète.
