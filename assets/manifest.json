@@ -482,6 +482,34 @@
       "transparent": false
     },
     {
+      "id": "pixel-hd/scenes/apartment-midnight-morning",
+      "path": "assets/pixel-hd/scenes/apartment-midnight-morning.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-midnight-afternoon",
+      "path": "assets/pixel-hd/scenes/apartment-midnight-afternoon.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-midnight-evening",
+      "path": "assets/pixel-hd/scenes/apartment-midnight-evening.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
+      "id": "pixel-hd/scenes/apartment-midnight-night",
+      "path": "assets/pixel-hd/scenes/apartment-midnight-night.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": false
+    },
+    {
       "id": "pixel-hd/scenes/atelier-afternoon",
       "path": "assets/pixel-hd/scenes/atelier-afternoon.webp",
       "status": "revamp-rv01-dev",
@@ -711,6 +739,118 @@
       "status": "revamp-rv03-dev",
       "origin": "tools/pixel-hd.py",
       "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/esteban-blink",
+      "path": "assets/pixel-hd/characters/esteban-blink.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/esteban-blush",
+      "path": "assets/pixel-hd/characters/esteban-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/esteban-glow",
+      "path": "assets/pixel-hd/characters/esteban-glow.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/esteban-bust-blush",
+      "path": "assets/pixel-hd/characters/esteban-bust-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily-blink",
+      "path": "assets/pixel-hd/characters/lily-blink.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily-blush",
+      "path": "assets/pixel-hd/characters/lily-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily-glow",
+      "path": "assets/pixel-hd/characters/lily-glow.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily-bust-blush",
+      "path": "assets/pixel-hd/characters/lily-bust-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah-blink",
+      "path": "assets/pixel-hd/characters/noah-blink.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah-blush",
+      "path": "assets/pixel-hd/characters/noah-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah-glow",
+      "path": "assets/pixel-hd/characters/noah-glow.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah-bust-blush",
+      "path": "assets/pixel-hd/characters/noah-bust-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven-blink",
+      "path": "assets/pixel-hd/characters/raven-blink.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven-blush",
+      "path": "assets/pixel-hd/characters/raven-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven-glow",
+      "path": "assets/pixel-hd/characters/raven-glow.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven-bust-blush",
+      "path": "assets/pixel-hd/characters/raven-bust-blush.webp",
+      "status": "revamp-rv04-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
     }
   ],
   "icons": [
@@ -890,10 +1030,10 @@
   "iconTheme": "Glass Horizon — Signature Edition",
   "iconRuntime": "SVG intégrés au HTML ; fichiers individuels conservés comme références de production.",
   "pixelHd": {
-    "status": "revamp-rv03-dev",
+    "status": "revamp-rv04-dev",
     "generator": "tools/pixel-hd.py",
     "manifest": "assets/pixel-hd/manifest.json",
     "density": "1 pixel = 1 point (cadre portrait mobile)",
-    "note": "Dérivés pixel art HD des illustrations validées (décors, personnages, bustes, visages) ; les masters restent dans assets/scenes et assets/characters/sprites."
+    "note": "Dérivés pixel art HD des illustrations validées (décors, personnages, bustes, visages, expressions dérivées, ambiance Minuit) ; les masters restent dans assets/scenes et assets/characters/sprites."
   }
 }

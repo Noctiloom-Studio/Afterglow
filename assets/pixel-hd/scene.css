@@ -119,6 +119,22 @@
 .vn-toast small{display:block;margin-top:3px;font:italic 400 12px/1.3 Georgia,serif;letter-spacing:0;text-transform:none;color:#ffe3ec}
 @keyframes vn-toast{0%{opacity:0;transform:translate(-50%,8px)}12%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
 
+
+/* ---- RV-04 : plans d'événement (dernier temps des premières rencontres, rendez-vous, moments forts) ----
+   Composés à partir du décor et du personnage, sans agrandissement : bandes cinéma, halo chaud,
+   personnage principal en expression « radieuse » (yeux clos, rougeur), les autres en retrait. */
+.vn-bloom{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 72% 52% at 50% 32%,rgba(255,206,166,.24),rgba(255,150,178,.08) 55%,transparent 76%);mix-blend-mode:screen;animation:vn-bloom 1.8s ease-out both}
+.vn-bars{position:absolute;inset:0;z-index:3;pointer-events:none}
+.vn-bars:before,.vn-bars:after{content:"";position:absolute;left:0;right:0;height:6%;background:#060309;box-shadow:0 0 0 1px rgba(231,196,155,.22)}
+.vn-bars:before{top:0;transform-origin:50% 0;animation:vn-bar-in 1s cubic-bezier(.2,.8,.2,1) both}
+.vn-bars:after{bottom:0;transform-origin:50% 100%;animation:vn-bar-in 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vn-bar-in{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes vn-bloom{from{opacity:0}to{opacity:1}}
+.vn-cg .vn-actor.is-speaking{filter:drop-shadow(0 0 1px rgba(255,220,190,.85)) drop-shadow(0 0 16px rgba(255,168,150,.32))}
+.vn-cg .vn-actor.is-idle{filter:brightness(.52) saturate(.7) drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.vn-cg .vn-motes i{background:#ffd9c4;box-shadow:0 0 4px rgba(255,186,170,.9)}
+.vn-cg .vn-grade{opacity:.7}
+
 @media (prefers-reduced-motion:reduce){
  .vn *,.vn{animation:none!important;transition:none!important}
  .vn-motes,.vn-fx .vn-heart{display:none}

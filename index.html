@@ -447,9 +447,27 @@ const PX_DIMS={affinity:'Affinité',trust:'Confiance',attraction:'Attirance',com
 let vnSplit=false;const vnMemo={beat:'',actors:'',scene:'',sceneAt:0};
 function vnDecor(loc,period){
  const D=window.AG_PIXEL_HD?.decor;if(!D)return null;
- const key=loc==='apartment'||loc==='room'?'apartment-'+(s.room==='Lavande'?'lavender':'copper'):loc;
+ const key=loc==='apartment'||loc==='room'?'apartment-'+({Lavande:'lavender',Minuit:'midnight'}[s.room]||'copper'):loc;
  const set=D[key]||D.bay;return set[PX_PERIODS[period]]||set.all||null;
 }
+/* Revamp RV-04 — expressions dérivées (rougeur, yeux clos) et clignement ; plans d'événement. */
+const pxExpr=(k,e)=>{const ch=window.AG_PIXEL_HD?.characters?.[k];return (e&&ch?.expressions?.[e]?.file)||ch?.file||''};
+const pxEventScene=sc=>!!sc&&(sc.kind==='date'||sc.kind==='event'||/^(first|memory|date)\./.test(sc.id));
+function vnMoods(effects,cast){const up=new Set();for(const e of effects||[])if(e.type==='relation'&&e.action==='score'&&e.delta>0&&cast.includes(e.actor))up.add(e.actor);return up}
+const pxBlinkAt=new WeakMap(),pxBlinkPre=new Map();
+function pxBlinkPreload(root){for(const el of root.querySelectorAll('img[data-blink]')){const f=el.dataset.blink;if(!pxBlinkPre.has(f)){const im=new Image();im.decoding='async';im.src=f;pxBlinkPre.set(f,im)}}}
+setInterval(()=>{
+ if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const t=performance.now();
+ for(const el of document.querySelectorAll('img[data-blink]')){
+  const pre=pxBlinkPre.get(el.dataset.blink);if(!pre?.complete||!pre.naturalWidth)continue;
+  let n=pxBlinkAt.get(el);if(n===undefined){pxBlinkAt.set(el,t+1200+Math.random()*3200);continue}
+  if(t<n)continue;
+  const open=el.getAttribute('src');el.setAttribute('src',el.dataset.blink);
+  setTimeout(()=>{if(el.getAttribute('src')===el.dataset.blink)el.setAttribute('src',open)},130);
+  pxBlinkAt.set(el,t+2600+Math.random()*4400);
+ }
+},110);
 function vnHearts(k){const v=s.stats?.[k]?.[0]??0,n=Math.max(0,Math.min(5,Math.ceil(v/20)));return '<span class="vn-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
 function vnEffects(effects,cast,slots,name){
  const ups={},downs={},remember=[];
@@ -480,7 +498,8 @@ function sceneHTML(){
  const world=d?'<div class="vn-world" style="--dw:'+d.w+';--dh:'+d.h+';--pan-t:'+panT+'s;--pan-d:-'+(now%(panT*2)).toFixed(2)+'s"><img class="px" src="'+esc(d.file)+'" alt="" decoding="async" data-media-slot="Décor" data-media-key="'+esc(c.loc)+'" data-media-asset="'+esc(d.file)+'">'+(d.lights||[]).map((l,i)=>'<i class="vn-light" style="left:'+l.x+'%;top:'+l.y+'%;--c:'+l.c+';--s:'+(l.s*.8).toFixed(2)+';--r:'+(64+i*7)+';--d:-'+((now*.7+i*1.3)%3.6).toFixed(2)+'s"></i>').join('')+'</div>':'';
  const motes=Array.from({length:18},(_,i)=>'<i style="left:'+((i*53)%97+1)+'%;top:'+(34+(i*37)%52)+'%;--m:'+(i%4?1:2)+';--x:'+((i*17)%40-20)+'px;--t:'+(6+(i*7)%6)+'s;--d:-'+((now+i*2.3)%12).toFixed(2)+'s"></i>').join('');
  const C=window.AG_PIXEL_HD?.characters||{};
- const actors=cast.map((k,i)=>{const ch=C[k];if(!ch)return '';return '<img class="vn-actor cast-sprite px '+(k===lead?'is-speaking':'is-idle')+(prev.includes(k)?'':' is-new')+'" data-k="'+k+'" src="'+esc(ch.file)+'" alt="'+esc(name(k))+'" style="--w:'+ch.w+';--h:'+ch.h+';--ax:'+slots[i]+'%" decoding="async" data-media-slot="Sprite" data-media-key="'+k+'" data-media-asset="'+esc(ch.file)+'">'}).join('');
+ const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],sc=N.catalog.find(x=>x.id===a.scene),cg=!!b.terminal&&pxEventScene(sc),moods=vnMoods(node?.effects,cast);
+ const actors=cast.map((k,i)=>{const ch=C[k];if(!ch)return '';const ex=cg&&k===lead?'glow':moods.has(k)?'blush':'',file=pxExpr(k,ex);return '<img class="vn-actor cast-sprite px '+(k===lead?'is-speaking':'is-idle')+(prev.includes(k)?'':' is-new')+'" data-k="'+k+'" data-expr="'+(ex||'neutral')+'"'+(ex!=='glow'&&ch.expressions?.blink?' data-blink="'+esc(pxExpr(k,ex==='blush'?'glow':'blink'))+'"':'')+' src="'+esc(file)+'" alt="'+esc(name(k))+'" style="--w:'+ch.w+';--h:'+ch.h+';--ax:'+slots[i]+'%" decoding="async" data-media-slot="Sprite" data-media-key="'+k+'" data-media-asset="'+esc(ch.file)+'">'}).join('');
  const dest=destinationById(c.loc),district=PX_DISTRICTS[dest?.district]||'Lunéa',place=locationName(c.loc),intro=since<5;
  const heading='<div class="heading vn-heading"><h1>'+esc(b.title)+'</h1><p>'+esc(cast.filter(known).map(k=>P[k].short).join(' · '))+'</p></div>';
  const top='<div class="vn-top">'+heading+'<div class="vn-place">'+(intro?'<div class="vn-intro" style="--pd:-'+since.toFixed(2)+'s"><span class="k">'+esc(district)+'</span><strong>'+esc(place)+'</strong><em>'+esc(b.title)+'</em><span class="bar"></span></div>':'')+'<span class="vn-chip'+(intro?' is-late':'')+'" style="--pd:-'+since.toFixed(2)+'s">'+esc(place)+'</span></div>'+(!N.openingInProgress(s.narrative)?'<button class="btn ghost vn-quit" data-act="nCancel">Quitter</button>':'')+'</div>';
@@ -490,8 +509,8 @@ function sceneHTML(){
  const cd=fresh?Math.min(1400,reveal):0;
  const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?'Terminer':paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
  const group=choices?'<div class="stack story-choices vn-choices" role="group" aria-label="Choix de dialogue">'+choices+'</div>':'';
- const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
- return '<div class="vn'+(fresh?'':' is-instant')+(vnSplit?' vn-split':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'+actors+'<div class="vn-shade"></div>'+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
+ const fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
+ return '<div class="vn'+(fresh?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'+actors+(cg?'<div class="vn-bloom" aria-hidden="true"></div>':'')+'<div class="vn-shade"></div>'+(cg?'<div class="vn-bars" aria-hidden="true"></div>':'')+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
 }
 function vnLayout(vn){
  if(!vn)return;const W=vn.clientWidth,H=vn.clientHeight;if(!W||!H)return;
@@ -528,7 +547,7 @@ function pxStage(k,cls){
  return '<div class="px-scene '+cls+'" data-period="'+s.period+'" data-media-slot="Décor" data-media-key="'+esc(loc)+'" data-media-asset="'+esc(d.file)+'">'
   +'<div class="vn-world" style="--dw:'+d.w+';--dh:'+d.h+';--pan-t:'+panT+'s;--pan-d:-'+(now%(panT*2)).toFixed(2)+'s"><img class="px" src="'+esc(d.file)+'" alt="" decoding="async">'+pxLights(d,now)+'</div>'
   +'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'
-  +'<img class="px-actor px" src="'+esc(ch.file)+'" alt="'+esc(P[k].name)+'" decoding="async" style="--w:'+ch.w+';--h:'+ch.h+'"></div>';
+  +(()=>{const ex=(s.stats?.[k]?.[0]??0)>=70?'blush':'';return '<img class="px-actor px" src="'+esc(pxExpr(k,ex))+'" data-expr="'+(ex||'neutral')+'"'+(ch.expressions?.blink?' data-blink="'+esc(pxExpr(k,ex==='blush'?'glow':'blink'))+'"':'')+' alt="'+esc(P[k].name)+'" decoding="async" style="--w:'+ch.w+';--h:'+ch.h+'">'})()+'</div>';
 }
 function pxBackdrop(k){
  const d=vnDecor(P[k].loc,s.period);if(!d)return '';
@@ -547,15 +566,15 @@ function pxCard(k){
    Un personnage s'affiche en buste devant un décor, à la même échelle de pixels (px-fit) ;
    les miniatures utilisent son visage ; l'avatar du joueur reste une silhouette jusqu'à RV-04. */
 const PX_UI_ROUTES=['companion','encounters','profile','dates','phone','messages','agenda','contacts','notes','destination','shop','wallpapers','settings','memories','memory','photo','me','apartment','wardrobe','inventory'];
-function pxRoomDecor(period=s.period){const D=window.AG_PIXEL_HD?.decor;const set=D?.['apartment-'+(s.room==='Lavande'?'lavender':'copper')];return set?.[PX_PERIODS[s.room==='Minuit'?3:period]]||null}
+function pxRoomDecor(period=s.period){const D=window.AG_PIXEL_HD?.decor;const set=D?.['apartment-'+({Lavande:'lavender',Minuit:'midnight'}[s.room]||'copper')];return set?.[PX_PERIODS[period]]||null}
 function pxDecorFor(key,period=s.period){return key==='room'||key==='apartment'?pxRoomDecor(period):vnDecor(key,period)}
 const pxUrl=d=>'url(&quot;'+esc(assetUrl(d.file))+'&quot;)';
 function pxFitAttrs(dec,w,h){return ' data-bw="'+w+'" data-bh="'+h+'" data-dw="'+dec.w+'" data-dh="'+dec.h+'" style="background-image:url(&quot;'+esc(dec.file)+'&quot;)"'}
-function pxPortrait(k,cls,alt,dec){
- const b=pxChar(k)?.bust;if(!b)return null;dec=dec===undefined?pxDecorFor(P[k].loc):dec;
- return '<img class="'+(cls?cls+' ':'')+'px px-bust'+(dec?' px-fit':'')+'" data-media-slot="Portrait" data-media-key="'+esc(k)+'" data-media-asset="'+esc(b.file)+'" src="'+esc(b.file)+'" alt="'+esc(alt)+'" decoding="async"'+(dec?pxFitAttrs(dec,b.w,b.h):'')+'>';
+function pxPortrait(k,cls,alt,dec,ex){
+ const b=pxChar(k)?.bust;if(!b)return null;dec=dec===undefined?pxDecorFor(P[k].loc):dec;const f=ex==='blush'&&b.blush?b.blush:b.file;
+ return '<img class="'+(cls?cls+' ':'')+'px px-bust'+(dec?' px-fit':'')+'" data-media-slot="Portrait" data-media-key="'+esc(k)+'" data-media-asset="'+esc(f)+'" src="'+esc(f)+'" alt="'+esc(alt)+'" decoding="async"'+(dec?pxFitAttrs(dec,b.w,b.h):'')+'>';
 }
-/* Silhouette à la densité des bustes (226 × 271, bords nets) : place réservée à l'avatar du joueur jusqu'à RV-04. */
+/* Silhouette à la densité des bustes (226 × 271, bords nets) : place réservée à l'avatar du joueur jusqu'aux avatars dessinés (RV-04, seconde partie). */
 function pxSilhouette(cls,alt,color,dec){
  const body='M113 30c-25 0-41 21-41 49 0 22 10 39 24 46v16c-30 5-56 18-70 40C14 196 8 232 6 271h214c-2-39-8-75-20-90-14-22-40-35-70-40v-16c14-7 24-24 24-46 0-28-16-49-41-49z';
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="226" height="271" viewBox="0 0 226 271" shape-rendering="crispEdges"><path d="'+body+'" fill="#0b0610" opacity=".45" transform="translate(4 3)"/><path d="'+body+'" fill="'+color+'"/><path d="'+body+'" fill="#000" opacity=".22" clip-path="inset(62% 0 0 0)"/><path d="M78 62c4-14 16-24 30-26" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none"/><path d="M24 214c6-18 20-30 40-37" stroke="#fff" stroke-opacity=".22" stroke-width="4" fill="none"/></svg>';
@@ -579,7 +598,7 @@ function pxMemoryDecor(m){
  const loc=sc?.locations?.[0]||P[m?.key]?.loc,pr=sc?.periods?.includes(2)?2:sc?.periods?.[0]??s.period;
  return loc?pxDecorFor(loc,pr):null;
 }
-function pxMemoryImg(m,cls,alt){return pxPortrait(m.key,cls,alt,pxMemoryDecor(m))||img(m.key,cls,alt)}
+function pxMemoryImg(m,cls,alt){return pxPortrait(m.key,cls,alt,pxMemoryDecor(m),m.photo?'':'blush')||img(m.key,cls,alt)}
 function pxMono(){return '<span class="px-mono" aria-hidden="true">'+esc((s.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'}
 /* Calage : la scène couvre le cadre (même règle que RV-01) ; dans une fenêtre,
    le décor prend l'échelle du buste pour que les pixels gardent la même taille. */
@@ -601,6 +620,7 @@ function pxFit(el){
 function pxMount(root){
  pxRO?.disconnect();root.classList.toggle('px-ui',PX_UI_ROUTES.includes(route)&&!!window.AG_PIXEL_HD);
  for(const el of root.querySelectorAll('.px-scene,.px-window,.px-fit')){pxFit(el);pxRO?.observe(el)}
+ pxBlinkPreload(root);
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
 function openEncounter(){

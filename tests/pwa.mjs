@@ -60,12 +60,12 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v53'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v53');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v54'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v54');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
  // RV-01/RV-02 : scènes et écrans pixel HD disponibles hors ligne (feuilles, manifeste, décors, sprites et bustes).
- for(const path of ['assets/pixel-hd/scene.css','assets/pixel-hd/manifest.js','assets/pixel-hd/scenes/cafe-morning.webp','assets/pixel-hd/scenes/restaurant-evening.webp','assets/pixel-hd/scenes/lunea-bay.webp','assets/pixel-hd/characters/raven.webp','assets/pixel-hd/characters/lily.webp','assets/pixel-hd/screens.css','assets/pixel-hd/characters/raven-bust.webp','assets/pixel-hd/characters/noah-bust.webp','assets/pixel-hd/ui.css','assets/pixel-hd/characters/lily-face.webp','assets/pixel-hd/characters/esteban-face.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
+ for(const path of ['assets/pixel-hd/scene.css','assets/pixel-hd/manifest.js','assets/pixel-hd/scenes/cafe-morning.webp','assets/pixel-hd/scenes/restaurant-evening.webp','assets/pixel-hd/scenes/lunea-bay.webp','assets/pixel-hd/characters/raven.webp','assets/pixel-hd/characters/lily.webp','assets/pixel-hd/screens.css','assets/pixel-hd/characters/raven-bust.webp','assets/pixel-hd/characters/noah-bust.webp','assets/pixel-hd/ui.css','assets/pixel-hd/characters/lily-face.webp','assets/pixel-hd/characters/esteban-face.webp','assets/pixel-hd/characters/raven-blink.webp','assets/pixel-hd/characters/lily-glow.webp','assets/pixel-hd/characters/noah-bust-blush.webp','assets/pixel-hd/scenes/apartment-midnight-night.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
 
  // Guide Urbain: all four approved WebP files, interaction, and offline cache.
  await page.evaluate(()=>{go('phone',true);act('go:guide')});

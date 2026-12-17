@@ -49,5 +49,5 @@ Cache PWA v53 : `ui.css` et les quatre visages s'ajoutent aux fichiers de RV-01 
 
 ## Suite proposée
 
-1. **RV-04** — Expressions (environ six par personnage), avatars joueur, illustrations d'événements, décors des lieux manquants et de l'appartement Minuit : production d'images nécessaire.
+1. **RV-04** — Expressions (environ six par personnage), avatars joueur, illustrations d'événements, décors des lieux manquants et de l'appartement Minuit : production d'images nécessaire. Première partie, sans crédit : voir [RV-04](CHANTIER-RV-04-PIXEL-HD.md).
 2. **RV-05** — Ambiance sonore, transitions entre périodes, recette complète.
