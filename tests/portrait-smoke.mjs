@@ -81,9 +81,10 @@ try {
   assert.equal(await page.evaluate(()=>s.outfit),'Soirée');
   await page.evaluate(()=>{act('nav:phone');act('go:settings')});
   assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:phone');
-  const pref=await page.evaluate(()=>s.settings.music);
-  await page.evaluate(()=>act('setting:music'));
-  assert.equal(await page.locator('[data-act="setting:music"]').getAttribute('aria-checked'),String(!pref));
+  const pref=await page.evaluate(()=>s.settings.auto);
+  await page.evaluate(()=>act('setting:auto'));
+  assert.equal(await page.locator('[data-act="setting:auto"]').getAttribute('aria-checked'),String(!pref));
+  await page.evaluate(()=>act('setting:auto'));
   const snapshot=await page.evaluate(()=>JSON.stringify(s));
   assert.equal(await page.evaluate(()=>{try{parseSave('{"version":2}');return false}catch{return true}}),true);
   await page.evaluate(raw=>{const x=JSON.parse(raw);x.name='Partie importée';previewImport(JSON.stringify(x))},snapshot);

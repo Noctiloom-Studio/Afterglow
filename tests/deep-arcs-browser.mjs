@@ -155,7 +155,7 @@ try{
   }
   try{
    await page.goto(url);await page.locator('[data-act="new"]').waitFor();
-   await click("new");await click("gender:f");await click("go:custom");await click("start");
+   await click("new");await click("gender:f");await click("start");
    await complete(({esteban:"home",raven:"music",noah:"coffee",lily:"town"})[actor]);
    assert.equal((await clock()).coins,300);
    await complete(answer);

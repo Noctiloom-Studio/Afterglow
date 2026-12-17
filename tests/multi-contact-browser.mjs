@@ -229,7 +229,7 @@ function selectSpec(k){const spec=actors.find(a=>a.actor===k);actor=k;activity=s
   milestones.push({id:phase,partners:[pair.a,pair.b],requested:pair.t,outcomes:done.map(a=>({partner:a.partner,status:a.status,slot:a.slot,history:a.history}))});
  }
  try{
-  await page.goto(url);await page.locator('[data-act="new"]').waitFor();await click("new");await click("gender:f");await click("go:custom");await click("start");
+  await page.goto(url);await page.locator('[data-act="new"]').waitFor();await click("new");await click("gender:f");await click("start");
   await complete("home");assert.equal((await clock()).coins,300);
   await complete("art");
   for(const spec of actors){

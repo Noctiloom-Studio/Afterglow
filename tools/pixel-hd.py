@@ -11,17 +11,21 @@ sur mobile (décor de 900 px de haut pour un cadre portrait d'environ
 déterministe et peut être relancé à tout moment :
 
     python tools/pixel-hd.py
+    python tools/pixel-hd.py menu   # menu principal seul
 
 Il écrit assets/pixel-hd/ (WebP sans perte, bustes, visages et expressions
-dérivées compris) et assets/pixel-hd/manifest.js
+dérivées compris, plus le menu principal 2.1 : titre, logo, médaillon et
+avatars du joueur) et assets/pixel-hd/manifest.js
 (dimensions, sources, lumières détectées pour l'éclairage dynamique).
 """
+import colorsys
 import hashlib
 import json
 import os
 import statistics
+import sys
 
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "pixel-hd")
@@ -291,7 +295,197 @@ def blush(img, spec, strength=1.0):
 
 
 
+# ---- Menu principal 2.1 : écran titre, logo, médaillon, avatars du joueur ----
+# Illustration titre entière à la hauteur des décors ; le cadre la recouvre (cover).
+TITLE = "assets/scenes/title-lunea.webp"
+EMBLEM = "assets/app-icons/icon-512.png"
+# Logo dessiné une fois à partir de la police Gabriola (Windows). Sans cette police,
+# le fichier déjà présent dans le dépôt est conservé tel quel.
+LOGO_FONT = "C:/Windows/Fonts/Gabriola.ttf"
+# Avatars du joueur (SpriteCook, 17/12/2026, sur le style du casting) : masters en
+# assets/characters/avatars/, réduits à la densité des scènes, puis découpés en
+# calques recolorables (cheveux, teint, yeux) qui gardent la palette du dessin.
+AVATARS = {"m": ("assets/characters/avatars/player-m.png", 392), "f": ("assets/characters/avatars/player-f.png", 380)}
+# Zones en pixels de l'avatar pixel HD, relevées sur des agrandissements ×4 et ×12.
+AV_ZONES = {
+    "m": {"hair_y": 62, "face": (98, 31, 134, 70), "eyes": [(107, 40, 115, 45), (122, 40, 129, 46)], "skin_y": 74,
+          "chest": (104, 68, 132, 74), "hands": [(20, 185, 75, 235), (140, 185, 200, 235)]},
+    "f": {"hair_y": 80, "face": (102, 22, 134, 60), "eyes": [(106, 27, 114, 32), (122, 27, 130, 33)], "skin_y": 67,
+          "chest": (104, 56, 133, 98), "hands": [(15, 180, 70, 232), (130, 180, 195, 232)]},
+}
+# Choix du jeu (Cheveux, Yeux, Teint) : None garde les couleurs du dessin.
+AV_HAIR = {"Brun": None,
+           "Noir": ["#131119", "#211d29", "#302a3a", "#443c50", "#5d536b", "#7a6f8a"],
+           "Blond": ["#5e4426", "#87663a", "#b08a52", "#d0ac6c", "#e8cc90", "#f7e6b8"],
+           "Roux": ["#3e160f", "#6a2615", "#93391b", "#bb5424", "#dc7a3a", "#f2a466"]}
+AV_EYES = {"Noisette": None, "Bleu": ["#14243d", "#26466f", "#3d6ea3", "#6c9cc9"],
+           "Vert": ["#142a17", "#24492a", "#3c7343", "#68a06a"], "Marron": ["#1c100b", "#331d13", "#4e2e1d", "#6e4429"]}
+# Teints de l'écran de création (mêmes nuanciers que le jeu) ; le dessin correspond au teint 2 (index 1).
+AV_TONES = ["#f5d4bd", "#dcb092", "#b98265", "#8a5942", "#5a382c"]
+AV_DRAWN_TONE = 1
+
+
+def _hex(s):
+    return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _hsv(c):
+    return colorsys.rgb_to_hsv(*(v / 255 for v in c[:3]))
+
+
+def _lum(c):
+    return .299 * c[0] + .587 * c[1] + .114 * c[2]
+
+
+def _inside(x, y, b):
+    return b[0] <= x < b[2] and b[1] <= y < b[3]
+
+
+def _tone_ramp(hexc):
+    H, S, V = _hsv(_hex(hexc))
+    out = []
+    for kv, ds, dh in [(.6, .12, -.022), (.8, .06, -.011), (1, 0, 0), (1.08, -.07, .01)]:
+        r, g, b = colorsys.hsv_to_rgb((H + dh) % 1, min(1, max(0, S + ds)), min(1, V * kv))
+        out.append((round(r * 255), round(g * 255), round(b * 255)))
+    return out
+
+
+def _layer(im, mask, ramp=None):
+    """Calque de la zone : couleurs d'origine, ou luminance projetée sur une rampe (une couleur source, une couleur cible)."""
+    px = im.load()
+    lut = {}
+    if ramp:
+        ramp = [_hex(c) if isinstance(c, str) else c for c in ramp]
+        cols = sorted({px[x, y][:3] for (x, y) in mask}, key=_lum)
+        lo, hi = _lum(cols[0]), _lum(cols[-1])
+        for c in cols:
+            lut[c] = ramp[min(len(ramp) - 1, int((_lum(c) - lo) / max(1, hi - lo) * len(ramp)))]
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    lp = lay.load()
+    for (x, y) in mask:
+        lp[x, y] = (lut[px[x, y][:3]] if ramp else px[x, y][:3]) + (255,)
+    return lay
+
+
+def _save(img, rel):
+    img.save(os.path.join(ROOT, rel), "WEBP", lossless=True, quality=100, method=4)
+    return rel
+
+
+def avatar(g):
+    rel, fig = AVATARS[g]
+    src = Image.open(os.path.join(ROOT, rel)).convert("RGBA")
+    src = src.crop(src.getchannel("A").getbbox())
+    size = (round(src.width * fig / src.height), fig)
+    alpha = src.getchannel("A").resize(size, Image.BOX).point(lambda v: 255 if v > 120 else 0)
+    rgb = src.convert("RGB").resize(size, Image.LANCZOS)
+    rgb = rgb.quantize(colors=CHAR_COLORS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    im = rgb.convert("RGBA")
+    im.putalpha(alpha)
+    z, px = AV_ZONES[g], im.load()
+    hair, skin, eyes = set(), set(), set()
+    for y in range(im.height):
+        for x in range(im.width):
+            c = px[x, y]
+            if not c[3]:
+                continue
+            H, S, V = _hsv(c)
+            brownish = 5 <= H * 360 <= 38
+            in_eye = any(_inside(x, y, b) for b in z["eyes"])
+            if in_eye and brownish and .12 <= V <= .6 and S >= .2:
+                eyes.add((x, y))
+                continue
+            in_face, in_chest = _inside(x, y, z["face"]), _inside(x, y, z["chest"])
+            if (y < z["hair_y"] and not in_eye and not in_chest and brownish
+                    and ((not in_face and S >= .36 and V <= .68) or (in_face and S >= .42 and V <= .5))):
+                hair.add((x, y))
+                continue
+            if ((y < z["skin_y"] or any(_inside(x, y, b) for b in z["hands"]))
+                    and brownish and S >= (.28 if y >= 58 else .2) and V >= .5):
+                skin.add((x, y))
+    # pixels de cheveux isolés écartés (moins de deux voisins)
+    hair = {(x, y) for (x, y) in hair if sum((x + dx, y + dy) in hair for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 3}
+    base = f"assets/pixel-hd/avatars/{g}"
+    out = {"file": _save(im, base + "-base.webp"), "w": im.width, "h": im.height, "source": rel,
+           "sourceSha1": sha1(os.path.join(ROOT, rel)), "hair": {}, "eyes": {}, "tones": []}
+    for k, ramp in AV_HAIR.items():
+        out["hair"][k] = _save(_layer(im, hair, ramp), f"{base}-hair-{k.lower()}.webp")
+    for i, t in enumerate(AV_TONES):
+        out["tones"].append(_save(_layer(im, skin, None if i == AV_DRAWN_TONE else _tone_ramp(t)), f"{base}-skin-{i}.webp"))
+    for k, ramp in AV_EYES.items():
+        out["eyes"][k] = _save(_layer(im, eyes, ramp), f"{base}-eyes-{k.lower()}.webp")
+    return out
+
+
+def logo():
+    rel = "assets/pixel-hd/ui/logo.webp"
+    if not os.path.exists(LOGO_FONT):
+        im = Image.open(os.path.join(ROOT, rel))
+        return {"file": rel, "w": im.width, "h": im.height}
+    W, H, S = 340, 104, 4
+    font = ImageFont.truetype(LOGO_FONT, 104 * S)
+    tmp = Image.new("L", (W * S, H * S), 0)
+    d = ImageDraw.Draw(tmp)
+    bb = d.textbbox((0, 0), "Afterglow", font=font)
+    d.text(((W * S - (bb[2] - bb[0])) // 2 - bb[0], (H * S - (bb[3] - bb[1])) // 2 - bb[1]), "Afterglow", font=font, fill=255)
+    mask = tmp.resize((W, H), Image.BOX).point(lambda v: 255 if v > 92 else 0)
+    top, bot = mask.getbbox()[1], mask.getbbox()[3]
+    # rampe cuivre-champagne en six bandes, reflet clair d'un pixel sur les bords hauts, contour prune
+    ramp = [(255, 246, 228), (248, 228, 196), (240, 206, 160), (226, 176, 126), (201, 140, 98), (170, 104, 78)]
+    face = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    px, m = face.load(), mask.load()
+    for y in range(H):
+        band = ramp[min(len(ramp) - 1, max(0, int((y - top) / max(1, bot - top) * len(ramp))))]
+        for x in range(W):
+            if m[x, y]:
+                px[x, y] = ((255, 251, 240) if y and not m[x, y - 1] else band) + (255,)
+    edge = mask.filter(ImageFilter.MaxFilter(3))
+    outline = Image.new("RGBA", (W, H), (46, 22, 40, 255))
+    outline.putalpha(edge)
+    shadow = Image.new("RGBA", (W, H), (20, 10, 24, 255))
+    shadow.putalpha(edge)
+    final = Image.new("RGBA", (W, H + 2), (0, 0, 0, 0))
+    final.alpha_composite(shadow, (0, 2))
+    final.alpha_composite(outline, (0, 0))
+    final.alpha_composite(face, (0, 0))
+    final = final.crop(final.getchannel("A").getbbox())
+    return {"file": _save(final, rel), "w": final.width, "h": final.height, "font": "Gabriola"}
+
+
+def emblem():
+    ic = Image.open(os.path.join(ROOT, EMBLEM)).convert("RGB").crop((14, 14, 498, 498)).resize((64, 64), Image.LANCZOS)
+    ic = ic.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGBA")
+    disc = Image.new("L", (256, 256), 0)
+    ImageDraw.Draw(disc).ellipse((6, 6, 250, 250), fill=255)
+    ic.putalpha(disc.resize((64, 64), Image.BOX).point(lambda v: 255 if v > 128 else 0))
+    return {"file": _save(ic, "assets/pixel-hd/ui/emblem.webp"), "w": 64, "h": 64, "source": EMBLEM}
+
+
+def menu(manifest):
+    for d in ("scenes", "ui", "avatars"):
+        os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    manifest["title"] = decor("title", TITLE, "assets/pixel-hd/scenes/title-lunea.webp")
+    manifest["ui"] = {"logo": logo(), "emblem": emblem()}
+    manifest["avatars"] = {g: avatar(g) for g in AVATARS}
+
+
+def write(manifest):
+    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(OUT, "manifest.js"), "w", encoding="utf-8") as f:
+        f.write("// Généré par tools/pixel-hd.py — ne pas modifier à la main.\n")
+        f.write("window.AG_PIXEL_HD=" + json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
 def main():
+    if sys.argv[1:] == ["menu"]:
+        # Menu seul : les décors et personnages déjà produits ne sont pas recalculés.
+        with open(os.path.join(OUT, "manifest.json"), encoding="utf-8") as f:
+            manifest = json.load(f)
+        menu(manifest)
+        write(manifest)
+        print("menu : titre, logo, médaillon, 2 avatars")
+        return
     os.makedirs(os.path.join(OUT, "scenes"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "characters"), exist_ok=True)
     manifest = {"version": 1, "generator": "tools/pixel-hd.py", "density": "1 pixel = 1 point (cadre portrait mobile)",
@@ -342,11 +536,8 @@ def main():
         bb.save(os.path.join(ROOT, bb_rel), "WEBP", lossless=True, quality=100, method=4)
         manifest["characters"][key]["bust"]["blush"] = bb_rel
 
-    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(OUT, "manifest.js"), "w", encoding="utf-8") as f:
-        f.write("// Généré par tools/pixel-hd.py — ne pas modifier à la main.\n")
-        f.write("window.AG_PIXEL_HD=" + json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    menu(manifest)
+    write(manifest)
     total = sum(os.path.getsize(os.path.join(dp, n)) for dp, _, ns in os.walk(OUT) for n in ns if n.endswith(".webp"))
     print(f"{sum(len(v) for v in manifest['decor'].values())} décors, {len(manifest['characters'])} personnages, {total / 1e6:.1f} Mo")
 

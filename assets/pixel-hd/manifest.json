@@ -1667,5 +1667,119 @@
     }
    }
   }
+ },
+ "title": {
+  "file": "assets/pixel-hd/scenes/title-lunea.webp",
+  "w": 507,
+  "h": 900,
+  "colors": 128,
+  "source": "assets/scenes/title-lunea.webp",
+  "sourceSha1": "25c3e7eb52a20007f0a52175ac1e7f373786b886",
+  "lights": [
+   {
+    "x": 19.2,
+    "y": 19.4,
+    "c": "#fff1b1",
+    "s": 1.0
+   },
+   {
+    "x": 59.2,
+    "y": 97.2,
+    "c": "#fac384",
+    "s": 1.0
+   },
+   {
+    "x": 14.2,
+    "y": 96.1,
+    "c": "#f9d99c",
+    "s": 1.0
+   },
+   {
+    "x": 90.8,
+    "y": 42.8,
+    "c": "#f9c084",
+    "s": 1.0
+   },
+   {
+    "x": 5.8,
+    "y": 35.0,
+    "c": "#e9b07a",
+    "s": 1.0
+   },
+   {
+    "x": 32.5,
+    "y": 88.3,
+    "c": "#f4b27a",
+    "s": 1.0
+   }
+  ]
+ },
+ "ui": {
+  "logo": {
+   "file": "assets/pixel-hd/ui/logo.webp",
+   "w": 313,
+   "h": 100,
+   "font": "Gabriola"
+  },
+  "emblem": {
+   "file": "assets/pixel-hd/ui/emblem.webp",
+   "w": 64,
+   "h": 64,
+   "source": "assets/app-icons/icon-512.png"
+  }
+ },
+ "avatars": {
+  "m": {
+   "file": "assets/pixel-hd/avatars/m-base.webp",
+   "w": 212,
+   "h": 392,
+   "source": "assets/characters/avatars/player-m.png",
+   "sourceSha1": "d333abb21b7e73ed7fe40b4218e17d2e5d5c5daf",
+   "hair": {
+    "Brun": "assets/pixel-hd/avatars/m-hair-brun.webp",
+    "Noir": "assets/pixel-hd/avatars/m-hair-noir.webp",
+    "Blond": "assets/pixel-hd/avatars/m-hair-blond.webp",
+    "Roux": "assets/pixel-hd/avatars/m-hair-roux.webp"
+   },
+   "eyes": {
+    "Noisette": "assets/pixel-hd/avatars/m-eyes-noisette.webp",
+    "Bleu": "assets/pixel-hd/avatars/m-eyes-bleu.webp",
+    "Vert": "assets/pixel-hd/avatars/m-eyes-vert.webp",
+    "Marron": "assets/pixel-hd/avatars/m-eyes-marron.webp"
+   },
+   "tones": [
+    "assets/pixel-hd/avatars/m-skin-0.webp",
+    "assets/pixel-hd/avatars/m-skin-1.webp",
+    "assets/pixel-hd/avatars/m-skin-2.webp",
+    "assets/pixel-hd/avatars/m-skin-3.webp",
+    "assets/pixel-hd/avatars/m-skin-4.webp"
+   ]
+  },
+  "f": {
+   "file": "assets/pixel-hd/avatars/f-base.webp",
+   "w": 203,
+   "h": 380,
+   "source": "assets/characters/avatars/player-f.png",
+   "sourceSha1": "6009d4c8c701521f26c64080cd4d7b825fffc5c9",
+   "hair": {
+    "Brun": "assets/pixel-hd/avatars/f-hair-brun.webp",
+    "Noir": "assets/pixel-hd/avatars/f-hair-noir.webp",
+    "Blond": "assets/pixel-hd/avatars/f-hair-blond.webp",
+    "Roux": "assets/pixel-hd/avatars/f-hair-roux.webp"
+   },
+   "eyes": {
+    "Noisette": "assets/pixel-hd/avatars/f-eyes-noisette.webp",
+    "Bleu": "assets/pixel-hd/avatars/f-eyes-bleu.webp",
+    "Vert": "assets/pixel-hd/avatars/f-eyes-vert.webp",
+    "Marron": "assets/pixel-hd/avatars/f-eyes-marron.webp"
+   },
+   "tones": [
+    "assets/pixel-hd/avatars/f-skin-0.webp",
+    "assets/pixel-hd/avatars/f-skin-1.webp",
+    "assets/pixel-hd/avatars/f-skin-2.webp",
+    "assets/pixel-hd/avatars/f-skin-3.webp",
+    "assets/pixel-hd/avatars/f-skin-4.webp"
+   ]
+  }
  }
 }

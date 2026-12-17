@@ -84,9 +84,9 @@
 .vn-hearts{display:inline-flex;gap:2px}
 .vn-hearts i{width:8px;height:8px;display:block;background:rgba(255,255,255,.2);clip-path:polygon(25% 0,50% 25%,75% 0,100% 25%,100% 50%,50% 100%,0 50%,0 25%)}
 .vn-hearts i.on{background:var(--rose)}
-#app#app .vn .vn-box p{margin:0;font:400 16px/1.5 Georgia,"Times New Roman",serif;color:var(--ink);text-wrap:pretty;max-width:none;overflow:visible}
+#app#app .vn .vn-box p{margin:0;font:400 calc(16px * var(--ts,1))/1.5 Georgia,"Times New Roman",serif;color:var(--ink);text-wrap:pretty;max-width:none;overflow:visible}
 .vn-box.is-narrator p{font-style:italic;color:#e9e1ec}
-.vn-box p .w{animation:vn-word .22s steps(3) both;animation-delay:calc(var(--i) * 34ms)}
+.vn-box p .w{animation:vn-word .22s steps(3) both;animation-delay:calc(var(--i) * var(--wd,34ms))}
 .vn-box.is-instant p .w,.vn.is-instant .vn-box p .w{animation:none}
 @keyframes vn-word{from{opacity:0}to{opacity:1}}
 .vn-box .vn-next-row{display:flex;justify-content:flex-end;margin-top:8px}
@@ -97,12 +97,12 @@
 
 /* ---- Densités pour petits écrans (choisies par le JS) ---- */
 .vn[data-density="1"] .vn-panel{gap:6px}
-#app#app .vn[data-density="1"] .vn-box p{font-size:14.5px;line-height:1.42}
+#app#app .vn[data-density="1"] .vn-box p{font-size:calc(14.5px * var(--ts,1));line-height:1.42}
 #app#app .vn[data-density="1"] .vn-choices .btn{font-size:13px;padding:8px 10px 8px 36px;min-height:44px}
 #app#app .vn[data-density="1"] .speech.vn-box{padding:20px 13px 10px}
 .vn[data-density="2"] .vn-panel{gap:5px;max-height:calc(100% - 48px)}
 .vn[data-density="2"] .vn-choices{gap:5px}
-#app#app .vn[data-density="2"] .vn-box p{font-size:13.5px;line-height:1.36}
+#app#app .vn[data-density="2"] .vn-box p{font-size:calc(13.5px * var(--ts,1));line-height:1.36}
 #app#app .vn[data-density="2"] .vn-choices .btn{font-size:12.5px;line-height:1.25;padding:6px 9px 6px 33px}
 #app#app .vn[data-density="2"] .speech.vn-box{padding:18px 11px 8px}
 #app#app .vn[data-density="2"] .vn-box .vn-next-row{margin-top:4px}

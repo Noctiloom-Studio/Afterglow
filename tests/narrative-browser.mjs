@@ -24,7 +24,7 @@ try{
   }
   throw Error("Unavailable UI action "+action+" on "+await page.evaluate(()=>route));
  }
- await click("new");await click("gender:f");await click("go:custom");await click("start");
+ await click("new");await click("gender:f");await click("start");
  assert.equal(await page.evaluate(()=>s.coins),300);
  assert.equal(await page.evaluate(()=>s.narrative.active.scene),"prologue.arrival");
  assert.equal(await page.locator("#header button").count(),0,"the prologue status bar has no Moon/Home control");
@@ -207,7 +207,7 @@ try{
   {choice:"music",scene:"first.raven.evening",actor:"raven",answer:"music",period:2}
  ]){
   await page.evaluate(()=>localStorage.removeItem(SAVE_KEY));
-  await page.reload();await click("new");await click("gender:f");await click("go:custom");await click("start");
+  await page.reload();await click("new");await click("gender:f");await click("start");
   await complete(branch.choice);
   assert.equal(await page.evaluate(()=>route),"dialog");
   await page.reload();await click("continue");

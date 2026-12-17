@@ -76,7 +76,7 @@ try{
   }
   try{
    await page.goto(url);await page.locator('[data-act="new"]').waitFor();
-   await click("new");await click("gender:f");await click("go:custom");await click("start");
+   await click("new");await click("gender:f");await click("start");
    const base=await page.evaluate(()=>JSON.stringify(s));
    for(const scenario of [
     {id:"first.noah.morning",opening:"coffee",choice:"coffee"},
@@ -106,7 +106,7 @@ try{
    await complete("talk");
    assert.equal(await page.evaluate(()=>s.coins),balance-50);
    assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).at(-1).status),"completed");
-   await page.evaluate(()=>go("settings",true));
+   await page.evaluate(()=>{go("settings",true);act("settingsTab:game")});
    const snapshot=await page.evaluate(()=>JSON.stringify(s));
    await click("reset");
    const modal=page.locator('#modal [role="dialog"]');await modal.waitFor();

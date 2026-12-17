@@ -32,14 +32,14 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await context.setOffline(true);await page.reload();await page.locator('[data-act="new"]').waitFor();
- assert.equal(await page.locator('.title-art').getAttribute('src'),'assets/scenes/title-lunea.webp');
- assert.deepEqual(await page.evaluate(async()=>{const img=new Image();img.src=new URL('assets/scenes/title-lunea.webp',document.baseURI).href;await img.decode();return [img.naturalWidth,img.naturalHeight]}),[941,1672]);
+ assert.equal(await page.locator('.mm-key').getAttribute('src'),'assets/pixel-hd/scenes/title-lunea.webp');
+ assert.deepEqual(await page.evaluate(async()=>{const out=[];for(const f of ['assets/pixel-hd/scenes/title-lunea.webp','assets/pixel-hd/ui/logo.webp','assets/pixel-hd/avatars/f-base.webp']){const img=new Image();img.src=new URL(f,document.baseURI).href;await img.decode();out.push([img.naturalWidth,img.naturalHeight])}return out}),[[507,900],[313,100],[203,380]]);
  await context.setOffline(false);
  // Real user gesture; mock rejection verifies graceful fallback without changing viewport.
  await page.evaluate(()=>{window.fullscreenCalls=0;Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:true});document.documentElement.requestFullscreen=()=>{window.fullscreenCalls++;return Promise.reject(new Error('blocked'))}});
  await page.evaluate(()=>render());
  assert.equal(await page.locator('.title-fullscreen').count(),0);
- await page.locator('.title-art').click({position:{x:120,y:150}});
+ await page.locator('.mm-key').click({position:{x:120,y:150},force:true});
  assert.equal(await page.evaluate(()=>window.fullscreenCalls),1);
  assert.equal(await page.evaluate(()=>route),'title');
  assert.equal(await page.locator('#toast').evaluate(el=>el.classList.contains('hidden')),true,'automatic refusal is silent');
@@ -60,10 +60,12 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v56'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v56');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v57'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v57');return (await cache.keys()).map(x=>x.url)});
  for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
+ // Menu 2.1 : feuille du menu, titre, logo, médaillon et calques d'avatar hors ligne.
+ for(const path of ['assets/pixel-hd/menu.css','assets/pixel-hd/scenes/title-lunea.webp','assets/pixel-hd/ui/logo.webp','assets/pixel-hd/ui/emblem.webp','assets/pixel-hd/avatars/f-base.webp','assets/pixel-hd/avatars/m-hair-roux.webp','assets/pixel-hd/avatars/f-skin-4.webp','assets/pixel-hd/avatars/m-eyes-vert.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),'cached '+path);
  // RV-01/RV-02 : scènes et écrans pixel HD disponibles hors ligne (feuilles, manifeste, décors, sprites et bustes).
  for(const path of ['assets/pixel-hd/scene.css','assets/pixel-hd/manifest.js','assets/pixel-hd/scenes/cafe-morning.webp','assets/pixel-hd/scenes/restaurant-evening.webp','assets/pixel-hd/scenes/lunea-bay.webp','assets/pixel-hd/characters/raven.webp','assets/pixel-hd/characters/lily.webp','assets/pixel-hd/screens.css','assets/pixel-hd/characters/raven-bust.webp','assets/pixel-hd/characters/noah-bust.webp','assets/pixel-hd/ui.css','assets/pixel-hd/characters/lily-face.webp','assets/pixel-hd/characters/esteban-face.webp','assets/pixel-hd/characters/raven-blink.webp','assets/pixel-hd/characters/lily-glow.webp','assets/pixel-hd/characters/noah-bust-blush.webp','assets/pixel-hd/scenes/apartment-midnight-night.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
 

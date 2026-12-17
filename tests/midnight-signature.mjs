@@ -70,23 +70,23 @@ try {
    assert.ok(Math.abs(frame.top-(height-frame.height)/2)<=2,'app vertical center '+label);
    assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
-   await check('title',['new','import','go:settings']);
-   const artwork=await page.locator('.title-ensemble').evaluate(async el=>{
-     const img=el.querySelector('.title-art');await img.decode();
-     const a=img.getBoundingClientRect(),frame=el.getBoundingClientRect(),menu=el.querySelector('.menu').getBoundingClientRect(),heading=el.querySelector('.title-heading').getBoundingClientRect();
+   await check('title',['new','slots:load','go:settings']);
+   const artwork=await page.locator('.mm-title').evaluate(async el=>{
+     const img=el.querySelector('.mm-key');await window.pxSettled?.();await img.decode().catch(()=>{});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await img.decode().catch(()=>{});
+     const a=img.getBoundingClientRect(),frame=el.getBoundingClientRect(),menu=el.querySelector('.mm-menu').getBoundingClientRect(),heading=el.querySelector('.mm-brand').getBoundingClientRect();
      return {src:img.getAttribute('src'),w:img.naturalWidth,h:img.naturalHeight,fit:getComputedStyle(img).objectFit,fills:[a.left-frame.left,a.top-frame.top,a.right-frame.right,a.bottom-frame.bottom].every(x=>Math.abs(x)<=1),menuHeight:menu.height,frameHeight:frame.height,menuBottom:menu.bottom,frameBottom:frame.bottom,headingTop:heading.top,frameTop:frame.top,fullscreen:!!el.querySelector('[data-act="fullscreen"]')};
    });
-   assert.equal(artwork.src,'assets/scenes/title-lunea.webp');
-   assert.deepEqual([artwork.w,artwork.h],[941,1672]);
+   assert.equal(artwork.src,'assets/pixel-hd/scenes/title-lunea.webp');
+   assert.deepEqual([artwork.w,artwork.h],[507,900]);
    assert.equal(artwork.fit,'cover');
    assert.ok(artwork.fills,'artwork fills title frame '+label);
    assert.ok(artwork.menuHeight<=artwork.frameHeight*.25,'compact bottom menu '+label);
-   assert.ok(Math.abs(artwork.menuBottom-artwork.frameBottom)<=1&&Math.abs(artwork.headingTop-artwork.frameTop)<=1,'controls anchored to edges '+label);
+   assert.ok(artwork.menuBottom<=artwork.frameBottom&&artwork.frameBottom-artwork.menuBottom<=36&&Math.abs(artwork.headingTop-artwork.frameTop)<=1,'controls anchored to edges '+label);
    assert.equal(artwork.fullscreen,false,'no fullscreen button on title');
 
    assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();
-   await check('create',['gender:m','gender:f','go:custom']);
+   await check('create',['gender:m','gender:f','createTab:identity','createTab:look','createTab:meet','tone:0','tone:4','start']);
    const checkOnboardingHeader=async()=>{
     assert.equal(await page.locator('#header').getByText('Afterglow',{exact:true}).count(),0,'no game title in header '+label);
     assert.equal(await page.locator('#header .meta').textContent(),'Nouvelle histoire');
@@ -99,14 +99,16 @@ try {
     assert.equal(await page.locator('main [data-act="back"]').count(),1,'back remains in the screen '+label);
    };
    await checkOnboardingHeader();
-   await page.locator('[data-act="gender:f"]:visible').click();
-   await page.locator('[data-act="go:custom"]:visible').click();
-   await check('custom',['tone:0','tone:4','start']);
+   await page.evaluate(()=>act('gender:f'));
+   assert.equal(await page.locator('[data-act^="hair:"]').count(),4);
+   assert.equal(await page.locator('[data-act^="eye:"]').count(),4);
+   await page.evaluate(()=>act('createTab:identity'));
+   await check('create',['createTab:meet','start']);
    await checkOnboardingHeader();
    assert.equal(await page.locator('#name').count(),1);
-   assert.equal(await page.locator('#hair').count(),1);
-   assert.equal(await page.locator('#eye').count(),1);
-   assert.equal(await page.locator('#pref').count(),1);
+   await page.evaluate(()=>act('createTab:meet'));
+   await check('create',['pref:Tous','pref:Hommes','pref:Femmes','start']);
+   assert.equal(await page.locator('[data-act^="pref:"]').count(),3);
    // Load a valid started state without relying on unrelated onboarding layout.
    await page.evaluate(()=>{
     const fresh=defaults();localStorage.setItem(SAVE_KEY,JSON.stringify({...fresh,started:true}));

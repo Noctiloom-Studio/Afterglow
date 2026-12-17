@@ -20,14 +20,14 @@ try{
    await seedNarrative(page);
    const expected=await page.evaluate(()=>JSON.stringify(s));
    if(label==='390x844'){
-    await page.evaluate(()=>act('go:settings'));
+    await page.evaluate(()=>{act('go:settings');act('settingsTab:game')});
     const button=page.locator('[data-act="export"]');
     for(let i=0;i<15&&!(await button.isVisible());i++)await page.evaluate(()=>$('main').mobileTurn?.(1));
     const [download]=await Promise.all([page.waitForEvent('download'),button.click()]);
     const path=await download.path(),raw=await readFile(path,'utf8');
     assert.deepEqual(JSON.parse(raw),JSON.parse(expected));
-    await page.evaluate(()=>act('go:title'));
-    const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('[data-act="import"]').click()]);
+    await page.evaluate(()=>{act('go:title');act('slots:load')});
+    const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('[data-act="import"]:visible').first().click()]);
     const imported={...JSON.parse(raw),name:'Recette import'};
     await chooser.setFiles({name:'afterglow-save.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(imported))});
     await page.locator('#modal [data-act="importConfirm"]').waitFor();

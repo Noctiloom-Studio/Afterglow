@@ -44,11 +44,11 @@ Le jeu est conçu pour fonctionner directement dans un navigateur moderne, sur o
 
 **AFTERGLOW est actuellement en développement.** Un prototype permet de travailler sur les interfaces et les interactions ; il ne représente pas encore l'expérience narrative finale. [**Accéder au prototype Afterglow**](https://noctiloom-studio.github.io/Afterglow/). L’interface actuelle Glass Horizon — Signature Edition est en phase de validation. Sur la version de développement, les scènes de dialogue et de rendez-vous ainsi que les onglets Compagnon, Rencontres, Téléphone, Souvenirs et Moi passent en pixel art HD (décors, personnages et éclairage) ; l'avatar du joueur reste une silhouette provisoire. Le téléphone comporte six applications et les échanges sont textuels.
 
-Le jeu peut également être installé comme application web (PWA) sur les appareils compatibles. Le plein écran est demandé au premier appui compatible sur l’écran titre (hors import de sauvegarde) ; l'interface reste accessible hors ligne après mise en cache initiale.
+Le jeu peut également être installé comme application web (PWA) sur les appareils compatibles. Le plein écran est demandé au premier appui compatible sur l’écran titre ; l'interface reste accessible hors ligne après mise en cache initiale.
 
 ### Votre progression
 
-Le prototype conserve la progression localement dans le navigateur et permet d'exporter ou d'importer une sauvegarde personnelle.
+Le prototype conserve la progression localement dans le navigateur, propose trois emplacements de sauvegarde et permet d'exporter ou d'importer une sauvegarde personnelle.
 
 Effacer les données du navigateur peut supprimer votre progression. Les sauvegardes du prototype pourront évoluer au cours du développement.
 
