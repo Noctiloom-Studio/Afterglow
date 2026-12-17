@@ -12,7 +12,7 @@ déterministe et peut être relancé à tout moment :
 
     python tools/pixel-hd.py
 
-Il écrit assets/pixel-hd/ (WebP sans perte) et assets/pixel-hd/manifest.js
+Il écrit assets/pixel-hd/ (WebP sans perte, bustes compris) et assets/pixel-hd/manifest.js
 (dimensions, sources, lumières détectées pour l'éclairage dynamique).
 """
 import hashlib
@@ -31,6 +31,9 @@ CHAR_COLORS = 96
 # sprites, afin de conserver les tailles relatives dessinées dans les masters.
 REFERENCE_SPRITE = "raven"
 REFERENCE_FIGURE = 678
+# Buste (RV-02) : haut du sprite jusqu'à la taille, découpé sans rééchantillonnage
+# pour garder exactement la densité des scènes (cartes Rencontres, Profil).
+BUST = 0.40
 
 DECORS = {
     "cafe": "assets/scenes/cafe-{p}.png",
@@ -133,6 +136,10 @@ def main():
         img.save(os.path.join(ROOT, out_rel), "WEBP", lossless=True, quality=100, method=4)
         manifest["characters"][key] = {"file": out_rel, "w": img.width, "h": img.height, "colors": colors,
                                        "source": rel, "sourceSha1": sha1(os.path.join(ROOT, rel))}
+        bust = img.crop((0, 0, img.width, round(img.height * BUST)))
+        bust_rel = f"assets/pixel-hd/characters/{key}-bust.webp"
+        bust.save(os.path.join(ROOT, bust_rel), "WEBP", lossless=True, quality=100, method=4)
+        manifest["characters"][key]["bust"] = {"file": bust_rel, "w": bust.width, "h": bust.height}
 
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)

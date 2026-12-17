@@ -1363,7 +1363,12 @@
    "h": 729,
    "colors": 96,
    "source": "assets/characters/sprites/esteban-valdes.png",
-   "sourceSha1": "c09e13a2e389f159cab16ba771a169f53c0864b4"
+   "sourceSha1": "c09e13a2e389f159cab16ba771a169f53c0864b4",
+   "bust": {
+    "file": "assets/pixel-hd/characters/esteban-bust.webp",
+    "w": 258,
+    "h": 292
+   }
   },
   "raven": {
    "file": "assets/pixel-hd/characters/raven.webp",
@@ -1371,7 +1376,12 @@
    "h": 677,
    "colors": 96,
    "source": "assets/characters/sprites/raven-moreau.png",
-   "sourceSha1": "4605bcc380bbb770477650b0fce306dba61feb72"
+   "sourceSha1": "4605bcc380bbb770477650b0fce306dba61feb72",
+   "bust": {
+    "file": "assets/pixel-hd/characters/raven-bust.webp",
+    "w": 226,
+    "h": 271
+   }
   },
   "noah": {
    "file": "assets/pixel-hd/characters/noah.webp",
@@ -1379,7 +1389,12 @@
    "h": 717,
    "colors": 96,
    "source": "assets/characters/sprites/noah-bennett.png",
-   "sourceSha1": "79e7ed86bc7cb73bbd3fc6e53bb8ec774509f0ec"
+   "sourceSha1": "79e7ed86bc7cb73bbd3fc6e53bb8ec774509f0ec",
+   "bust": {
+    "file": "assets/pixel-hd/characters/noah-bust.webp",
+    "w": 245,
+    "h": 287
+   }
   },
   "lily": {
    "file": "assets/pixel-hd/characters/lily.webp",
@@ -1387,7 +1402,12 @@
    "h": 650,
    "colors": 96,
    "source": "assets/characters/sprites/lily-andersen.png",
-   "sourceSha1": "b38c63177fbdcc9f89cc1f7a5d92e9cab6a3413f"
+   "sourceSha1": "b38c63177fbdcc9f89cc1f7a5d92e9cab6a3413f",
+   "bust": {
+    "file": "assets/pixel-hd/characters/lily-bust.webp",
+    "w": 224,
+    "h": 260
+   }
   }
  }
 }

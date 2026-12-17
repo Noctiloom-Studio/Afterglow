@@ -143,12 +143,13 @@ try {
    await page.waitForFunction(()=>document.querySelector('main')?.classList.contains('screen-companion'));
    await page.evaluate(()=>act('profile:raven'));
    await check('profile',['profileTab:relation','profileTab:about','profileTab:memories','dialog']);
-   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/characters/raven.webp');
-   assert.match(await page.locator('.profile-official').getAttribute('src'),/^data:image\/svg\+xml,/);
+   // RV-02 : le portrait du Profil est le buste pixel HD (dérivé du master), jamais le master lui-même.
+   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/pixel-hd/characters/raven-bust.webp');
+   assert.match(await page.locator('.profile-official').getAttribute('src'),/assets\/pixel-hd\/characters\/raven-bust\.webp$/);
    assert.equal(await page.locator('.profile-body .stat, .mobile-page .stat').count(),5);
    await page.evaluate(()=>act('profile:esteban'));
-   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/characters/esteban.webp');
-   assert.match(await page.locator('.profile-official').getAttribute('src'),/^data:image\/svg\+xml,/);
+   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/pixel-hd/characters/esteban-bust.webp');
+   assert.match(await page.locator('.profile-official').getAttribute('src'),/assets\/pixel-hd\/characters\/esteban-bust\.webp$/);
    await page.evaluate(()=>act('profileTab:about'));
    await check('profile',['go:dates']);
    // Regressions reported on real Android: every tab must use the full card width.

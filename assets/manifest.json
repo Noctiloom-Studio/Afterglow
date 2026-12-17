@@ -655,6 +655,34 @@
       "status": "revamp-rv01-dev",
       "origin": "tools/pixel-hd.py",
       "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/esteban-bust",
+      "path": "assets/pixel-hd/characters/esteban-bust.webp",
+      "status": "revamp-rv02-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/lily-bust",
+      "path": "assets/pixel-hd/characters/lily-bust.webp",
+      "status": "revamp-rv02-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/noah-bust",
+      "path": "assets/pixel-hd/characters/noah-bust.webp",
+      "status": "revamp-rv02-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
+    },
+    {
+      "id": "pixel-hd/characters/raven-bust",
+      "path": "assets/pixel-hd/characters/raven-bust.webp",
+      "status": "revamp-rv02-dev",
+      "origin": "tools/pixel-hd.py",
+      "transparent": true
     }
   ],
   "icons": [
@@ -834,10 +862,10 @@
   "iconTheme": "Glass Horizon — Signature Edition",
   "iconRuntime": "SVG intégrés au HTML ; fichiers individuels conservés comme références de production.",
   "pixelHd": {
-    "status": "revamp-rv01-dev",
+    "status": "revamp-rv02-dev",
     "generator": "tools/pixel-hd.py",
     "manifest": "assets/pixel-hd/manifest.json",
     "density": "1 pixel = 1 point (cadre portrait mobile)",
-    "note": "Dérivés pixel art HD des illustrations validées ; les masters restent dans assets/scenes et assets/characters/sprites."
+    "note": "Dérivés pixel art HD des illustrations validées (décors, personnages, bustes) ; les masters restent dans assets/scenes et assets/characters/sprites."
   }
 }

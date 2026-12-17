@@ -52,7 +52,7 @@ Le titre de la scène reste présent pour les lecteurs d'écran (`.heading`, mas
 
 ## Suite proposée
 
-1. **RV-02** — Compagnon, Rencontres et Profil dans le même style (personnages pixel HD réactivés hors scènes).
+1. **RV-02** — Compagnon, Rencontres et Profil dans le même style : livré sur dev, voir [RV-02](CHANTIER-RV-02-PIXEL-HD.md).
 2. **RV-03** — Téléphone, Moi, Souvenirs et Album.
 3. **RV-04** — Expressions (environ six par personnage), avatars joueur, illustrations d'événements, décors des lieux manquants : production d'images nécessaire.
 4. **RV-05** — Ambiance sonore, transitions entre périodes, recette complète.
