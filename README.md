@@ -42,7 +42,9 @@ Prenez le temps de faire connaissance, de créer des liens et de découvrir ce q
 
 Le jeu est conçu pour fonctionner directement dans un navigateur moderne, sur ordinateur, tablette ou téléphone, sans installation ni inscription.
 
-**AFTERGLOW est actuellement en développement.** Un prototype permet de travailler sur les interfaces et les interactions ; il ne représente pas encore l'expérience narrative finale. [**Accéder au prototype Afterglow**](https://noctiloom-studio.github.io/Afterglow/). L’interface actuelle Glass Horizon — Signature Edition est en phase de validation. Sur la version de développement, les scènes de dialogue et de rendez-vous ainsi que les onglets Compagnon, Rencontres, Téléphone, Souvenirs et Moi passent en pixel art HD (décors, personnages et éclairage) ; l'avatar du joueur reste une silhouette provisoire. Le téléphone comporte six applications et les échanges sont textuels.
+**AFTERGLOW est en développement.** [Jouer au prototype public](https://noctiloom-studio.github.io/Afterglow/).
+
+Sur la branche `dev`, touchez l’un des quatre portraits pour changer de compagnon. Pendant un dialogue, le livre permet de relire la scène et le bouton Auto de laisser défiler les répliques jusqu’au prochain choix. Les décors de Lunéa évoluent au fil de la journée. [Découvrir les huit écrans de la refonte](docs/INTERFACE-LUNEA.md).
 
 Le jeu peut également être installé comme application web (PWA) sur les appareils compatibles. Le plein écran est demandé au premier appui compatible sur l’écran titre ; l'interface reste accessible hors ligne après mise en cache initiale.
 
