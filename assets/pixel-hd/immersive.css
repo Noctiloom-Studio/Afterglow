@@ -186,3 +186,52 @@
  & .btn svg{color:var(--sun)}
  & .btn.primary svg{color:var(--deep)}
 }
+
+/* Retour de relation, hors du flux de lecture et des cibles tactiles. */
+#app#app.lunea{
+ & .vn-toast{
+  display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;
+  color:var(--pearl);font:500 13px/1.3 var(--sans);text-align:left;
+  pointer-events:none;user-select:none
+ }
+ & .vn-panel .vn-toast{
+  position:absolute;bottom:calc(100% + 28px);inset-inline:0;margin-inline:auto;
+  padding:10px 19px 10px 14px;border-radius:22px;
+  background:radial-gradient(ellipse at 0% 50%,#fa8da32b,transparent 70%),linear-gradient(115deg,#34263ede,#19172beb);
+  box-shadow:inset 0 0 0 1px #ffdee334,inset 0 1px #fff7ed24,0 6px 22px #180d282e;
+  backdrop-filter:blur(16px)
+ }
+ & .vn-signal{
+  position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;color:var(--sun);
+  border-radius:50%;background:#ffbdd21a
+ }
+ & .vn-signal svg{display:block;width:18px;height:18px;stroke-width:1.75}
+ & .vn-toast:has(strong) .vn-signal svg{fill:currentColor;stroke-width:1;filter:drop-shadow(0 0 6px #ff83ab80)}
+ & .vn-result{display:grid;gap:2px;min-width:0}
+ & .vn-result strong{font:650 15px/1.25 var(--sans);letter-spacing:-.01em}
+ & .vn-result b{font-weight:750;color:var(--sun);margin-left:2px}
+ & .vn-result strong+.vn-recall{font-size:13px;color:#e3d8e6;font-weight:450}
+ & .vn-recall{text-wrap:balance}
+ /* En hauteur réduite, la notification prend temporairement la place de la date. */
+ & #header:has(.vn-toast) .meta{visibility:hidden}
+ & #header .vn-toast{grid-area:1/1;justify-self:center;gap:6px;max-width:100%;font-size:11px}
+ & #header .vn-signal{width:16px;height:16px;background:none}
+ & #header .vn-signal svg{width:15px;height:15px}
+ & #header .vn-result{display:flex;align-items:center;gap:9px}
+ & #header .vn-result strong{font-size:12px;white-space:nowrap}
+ & #header .vn-recall{font-size:11px;line-height:1.1;text-align:center}
+ & #header .vn-result strong+.vn-recall{font-size:11px;border-left:1px solid #ffffff36;padding-left:9px}
+ & #header:has(#toast:not(.hidden)) .vn-toast{visibility:hidden}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.mm-calm) .vn-toast.is-animated{animation:relation-fade var(--lifetime) ease var(--elapsed) both}
+ body:not(.mm-calm) .vn-panel .vn-toast.is-animated{animation-name:relation-rise}
+ body:not(.mm-calm) .vn-toast.is-animated:has(strong) .vn-signal svg{animation:relation-pulse .62s ease-out calc(var(--elapsed) + .28s) both}
+}
+@keyframes relation-rise{
+ 0%{opacity:0;transform:translateY(7px) scale(.98)}
+ 9%,86%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(-4px)}
+}
+@keyframes relation-fade{0%,100%{opacity:0}8%,90%{opacity:1}}
+@keyframes relation-pulse{0%,100%{transform:scale(1)}32%{transform:scale(1.2)}62%{transform:scale(.97)}}

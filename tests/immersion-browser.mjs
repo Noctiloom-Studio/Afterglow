@@ -32,10 +32,40 @@ async function fits(){
  assert.deepEqual(collisions,[],JSON.stringify(page.viewportSize())+' '+JSON.stringify(collisions));
 }
 
+// Première soirée avec Raven. Vérifier la notification avant de valider la scène.
+async function affinity(){
+ await page.evaluate(()=>{
+  act('new');if(document.querySelector('[data-act=newConfirmed]'))act('newConfirmed');act('start');act('nNext');act('nNext');
+  act('nChoice:music');act('nFinish');act('nNext');act('nChoice:music');
+ });
+ const notice=page.locator('.vn-toast');
+ assert.equal(await notice.locator('strong').textContent(),'Affinité +3');
+ assert.equal(await notice.locator('.vn-recall').textContent(),'Raven s’en souviendra');
+ const issues=await notice.evaluate(el=>{
+  const r=el.getBoundingClientRect(),app=$('app').getBoundingClientRect(),bad=[];
+  if(r.top<app.top||r.bottom>app.bottom||r.left<app.left||r.right>app.right||el.scrollWidth>el.clientWidth+1)bad.push('cadre');
+  if(getComputedStyle(el).pointerEvents!=='none'||el.getAnimations({subtree:true}).length)bad.push('interaction ou mouvement réduit');
+  for(const node of document.querySelectorAll('.vn button,.vn .speaker,.vn .speech,.vn-place,.vn-intro')){
+   const b=node.getBoundingClientRect();
+   if(r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top)bad.push(node.className);
+  }
+  return bad;
+ });
+ assert.deepEqual(issues,[],JSON.stringify(page.viewportSize())+' '+JSON.stringify(issues));
+ assert.equal(await page.evaluate(()=>rel('raven').scores.affinity),0);
+ await page.evaluate(()=>act('nFinish'));
+ assert.equal(await page.evaluate(()=>rel('raven').scores.affinity),3);
+ assert.equal(await notice.count(),0);
+}
+
 try{
  for(const [width,height] of dimensions){
   await page.setViewportSize({width,height});
-  await page.goto(url);await seedNarrative(page,{dueDate:true});
+  await page.goto(url);
+  await page.locator('[data-act="new"]').waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  await affinity();
+  await page.reload();await seedNarrative(page,{dueDate:true});
   await page.evaluate(()=>document.fonts.ready);
   await fits();
   assert.match(await page.locator('.hub-location').innerText(),/Noah.*Plage/);
@@ -67,7 +97,7 @@ try{
    },id);
    await fits();await tap('closeModal');
   }
-  console.log(width+'×'+height+' · relecture, parcours et texte agrandi');
+  console.log(width+'×'+height+' · affinité, relecture, parcours et texte agrandi');
  }
  await page.setViewportSize({width:390,height:844});await page.reload();await seedNarrative(page);
  await page.evaluate(()=>go('notes'));

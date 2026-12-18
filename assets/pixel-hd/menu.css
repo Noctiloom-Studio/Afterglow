@@ -189,7 +189,7 @@
 
 /* ---------- Réduire les animations (réglage du jeu, en plus de la préférence du système) ---------- */
 body.mm-calm *,body.mm-calm *:before,body.mm-calm *:after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
-body.mm-calm .mm-motes,body.mm-calm .vn-motes,body.mm-calm .vn-fx .vn-heart{display:none}
+body.mm-calm .mm-motes,body.mm-calm .vn-motes{display:none}
 @media (prefers-reduced-motion:reduce){
  #app .mm-title .mm-key,#app .mm-title .mm-sky,#app .mm-av,#app .mm-preview p .w{animation:none}
  #app .mm-motes{display:none}

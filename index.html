@@ -474,20 +474,50 @@ function requestSceneExit(){
 function cancelNarrative(){const ctx=s.narrative.active?.context;if(!ctx||N.openingInProgress(s.narrative))return;applyNarrative(N.E.cancelScene(s.narrative));if(ctx.appointmentId)go('agenda',true);else if(visitable(ctx.loc)){destinationId=ctx.loc;destinationPartner=s.focus;go('destination',true)}else go('companion',true)}
 const PX_DISTRICTS={littoral:'Le Littoral','vieille-ville':'La Vieille Ville',lanternes:'Les Lanternes',ateliers:'Les Ateliers',hauts:'Les Hauts de Lunéa',pointe:'La Pointe des Veilleurs',gare:'La Gare'};
 const PX_DIMS={affinity:'Affinité',trust:'Confiance',attraction:'Attirance',complicity:'Complicité',commitment:'Engagement'};
-let vnSplit=false;const vnMemo={beat:'',actors:'',scene:'',sceneAt:0};
+let vnSplit=false;const vnMemo={beat:'',feedbackAt:0,scene:'',sceneAt:0};
 const pxEventScene=sc=>!!sc&&(sc.kind==='date'||sc.kind==='event'||/^(first|memory|date)\./.test(sc.id));
 function vnHearts(k){const v=s.stats?.[k]?.[0]??0,n=Math.max(0,Math.min(5,Math.ceil(v/20)));return '<span class="vn-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
-function vnEffects(effects,cast,slots,name){
- const ups={},downs={},remember=[];
- for(const e of effects||[]){
-  if(e.type==='relation'&&e.action==='score'&&cast.includes(e.actor)&&PX_DIMS[e.dimension]){(e.delta>0?ups:downs)[e.actor]=[...((e.delta>0?ups:downs)[e.actor]||[]),PX_DIMS[e.dimension]]}
-  if(e.type==='memory'&&e.action==='record'&&cast.includes(e.actor)&&e.subject==='player'&&!remember.includes(e.actor))remember.push(e.actor);
+// Les variations ne sont appliquées qu’à la fin de la scène. Afficher la
+// différence prévue, y compris pour un score proche de sa limite.
+function vnEffects(effects,participants,name){
+ const changes=[],remember=new Set();
+ for(const e of effects){
+  if(!participants.includes(e.actor))continue;
+  if(e.type==='memory'&&e.action==='record'&&e.subject==='player')remember.add(e.actor);
+  if(e.type==='relation'&&e.action==='score'&&PX_DIMS[e.dimension]){
+   const current=rel(e.actor).scores[e.dimension];
+   const gain=Math.max(0,Math.min(100,current+e.delta))-current;
+   if(gain)changes.push({actor:e.actor,label:PX_DIMS[e.dimension],gain});
+  }
  }
- let out='',line='';
- for(const k of Object.keys(ups)){const x=slots[cast.indexOf(k)]??50;for(let i=0;i<7;i++)out+='<i class="vn-heart" style="left:calc('+x+'% + '+((i*37)%60-30)+'px);top:'+(30+(i*13)%14)+'%;--x:'+((i*29)%80-40)+'px;--d:'+(i*.08).toFixed(2)+'s"></i>';line+='♥ '+esc(name(k))+' · '+esc(ups[k].join(', '))+' ▲'}
- for(const k of Object.keys(downs))if(!ups[k])line+=(line?' · ':'')+esc(name(k))+' · '+esc(downs[k].join(', '))+' ▼';
- if(line||remember.length)out+='<div class="vn-toast">'+(line||'Moment partagé')+(remember.length?'<small>'+esc(remember.map(name).join(' et '))+(remember.length>1?' s’en souviendront':' s’en souviendra')+'</small>':'')+'</div>';
- return out;
+ if(!changes.length&&!remember.size)return '';
+ const people=[...remember].map(k=>name(k));
+ const memory=people.length?new Intl.ListFormat('fr').format(people)+(people.length===1?' s’en souviendra':' s’en souviendront'):'';
+ const scores=changes.map(({actor,label,gain})=>{
+  const who=remember.size===1&&remember.has(actor)?'':esc(name(actor))+' · ';
+  return '<strong>'+who+label+' <b>'+(gain>0?'+':'−')+Math.abs(gain)+'</b></strong>';
+ }).join('');
+ const icon=changes.length?'heart':'book';
+ return '<div class="vn-toast" role="status" aria-atomic="true"><span class="vn-signal">'+ico(icon)+'</span><span class="vn-result">'+scores+
+  (memory?'<span class="vn-recall">'+esc(memory)+'</span>':'')+'</span></div>';
+}
+function placeFeedback(vn){
+ const notice=vn.querySelector('.vn-toast');
+ if(!notice)return;
+ const elapsed=Date.now()-vnMemo.feedbackAt,duration=3600;
+ if(elapsed>=duration){notice.remove();return}
+ // Le titre du lieu déborde volontairement de la barre d’outils pendant l’introduction.
+ const top=vn.querySelector('.vn-top'),intro=vn.querySelector('.vn-intro');
+ const limit=Math.max(top.getBoundingClientRect().bottom,intro?.getBoundingClientRect().bottom||0);
+ if(notice.getBoundingClientRect().top<limit+12){
+  $('header').append(notice);
+ }
+ if(!mmCalm()){
+  notice.style.setProperty('--elapsed',-elapsed+'ms');
+  notice.style.setProperty('--lifetime',duration+'ms');
+  notice.classList.add('is-animated');
+ }
+ setTimeout(()=>notice.remove(),duration-elapsed);
 }
 /* Le journal suit uniquement le chemin déjà parcouru dans cette scène.
    currentBeat résout les variantes de texte sans appliquer les effets de fin. */
@@ -562,7 +592,6 @@ function sceneHTML(){
  if(!s.narrative.active)return title('Rencontre')+btn('Retour','nav:companion','primary');
  const b=N.E.currentBeat(N.catalog,s.narrative),a=s.narrative.active,c=a.context;
  const cast=c.participants.filter(k=>keys.includes(k)).slice(0,3);
- const lead=keys.includes(b.speaker)&&cast.includes(b.speaker)?b.speaker:c.partner&&cast.includes(c.partner)?c.partner:cast[0]||null;
  const known=k=>N.identityRevealed(s.narrative,k),name=k=>known(k)?P[k].short:(k==='lily'||k==='raven'?'Inconnue':'Inconnu');
  const kind=b.speaker==='narrator'?'narrator':b.speaker==='player'?'player':'actor';
  const speaker=kind==='narrator'?'Narration':kind==='player'?s.name:keys.includes(b.speaker)?name(b.speaker):'';
@@ -570,10 +599,10 @@ function sceneHTML(){
  const beatKey=b.scene+':'+a.node+':'+(a.choices?.length??0)+':'+c.day+':'+c.period,fresh=vnMemo.beat!==beatKey;
  const sceneKey=b.scene+':'+c.day+':'+c.period;if(vnMemo.scene!==sceneKey){vnMemo.scene=sceneKey;vnMemo.sceneAt=Date.now()}
  vnMemo.beat=beatKey;
- const since=(Date.now()-vnMemo.sceneAt)/1000,slots=cast.length===1?[50]:cast.length===2?[31,69]:[21,50,79];
+ const since=(Date.now()-vnMemo.sceneAt)/1000;
  const world=emptySlot(c.loc,'vn-world','Décor');
  const actors=cast.map(k=>emptySlot(k,'cast-sprite','Sprite')).join('');
- const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],sc=N.catalog.find(x=>x.id===a.scene),cg=!!b.terminal&&pxEventScene(sc);
+ const sc=N.catalog.find(x=>x.id===a.scene),node=sc?.nodes?.[a.node],cg=!!b.terminal&&pxEventScene(sc);
  const dest=destinationById(c.loc),district=PX_DISTRICTS[dest?.district]||'Lunéa',place=locationName(c.loc),intro=since<5;
  const heading='<div class="heading vn-heading"><h1>'+esc(b.title)+'</h1><p>'+esc(cast.filter(known).map(k=>P[k].short).join(' · '))+'</p></div>';
  const tools='<button class="vn-tool" data-act="nTranscript" aria-label="Relire la scène" title="Relire la scène">'+ico('book')+'</button>'+
@@ -585,8 +614,9 @@ function sceneHTML(){
  const cd=fresh?Math.min(1400,reveal):0;
  const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?paidLabel('Première rencontre',N.ECONOMY.talk):paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
  const group=choices?'<div class="stack story-choices vn-choices" role="group" aria-label="Choix de dialogue">'+choices+'</div>':'';
- const fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
- return '<div class="vn'+(fresh&&reveal?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+actors+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
+ if(fresh)vnMemo.feedbackAt=Date.now();
+ const fx=node?.effects?vnEffects(node.effects,c.participants,name):'';
+ return '<div class="vn'+(fresh&&reveal?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+actors+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+fx+'</div></div>'+(vnSplit?group:'');
 }
 function vnLayout(vn){
  if(!vn)return;const W=vn.clientWidth,H=vn.clientHeight;if(!W||!H)return;
@@ -599,7 +629,8 @@ function vnSettle(vn){
   panel.getBoundingClientRect().top>=vn.querySelector('.vn-top').getBoundingClientRect().bottom+3&&
   [...panel.querySelectorAll('.vn-choices .btn')].every(b=>b.scrollHeight<=b.clientHeight+1);
  let fit=false;for(let d=0;d<=2&&!fit;d++){vn.dataset.density=String(d);fit=ok()}
- vn.style.setProperty('--panel-h',panel.offsetHeight+'px');return fit;
+ if(fit)placeFeedback(vn);
+ return fit;
 }
 document.addEventListener('keydown',e=>{
  if(!['dialog','scene'].includes(route)||!$('modal').classList.contains('hidden')||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select'))return;
@@ -899,7 +930,7 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
  } $('main').className=route==='companion'?'hub screen-companion':route==='dialog'||route==='scene'?'screen-story screen-'+route:'screen-'+route;$('main').classList.toggle('px-ui',PX_UI_ROUTES.includes(route));$('main').innerHTML=html;$('main').scrollTop=0;
  const main=$('main'),signature=['create','custom','saves','companion','encounters','dialog','scene','dates','profile','phone','photo','wardrobe','settings'].includes(route);
  const vnEl=(route==='dialog'||route==='scene')?main.querySelector(':scope > .vn'):null;if(vnEl)main.classList.add('vn-main');
- if(vnEl&&vnSplit){mobilePaginate();const v=main.querySelector('.vn');vnLayout(v);v?.style.setProperty('--panel-h',(v.querySelector('.vn-panel')?.offsetHeight||0)+'px')}
+ if(vnEl&&vnSplit){mobilePaginate();const v=main.querySelector('.vn');vnLayout(v);if(v)placeFeedback(v)}
  else if(vnEl){if(vnSettle(vnEl)){mobileRoute=route;mobileIndex=0;main.mobileTurn=null}else{vnSplit=true;try{render()}finally{vnSplit=false}return}}
  else if(signature&&mobileMQ.matches){
   const area=main.querySelector('.avatar-grid,.custom-layout,.hub-layout,.encounter-grid,.story-layout,.date-selector,.profile-layout,.phone-launcher,.photo-layout,.wardrobe-layout'),rect=main.getBoundingClientRect();
