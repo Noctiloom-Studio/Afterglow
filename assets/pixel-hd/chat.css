@@ -1,0 +1,94 @@
+/* Messages — le fil reste paginé par le moteur mobile, sans zone défilante. */
+#app#app.lunea main.px-ui.screen-messages{
+ --hairline:#f0dfff20;--soft:#beb7d0;
+ padding:0 14px 5px;
+ & .mobile-chat-header{display:block;flex:none;padding:9px 0;margin:0 0 4px;background:none;border:0;border-bottom:1px solid var(--hairline);box-shadow:none;border-radius:0;backdrop-filter:none}
+ & .chat-identity{display:flex;align-items:center;gap:10px;min-height:44px}
+ & .chat-return{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:-7px;border:0;background:transparent;color:var(--sun);border-radius:50%}
+ & .chat-return svg{width:22px;height:22px}
+ & .chat-return:active{background:#ffffff0d}
+ & .mobile-chat-header .face{width:42px;height:42px;border:0;background:#ffffff06;box-shadow:inset 0 0 0 1px #eecad346}
+ & .chat-heading{display:grid;min-width:0;flex:1}
+ & .chat-heading h1{font:650 10px/1.35 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:var(--sun);margin:0}
+ & .sms-count{display:flex;align-items:center;gap:6px;color:#d9cce6;font:600 13px var(--sans);padding-right:5px;font-variant-numeric:tabular-nums}
+ & .sms-count svg{width:17px;height:17px;color:var(--lav)}
+ & .chat-contact-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:4px;padding:3px;margin:6px 0 0;border-radius:16px;background:#120f22a6}
+ & .chat-contact-picker .btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:3px 1px;font:600 12px var(--sans);gap:3px;border-radius:13px}
+ & .chat-unread{padding:1px 4px;line-height:1.25;color:var(--deep);background:var(--sun);border-radius:10px;font-size:10px}
+ & .chat-heading .chat-contact-picker{display:block;position:relative;margin:0;padding:0;background:none}
+ & .chat-heading .chat-contact-picker .btn,& .chat-heading strong{display:block;text-align:left;color:var(--pearl);font:600 25px/1.12 var(--display);letter-spacing:-.025em;min-height:0;background:none;box-shadow:none;padding:0;margin:0}
+ & .chat-heading .chat-contact-picker .btn:after{content:"";position:absolute;inset:-15px 0 0;min-height:44px}
+ & .mobile-page{display:flex;flex-direction:column;gap:8px}
+ & .mobile-page[hidden]{display:none}
+ & .chat-empty{display:grid;place-items:center;gap:14px;max-width:23ch;margin:auto;text-align:center;color:var(--soft);font:500 14px/1.45 var(--sans)}
+ & .chat-empty svg{width:32px;height:32px;color:var(--lav)}
+ & .message-history{display:flex;flex:none;gap:7px;padding:6px 0;align-items:stretch}
+ & .sms-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+ & .sms-date{display:flex;align-items:center;justify-content:center;align-self:stretch;gap:12px;color:var(--soft);font:530 11px/1.25 var(--sans)}
+ & .sms-date:before,& .sms-date:after{content:"";height:1px;width:26px;background:var(--hairline)}
+ & .sms-item.grouped:not(:first-child) .sms-date{display:none}
+ & .message-history .bubble{clip-path:none;max-width:90%;width:fit-content;padding:10px 14px;border:0;box-shadow:inset 0 1px #ffffff0f;border-radius:19px 19px 19px 5px;background:#35304b;font:440 14px/1.37 var(--sans);text-shadow:none;color:var(--pearl);text-align:left}
+ & .message-history .bubble.mine{background:var(--light);color:var(--deep);font-weight:500;align-self:flex-end;border-radius:19px 19px 5px}
+ & .reply-dock{display:grid;grid-template-columns:1fr;gap:7px;padding:10px 0 6px;margin-top:auto;border-top:1px solid var(--hairline);flex:none}
+ & .reply-dock>.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ & .reply-dock>.panel>p,& .reply-dock>.panel>[data-act^="nCounter:"],& .reply-dock>.panel>.sub+.btn{grid-column:1/-1}
+ & .reply-dock>.panel>.btn{justify-content:center;text-align:center;min-height:44px;text-wrap:balance}
+ & .reply-dock>button.btn{grid-column:auto;min-height:44px;padding:8px 14px;font:560 14px/1.3 var(--sans);border-radius:16px;text-shadow:none}
+ & .reply-dock>button.btn.choice{clip-path:none;background:linear-gradient(110deg,#3b2b44,#2c2238);color:#ffe0dc;box-shadow:inset 0 0 0 1px #ffbac755;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+ & .reply-dock>button.btn.choice svg{display:block;flex:none;color:var(--sun);width:16px;height:16px}
+ & .reply-dock>button.btn.ghost{color:#d1c5df;font-size:13px;background:none;box-shadow:none;justify-content:center;text-align:center}
+ & .reply-dock>.sub{font:500 12px/1.35 var(--sans);margin:0;color:#e3ddf2;text-align:center}
+ & .reply-dock>.chat-hint{display:flex;align-items:center;gap:9px;padding:0 7px;text-align:left;color:var(--soft);font:440 11.5px/1.35 var(--sans)}
+ & .chat-hint svg{width:17px;height:17px;color:var(--lav);flex:none}
+ & .mobile-pager{padding-top:2px;border-top:1px solid var(--hairline);gap:8px}
+ & .mobile-pager .btn{min-height:44px;padding:3px 4px;background:none;box-shadow:none;border:0;color:var(--sun);font:600 13px var(--sans)}
+ & .mobile-pager .btn:disabled{opacity:.5;color:var(--soft)}
+ & .mobile-pager .count{color:#e1dbeb;font:550 12px/1.65 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+ & .mobile-pager .count:focus{outline:none}
+}
+@media(max-height:700px){
+ #app#app.lunea main.px-ui.screen-messages{
+  padding:0 10px 2px;
+  & .mobile-chat-header{padding:4px 0;margin:0}
+  & .mobile-chat-header .face{width:35px;height:35px}
+  & .chat-heading .chat-contact-picker .btn,& .chat-heading strong{font-size:22px}
+  & .chat-contact-picker{margin-top:3px;padding:2px}
+  & .message-history{padding:2px 0;gap:4px}
+  & .sms-item{gap:4px}
+  & .sms-date{font-size:10px}
+  & .message-history .bubble{font-size:13px;line-height:1.3;padding:7px 10px;max-width:93%;border-radius:15px 15px 15px 4px}
+  & .message-history .bubble.mine{border-radius:15px 15px 4px}
+  & .mobile-page{gap:3px}
+  & .reply-dock{padding:5px 0 3px;gap:4px}
+  & .reply-dock>.panel{padding:6px;gap:4px}
+  & .reply-dock>.panel>p{margin:0;font:500 13px/1.3 var(--sans)}
+  & .reply-dock>button.btn{font-size:12px;padding:5px 10px}
+  & .reply-dock>.chat-hint{font-size:11px;line-height:1.23}
+ }
+}
+@media(max-height:500px){
+ #app#app.lunea main.px-ui.screen-messages{
+  & .mobile-chat-header{padding:0}
+  & .chat-contact-picker .btn{min-height:34px}
+  & .chat-contact-picker{margin:0}
+  & .reply-dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  & .reply-dock:has(.panel){padding:1px 0}
+  & .reply-dock>.panel{padding:3px}
+  & .reply-dock>.panel>p{font-size:11.5px}
+  & .reply-dock>.panel>.btn{padding:3px;min-height:36px;font-size:11.5px}
+  & .chat-empty svg{display:none}
+  & .reply-dock>button.btn.choice:only-of-type{grid-column:1/-1;justify-content:center;min-height:36px}
+  & .reply-dock>.panel~.chat-hint{display:none}
+  & .reply-dock>button.btn{padding:4px;text-align:center;justify-content:center;font-size:11.5px}
+  & .reply-dock>button.btn.choice svg,& .sms-date{display:none}
+  & .mobile-pager .btn{min-height:32px}
+  & .message-history .bubble{font-size:12px;padding:5px 8px;line-height:1.3}
+ }
+}
+@media(max-height:350px){
+ #app#app.lunea main.px-ui.screen-messages{
+  & .chat-empty{font-size:12px;max-width:none}
+  & .reply-dock>.panel{padding:1px;gap:2px}
+  & .reply-dock>.panel .chat-activity{display:none}
+ }
+}

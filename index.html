@@ -18,7 +18,7 @@
  #app #header:not([data-title-only=true]) .meta .civil-date{font-size:9px}
  #app #header:not([data-title-only=true]) .meta span{padding-inline:3px}
 }
-.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style><link rel="stylesheet" href="assets/pixel-hd/lunea.css"><link rel="stylesheet" href="assets/pixel-hd/mobile.css"></head><body><div id="app" class="lunea gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div>
+.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style><link rel="stylesheet" href="assets/pixel-hd/lunea.css"><link rel="stylesheet" href="assets/pixel-hd/mobile.css"><link rel="stylesheet" href="assets/pixel-hd/immersive.css"><link rel="stylesheet" href="assets/pixel-hd/chat.css"></head><body><div id="app" class="lunea gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div>
 <script>
 let N=null;const SAVE_KEY="afterglow-narrative-v2:"+location.pathname.replace(/index\.html$/,"");
 const sceneSlots=new Set(['cafe','apartment','atelier','roof','beach','books','restaurant','city','romance','room']);
@@ -40,8 +40,8 @@ const stage=(key,kind,loc=P[key].loc)=>'<div class="sprite-stage '+kind+'" data-
 const btn=(t,a,cls='',i='')=>`<button class="btn ${cls}" data-act="${esc(a)}">${i?ico(i):''}${esc(t)}</button>`;const tile=(t,d,a,i)=>`<button class="tile" data-act="${esc(a)}"><span class="icon">${ico(i)}</span><span><strong>${esc(t)}</strong><span class="desc">${esc(d)}</span></span><span class="tail">›</span></button>`;const title=(t,d='',back=true)=>`<div class="heading"><div>${back?`<button class="back" data-act="back">‹ Retour</button>`:''}<h1>${esc(t)}</h1>${d?`<p>${esc(d)}</p>`:''}</div></div>`;const panel=(t,body)=>`<section class="panel stack"><h2>${esc(t)}</h2>${body}</section>`;const personHero=()=>`<div class="hero sprite-hero">${stage(s.focus,'hero-stage')}<div class="hero-info"><span class="pill">${esc(person().tag)}</span><h1>${esc(person().short)}</h1><p>${esc(person().job)} · ${person().age} ans</p></div></div>`;const bars=(limit=5)=>labels.slice(0,limit).map((label,i)=>{
  const value=s.stats[s.focus][i];
  return `<div class="stat"><div class="row between"><span>${label}</span><span class="sub">${value}/100</span></div><div class="meter" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width:${value}%"></span></div></div>`;
-}).join('');const scene=(key,label,a)=>`<button class="memory" data-act="${esc(a)}">${img(key,'',label)}<span>${esc(label)} ›</span></button>`;const messageList=()=>N.M.thread(s.narrative,s.focus).map(m=>({...m,mine:m.from==='player'}));
-function toast(t){const notice=$('toast');notice.textContent=t;notice.title=t;notice.classList.remove('hidden');if(route==='title')$('header').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{notice.classList.add('hidden');notice.textContent='';notice.removeAttribute('title');if(route==='title')$('header').classList.add('hidden')},2500)}function go(r,reset=false){if(r==='moments')r='dates';if(s.narrative?.active&&!['dialog','scene','photo'].includes(r)){toast('Terminez la scène ou quittez-la explicitement.');return}leaveArrival(r);if(r==='messages'&&N){if(!contact(s.focus)){const k=keys.find(k=>contact(k)&&N.M.unreadCount(s.narrative,k)>0)||keys.find(contact);if(k)s.focus=k}readConversation();}if(route==='scene'&&r!=='scene')sceneContext=null;if(reset)trail=[];if(route!==r){if(r==='dates'){dateIndex=0;datePurpose='friendly';dateSlotIndex=0;}if(r==='guide'&&route!=='destination'){guZoom=1;guCenter={x:.5,y:.5};guDetails=false;}if(r==='profile')profileTab='relation';if(r==='memories'){albumFilter='all';albumPage=0;}if(r==='notes')journalFilter='all';if(r==='wallpapers')wallpaperPage=0;if(r==='inventory')inventoryPage=0;if(reset)trail=[];else trail.push(route);route=r}render()}function back(){if(s.narrative?.active&&route==='photo'){resumeGame();return}if(s.narrative?.active){if(s.narrative.active.context.kind==='prologue')return;cancelNarrative();return}const previous=route;if(previous==='scene')sceneContext=null;const nextRoute=trail.pop()|| (s.started?'companion':'title');leaveArrival(nextRoute);route=nextRoute;if(route==='messages')readConversation();if(previous==='memory'&&route==='memories'){mobileRoute='memories';mobileIndex=albumPage}render()}function tick(kind){s=N.tick(s,kind);save()}function raise(i,n){if(!s.narrative.met.includes(s.focus))throw Error('Rencontrez cette personne d’abord.');s=N.sync({...s,narrative:N.R.applyRelationEffect(s.narrative,{type:'relation',actor:s.focus,action:'score',dimension:['affinity','trust','attraction','complicity','commitment'][i],delta:n})})}function unlock(name,key=s.focus){if(!s.memories.some(m=>m.id===key+':'+name)){s.memories.push({id:key+':'+name,key,name,day:s.day});return true}return false}function status(k){const r=N.R.relationView(s.narrative,k);if(r.stage==='close'&&r.playerIntent==='friendly'&&r.npcIntent==='friendly')return 'Amitié';return ({unknown:'À rencontrer',known:'Connaissance',familiar:'Familiarité',close:'Complicité',approach:'Rapprochement',couple:'En couple',deep:'Relation profonde'})[r.stage]}function relationNotice(k){
+}).join('');const scene=(key,label,a)=>`<button class="memory" data-act="${esc(a)}">${img(key,'',label)}<span>${esc(label)} ›</span></button>`;const messageList=()=>N.M.thread(s.narrative,threadKey()).map(m=>({...m,mine:m.from==='player'}));
+function toast(t){const notice=$('toast');notice.textContent=t;notice.title=t;notice.classList.remove('hidden');if(route==='title')$('header').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{notice.classList.add('hidden');notice.textContent='';notice.removeAttribute('title');if(route==='title')$('header').classList.add('hidden')},2500)}function go(r,reset=false){if(r==='moments')r='dates';if(s.narrative?.active&&!['dialog','scene','photo'].includes(r)){toast('Terminez la scène ou quittez-la explicitement.');return}leaveArrival(r);if(r==='messages'&&N)readConversation();if(route==='scene'&&r!=='scene')sceneContext=null;if(reset)trail=[];if(route!==r){if(r==='dates'){dateIndex=0;datePurpose='friendly';dateSlotIndex=0;}if(r==='guide'&&route!=='destination'){guZoom=1;guCenter={x:.5,y:.5};guDetails=false;}if(r==='profile')profileTab='relation';if(r==='memories'){albumFilter='all';albumPage=0;}if(r==='notes')journalFilter='all';if(r==='wallpapers')wallpaperPage=0;if(r==='inventory')inventoryPage=0;if(reset)trail=[];else trail.push(route);route=r}render()}function back(){if(s.narrative?.active&&route==='photo'){resumeGame();return}if(s.narrative?.active){requestSceneExit();return}const previous=route;if(previous==='scene')sceneContext=null;const nextRoute=trail.pop()|| (s.started?'companion':'title');leaveArrival(nextRoute);route=nextRoute;if(route==='messages')readConversation();if(previous==='memory'&&route==='memories'){mobileRoute='memories';mobileIndex=albumPage}render()}function tick(kind){s=N.tick(s,kind);save()}function raise(i,n){if(!s.narrative.met.includes(s.focus))throw Error('Rencontrez cette personne d’abord.');s=N.sync({...s,narrative:N.R.applyRelationEffect(s.narrative,{type:'relation',actor:s.focus,action:'score',dimension:['affinity','trust','attraction','complicity','commitment'][i],delta:n})})}function unlock(name,key=s.focus){if(!s.memories.some(m=>m.id===key+':'+name)){s.memories.push({id:key+':'+name,key,name,day:s.day});return true}return false}function status(k){const r=N.R.relationView(s.narrative,k);if(r.stage==='close'&&r.playerIntent==='friendly'&&r.npcIntent==='friendly')return 'Amitié';return ({unknown:'À rencontrer',known:'Connaissance',familiar:'Familiarité',close:'Complicité',approach:'Rapprochement',couple:'En couple',deep:'Relation profonde'})[r.stage]}function relationNotice(k){
  const r=N.R.relationView(s.narrative,k);
  if(r.conflicts.length&&r.boundaries.length)return 'Un désaccord et une limite sont en cours. Les interactions romantiques sont suspendues.';
  if(r.conflicts.length)return 'Un désaccord reste à résoudre. Les interactions romantiques sont suspendues.';
@@ -147,9 +147,38 @@ const historicalGiftEntries=()=>Object.entries(s.flags||{}).flatMap(([id,value])
  if(!entry||typeof entry[1]!=='string'||!entry[1].trim())return [];
  return [{key,title:entry[0],detail:entry[1]}];
 }).reverse();
+function journalHTML(){
+ const entries=journalEntries().filter(e=>journalFilter==='all'||(e.participants||[e.key]).includes(journalFilter));
+ const filters=[['all','Tous'],...keys.map(k=>[k,P[k].short])].map(([k,t])=>`<button class="btn ${journalFilter===k?'primary':'ghost'}" data-act="journalFilter:${k}" aria-pressed="${journalFilter===k}">${esc(t)}</button>`).join('');
+ const rows=entries.map(e=>{
+  const names=(e.participants||[e.key]).map(k=>P[k].short).join(' · ');
+  const replay=Number.isInteger(e.historyIndex);
+  const content=`<span class="recall-icon">${ico(replay?'book':'gift')}</span><span class="recall-copy"><small>${esc(names)}</small><strong>${esc(e.title)}</strong><span>${esc(e.detail)}</span></span>`;
+  return replay?`<button class="note-entry" data-act="recall:${e.historyIndex}">${content}<span class="read-link">Relire ›</span></button>`:`<article class="note-entry">${content}</article>`;
+ }).join('');
+ const empty='<div class="empty-note">'+ico('book')+'Aucun souvenir écrit pour le moment.</div>';
+ return title('Journal')+'<div class="journal-filter" role="group" aria-label="Filtrer le journal">'+filters+'</div><div class="list journal-entries">'+(rows||empty)+'</div>';
+}
+function readMoment(index){
+ if(s.narrative.active||!Number.isInteger(index)||!$('modal').classList.contains('hidden'))return;
+ const event=s.narrative.history[index];
+ if(!event)return;
+ const lines=N.archivedLines(s.narrative,index).map(line=>{
+  const k=line.speaker;
+  const speaker=k==='player'?s.name:k==='narrator'?'Narration':line.known?P[k]?.short:['lily','raven'].includes(k)?'Inconnue':'Inconnu';
+  return {speaker,text:line.text};
+ });
+ if(!lines.length){toast('Ce passage ne peut pas être relu.');return}
+ const title=N.catalog.find(c=>c.id===event.scene)?.title;
+ showTranscript(lines,title||'Souvenir',humanTime(event.context.day,event.context.period));
+}
+function albumRecall(m){
+ const i=s.narrative.history.findIndex(h=>m.photo?m.photo.slot===h.slot&&m.photo.scene===h.scene:m.id===h.context.partner+':'+h.scene&&h.context.day===m.day);
+ return i<0?'':btn('Relire la scène','recall:'+i,'primary','book');
+}
 const journalEntries=()=>{
  const gifts=N.giftJournal(s.narrative);
- const entries=[...N.sharedJournal(s.narrative).map(e=>({key:e.partner,participants:e.participants,title:e.title,detail:N.C.formatCivilTime(e.day,e.period),slot:e.slot})),...gifts.map(e=>({key:e.actor,title:'Cadeau offert',detail:(shopItem(e.id)?.name||'Un petit présent')+' · '+N.C.formatCivilTime(Math.floor(e.slot/4)+1,e.slot%4),slot:e.slot}))];
+ const entries=[...N.sharedJournal(s.narrative).map(e=>({historyIndex:e.historyIndex,key:e.partner,participants:e.participants,title:e.title,detail:N.C.formatCivilTime(e.day,e.period),slot:e.slot})),...gifts.map(e=>({key:e.actor,title:'Cadeau offert',detail:(shopItem(e.id)?.name||'Un petit présent')+' · '+N.C.formatCivilTime(Math.floor(e.slot/4)+1,e.slot%4),slot:e.slot}))];
  return [...entries.sort((a,b)=>b.slot-a.slot),...historicalGiftEntries().filter(e=>e.title!=='Cadeau offert'||!gifts.some(g=>g.actor===e.key))];
 };
 const photoFrames=[{name:'Ivoire',color:'#F2E1CF'},{name:'Nuit',color:'#CBB8A8'},{name:'Cuivre',color:'#D39A72'}];
@@ -374,13 +403,17 @@ const canInvite=k=>keys.includes(k)&&rel(k).met&&contact(k)&&rel(k).closeness!==
 const destinationPartners=loc=>[...new Set(N.A.activityList().filter(a=>a.loc===loc&&canInvite(a.partner)).map(a=>a.partner))];
 const appointmentDue=()=>N.A.appointmentList(s.narrative).find(a=>a.status==='accepted'&&a.slot===N.W.worldSlot(s.day,s.period));
 const dueDescription=a=>'Un rendez-vous avec '+P[a.partner].short+' est prévu maintenant à '+locationName(a.loc)+'. En avançant, tu manqueras ce rendez-vous.';
+// Le fil ouvert par défaut ne change jamais le compagnon suivi.
+let openThread=null;
+function threadKey(){return openThread&&contact(openThread)?openThread:s.focus}
 function readConversation(){
- if(contact(s.focus)){s.narrative=N.M.markRead(s.narrative,s.focus);save()}
+ openThread=contact(s.focus)?s.focus:keys.find(k=>contact(k)&&N.M.unreadCount(s.narrative,k)>0)||keys.find(contact)||null;
+ if(openThread){s.narrative=N.M.markRead(s.narrative,openThread);save()}
  mobileLastReply=true;
 }
 function notifyReceived(before,fallback){
  const incoming=N.M.receivedSince(before,s.narrative);
- if(route==='messages'&&incoming.some(x=>x.actor===s.focus)){readConversation();render()}
+ if(route==='messages'&&incoming.some(x=>x.actor===threadKey())){readConversation();render()}
  const senders=[...new Set(incoming.map(x=>P[x.actor].short))];
  toast(senders.length?fallback+' · SMS : '+senders.join(', '):fallback);
 }
@@ -433,6 +466,11 @@ function openScene(loc,id=null){s=N.visit(s,loc,id);save();go('dialog')}
 function arrivalRoute(){return s.arrivalResume==='cafe'?'destination':s.arrivalResume}
 function leaveArrival(next){const target=arrivalRoute();if(target&&route===target&&(next!==target||(target==='destination'&&destinationId!=='cafe'))){s.arrivalResume=null;save()}}
 function resumeGame(){if(s.narrative.active){if(s.narrative.active.context.partner)s.focus=s.narrative.active.context.partner;go(s.narrative.active.context.appointmentId?'scene':'dialog',true);return}const target=arrivalRoute();if(target==='destination'){destinationId='cafe';destinationPartner=s.focus;}go(target||'companion',true)}
+function requestSceneExit(){
+ if(!s.narrative.active||N.openingInProgress(s.narrative))return;
+ pauseAuto();
+ confirmBox('Quitter la scène ?', 'Les choix en cours seront perdus. Aucun Glow ne sera débité.', 'leaveScene','Quitter la scène','Continuer la lecture');
+}
 function cancelNarrative(){const ctx=s.narrative.active?.context;if(!ctx||N.openingInProgress(s.narrative))return;applyNarrative(N.E.cancelScene(s.narrative));if(ctx.appointmentId)go('agenda',true);else if(visitable(ctx.loc)){destinationId=ctx.loc;destinationPartner=s.focus;go('destination',true)}else go('companion',true)}
 const PX_DISTRICTS={littoral:'Le Littoral','vieille-ville':'La Vieille Ville',lanternes:'Les Lanternes',ateliers:'Les Ateliers',hauts:'Les Hauts de Lunéa',pointe:'La Pointe des Veilleurs',gare:'La Gare'};
 const PX_DIMS={affinity:'Affinité',trust:'Confiance',attraction:'Attirance',complicity:'Complicité',commitment:'Engagement'};
@@ -475,25 +513,46 @@ function sceneTranscript(){
 }
 function openTranscript(){
  if(!s.narrative.active||!$('modal').classList.contains('hidden'))return;
- const lines=sceneTranscript(),modal=$('modal');
- let index=Math.max(0,lines.length-2);
- clearTimeout(mmAutoTimer);
+ showTranscript(sceneTranscript(),'Fil de la scène');
+}
+function showTranscript(lines,title,when=''){
+ const modal=$('modal');
+ let index=when?0:Math.max(0,lines.length-2);
+ pauseAuto();
  modalReturn=document.activeElement;
  modal.innerHTML=`<section class="panel stack transcript" role="dialog" aria-modal="true" aria-labelledby="log-title">
-  <div class="row between"><h2 id="log-title">Fil de la scène</h2><small></small></div>
+  <div class="row between"><h2 id="log-title">${esc(title)}</h2><small></small></div>
+  ${when?'<span class="recall-date">'+esc(when)+'</span>':''}
+  <div class="log-track" aria-hidden="true"><i></i></div>
   <div aria-live="polite" aria-atomic="true"><strong></strong><p></p></div>
   <div class="log-steps"><button class="btn" type="button">‹ Avant</button><button class="btn" type="button">Après ›</button></div>
-  ${btn('Reprendre','closeModal','primary')}
+  ${btn(when?'Fermer':'Reprendre','closeModal','primary')}
  </section>`;
  const [prev,next,resume]=modal.querySelectorAll('button');
  function show(){
   modal.querySelector('small').textContent=(index+1)+' / '+lines.length;
+  modal.querySelector('.log-track i').style.width=((index+1)*100/lines.length)+'%';
   modal.querySelector('strong').textContent=lines[index].speaker;
   modal.querySelector('p').textContent=lines[index].text;
   prev.disabled=index===0;next.disabled=index===lines.length-1;
  }
- prev.onclick=()=>{index--;show();if(prev.disabled)next.focus()};
- next.onclick=()=>{index++;show();if(next.disabled)prev.focus()};
+ function move(delta){
+  const to=index+delta;if(to<0||to>=lines.length)return;
+  index=to;show();
+  if(document.activeElement.disabled)(delta>0?prev:next).focus();
+ }
+ prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+ const reader=modal.querySelector('.transcript');
+ reader.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+ };
+ let startX;
+ reader.onpointerdown=e=>{if(e.isPrimary&&!e.target.closest('button'))startX=e.clientX};
+ reader.onpointercancel=()=>startX=null;
+ reader.onpointerup=e=>{
+  if(startX!=null&&Math.abs(e.clientX-startX)>48)move(e.clientX<startX?1:-1);
+  startX=null;
+ };
  show();
  modal.classList.remove('hidden');
  for(const id of ['header','main','nav'])$(id).inert=true;
@@ -524,7 +583,7 @@ function sceneHTML(){
  const plate=speaker?'<div class="speaker">'+esc(speaker)+(kind==='actor'&&known(b.speaker)&&rel(b.speaker).met?vnHearts(b.speaker):'')+'</div>':'';
  const box='<div class="speech vn-box is-'+kind+'" aria-live="polite" data-reveal="'+(fresh?reveal:0)+'">'+plate+'<p>'+words+'</p>'+(!b.terminal&&!b.choices.length?'<div class="vn-next-row"><button class="btn primary vn-next" data-act="nNext">Continuer</button></div>':'')+'</div>';
  const cd=fresh?Math.min(1400,reveal):0;
- const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?'Terminer':paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
+ const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?paidLabel('Première rencontre',N.ECONOMY.talk):paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
  const group=choices?'<div class="stack story-choices vn-choices" role="group" aria-label="Choix de dialogue">'+choices+'</div>':'';
  const fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
  return '<div class="vn'+(fresh&&reveal?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+actors+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
@@ -536,7 +595,9 @@ function vnLayout(vn){
 }
 function vnSettle(vn){
  vnLayout(vn);const panel=vn.querySelector('.vn-panel');if(!panel)return true;
- const ok=()=>panel.scrollHeight<=panel.clientHeight+1&&panel.getBoundingClientRect().top>=vn.getBoundingClientRect().top+38;
+ const ok=()=>panel.scrollHeight<=panel.clientHeight+1&&
+  panel.getBoundingClientRect().top>=vn.querySelector('.vn-top').getBoundingClientRect().bottom+3&&
+  [...panel.querySelectorAll('.vn-choices .btn')].every(b=>b.scrollHeight<=b.clientHeight+1);
  let fit=false;for(let d=0;d<=2&&!fit;d++){vn.dataset.density=String(d);fit=ok()}
  vn.style.setProperty('--panel-h',panel.offsetHeight+'px');return fit;
 }
@@ -584,24 +645,26 @@ function bindMobile(main){
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
 function openEncounter(){
- if(N.sleepRequired(s)){toast('Vous devez dormir avant la fin de la journée.');return}
  const due=appointmentDue(),k=s.focus;
  if(due){
   if(due.participants.includes(k)){destinationId=due.loc;destinationPartner=due.partner;go('destination');return}
   confirmBox('Rendez-vous prévu maintenant',P[due.partner].short+' vous attend à '+locationName(due.loc)+'.','encounterAgenda','Voir mon agenda','Fermer');return;
  }
  const next=N.W.nextEncounter(N.catalog,s.narrative,k,timeNow());
- if(next&&next.day===s.day&&next.period===s.period){
+ if(!N.sleepRequired(s)&&next&&next.day===s.day&&next.period===s.period){
   destinationId=next.loc;destinationPartner=k;go('destination');return;
  }
- const duty=N.W.scheduleAt(k,s.day,s.period),reason=duty.access==='away'?'Cette personne est absente.':duty.access==='busy'?'Cette personne est occupée.':duty.access==='private'?'Cette personne n’est pas disponible.':'Aucune conversation n’est disponible avec cette personne pour le moment.';
- const detail=next?' Prochaine rencontre possible : '+locationName(next.loc)+' · '+humanTime(next.day,next.period)+'.':' Aucun créneau narratif trouvé dans les sept prochains jours.';
- confirmBox('Rencontre indisponible',reason+detail,'encounterGuide','Ouvrir le Guide Urbain','Fermer');
+ const duty=N.W.scheduleAt(k,s.day,s.period),reason=N.sleepRequired(s)?'Il est temps de dormir.':duty.access==='away'?'Cette personne est absente.':duty.access==='busy'?'Cette personne est occupée.':duty.access==='private'?'Cette personne n’est pas disponible.':'Aucune conversation n’est disponible avec cette personne pour le moment.';
+ const detail=next?' Prochaine rencontre possible : '+locationName(next.loc)+' · '+humanTime(next.day,next.period)+'.':' Aucune rencontre prévue cette semaine.';
+ confirmBox('Retrouver '+P[k].short,reason+detail,'encounterGuide','Ouvrir le Guide Urbain','Fermer');
 }
 function sceneButtons(loc){const due=appointmentDue();if(due)return due.loc===loc?appointmentJoin(due,'Rejoindre le rendez-vous'):panel('Rendez-vous prévu','<p>'+esc(P[due.partner].short+' · '+locationName(due.loc))+'</p>'+btn('Mon agenda','go:agenda','primary','calendar'));return availableScenes(loc).map(x=>paidButton(x.scene.title,'nVisit:'+loc+':'+x.scene.id,N.sceneCost(x.context),x.scene.manual?'ghost':'','message')).join('')||'<p class="sub">Aucune rencontre disponible à ce moment.</p>'}
 function dateHTML(){
  const list=N.A.activityList().filter(a=>a.partner===s.focus),a=list[dateIndex%Math.max(1,list.length)];
- if(!a||!canInvite(s.focus))return title('Rendez-vous')+panel('Invitations','<p>Faites connaissance et échangez vos coordonnées avant de proposer une sortie.</p>'+btn('Rencontres','nav:encounters','primary'));
+ if(!a||!canInvite(s.focus)){
+  const hint=!rel(s.focus).met?'Rencontrez '+person().short+' avant de proposer une sortie.':!contact(s.focus)?'Échangez vos coordonnées pour envoyer une invitation.':'Passez encore un peu de temps ensemble avant de proposer une sortie.';
+  return title('Rendez-vous')+panel('Inviter '+person().short,'<p>'+esc(hint)+'</p>'+btn('Voir les possibilités de rencontre','dialog','primary','places')+btn('Rencontres','nav:encounters','ghost'));
+ }
  const pending=N.A.appointmentList(s.narrative).find(x=>x.partner===s.focus&&x.status==='proposed');
  if(pending)return title('Rendez-vous','Retrouver '+person().short)+panel('Invitation en cours','<p>'+esc(activityName(pending.activity)+' · '+humanTime(pending.day,pending.period))+'</p><p class="sub">Une proposition est déjà en cours avec cette personne.</p>'+btn('Voir les messages','msg:'+s.focus,'primary','message')+btn('Mon agenda','go:agenda','ghost','calendar'));
  const romanceAvailable=!a.host&&N.R.interactionAllowed(s.narrative,{kind:'date',partner:a.partner,interaction:'romantic'});
@@ -610,16 +673,36 @@ function dateHTML(){
  return title('Rendez-vous','Retrouver '+person().short)+'<div class="date-selector"><div class="date-showcase">'+img(a.loc,'',locationName(a.loc))+'<div class="date-caption"><h2>'+esc(a.title)+'</h2></div></div><div class="date-controls stack">'+relationNoticeHTML(s.focus)+list.map((x,i)=>btn(x.title,'datePick:'+i,i===dateIndex?'primary':'ghost')).join('')+btn('Amicale · 50 Glow','nPurpose:friendly',purpose==='friendly'?'primary':'ghost')+(romanceAvailable?btn('Romantique · 80 Glow','nPurpose:romantic',purpose==='romantic'?'primary':'ghost'):'')+(a.host?'<p class="sub">Hôte : '+esc(P[a.host].short)+'</p>':'')+slots.map((x,i)=>btn(humanTime(x.day,x.period),'nSlot:'+i,i===dateSlotIndex?'primary':'ghost')).join('')+(t?btn('Inviter (paiement au rendez-vous)','nInvite:'+a.id+':'+t.day+':'+t.period+':'+purpose,'primary','calendar'):'<p>Aucun créneau compatible actuellement.</p>')+btn('Mon agenda','go:agenda','ghost','calendar')+'</div></div>';
 }
 function messagesHTML(){
- const list=keys.filter(contact),k=s.focus;
- const picker=list.map(x=>{const unread=N.M.unreadCount(s.narrative,x);return '<button class="btn '+(x===k?'primary':'ghost')+'" data-act="msg:'+x+'" aria-pressed="'+(x===k)+'">'+esc(P[x].short)+(unread?' ('+unread+')':'')+'</button>'}).join('');
- if(!list.includes(k))return title('Messages')+'<div class="chat-contact-picker">'+picker+'</div>'+panel('Contacts','<p>Les coordonnées se débloquent lors des rencontres.</p>');
- const messages=messageList(),last=messages.findLast(x=>x.awaiting),opts=last?N.M.replyOptions(s.narrative,k,last.id):[],greeting=N.M.greetingStatus(s.narrative,k,timeNow());
+ const list=keys.filter(contact),k=threadKey(),active=list.includes(k);
+ const messages=active?messageList():[],single=active&&list.length===1;
+ const back='<button class="chat-return" aria-label="Retour" data-act="back">'+ico('back')+'</button>';
+ const picker=list.map(x=>{
+  const unread=N.M.unreadCount(s.narrative,x),selected=x===k;
+  const badge=unread?'<span class="chat-unread" aria-label="'+unread+' non lus">'+unread+'</span>':'';
+  return '<button class="btn '+(selected?'primary':'ghost')+'" data-act="msg:'+x+'" aria-pressed="'+selected+'"'+(single?' aria-label="Derniers messages de '+esc(P[x].name)+'"':'')+'>'+(single?esc(P[x].name):esc(P[x].short))+badge+'</button>';
+ }).join('');
+ const contacts='<div class="chat-contact-picker" role="group" aria-label="Conversations">'+picker+'</div>';
+ const identity=(active?img(k,'face'):'')+'<div class="chat-heading"><h1>Messages</h1>'+(single?contacts:active?'<strong>'+esc(P[k].name)+'</strong>':'')+'</div>';
+ const header='<div class="mobile-chat-header"><div class="chat-identity">'+back+identity+(active?'<span class="sms-count" aria-label="'+messages.length+' messages">'+ico('message')+messages.length+'</span>':'')+'</div>'+(!single&&list.length?contacts:'')+'</div>';
+ if(!active)return header+panel('Contacts','<p>Les coordonnées se débloquent lors des rencontres.</p>');
+ const last=messages.findLast(x=>x.awaiting),opts=last?N.M.replyOptions(s.narrative,k,last.id):[],greeting=N.M.greetingStatus(s.narrative,k,timeNow());
  const ap=N.A.appointmentList(s.narrative).filter(x=>x.partner===k&&x.status==='proposed'&&x.responder==='player');
- const actions=ap.map(x=>'<div class="panel stack"><p>'+esc(activityName(x.activity)+' · '+humanTime(x.day,x.period))+'</p>'+(N.A.checkAvailability(s.narrative,x.activity,x.purpose,x,{exclude:x.id}).ok?btn('Accepter','nRespond:'+x.id+':accept','primary'):'<p class="sub">Ce créneau n’est plus disponible.</p>')+btn('Décliner','nRespond:'+x.id+':decline','ghost')+N.A.nextOptions(s.narrative,x.activity,x.purpose,timeNow(),{exclude:x.id,limit:7}).filter(t=>(t.day!==x.day||t.period!==x.period)&&N.M.canReceiveInvitationReply(x.partner,timeNow(),t)).slice(0,1).map(t=>btn('Proposer '+humanTime(t.day,t.period),'nCounter:'+x.id+':'+t.day+':'+t.period)).join('')+'</div>').join('');
- return title('Messages')+'<div class="mobile-chat-header"><div class="row chat-identity">'+img(k,'face',person().short)+'<strong>'+esc(person().name)+'</strong></div><div class="chat-contact-picker">'+picker+'</div></div><div class="chat message-history">'+messages.map(m=>'<div class="bubble '+(m.mine?'mine':'')+'">'+esc(m.text)+'</div>').join('')+'</div><div class="reply-dock">'+actions+(N.M.pendingConversation(s.narrative,k)?'':opts.map(o=>btn(o.text,'nReply:'+last.id+':'+o.id,'choice')).join(''))+(last?btn('Terminer cet échange','nClose:'+last.id,'ghost'):greeting==='pending'?'<p class="sub">Réponse en attente.</p>':greeting==='ready'?(s.coins>=N.ECONOMY.greeting?btn('Bonjour · 5 Glow','nGreeting','choice'):'<p class="sub">Solde insuffisant pour initier un SMS (5 Glow).</p>'):greeting==='cooldown'?'<p class="sub">Vous avez déjà envoyé un bonjour récemment.</p>':'<p class="sub">Aucun nouvel échange disponible.</p>')+'<p class="sub">Pour avancer le temps : Travail dans Moi, ou Dormir dans Compagnon.</p></div>';
+ const actions=ap.map(x=>'<div class="panel stack"><p><span class="chat-activity">'+esc(activityName(x.activity))+' · </span>'+esc(humanTime(x.day,x.period))+'</p>'+(N.A.checkAvailability(s.narrative,x.activity,x.purpose,x,{exclude:x.id}).ok?btn('Accepter','nRespond:'+x.id+':accept','primary'):'<p class="sub">Ce créneau n’est plus disponible.</p>')+btn('Décliner','nRespond:'+x.id+':decline','ghost')+N.A.nextOptions(s.narrative,x.activity,x.purpose,timeNow(),{exclude:x.id,limit:7}).filter(t=>(t.day!==x.day||t.period!==x.period)&&N.M.canReceiveInvitationReply(x.partner,timeNow(),t)).slice(0,1).map(t=>btn('Proposer '+humanTime(t.day,t.period),'nCounter:'+x.id+':'+t.day+':'+t.period)).join('')+'</div>').join('');
+ const currentYear=N.C.civilDate(s.day).year;
+ const thread=messages.map((m,i)=>{
+  const day=Math.floor(m.slot/4)+1,date=N.C.civilDate(day);
+  const stamp=(date.dayOfMonth===1?'1er':date.dayOfMonth)+' '+date.monthName+(date.year===currentYear?'':' · année '+date.year)+' · '+periods[m.slot%4];
+  const grouped=i>0&&messages[i-1].slot===m.slot;
+  return '<div class="sms-item'+(grouped?' grouped':'')+'"><span class="sms-date">'+esc(stamp)+'</span><div class="bubble'+(m.mine?' mine':'')+'" role="group" aria-label="'+esc(m.mine?'Vous':P[k].short)+'">'+esc(m.text)+'</div></div>';
+ }).join('');
+ const replies=N.M.pendingConversation(s.narrative,k)?'':opts.map(o=>btn(o.text,'nReply:'+last.id+':'+o.id,'choice','arrow')).join('');
+ const close=last?btn('Terminer cet échange','nClose:'+last.id,'ghost'):greeting==='pending'?'<p class="sub">Réponse en attente.</p>':greeting==='ready'?(s.coins>=N.ECONOMY.greeting?btn('Bonjour · 5 Glow','nGreeting','choice','message'):'<p class="sub">Solde insuffisant pour initier un SMS (5 Glow).</p>'):greeting==='cooldown'?'<p class="sub">Vous avez déjà envoyé un bonjour récemment.</p>':'<p class="sub">Aucun nouvel échange disponible.</p>';
+ const hint='<p class="sub chat-hint">'+ico('moon')+'<span>Pour avancer le temps, choisissez Travail dans Moi, ou Dormir dans Compagnon.</span></p>';
+ const history=thread?'<div class="chat message-history" role="group" aria-label="Fil de discussion">'+thread+'</div>':'<p class="chat-empty">'+ico('message')+'<span>Votre premier échange avec '+esc(P[k].short)+' apparaîtra ici.</span></p>';
+ return header+history+'<div class="reply-dock" role="group" aria-label="Réponses">'+actions+replies+close+hint+'</div>';
 }
 function agendaHTML(){
- const aps=N.A.appointmentList(s.narrative).filter(x=>['accepted','proposed'].includes(x.status)),current=N.W.worldSlot(s.day,s.period);
+ const aps=N.A.appointmentList(s.narrative).filter(x=>['accepted','proposed'].includes(x.status)).sort((a,b)=>a.slot-b.slot),current=N.W.worldSlot(s.day,s.period);
  const rows=aps.map(x=>'<div class="panel stack"><strong>'+esc(P[x.partner].name+' · '+activityName(x.activity))+'</strong><span class="sub">'+esc(humanTime(x.day,x.period))+' · '+(x.status==='accepted'?'Accepté':'En attente')+'</span>'+(x.status==='accepted'&&x.slot===current?appointmentJoin(x,'Rejoindre'):x.status==='accepted'?'<p class="sub">Disponibilité à confirmer au créneau prévu.</p>':btn('Voir les messages','msg:'+x.partner,'ghost'))+btn('Annuler','nCancelDate:'+x.id,'ghost')+'</div>').join('');
  const events=N.City.eventCalendar(s.day,365).filter(x=>N.W.worldSlot(x.day,x.period)>=current).slice(0,6);
  return title('Agenda')+'<div class="stack agenda-layout">'+panel('Votre journée','<p>'+esc(humanTime(s.day,s.period))+'</p>'+'<p class="sub">'+(s.sleptDay===s.day?'Repos effectué aujourd’hui.':N.sleepRequired(s)?'Sommeil obligatoire maintenant.':'Prévoyez une période de sommeil.')+'</p>')+panel('Rendez-vous',rows||'<p>Aucun rendez-vous prévu.</p>')+panel('Événements de Lunéa',events.map(e=>'<div class="panel stack"><strong>'+esc(e.title)+'</strong><span class="sub">'+esc(humanTime(e.day,e.period)+' · '+locationName(e.loc))+'</span>'+(e.day===s.day&&e.period===s.period?btn('Y aller','guVisit:'+e.loc,'primary'):'')+'</div>').join(''))+btn('Planifier un rendez-vous','go:dates','primary','calendar')+'</div>';
@@ -664,7 +747,7 @@ function titleHTML(){
  const brand='<div class="mm-brand"><div class="orbit" aria-hidden="true"><i></i></div><h1>Afterglow</h1><p>Beyond Midnight</p></div>';
  const resume=cur?'<button class="mm-resume" data-act="continue"><span class="mm-resume-face" aria-hidden="true">'+mmFace(cur.k)+'</span><span class="mm-resume-text"><strong>Continuer</strong><small>'+esc(cur.when+' · '+P[cur.k].short)+'</small></span>'+ico('heart')+'</button>':'';
  const item=(t,a,i)=>'<button class="mm-item" data-act="'+a+'">'+ico(i)+'<span>'+esc(t)+'</span></button>';
- return '<div class="mm mm-title">'+art+brand+'<div class="mm-menu" role="group" aria-label="Menu principal">'+resume+item('Nouvelle partie','new','spark')+item('Charger','slots:load','book')+item('Options','go:settings','settings')+'</div><div class="mm-foot"><span>Version 2.3</span><span>Noctiloom Studio</span></div></div>';
+ return '<div class="mm mm-title">'+art+brand+'<div class="mm-menu" role="group" aria-label="Menu principal">'+resume+item('Nouvelle partie','new','spark')+item('Charger','slots:load','book')+item('Options','go:settings','settings')+'</div><div class="mm-foot"><span>Version 2.4</span><span>Noctiloom Studio</span></div></div>';
 }
 function createHTML(){
  const g=draft.gender==='m'?'m':'f';
@@ -711,10 +794,25 @@ function mmBindSettings(){
 }
 function mmReplayPreview(){const p=$('mm-preview-line');if(!p)return;p.classList.remove('is-playing');void p.offsetWidth;p.classList.add('is-playing')}
 /* Avance automatique et texte déjà lu : uniquement quand la réplique propose « Continuer » (jamais sur un choix ni la fin). */
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)pauseAuto();
+ else if($('modal').classList.contains('hidden'))mmSceneTimers();
+});
+function pauseAuto(){
+ clearTimeout(mmAutoTimer);
+ document.querySelector('.vn .auto-progress')?.remove();
+}
 function mmSceneTimers(){
- clearTimeout(mmAutoTimer);const m=vnMemo.next;
- if(!['dialog','scene'].includes(route)||!m||m.beat!==vnMemo.beat||!(s.settings.auto||m.skip))return;
+ pauseAuto();const m=vnMemo.next;
+ if(document.hidden||!$('modal').classList.contains('hidden')||!['dialog','scene'].includes(route)||!m||m.beat!==vnMemo.beat||!(s.settings.auto||m.skip))return;
  const delay=m.skip?450:Math.min(9000,m.reveal+1500+m.chars*28);
+ const button=document.querySelector('.vn [data-act="nNext"]');
+ if(!button)return;
+ if(!mmCalm()){
+  const bar=document.createElement('span');
+  bar.className='auto-progress';bar.setAttribute('aria-hidden','true');button.append(bar);
+  bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:delay,easing:'linear',fill:'both'});
+ }
  mmAutoTimer=setTimeout(()=>{if(['dialog','scene'].includes(route)&&vnMemo.beat===m.beat&&$('modal').classList.contains('hidden')&&!document.hidden)document.querySelector('.vn [data-act="nNext"]')?.click()},delay);
 }
 function mmReveal(b,a,fresh,beatKey){
@@ -726,13 +824,32 @@ function mmReveal(b,a,fresh,beatKey){
 }
 function mmLoadSlot(n,x){s={...x.state,settings:{...s.settings}};const ok=save();slotPick='';mmSlotCache=null;resumeGame();toast(ok?'Partie chargée · emplacement '+n:'Partie chargée en mémoire ; stockage indisponible')}
 function mmWriteSlot(n){try{localStorage.setItem(mmSlotKey(n),JSON.stringify({at:new Date().toISOString(),state:s}));mmSlotCache=null;slotPick=n;render();toast('Partie enregistrée · emplacement '+n)}catch(e){toast('Stockage local indisponible · export conseillé')}}
-/* Le sélecteur ne modifie que le personnage suivi, comme Rencontres. */
+/* Le créneau vient des mêmes règles que le bouton de rencontre. */
+function nextMeeting(){
+ const next=N.W.nextEncounter(N.catalog,s.narrative,s.focus,timeNow());
+ if(!next)return {label:'Disponibilités à venir',action:'Explorer',ready:false};
+ const now=next.day===s.day&&next.period===s.period;
+ const day=next.day===s.day?'Aujourd’hui':next.day===s.day+1?'Demain':N.C.civilDate(next.day).weekday;
+ const when=now?'Maintenant':day+' · '+periods[next.period];
+ return {label:when+' · '+locationName(next.loc),action:now?(rel(s.focus).met?'Parler':'Rencontrer'):'Horaires',ready:now};
+}
+function lastMoment(k){
+ const history=s.narrative.history;
+ const index=history.findLastIndex(h=>h.context.kind!=='message'&&h.context.participants.includes(k));
+ const scene=index>=0&&N.catalog.find(c=>c.id===history[index].scene);
+ return scene?{title:scene.title,index}:null;
+}
 function companionHTML(){
- const p=person(),unread=N.M.unreadCount(s.narrative),due=appointmentDue();
+ const p=person(),unread=N.M.unreadCount(s.narrative),due=appointmentDue(),rest=N.sleepRequired(s);
  const cast=keys.map(k=>`<button data-act="choose:${k}" aria-label="Suivre ${esc(P[k].name)}" aria-pressed="${s.focus===k}">${esc(P[k].short)}</button>`).join('');
  const message=orb('Messages','go:messages','message',false,unread);
- const sleep=orb(sleepLabel(),'sleep','moon',N.sleepRequired(s));
- const event=due?`<button class="due" data-act="go:agenda">${ico('calendar')}${esc(P[due.partner].short)} · Voir le rendez-vous</button>`:'';
+ const sleep=orb(sleepLabel(),'sleep','moon',rest);
+ const meeting=due?{label:'Maintenant · '+P[due.partner].short+' · '+locationName(due.loc),ready:true}:rest?{label:'Repos nécessaire',action:'Horaires',ready:false}:nextMeeting();
+ const mainAction=due
+  ?(due.participants.includes(s.focus)?orb('Y aller','dialog','places',true):orb('Agenda','go:agenda','places',true))
+  :orb(meeting.action,'dialog',meeting.ready?'message':'places',!rest);
+ const last=lastMoment(s.focus);
+ const detail=last?`<button class="last-moment" data-act="recall:${last.index}" aria-label="Relire la scène · ${esc(last.title)}">${ico('book')}<span>${esc(last.title)}</span><b>Relire ›</b></button>`:`<p class="sub">${esc(p.tag)}</p>`;
  return `<div class="hub-layout revamp-hub px-ui" data-focus="${s.focus}" style="--cast:${p.color}">
   <section class="cinematic" aria-label="Compagnon">
    ${stage(s.focus,'hub-visual')}
@@ -741,12 +858,11 @@ function companionHTML(){
    </div>
    <div class="rail">${message}${orb('Profil','go:profile','user')}${sleep}</div>
    <div class="hub-dock">
-    ${event}
-    <div class="hub-location">${ico('places')}${esc(p.place)}</div>
+    <div class="hub-location${meeting.ready?' available':''}">${ico(due?'calendar':'places')}${esc(meeting.label)}</div>
     <div class="row between"><h1 aria-live="polite">${esc(p.name)}</h1><span class="pill">${status(s.focus)}</span></div>
-    <p class="sub">${esc(p.tag)}</p>
+    ${detail}
     <div class="meter-group">${bars(2)}</div>
-    <div class="hub-actions">${orb('Parler','dialog','message',true)}${orb('Rendez-vous','go:dates','calendar')}${orb('Cadeau','gift','gift')}</div>
+    <div class="hub-actions">${mainAction}${orb(due?'Planifier':'Rendez-vous','go:dates','calendar')}${orb('Cadeau','gift','gift')}</div>
    </div>
   </section>
  </div>`;
@@ -758,7 +874,7 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
  case 'saves':html=savesHTML();break;
  case 'companion':html=companionHTML();break;
  case 'encounters':html=title('Rencontres','',false)+`<div class="grid encounter-grid px-ui">${keys.map(k=>`<button class="character encounter-card" style="--cast:${P[k].color}" data-act="choose:${k}"><span class="cast-label ${s.focus===k?'current':''}">${s.focus===k?'Compagnon actuel':esc(P[k].place)}</span>${pxCard(k)}<div class="info"><strong>${esc(P[k].name)}</strong><span class="cast-tag">${esc(P[k].tag)}</span><div class="encounter-status"><span class="pill">${status(k)}</span><span aria-hidden="true">›</span></div></div></button>`).join('')}</div>`;break;
- case 'profile':html=title(p.name)+`<div class="profile-layout px-ui" style="--cast:${p.color}"><div class="cinematic profile-portrait px-window">${img(s.focus,'profile-official')}<div class="portrait-caption"><span class="pill">${status(s.focus)}</span><p>${esc(p.job)} · ${p.age} ans</p></div></div><div class="profile-body"><div class="profile-tabs">${[['relation','Relation'],['about','Portrait'],['memories','Souvenirs']].map(([k,t])=>`<button class="btn ${profileTab===k?'primary':'ghost'}" data-act="profileTab:${k}" aria-pressed="${profileTab===k}">${t}</button>`).join('')}</div>${profileTab==='relation'?panel('Votre relation',relationNoticeHTML(s.focus)+bars()+btn('Discuter','dialog','primary','message')):profileTab==='about'?panel('À propos',`<p>${esc(rel(s.focus).met?(s.focus==='lily'&&!s.narrative.knowledge.player.includes('arc.lily.project')?'Libraire curieuse, imaginative et sensible.':p.desc):'Vous ne connaissez pas encore cette personne.')}</p><span class="sub">${esc(p.place)}</span>${(()=>{const a=N.P.visibleArc(s.narrative,s.focus,s.day);return a?'<p>'+esc(a.title+' · '+a.label)+'</p>':''})()}`+btn('Inviter','go:dates','primary','calendar')):panel('Moments partagés',s.memories.filter(m=>m.key===s.focus).map(m=>tile(m.name,N.C.formatCivilDate(m.day||1),'memory:'+s.memories.indexOf(m),'image')).join('')||'<p>Les premiers souvenirs viendront avec vos rencontres.</p>')}</div></div>`;break;
+ case 'profile':html=title(p.name)+`<div class="profile-layout px-ui" style="--cast:${p.color}"><div class="cinematic profile-portrait px-window">${img(s.focus,'profile-official')}<div class="portrait-caption"><span class="pill">${status(s.focus)}</span><p>${esc(p.job)} · ${p.age} ans</p></div></div><div class="profile-body"><div class="profile-tabs">${[['relation','Relation'],['about','Portrait'],['memories','Souvenirs']].map(([k,t])=>`<button class="btn ${profileTab===k?'primary':'ghost'}" data-act="profileTab:${k}" aria-pressed="${profileTab===k}">${t}</button>`).join('')}</div>${profileTab==='relation'?panel('Votre relation',relationNoticeHTML(s.focus)+bars()+btn(rel(s.focus).met?'Discuter':'Faire connaissance','dialog','primary','message')):profileTab==='about'?panel('À propos',`<p>${esc(rel(s.focus).met?(s.focus==='lily'&&!s.narrative.knowledge.player.includes('arc.lily.project')?'Libraire curieuse, imaginative et sensible.':p.desc):'Vous ne connaissez pas encore cette personne.')}</p><span class="sub">${esc(p.place)}</span>${(()=>{const a=N.P.visibleArc(s.narrative,s.focus,s.day);return a?'<p>'+esc(a.title+' · '+a.label)+'</p>':''})()}`+btn(canInvite(s.focus)?'Inviter':'Conditions d’invitation','go:dates','primary','calendar')):panel('Moments partagés',s.memories.filter(m=>m.key===s.focus).map(m=>tile(m.name,N.C.formatCivilDate(m.day||1),'memory:'+s.memories.indexOf(m),'image')).join('')||'<p>Les premiers souvenirs viendront avec vos rencontres.</p>')}</div></div>`;break;
   case 'dialog':html=sceneHTML();break;
   case 'dates':html=dateHTML();break;
   case 'scene':html=sceneHTML();break;
@@ -771,9 +887,9 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
   case 'messages':html=messagesHTML();break;
   case 'agenda':html=agendaHTML();break;
  case 'contacts':html=title('Contacts')+`<div class="list contact-list contact-directory">${keys.filter(contact).map(k=>`<section class="panel contact-entry" style="--cast:${P[k].color}"><button class="contact-profile" data-act="profile:${k}">${img(k,'face',P[k].short)}<span><strong>${esc(P[k].name)}</strong><span class="desc">${esc(P[k].job)}</span></span><span class="tail">›</span></button><button class="btn ghost contact-message" data-act="msg:${k}" aria-label="Écrire à ${esc(P[k].short)}">${ico('message')}</button></section>`).join('')}</div>`;break;
- case 'notes':{const entries=journalEntries().filter(e=>journalFilter==='all'||(e.participants||[e.key]).includes(journalFilter));html=title('Journal')+`<div class="journal-filter" role="group" aria-label="Filtrer le journal">${[['all','Tous'],...keys.map(k=>[k,P[k].short])].map(([k,t])=>`<button class="btn ${journalFilter===k?'primary':'ghost'}" data-act="journalFilter:${k}" aria-pressed="${journalFilter===k}">${esc(t)}</button>`).join('')}</div><div class="list journal-entries">${entries.map(e=>`<article class="note-entry" style="--cast:${P[e.key].color}"><strong>${esc((e.participants||[e.key]).map(k=>P[k].short).join(' · '))} · ${esc(e.title)}</strong><p>${esc(e.detail)}</p></article>`).join('')||`<div class="empty-note">${ico('book')}Aucun souvenir écrit pour le moment.</div>`}</div>`;break;}
+ case 'notes':html=journalHTML();break;
  case 'memories':{const locked=keys.filter(k=>!s.memories.some(m=>m.key===k));const open=s.memories.map((m,i)=>({m,i})).reverse();const cards=(albumFilter!=='locked'?open.map(({m,i})=>`<button class="memory album-card" data-act="memory:${i}">${pxMemoryImg(m,'',m.name)}<span class="album-caption"><strong>${esc(m.name)}</strong><small>${esc(N.C.formatCivilDate(m.day||1))}</small></span></button>`).join(''):'')+(albumFilter!=='open'?locked.map(k=>`<div class="memory album-card"><div class="locked" data-media-slot="Portrait verrouillé" data-media-key="${esc(k)}">${ico('lock')}</div><span class="album-caption"><strong>${esc(P[k].short)}</strong><small>À découvrir</small></span></div>`).join(''):'');html=title('Souvenirs','',false)+`<div class="album-toolbar"><div class="album-header"><span class="pill">${s.memories.length} souvenir${s.memories.length===1?'':'s'}</span>${btn('Photomaton','go:photo','small primary','camera')}</div><div class="album-tabs" role="group" aria-label="Filtrer les souvenirs">${[['all','Tous'],['open','Découverts'],['locked','À découvrir']].map(([k,t])=>`<button class="btn ${albumFilter===k?'primary':'ghost'}" data-act="albumFilter:${k}" aria-pressed="${albumFilter===k}">${t}</button>`).join('')}</div></div><div class="gallery album-gallery">${cards||'<p class="empty-note wide">Aucun souvenir dans cette catégorie.</p>'}</div>`;break;}
- case 'memory':{const m=s.memories[memoryIndex],photo=photoData(m);html=title(m?.name||'Souvenir')+`<div class="cols memory-layout">${m?(photo?photoPrint(photo.key,photo.frame,photo.gender,photo.name,photo.participants,photo.loc,photo.period):`<div class="hero memory-visual">${pxMemoryImg(m,'',m.name)}</div>`):'<div class="empty-note">Ce souvenir n’est pas disponible.</div>'}${panel('Détails',m?`<p>${esc(P[m.key]?.name||'Souvenir')} · ${esc(N.C.formatCivilDate(m.day||1))}</p>${photo?`<span class="sub">Cadre ${photoFrames[photo.frame].name}${photo.loc?' · '+esc(locationName(photo.loc))+' · '+esc(periods[photo.period]):' · Souvenir ancien'}</span>`:''}`:btn('Album','nav:memories','primary','image'))}</div>`;break;}
+ case 'memory':{const m=s.memories[memoryIndex],photo=photoData(m);html=title(m?.name||'Souvenir')+`<div class="cols memory-layout">${m?(photo?photoPrint(photo.key,photo.frame,photo.gender,photo.name,photo.participants,photo.loc,photo.period):`<div class="hero memory-visual">${pxMemoryImg(m,'',m.name)}</div>`):'<div class="empty-note">Ce souvenir n’est pas disponible.</div>'}${panel('Détails',m?`<p>${esc(P[m.key]?.name||'Souvenir')} · ${esc(N.C.formatCivilDate(m.day||1))}</p>${photo?`<span class="sub">Cadre ${photoFrames[photo.frame].name}${photo.loc?' · '+esc(locationName(photo.loc))+' · '+esc(periods[photo.period]):' · Souvenir ancien'}</span>`:''}`+albumRecall(m):btn('Album','nav:memories','primary','image'))}</div>`;break;}
  case 'photo':html=photoHTML();break;
  case 'me':html=title('Moi','',false)+`<div class="stack personal-layout"><div class="me-card" data-media-slot="Décor" data-media-key="room">${playerPortrait()}<div><h2>${esc(s.name)}</h2></div></div><div class="me-menu" role="group" aria-label="Mon espace personnel">${tile('Appartement',s.room,'go:apartment','home')}${tile('Garde-robe',s.outfit,'go:wardrobe','shirt')}${tile('Inventaire','Mes objets','inventoryOpen:all','gift')}${tile('Travail',N.sleepRequired(s)?'Sommeil obligatoire':N.workCount(s)>=N.ECONOMY.workLimit?'2/2 · Reprise demain':'+'+N.workReward(s)+' Glow · '+N.workCount(s)+'/2','work','coin')}</div></div>`;break;
  case 'apartment':html=title('Appartement')+`<div class="cols life-layout apartment-layout" style="--personal-color:${roomColor()}"><div class="life-scene personal-room">${img('room','','Appartement')}<div class="personal-caption"><span class="personal-swatch"></span><strong>${esc(s.room)}</strong><small>Aperçu d’ambiance</small></div></div>${panel('Choisir une ambiance',`<div class="grid room-options" role="group" aria-label="Ambiances">${[...baseRoomNames,...SHOP_CATALOG.items.filter(x=>x.shop==='decor'&&!baseRoomNames.includes(x.room)&&owned(x.id)).map(x=>x.room)].map(x=>`<button class="style-card" data-act="room:${esc(x)}" aria-pressed="${s.room===x}">${ico('home')}<strong>${esc(x)}</strong><small>${s.room===x?'Actuelle':owned(roomItem(x)?.id)?'Possédée':'80 Glow'}</small></button>`).join('')}</div>${btn('Mes ambiances','inventoryOpen:decor','ghost','home')}`)}</div>`;break;
@@ -798,7 +914,7 @@ function confirmBox(title,description,action,acceptLabel='Confirmer',cancelLabel
  $('modal').classList.remove('hidden');for(const id of ['header','main','nav'])$(id).inert=true;
  $('modal').querySelector('[data-act="closeModal"]').focus();
 }
-function closeModal(){if($('modal').querySelector('.transcript'))mmSceneTimers();pendingImport=null;$('modal').classList.add('hidden');$('modal').innerHTML='';for(const id of ['header','main','nav'])$(id).inert=false;if(modalReturn?.isConnected)modalReturn.focus();modalReturn=null}
+function closeModal(){const resume=$('modal').querySelector('.transcript')||modalHas('leaveScene');pendingImport=null;$('modal').classList.add('hidden');$('modal').innerHTML='';for(const id of ['header','main','nav'])$(id).inert=false;if(modalReturn?.isConnected)modalReturn.focus();modalReturn=null;if(resume)mmSceneTimers()}
 function parseSave(raw){
  const x=typeof raw==='string'?JSON.parse(raw):raw,record=o=>o&&typeof o==='object'&&!Array.isArray(o);
  if(!record(x)||x.version!==2||typeof x.started!=='boolean'||typeof x.name!=='string'||!keys.includes(x.focus)||!Number.isInteger(x.day)||x.day<1||!Number.isInteger(x.period)||x.period<0||x.period>3||!Number.isSafeInteger(x.coins)||x.coins<0||!keys.every(k=>Array.isArray(x.stats?.[k])&&x.stats[k].length===5&&x.stats[k].every(n=>Number.isFinite(n)&&n>=0&&n<=100))||!Array.isArray(x.memories)||!Array.isArray(x.appointments)||!x.memories.every(m=>record(m)&&keys.includes(m.key)&&typeof m.name==='string')||!x.appointments.every(a=>record(a)&&keys.includes(a.k)&&Number.isInteger(a.day)&&a.day>=1&&Number.isInteger(a.period)&&a.period>=0&&a.period<4)||!record(x.flags)||!record(x.messages)||!keys.every(k=>!Object.hasOwn(x.messages,k)||(Array.isArray(x.messages[k])&&x.messages[k].every(m=>record(m)&&typeof m.text==='string'&&typeof m.mine==='boolean'))))throw Error('Sauvegarde invalide');
@@ -813,6 +929,11 @@ function act(action){
  if(!N)return;
  if($('modal').querySelector('.transcript')){if(action==='closeModal')closeModal();return}
  if(s.narrative.active&&['scene','dialog'].includes(route)){
+  if(modalHas('leaveScene')){
+   if(action==='leaveScene'){closeModal();cancelNarrative()}
+   else if(action==='closeModal')closeModal();
+   return;
+  }
   if(action==='nTranscript'){openTranscript();return}
   if(action==='nAuto'){
    s.settings.auto=!s.settings.auto;
@@ -824,7 +945,7 @@ function act(action){
 case 'nVisit':guarded(()=>{const [loc,id]=v.split(':');openScene(loc,id)});break;
  case 'nNext':case 'nChoice':guarded(()=>{applyNarrative(N.E.advanceScene(N.catalog,s.narrative,a==='nNext'?null:v));mobileIndex=0;render()});break;
  case 'nFinish':guarded(()=>{const prologue=s.narrative.active.scene==='prologue.arrival',before=s.narrative;s=N.finish(s);save();if(prologue)resumeGame();else {go('companion',true);notifyReceived(before,'Scène enregistrée')}});break;
- case 'nCancel':cancelNarrative();break;
+ case 'nCancel':requestSceneExit();break;
  case 'nPurpose':{const activity=N.A.activityList().filter(a=>a.partner===s.focus)[dateIndex];if(v==='romantic'&&(!activity||activity.host||!N.R.interactionAllowed(s.narrative,{kind:'date',partner:s.focus,interaction:'romantic'})))break;datePurpose=v==='romantic'?'romantic':'friendly';dateSlotIndex=0;render();break;}
  case 'nSlot':dateSlotIndex=i;render();break;
  case 'nInvite':guarded(()=>{const [activityId,day,period,purpose]=v.split(':');applyNarrative(N.M.inviteByText(s.narrative,{activityId,purpose,time:{day:Number(day),period:Number(period)}},timeNow()));go('messages')});break;
@@ -832,9 +953,9 @@ case 'nVisit':guarded(()=>{const [loc,id]=v.split(':');openScene(loc,id)});break
  case 'nCounter':guarded(()=>{const [id,day,period]=v.split(':');applyNarrative(N.M.replyToInvitation(s.narrative,id,'counter',timeNow(),{day:Number(day),period:Number(period)}));render()});break;
  case 'nCancelDate':guarded(()=>{applyNarrative(N.M.cancelByText(s.narrative,v,timeNow()));render()});break;
  case 'nAttend':guarded(()=>{s=N.attend(s,v);save();go('scene')});break;
- case 'nGreeting':guarded(()=>{s=N.greet(s,s.focus);save();render()});break;
- case 'nReply':guarded(()=>{const [id,choice]=v.split(':');applyNarrative(N.M.reply(s.narrative,s.focus,id,choice,timeNow()));render()});break;
- case 'nClose':guarded(()=>{applyNarrative(N.M.closeExchange(s.narrative,s.focus,v));render()});break;
+ case 'nGreeting':guarded(()=>{s=N.greet(s,threadKey());save();render()});break;
+ case 'nReply':guarded(()=>{const [id,choice]=v.split(':');applyNarrative(N.M.reply(s.narrative,threadKey(),id,choice,timeNow()));render()});break;
+ case 'nClose':guarded(()=>{applyNarrative(N.M.closeExchange(s.narrative,threadKey(),v));render()});break;
  case 'guZoom':guSetZoom(guZoom*(i>0?1.5:1/1.5));break;
 case 'guReset':guZoom=1;guCenter={x:.5,y:.5};guDetails=false;render();break;
 case 'guCluster':{const group=guItems().filter(d=>v.split(',').includes(d.id));if(!group.length)break;if(guZoom>=4||group.length===1){guList=true;guSelected=group[0].id;guPage=Math.floor(guItems().findIndex(d=>d.id===guSelected)/guPageSize());render();break}guCenter={x:group.reduce((sum,d)=>sum+d.anchor.xPercent,0)/group.length/100,y:group.reduce((sum,d)=>sum+d.anchor.yPercent,0)/group.length/100};guZoom=Math.min(4,guZoom*1.65);guDraw();break}
@@ -895,6 +1016,7 @@ case 'giftStockConfirm':{const [id,k]=v.split(':');if(!['companion','inventory']
 case 'giftConfirm':if(route==='companion'&&v===s.focus&&modalHas(action)){closeModal();guarded(()=>completeGift(v))}break;
 case 'sleep':case 'work':requestAdvance(a);break;
  case 'advanceConfirm':if(['sleep','work'].includes(v)&&!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();advanceTimeAction(v)}break;
+case 'recall':readMoment(i);break;
 case 'memory':if(Number.isInteger(i)&&s.memories[i]){if(route==='memories')albumPage=mobileIndex;memoryIndex=i;go('memory')}break;
 case 'frame':photoFrame=(photoFrame+1)%3;render();break;
 case 'photoFrame':if(Number.isInteger(i)&&i>=0&&i<photoFrames.length){photoFrame=i;render()}break;

@@ -1,5 +1,5 @@
 import * as E from "./engine.mjs";
-import {applyMemoryEffect} from "./memory.mjs";
+import {applyMemoryEffect,memoryMatches} from "./memory.mjs";
 import {messageTopics} from "./message-content.mjs";
 import * as W from "./world.mjs";
 import * as A from "./appointments.mjs";
@@ -216,12 +216,57 @@ function preparePhoto(s,{frame,mode}){
 }
 // Player-facing journal: one record per lived encounter, including co-present
 // hosts, never the NPCs' private memory store.
+const scenesById=new Map(catalog.map(scene=>[scene.id,scene]));
+const isShared=h=>Array.isArray(h?.context?.participants)&&h.context.participants.length>0&&h.context.kind!=="message";
 export function sharedJournal(n){
- return n.history.filter(h=>h.context.participants.length>0&&h.context.kind!=="message").map(h=>({
-  scene:h.scene,slot:h.slot,day:h.context.day,period:h.context.period,
+ return n.history.flatMap((h,historyIndex)=>isShared(h)?[{
+  historyIndex,scene:h.scene,slot:h.slot,day:h.context.day,period:h.context.period,
   participants:[...h.context.participants],partner:h.context.partner??h.context.participants[0],
-  title:catalog.find(x=>x.id===h.scene)?.title??"Rencontre"
- })).reverse();
+  title:scenesById.get(h.scene)?.title??"Rencontre"
+ }]:[]).reverse();
+}
+
+// Read the recorded path, without applying effects or rechecking today's
+// relationship gates. A changed agreement must not erase a historical choice.
+export function archivedLines(n,index){
+ if(!Array.isArray(n?.history)||!Number.isSafeInteger(index)||index<0)return [];
+ const h=n.history[index],scene=scenesById.get(h?.scene);
+ if(!isShared(h)||!scene||!Array.isArray(h.choices)||h.choices.some(c=>!c?.node||!c.id)||!Array.isArray(n.emotionalMemory?.events))return [];
+ const {kind,day,period,loc,participants}=h.context;
+ if(kind!==scene.kind||!scene.locations.includes(loc)||!scene.periods.includes(period)||
+    !Number.isSafeInteger(day)||day<1||day>1000000||h.slot!==W.worldSlot(day,period)||
+    participants.length!==scene.participants.length||!scene.participants.every(k=>participants.includes(k)))return [];
+
+ // Meet effects take effect only after a scene ends. During the introduction,
+ // use exactly the same per-line reveal rules as the live dialogue.
+ const met=new Set();
+ for(let i=0;i<index;i++){
+  const prior=n.history[i],ending=scenesById.get(prior?.scene)?.nodes[prior?.ending];
+  if(!ending?.end||!Number.isSafeInteger(prior.slot)||prior.slot<0||prior.slot>h.slot)return [];
+  for(const effect of ending.effects??[])if(effect.type==="meet")met.add(effect.actor);
+ }
+ // The catalogue permits only value-based memory variants. Exclude the
+ // current scene's terminal memories as well as anything learned later.
+ const events=n.emotionalMemory.events.filter(e=>e&&e.slot<h.slot);
+ const past={met:[...met],emotionalMemory:{events},active:{scene:h.scene,choices:h.choices,node:scene.start}};
+ const text=line=>line.textVariants?.find(v=>memoryMatches(past,v.memory,h.slot))?.text??line.text;
+ const lines=[];
+ let cursor=0;
+ while(past.active.node){
+  const node=past.active.node,beat=scene.nodes[node],speaker=beat.speaker;
+  const known=speaker==="narrator"||speaker==="player"||identityRevealed(past,speaker);
+  lines.push({speaker,text:text(beat),known});
+  if(beat.end)return node===h.ending&&cursor===h.choices.length?lines:[];
+  if(beat.choices){
+   const chosen=h.choices[cursor++];
+   if(chosen?.node!==node)return [];
+   const option=beat.choices.find(c=>c.id===chosen.id);
+   if(!option)return [];
+   lines.push({speaker:"player",text:text(option),known:true});
+   past.active.node=option.next;
+  }else past.active.node=beat.next;
+ }
+ return [];
 }
 // Structural integrity, not an anti-cheat replay of the entire game.
 export function validateNarrative(n,day,period){
@@ -234,7 +279,7 @@ export function validateNarrative(n,day,period){
  const unique=x=>new Set(x).size===x.length;
  const sameCast=(x,y)=>Array.isArray(x)&&x.length===y.length&&unique(x)&&x.every(k=>y.includes(k));
  const numberId=(id,prefix)=>typeof id==="string"&&id.startsWith(prefix)&&/^[1-9][0-9]*$/.test(id.slice(prefix.length))?Number(id.slice(prefix.length)):NaN;
- const defs=new Map(catalog.map(s=>[s.id,s])),activities=new Map(A.activityList().map(a=>[a.id,a])),topics=new Map(messageTopics.map(t=>[t.id,t]));
+ const defs=scenesById,activities=new Map(A.activityList().map(a=>[a.id,a])),topics=new Map(messageTopics.map(t=>[t.id,t]));
  ok(obj(n)&&n.version===1&&Array.isArray(n.met)&&unique(n.met)&&n.met.every(k=>actors.includes(k))&&obj(n.knowledge)&&people.every(k=>strings(n.knowledge[k])),"personnages");
  ok(obj(n.relations)&&actors.every(k=>{
   const r=n.relations[k];return obj(r)&&obj(r.scores)&&["affinity","trust","attraction","complicity","commitment"].every(x=>Number.isFinite(r.scores[x])&&r.scores[x]>=0&&r.scores[x]<=100)&&["known","familiar","close"].includes(r.closeness)&&["undecided","friendly","romantic"].includes(r.playerIntent)&&["undecided","friendly","romantic"].includes(r.npcIntent)&&["none","couple","deep"].includes(r.bond)&&(r.agreement===undefined||(["exclusive","nonexclusive"].includes(r.agreement)&&r.bond!=="none"))&&typeof r.contact==="boolean"&&strings(r.boundaries)&&strings(r.conflicts)&&(r.bond==="none"||r.closeness==="close"&&r.playerIntent==="romantic"&&r.npcIntent==="romantic");

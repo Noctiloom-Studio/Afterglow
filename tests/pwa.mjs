@@ -71,11 +71,11 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v61'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v61');return (await cache.keys()).map(x=>x.url)});
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v62'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v62');return (await cache.keys()).map(x=>x.url)});
  assert.deepEqual(cached.filter(x=>artwork.test(x)),[]);
  for(const path of precache)assert.ok(cached.includes(new URL(path,url).href),'cached '+path);
- for(const path of ['src/narrative/runtime.mjs','src/narrative/engine.mjs','src/narrative/city-calendar.mjs','assets/ui/glass-horizon/runtime.css','assets/gps/guide.css','assets/pixel-hd/menu.css','assets/pixel-hd/lunea.css','assets/pixel-hd/mobile.css','assets/pixel-hd/fonts/cormorant-garamond-latin-600-normal.woff2','assets/pixel-hd/fonts/dm-sans-latin-wght-normal.woff2'])assert.ok(precache.includes('./'+path),path);
+ for(const path of ['src/narrative/runtime.mjs','src/narrative/engine.mjs','src/narrative/city-calendar.mjs','assets/ui/glass-horizon/runtime.css','assets/gps/guide.css','assets/pixel-hd/menu.css','assets/pixel-hd/lunea.css','assets/pixel-hd/mobile.css','assets/pixel-hd/immersive.css','assets/pixel-hd/chat.css','assets/pixel-hd/fonts/cormorant-garamond-latin-600-normal.woff2','assets/pixel-hd/fonts/dm-sans-latin-wght-normal.woff2'])assert.ok(precache.includes('./'+path),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
 
  // Guide Urbain : la liste des destinations reste jouable sans fond de carte.

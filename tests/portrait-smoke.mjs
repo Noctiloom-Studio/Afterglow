@@ -31,7 +31,9 @@ try {
   assert.equal(await page.locator('.journal-filter button').count(),5);
   await page.evaluate(()=>act('journalFilter:noah'));
   assert.ok(await page.locator('.screen-notes .note-entry').count()>0);
-  assert.ok((await page.locator('.screen-notes .note-entry strong').allTextContents()).every(t=>t.startsWith('Noah · ')));
+  assert.ok(await page.locator('.screen-notes .note-entry').evaluateAll(rows=>rows.every(row=>
+    row.querySelector('small')?.textContent.split(' · ').includes('Noah')&&row.querySelector('strong')?.textContent.trim()
+  )));
   await page.evaluate(()=>act('go:agenda'));
   assert.ok(await page.locator('.civil-date').count());
   assert.equal(await page.evaluate(()=>N.A.appointmentList(s.narrative).some(a=>a.status==='completed')),true);
