@@ -15,7 +15,7 @@ try {
  for(const [width,height] of sizes){
   const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   page.on('pageerror',e=>failures.push(width+'x'+height+' JS: '+e.message));
-  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/title-lunea.webp'))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
+  page.on('request',r=>{if(r.resourceType()==='image'||/\.(?:webp|png|jpe?g|avif|gif|svg)$/i.test(new URL(r.url()).pathname))failures.push(width+'x'+height+' unexpected artwork request: '+r.url())});
   await page.goto(url);
   await seedNarrative(page);
   await page.evaluate(()=>act('go:phone'));
@@ -45,7 +45,7 @@ try {
   assert.ok(photoIndex>=0);
   await page.evaluate(()=>act('nav:memories'));
   await page.evaluate(i=>act('memory:'+i),photoIndex);
-  assert.equal(await page.locator('.screen-memory .photo-cells img').count(),4);
+  assert.equal(await page.locator('.screen-memory .photo-cells .media-slot:empty:not([src])').count(),4);
   assert.equal(await page.evaluate(i=>{const copy=JSON.parse(JSON.stringify(s));copy.memories[i].photo.frame=99;try{parseSave(JSON.stringify(copy));return false}catch{return true}},photoIndex),true);
   assert.equal(await page.evaluate(i=>parseSave(JSON.stringify(s)).memories[i].photo.frame,photoIndex),0);
   await page.evaluate(()=>act('back'));
@@ -111,6 +111,7 @@ try {
     if(p)await page.evaluate(()=>$('main').mobileTurn?.(1));
     const issues=await page.evaluate(()=>{
      const bad=[],main=document.getElementById('main'),nav=document.getElementById('nav');
+     if(document.querySelector('img[src],img[srcset],picture source[srcset],.media-slot:not(:empty)'))bad.push('illustration active');
      const viewport={width:window.innerWidth,height:window.innerHeight};
      const shown=e=>e.getClientRects().length>0&&!e.closest('[hidden],.hidden');
      for(const e of document.querySelectorAll('button[data-act],input,select')){
@@ -131,7 +132,7 @@ try {
     if(issues.length)failures.push(width+'x'+height+' '+name+' page '+(p+1)+': '+issues.join('; '));
     const measured=await page.evaluate(()=>[...document.querySelectorAll('main [data-media-slot]')].filter(el=>el.getClientRects().length&&!el.closest('[hidden],.hidden')).map(el=>{
      const r=el.getBoundingClientRect(),st=getComputedStyle(el);
-     return {kind:el.dataset.mediaSlot,key:el.dataset.mediaKey,asset:el.dataset.mediaAsset,width:Math.round(r.width),height:Math.round(r.height),ratio:r.height?Number((r.width/r.height).toFixed(3)):null,fit:el.tagName==='IMG'?st.objectFit:'cover'};
+     return {kind:el.dataset.mediaSlot,key:el.dataset.mediaKey,asset:el.dataset.mediaAsset,width:Math.round(r.width),height:Math.round(r.height),ratio:r.height?Number((r.width/r.height).toFixed(3)):null,fit:st.objectFit};
     }));
     slots.push({viewport:{width,height},route:name,page:p+1,slots:measured});
     if(width===390&&height===844)await page.screenshot({path:'qa-wireframe/'+name+'-'+(p+1)+'.png'});
@@ -141,6 +142,6 @@ try {
   await page.close();
  }
 }finally{await browser.close()}
-await writeFile('qa-wireframe/dimensions.json',JSON.stringify({units:'CSS px',note:'Rendered slot bounds, not source asset sizes. Background and contained sprite may share bounds; object-fit remains in effect.',screens:slots},null,2));
+await writeFile('qa-wireframe/dimensions.json',JSON.stringify({units:'CSS px',note:'Empty slot bounds in CSS pixels.',screens:slots},null,2));
 assert.equal(failures.length,0,failures.join('\n'));
-console.log('Copper Midnight: 27 routes x 4 portrait viewports passed');
+console.log('Afterglow: 27 routes x 4 portrait viewports passed');

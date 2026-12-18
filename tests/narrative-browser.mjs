@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {resolve,sep,extname} from "node:path";
 import {chromium} from "playwright";
 const root=resolve("."),mime={".html":"text/html",".css":"text/css",".mjs":"text/javascript",".js":"text/javascript",".json":"application/json",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
-const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname)),f=p===root?resolve(root,"index.html"):p;if(!f.startsWith(root+sep)){res.writeHead(403).end();return}res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"}).end(await readFile(f))}catch{res.writeHead(404).end()}});
+const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname)),f=p===root?resolve(root,"index.html"):p;if(!f.startsWith(root+sep)){res.writeHead(403).end();return}const body=await readFile(f);res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"}).end(body)}catch{res.writeHead(404).end()}});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const url="http://127.0.0.1:"+server.address().port+"/",browser=await chromium.launch({headless:true});
 try{
@@ -53,7 +53,10 @@ try{
  assert.doesNotMatch(await page.locator("main .heading").textContent(),/Noah/);
  await click("nNext");
  assert.equal(await page.locator(".speaker").textContent(),"Inconnu");
- assert.equal(await page.locator(".cast-sprite").getAttribute("alt"),"Inconnu");
+ // Before the introduction the empty portrait must not disclose a name.
+ const portrait=page.locator(".cast-sprite");
+ assert.equal(await portrait.getAttribute("aria-hidden"),"true");
+ assert.equal(await portrait.evaluate(el=>el.matches("span.media-slot:empty:not([alt],[title],[aria-label],[aria-labelledby])")),true);
  assert.equal(await page.locator('[data-act="nCancel"]').count(),0);
  await page.keyboard.press("Escape");
  assert.equal(await page.evaluate(()=>s.narrative.active.scene),"first.noah.morning");

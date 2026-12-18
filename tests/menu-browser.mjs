@@ -1,39 +1,45 @@
-// Menu principal 2.1 : écran titre, nouvelle partie en un écran, emplacements de sauvegarde, options branchées.
+// Menu principal 2.3 : écran titre, nouvelle partie en un écran, emplacements de sauvegarde, options branchées.
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {resolve,sep,extname} from "node:path";
 import {chromium} from "playwright";
 const root=resolve("."),mime={".html":"text/html",".css":"text/css",".mjs":"text/javascript",".js":"text/javascript",".json":"application/json",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"}
-const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname)),f=p===root?resolve(root,"index.html"):p;if(!f.startsWith(root+sep)){res.writeHead(403).end();return}res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"}).end(await readFile(f))}catch{res.writeHead(404).end()}});
+const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname)),f=p===root?resolve(root,"index.html"):p;if(!f.startsWith(root+sep)){res.writeHead(403).end();return}const data=await readFile(f);res.writeHead(200,{"Content-Type":mime[extname(f)]||"application/octet-stream"}).end(data)}catch{res.writeHead(404).end()}});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const url="http://127.0.0.1:"+server.address().port+"/",browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"}),errors=[],missing=[];
  page.on("pageerror",e=>errors.push(String(e)));
- page.on("response",r=>{if(r.status()>=400)missing.push(r.status()+" "+r.url())});
- page.on("request",r=>{const p=new URL(r.url()).pathname;if(/\/assets\/(characters|scenes)\//.test(p))missing.push("legacy artwork "+p)});
+ page.on("response",r=>{if(r.status()>=400&&!r.url().endsWith("/favicon.ico"))missing.push(r.status()+" "+r.url())});
+ page.on("request",r=>{const p=new URL(r.url()).pathname;if(r.resourceType()==="image"||/\.(?:webp|png|jpe?g|avif|gif|svg)$/i.test(p))missing.push("artwork "+p)});
  await page.goto(url);await page.locator('[data-act="new"]').waitFor();
  const acts=()=>page.locator("main [data-act]:visible").evaluateAll(n=>n.map(e=>e.dataset.act));
 
- // Écran titre : visuel pixel HD, logo, menu sans doublon de reprise.
- const title=await page.locator(".mm-title").evaluate(el=>{const k=el.querySelector(".mm-key"),r=el.getBoundingClientRect(),m=el.querySelector(".mm-menu").getBoundingClientRect(),b=el.querySelector(".mm-brand").getBoundingClientRect();return {src:k.getAttribute("src"),crisp:k.classList.contains("px-crisp"),fit:getComputedStyle(k).objectFit,logo:el.querySelector("h1 img")?.alt,menuBottom:m.bottom<=r.bottom,brandTop:b.top-r.top<40,menuLow:m.top>r.top+r.height*.4}});
- assert.equal(title.src,"assets/pixel-hd/scenes/title-lunea.webp");
- assert.equal(title.crisp,true);assert.equal(title.fit,"cover");assert.equal(title.logo,"Afterglow");
+ // Écran titre : cadre vide, logotype en texte et menu sans doublon de reprise.
+ const title=await page.locator(".mm-title").evaluate(el=>{
+  const slot=el.querySelector(".mm-key"),r=el.getBoundingClientRect(),m=el.querySelector(".mm-menu").getBoundingClientRect(),b=el.querySelector(".mm-brand").getBoundingClientRect();
+  return {empty:slot.matches('.media-slot:empty:not([src])'),key:slot.dataset.mediaKey,logo:el.querySelector("h1").textContent,menuBottom:m.bottom<=r.bottom,brandTop:b.top-r.top<40,menuLow:m.top>r.top+r.height*.4};
+ });
+ assert.ok(title.empty);assert.equal(title.key,"title");assert.equal(title.logo,"Afterglow");
  assert.ok(title.menuBottom&&title.brandTop&&title.menuLow,"title layout "+JSON.stringify(title));
  assert.deepEqual(await acts(),["new","slots:load","go:settings"]);
 
- // Nouvelle partie : un seul écran, aperçu en calques, prénom conservé d'un onglet à l'autre.
+ // Nouvelle partie : un seul écran, emplacement vide, prénom conservé d'un onglet à l'autre.
  await page.locator('[data-act="new"]').click();
  assert.equal(await page.evaluate(()=>route),"create");
- const layers=()=>page.locator(".mm-av img").evaluateAll(n=>n.map(e=>e.getAttribute("src")));
- assert.deepEqual(await layers(),["assets/pixel-hd/avatars/f-base.webp","assets/pixel-hd/avatars/f-skin-2.webp","assets/pixel-hd/avatars/f-hair-brun.webp","assets/pixel-hd/avatars/f-eyes-noisette.webp"]);
+ const avatar=page.locator(".mm-av.media-slot:empty:not([src])");
+ const appearance=()=>page.locator('[data-act][role=radio][aria-checked=true]').evaluateAll(els=>els.map(e=>e.dataset.act));
+ assert.equal(await avatar.getAttribute("data-media-key"),"avatarF");
+ assert.deepEqual(await appearance(),["gender:f","hair:Brun","eye:Noisette","tone:2"]);
  for(const a of ["gender:m","hair:Roux","eye:Vert","tone:0"])await page.locator(`[data-act="${a}"]:visible`).click();
- assert.deepEqual(await layers(),["assets/pixel-hd/avatars/m-base.webp","assets/pixel-hd/avatars/m-skin-0.webp","assets/pixel-hd/avatars/m-hair-roux.webp","assets/pixel-hd/avatars/m-eyes-vert.webp"]);
+ assert.equal(await avatar.getAttribute("data-media-key"),"avatarM");
+ assert.deepEqual(await appearance(),["gender:m","hair:Roux","eye:Vert","tone:0"]);
  assert.equal(await page.locator('[data-act="hair:Roux"]').getAttribute("aria-checked"),"true");
  await page.locator('[data-act="createTab:identity"]').click();await page.fill("#name","Sacha");
  await page.locator('[data-act="createTab:meet"]').click();await page.locator('[data-act="pref:Femmes"]').click();
- assert.equal(await page.locator(".mm-cast img").count(),4,"the four romances stay visible");
+ assert.equal(await page.locator(".mm-cast .media-slot:empty").count(),4);
+ assert.deepEqual(await page.locator(".mm-cast small:visible").allTextContents(),["Esteban","Raven","Noah","Lily"]);
  await page.locator('[data-act="start"]:visible').click();
  assert.deepEqual(await page.evaluate(()=>[s.name,s.gender,s.hair,s.eye,s.tone,s.preference,s.focus,route]),["Sacha","m","Roux","Vert",0,"Femmes","raven","dialog"]);
 

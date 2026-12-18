@@ -10,17 +10,28 @@ assert.equal(inventory.icons.length,31);
 for(const item of [...inventory.assets,...inventory.icons,...inventory.sprites])await access(resolve(root,item.path));
 const worker=await readFile(resolve(root,'sw.js'),'utf8');
 const shell=worker.match(/const shell=(\[[^\n]*\]);/)?.[1];assert.ok(shell);
-for(const match of shell.matchAll(/['"](\.\/[^'"]+)['"]/g))await access(resolve(root,match[1]));
+const precache=JSON.parse(shell);
+const artwork=/\.(?:png|webp|gif|svg|jpe?g|avif)(?:[?#]|$)/i;
+for(const path of precache){
+ assert.doesNotMatch(path,artwork);
+ await access(resolve(root,path));
+}
 console.log('Repository hygiene: retired assets absent, production inventory and precache paths exist');
 const url=process.argv[2]||'http://127.0.0.1:8082/';
 const browser=await chromium.launch();
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
- const page=await context.newPage();await page.goto(url);
+ const page=await context.newPage();
+ const imageRequests=new Set();
+ page.on('request',req=>{
+  const path=new URL(req.url()).pathname;
+  if((req.resourceType()==='image'||artwork.test(path))&&!path.includes('/assets/app-icons/'))imageRequests.add(path);
+ });
+ await page.goto(url);
  const details=await page.evaluate(async()=>{
   const link=document.querySelector('link[rel=manifest]'),manifest=await (await fetch(link.href)).json();
   const icons=[];
-  for(const item of [...manifest.icons,{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:'180x180'}]){const response=await fetch(new URL(item.src,link.href));const bitmap=await createImageBitmap(await response.blob());icons.push({declared:item.sizes,actual:bitmap.width+'x'+bitmap.height});bitmap.close()}
+  for(const item of manifest.icons){const response=await fetch(new URL(item.src,link.href));const bitmap=await createImageBitmap(await response.blob());icons.push({declared:item.sizes,actual:bitmap.width+'x'+bitmap.height});bitmap.close()}
   return {manifest,icons}
  });
  assert.equal(details.manifest.id,'/Afterglow/');assert.equal(details.manifest.display,'fullscreen');assert.equal(details.manifest.scope,'./');assert.equal(details.manifest.start_url,'./');
@@ -32,14 +43,14 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await context.setOffline(true);await page.reload();await page.locator('[data-act="new"]').waitFor();
- assert.equal(await page.locator('.mm-key').getAttribute('src'),'assets/pixel-hd/scenes/title-lunea.webp');
- assert.deepEqual(await page.evaluate(async()=>{const out=[];for(const f of ['assets/pixel-hd/scenes/title-lunea.webp','assets/pixel-hd/ui/logo.webp','assets/pixel-hd/avatars/f-base.webp']){const img=new Image();img.src=new URL(f,document.baseURI).href;await img.decode();out.push([img.naturalWidth,img.naturalHeight])}return out}),[[507,900],[313,100],[203,380]]);
+ assert.equal(await page.locator('img[src],img[srcset],picture source[srcset]').count(),0);
+ assert.ok(await page.evaluate(()=>[...document.styleSheets].some(sheet=>sheet.href?.endsWith('/assets/pixel-hd/mobile.css'))));
  await context.setOffline(false);
  // Real user gesture; mock rejection verifies graceful fallback without changing viewport.
  await page.evaluate(()=>{window.fullscreenCalls=0;Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:true});document.documentElement.requestFullscreen=()=>{window.fullscreenCalls++;return Promise.reject(new Error('blocked'))}});
  await page.evaluate(()=>render());
  assert.equal(await page.locator('.title-fullscreen').count(),0);
- await page.locator('.mm-key').click({position:{x:120,y:150},force:true});
+ await page.locator('.mm-title').click({position:{x:8,y:8},force:true});
  assert.equal(await page.evaluate(()=>window.fullscreenCalls),1);
  assert.equal(await page.evaluate(()=>route),'title');
  assert.equal(await page.locator('#toast').evaluate(el=>el.classList.contains('hidden')),true,'automatic refusal is silent');
@@ -60,39 +71,31 @@ try{
  assert.deepEqual(temporal.map(x=>x.accent),['#E4C1AD','#E7D1A8','#E9BC9D','#E7C49B']);
  assert.deepEqual(temporal.map(x=>x.outerPeriod),['morning','afternoon','evening','night']);
  assert.deepEqual(temporal.map(x=>x.outerColor),['#506575','#3F6874','#674B60','#27394B']);
- const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v59'));
- const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v59');return (await cache.keys()).map(x=>x.url)});
- for(const path of ["src/narrative/runtime.mjs","src/narrative/engine.mjs","src/narrative/city-calendar.mjs","assets/ui/glass-horizon/controls/controls.css","assets/ui/glass-horizon/surfaces/surfaces.css","assets/ui/glass-horizon/navigation/navigation.css","assets/ui/glass-horizon/runtime.css","assets/ui/glass-horizon/romance/romance.css","assets/ui/glass-horizon/signature/signature.css","assets/gps/guide.css","assets/ui/portrait-display.css","assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
+ const cacheNames=await page.evaluate(()=>caches.keys());assert.ok(cacheNames.includes('afterglow-shell-v61'));
+ const cached=await page.evaluate(async()=>{const cache=await caches.open('afterglow-shell-v61');return (await cache.keys()).map(x=>x.url)});
+ assert.deepEqual(cached.filter(x=>artwork.test(x)),[]);
+ for(const path of precache)assert.ok(cached.includes(new URL(path,url).href),'cached '+path);
+ for(const path of ['src/narrative/runtime.mjs','src/narrative/engine.mjs','src/narrative/city-calendar.mjs','assets/ui/glass-horizon/runtime.css','assets/gps/guide.css','assets/pixel-hd/menu.css','assets/pixel-hd/lunea.css','assets/pixel-hd/mobile.css','assets/pixel-hd/fonts/cormorant-garamond-latin-600-normal.woff2','assets/pixel-hd/fonts/dm-sans-latin-wght-normal.woff2'])assert.ok(precache.includes('./'+path),path);
  assert.ok(!cached.some(x=>x.includes('/assets/ui/copper-midnight/')||x.endsWith('/copper-midnight-assets.css')));
- // Menu 2.1 : feuille du menu, titre, logo, médaillon et calques d'avatar hors ligne.
- for(const path of ['assets/pixel-hd/lunea.css','assets/pixel-hd/fonts/cormorant-garamond-latin-600-normal.woff2','assets/pixel-hd/fonts/dm-sans-latin-wght-normal.woff2','assets/pixel-hd/menu.css','assets/pixel-hd/scenes/title-lunea.webp','assets/pixel-hd/ui/logo.webp','assets/pixel-hd/ui/emblem.webp','assets/pixel-hd/avatars/f-base.webp','assets/pixel-hd/avatars/m-hair-roux.webp','assets/pixel-hd/avatars/f-skin-4.webp','assets/pixel-hd/avatars/m-eyes-vert.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),'cached '+path);
- // RV-01/RV-02 : scènes et écrans pixel HD disponibles hors ligne (feuilles, manifeste, décors, sprites et bustes).
- for(const path of ['assets/pixel-hd/scene.css','assets/pixel-hd/manifest.js','assets/pixel-hd/scenes/cafe-morning.webp','assets/pixel-hd/scenes/restaurant-evening.webp','assets/pixel-hd/scenes/lunea-bay.webp','assets/pixel-hd/characters/raven.webp','assets/pixel-hd/characters/lily.webp','assets/pixel-hd/screens.css','assets/pixel-hd/characters/raven-bust.webp','assets/pixel-hd/characters/noah-bust.webp','assets/pixel-hd/ui.css','assets/pixel-hd/characters/lily-face.webp','assets/pixel-hd/characters/esteban-face.webp','assets/pixel-hd/characters/raven-blink.webp','assets/pixel-hd/characters/lily-glow.webp','assets/pixel-hd/characters/noah-bust-blush.webp','assets/pixel-hd/scenes/apartment-midnight-night.webp'])assert.ok(cached.some(x=>x.endsWith('/'+path)),path);
 
- // Guide Urbain: all four approved WebP files, interaction, and offline cache.
+ // Guide Urbain : la liste des destinations reste jouable sans fond de carte.
  await page.evaluate(()=>{go('phone',true);act('go:guide')});
  assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('data-act'),'nav:phone');
  const snapshot=await page.evaluate(()=>JSON.stringify(s));
- await page.evaluate(()=>{guList=false;guDetails=false;guZoom=1;render()});
- await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
- assert.equal(await page.locator('.gu-plane > img.gu-raster').count(),1);
- assert.equal(await page.locator('.gu-plane > *').count(),1,'one map layer only');
- assert.equal(await page.locator('.gu-schematic,.gu-fallback-label').count(),0);
- assert.equal(await page.locator('.gu-map-loading:visible').count(),0);
- const mapFit=await page.evaluate(()=>{const m=document.querySelector('.gu-map'),p=m.querySelector('.gu-plane'),b=m.getBoundingClientRect(),r=p.getBoundingClientRect();return {w:b.width,h:b.height,iw:r.width,ih:r.height,ratio:r.width/r.height,card:document.querySelector('.gu-card').hidden}});
- assert.ok(mapFit.iw>=mapFit.w-1&&mapFit.ih>=mapFit.h-1);
- assert.ok(Math.abs(mapFit.ratio-.75)<.01);assert.ok(mapFit.card);
+ assert.equal(await page.locator('img.gu-raster[src]').count(),0);
  await page.evaluate(()=>toast('Le temps avance'));
  const statusBox=await page.evaluate(()=>{const t=$('toast').getBoundingClientRect(),h=$('header').getBoundingClientRect(),m=$('main').getBoundingClientRect();return {inHeader:$('toast').parentElement===$('header'),inside:t.top>=h.top-1&&t.bottom<=h.bottom+1,noOverlap:t.bottom<=m.top+1}});
  assert.ok(statusBox.inHeader&&statusBox.inside&&statusBox.noOverlap);
 
- await page.locator('[data-act="guZoom:1"]').click();
- assert.ok(await page.evaluate(()=>guZoom>1));
- await page.locator('[data-act="guReset"]').click();
- assert.equal(await page.evaluate(()=>guZoom),1);
+ if(await page.locator('.gu-map').isVisible()){
+  await page.locator('[data-act="guZoom:1"]').click();
+  assert.ok(await page.evaluate(()=>guZoom>1));
+  await page.locator('[data-act="guReset"]').click();
+  assert.equal(await page.evaluate(()=>guZoom),1);
+  await page.locator('[data-act="guView"]').click();
+ }
  await page.locator('#gu-category').selectOption('commerce');
- await page.locator('[data-act="guView"]').click();
- assert.equal(await page.locator('.gu-map,.gu-raster').count(),0,'list mode must not construct a map');
+ assert.ok(await page.locator('.gu-list').isVisible());
  assert.equal(await page.locator('.gu-card .btn').count(),1);
  await page.locator('#gu-category').selectOption('rdv');
  await page.locator('[data-act="guSelect:beach"]').click();
@@ -119,21 +122,14 @@ try{
  await page.evaluate(()=>{destinationPartner='lily';act('destinationDate:beach')});
  assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeInvalidInvite);
  assert.equal(await page.evaluate(()=>route),'destination');
- await page.evaluate(()=>{go('guide');guList=false;render()});
- for(let i=0;i<4;i++){await page.evaluate(i=>{while(s.period!==i)tick(N.workBlock(s)?'sleep':'work');render()},i);await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));const dim=await page.locator('.gu-raster').evaluate(e=>[e.naturalWidth,e.naturalHeight]);assert.deepEqual(dim,[1086,1448]);assert.equal(await page.locator('.gu-plane > *').count(),1);assert.equal(await page.locator('.gu-raster').getAttribute('src'),await page.evaluate(()=>GU.map.sources[s.period]));}
+ await page.evaluate(()=>go('guide'));
  await context.setOffline(true);
- await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');render()});
- await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
+ for(let i=0;i<4;i++){
+  await page.evaluate(i=>{while(s.period!==i)tick(N.workBlock(s)?'sleep':'work');render()},i);
+  assert.ok(await page.locator('#gu-category').isVisible());
+  assert.equal(await page.locator('img.gu-raster[src]').count(),0);
+ }
  await context.setOffline(false);
- // Simulate an unavailable raster, without modifying saved progression or anchors.
- const beforeMapError=await page.evaluate(()=>JSON.stringify(s));
- await page.evaluate(()=>document.querySelector('.gu-raster').dispatchEvent(new Event('error')));
- assert.equal(await page.locator('.gu-map,.gu-raster').count(),0);
- assert.equal(await page.locator('.gu-list:visible').count(),1);
- assert.equal(await page.evaluate(()=>JSON.stringify(s)),beforeMapError);
- await page.locator('[data-act="guView"]').click();
- await page.waitForFunction(()=>document.querySelector('.gu-map')?.classList.contains('gu-has-map'));
- assert.equal(await page.locator('.gu-plane > *').count(),1);
 
  // Commerce: cancel, purchase, one-time ownership, night closure and inventory normalization in v2.
  await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');go('guide');act('guVisit:fashion');act('shopEnter:fashion')});
@@ -189,8 +185,8 @@ try{
  await page.evaluate(()=>{while(s.period!==0)tick(N.workBlock(s)?'sleep':'work');go('guide');act('guVisit:decor');act('shopEnter:decor');act('shopBuy:room-coast');act('shopBuyConfirm:room-coast');act('inventoryOpen:decor');act('equipItem:room-coast')});
  assert.equal(await page.evaluate(()=>s.room),'Maison du littoral');
  await page.evaluate(()=>{go('guide');act('guVisit:digital');act('shopEnter:digital');act('shopBuy:wall-morning');act('shopBuyConfirm:wall-morning');act('go:wallpapers');act('equipItem:wall-morning');go('phone',true)});
- assert.equal(await page.locator('.phone-launcher').getAttribute('data-media-asset'),'assets/gps/maps/lunea-morning.webp');
- assert.equal(await page.locator('.phone-launcher.has-custom-wallpaper').count(),1);
+ assert.equal(await page.evaluate(()=>s.wallpaper),'wall-morning');
+ assert.equal(await page.locator('.phone-launcher img[src]').count(),0);
  const persistedCustomization=await page.evaluate(()=>({room:s.room,outfit:s.outfit,wallpaper:s.wallpaper,inventory:s.inventory}));
  assert.ok(await page.evaluate(()=>{parseSave(JSON.stringify(s));return true}),'PWA state must be valid before reload');
  await page.reload();
@@ -206,6 +202,7 @@ try{
  assert.equal(await page.evaluate(()=>s.narrative.active),null);
  assert.equal(await page.locator('[data-act="go:moments"]').count(),0);
  assert.equal(await page.locator('[data-act="go:dates"]').count(),1);
+ assert.deepEqual([...imageRequests],[]);
  await context.close();
- console.log('Manifest, four PNG dimensions, offline shell and fullscreen fallback verified');
+ console.log('Manifest, PWA icons, image-free offline shell and fullscreen fallback verified');
 }finally{await browser.close()}

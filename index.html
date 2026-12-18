@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#151E2B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Afterglow"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/apple-touch-icon.png"><title>Afterglow — Beyond Midnight</title><link rel="stylesheet" href="assets/ui/tokens.css"><link rel="stylesheet" href="assets/ui/layout.css"><link rel="stylesheet" href="assets/ui/copper-midnight.css"><link rel="stylesheet" href="assets/ui/glass-horizon/controls/controls.css"><link rel="stylesheet" href="assets/ui/glass-horizon/surfaces/surfaces.css"><link rel="stylesheet" href="assets/ui/glass-horizon/navigation/navigation.css"><link rel="stylesheet" href="assets/ui/glass-horizon/runtime.css"><link rel="stylesheet" href="assets/ui/glass-horizon/romance/romance.css"><link rel="stylesheet" href="assets/ui/glass-horizon/signature/signature.css"><link rel="stylesheet" href="assets/gps/guide.css"><link rel="stylesheet" href="assets/ui/portrait-display.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10101e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Afterglow"><link rel="icon" href="data:,"><link rel="manifest" href="manifest.webmanifest"><title>Afterglow — Beyond Midnight</title><link rel="stylesheet" href="assets/ui/tokens.css"><link rel="stylesheet" href="assets/ui/layout.css"><link rel="stylesheet" href="assets/ui/copper-midnight.css"><link rel="stylesheet" href="assets/ui/glass-horizon/controls/controls.css"><link rel="stylesheet" href="assets/ui/glass-horizon/surfaces/surfaces.css"><link rel="stylesheet" href="assets/ui/glass-horizon/navigation/navigation.css"><link rel="stylesheet" href="assets/ui/glass-horizon/runtime.css"><link rel="stylesheet" href="assets/ui/glass-horizon/romance/romance.css"><link rel="stylesheet" href="assets/ui/glass-horizon/signature/signature.css"><link rel="stylesheet" href="assets/gps/guide.css"><link rel="stylesheet" href="assets/ui/portrait-display.css">
 <link rel="stylesheet" href="assets/pixel-hd/scene.css">
 <link rel="stylesheet" href="assets/pixel-hd/screens.css">
 <link rel="stylesheet" href="assets/pixel-hd/ui.css">
@@ -18,11 +18,10 @@
  #app #header:not([data-title-only=true]) .meta .civil-date{font-size:9px}
  #app #header:not([data-title-only=true]) .meta span{padding-inline:3px}
 }
-.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style><link rel="stylesheet" href="assets/pixel-hd/lunea.css"></head><body><div id="app" class="lunea gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div><script src="assets/pixel-hd/manifest.js"></script>
+.story-art .dialog-stage>img{width:100%;height:100%;object-fit:contain}.date-controls{min-height:0}</style><link rel="stylesheet" href="assets/pixel-hd/lunea.css"><link rel="stylesheet" href="assets/pixel-hd/mobile.css"></head><body><div id="app" class="lunea gh-controls gh-surfaces gh-navigation gh-romance gh-signature" data-gh-period="night"><header id="header"></header><main id="main"></main><nav id="nav" aria-label="Navigation principale"></nav><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="modal" class="modal hidden"></div></div>
 <script>
 let N=null;const SAVE_KEY="afterglow-narrative-v2:"+location.pathname.replace(/index\.html$/,"");
-const SPRITES={"esteban":"assets/characters/sprites/esteban-valdes.png","raven":"assets/characters/sprites/raven-moreau.png","noah":"assets/characters/sprites/noah-bennett.png","lily":"assets/characters/sprites/lily-andersen.png"};
-const A={"esteban":"assets/characters/esteban.webp","raven":"assets/characters/raven.webp","noah":"assets/characters/noah.webp","lily":"assets/characters/lily.webp","cafe":"assets/scenes/cafe.webp","apartment":"assets/scenes/apartment.webp","atelier":"assets/scenes/atelier-afternoon.webp","roof":"assets/scenes/roof.webp","beach":"assets/scenes/beach.webp","books":"assets/scenes/books.webp","restaurant":"assets/scenes/restaurant.webp","city":"assets/scenes/city.webp","avatarM":"assets/characters/avatar-m.webp","avatarF":"assets/characters/avatar-f.webp","romance":"assets/scenes/romance.webp","room":"assets/scenes/room.webp"};
+const sceneSlots=new Set(['cafe','apartment','atelier','roof','beach','books','restaurant','city','romance','room']);
 const P={esteban:{name:'Esteban Valdés',short:'Esteban',age:31,job:'Photographe indépendant',tag:'Passion & liberté',place:'Atelier Valdés',desc:'Créatif, indépendant, observateur. Il apprend à aimer sans renoncer à sa liberté.',color:'#c99775',opening:'Je viens de terminer une série de photos. Il y en a une que j’aimerais te montrer.',quote:'Certaines choses sont trop belles pour être immortalisées.',date:'Une photographie inattendue',loc:'atelier',question:'Tu préfères capturer les instants ou simplement les vivre ?',reply:['Les vivre. Les photos viennent après.','J’aime garder une trace des bons moments.','Cela dépend de la personne avec qui je suis.'],answer:['Alors on a peut-être quelque chose en commun.','Je comprends. Une image peut raconter tellement de choses.','Il sourit. « Voilà une réponse qui me plaît. »'],memory:'Le portrait oublié'},raven:{name:'Raven Moreau',short:'Raven',age:29,job:'Gérante de The Raven',tag:'Désir & confiance',place:'The Raven',desc:'Audacieuse, loyale, indépendante. Elle préfère la sincérité aux grandes promesses.',color:'#c66b91',opening:'Enfin fermé. Devine qui a pensé à toi pendant son service.',quote:'Si je te laisse entrer, c’est parce que j’en ai envie.',date:'Après la fermeture',loc:'restaurant',question:'Dis-moi, tu es toujours aussi difficile à cerner ?',reply:['Seulement quand on me pose des questions difficiles.','Je préfère qu’on prenne le temps de se connaître.','À toi de découvrir.'],answer:['Bien joué. Je crois qu’on va s’entendre.','C’est rare d’entendre ça. Et plutôt agréable.','Elle rit doucement. « Défi accepté. »'],memory:'Après la fermeture'},noah:{name:'Noah Bennett',short:'Noah',age:30,job:'Propriétaire du Café Littoral',tag:'Tendresse & reconstruction',place:'Café Littoral',desc:'Chaleureux, patient et attentionné. Il apprend à construire un nouvel avenir.',color:'#9fb58a',opening:'J’ai essayé une nouvelle recette ce matin. Je t’en garde une part ?',quote:'J’aimerais simplement partager quelques journées avec toi.',date:'Un café pour commencer',loc:'cafe',question:'Alors, qu’est-ce qui rend une journée vraiment agréable pour toi ?',reply:['Un bon café et une conversation sincère.','Un peu de tranquillité.','Les petites surprises inattendues.'],answer:['Ça tombe bien, je peux faire le café.','Je comprends. On peut aussi profiter du silence.','Il sourit. « Je vais garder ça en tête. »'],memory:'Un café et un sourire'},lily:{name:'Lily Andersen',short:'Lily',age:26,job:'Libraire et romancière amateur',tag:'Complicité & épanouissement',place:'L’Encre de Lune',desc:'Curieuse, imaginative et sensible. Elle rêve de publier son premier roman.',color:'#b8a2d4',opening:'Je viens de lire quelque chose qui m’a fait penser à toi…',quote:'J’aimerais enfin écrire une histoire qui m’appartient.',date:'Entre les pages',loc:'books',question:'Si ta vie était un livre, quel genre d’histoire aimerais-tu écrire ?',reply:['Une aventure pleine de surprises.','Une histoire simple mais sincère.','Je n’ai pas encore décidé de la fin.'],answer:['J’aimerais beaucoup en lire le premier chapitre.','Les histoires les plus simples sont parfois les plus belles.','Elle sourit. « Alors il reste tant de pages à écrire. »'],memory:'Entre les pages'}};
 const icons={fullscreen:'M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5',heart:'M20 8.5c0 4-8 9-8 9s-8-5-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1Z',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M16 3a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',phone:'M7 3H17Q19 3 19 5V19Q19 21 17 21H7Q5 21 5 19V5Q5 3 7 3Z M10 18H14',image:'M3 4H21V20H3Z M3 16l5-5 4 4 3-3 6 6 M16 8h.1',user:'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M3 22v-2a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v2',message:'M3 4H21V17H10l-7 4Z M7 9h10 M7 13h7',calendar:'M3 6H21V21H3Z M7 3v6 M17 3v6 M3 11H21 M8 15h2 M14 15h2',gift:'M3 9H21V13H3Z M5 13V21H19V13 M12 9v12 M12 9C3 9 5 1 9 5l3 4c0-7 8-7 7-2 0 2-4 2-7 2Z',spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',arrow:'M9 5l7 7-7 7',back:'M19 12H5m7-7-7 7 7 7',home:'M2 11l10-9 10 9 M5 10v11h14V10 M9 21v-7h6v7',shirt:'M8 3l4 3 4-3 6 4-3 5-3-1v10H8V11l-3 1-3-5Z',camera:'M3 6h5l2-3h4l2 3h5v15H3Z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2',lock:'M5 10H19V22H5Z M8 10V6a4 4 0 0 1 8 0v4',call:'M5 3l4 2-2 5c2 4 3 5 7 7l5-2 2 4-2 3C10 22 2 14 2 5Z',video:'M2 5H16V19H2Z M16 10l6-4v12l-6-4',moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',check:'M4 12l5 5L20 6',book:'M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3Z M12 6v16',coin:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M15 8c-5-3-8 4-2 4s3 7-3 4 M12 5v14',film:'M3 3H21V21H3Z M7 3v18 M17 3v18 M3 8h4 M3 16h4 M17 8h4 M17 16h4'};
 const ghGlyphs={"heart":"<path d=\"M12 20 4.7 12.7C-1 7 6.4 1.3 12 7c5.6-5.7 13 0 7.3 5.7Z\"/>","users":"<circle cx=\"9\" cy=\"7\" r=\"3\"/><path d=\"M2.5 20v-2.5a6.5 6.5 0 0 1 13 0V20M15.5 4.2a3 3 0 0 1 0 5.6M17 13a5 5 0 0 1 4.5 5V20\"/>","phone":"<rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"3\"/><path d=\"M10 5h4M11 18.5h2\"/>","image":"<rect x=\"3\" y=\"3.5\" width=\"18\" height=\"17\" rx=\"2.5\"/><circle cx=\"16\" cy=\"8\" r=\"1.5\"/><path d=\"m3.5 16 5.5-5.5 4.5 4.5 2.5-2.5 4.5 4.5\"/>","user":"<circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M4.5 21v-2a7.5 7.5 0 0 1 15 0v2\"/>","message":"<path d=\"M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9L5 20.5v-4h-1A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5Z\"/><path d=\"M7 8h10M7 12h7\"/>","calendar":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"16\" rx=\"2.5\"/><path d=\"M7.5 3v4M16.5 3v4M3.5 10h17M8 14h2m4 0h2m-8 3.5h2\"/>","gift":"<rect x=\"3\" y=\"8.5\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M5 12.5V21h14v-8.5M12 8.5V21M12 8.5C3 8.5 5 1 9 3.5c2 1.3 3 5 3 5Zm0 0c9 0 7-7.5 3-5-2 1.3-3 5-3 5Z\"/>","spark":"<path d=\"M12 2.5 14.5 9.5 21.5 12l-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z\"/>","camera":"<path d=\"M5 6.5h3l2-3h4l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/>","book":"<path d=\"M12 6C9 3.5 5.5 3.5 3 4.5v15c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v-15C18.5 3.5 15 3.5 12 6Zm0 0v15\"/>","home":"<path d=\"m2.5 11 9.5-8.5 9.5 8.5M5 9v12h14V9M9 21v-7h6v7\"/>","shirt":"<path d=\"m8 3.5-5.5 4 3 5L8 11v9.5h8V11l2.5 1.5 3-5-5.5-4a4 4 0 0 1-8 0Z\"/>","coin":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v2m0 8v1.5\"/>","film":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7.5 3v18M16.5 3v18M3 9h4.5M3 15h4.5M16.5 9H21m-4.5 6H21\"/>","places":"<path d=\"M19 9.5c0 5-7 11.5-7 11.5S5 14.5 5 9.5a7 7 0 1 1 14 0Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>","settings":"<path d=\"M10 3h4l.7 2.7 2 .9 2.4-1.4 2.4 3.5-2 2v2.6l2 2-2.4 3.5-2.4-1.4-2 .9L14 21h-4l-.7-2.7-2-.9-2.4 1.4-2.4-3.5 2-2v-2.6l-2-2 2.4-3.5 2.4 1.4 2-.9Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","arrow":"<path d=\"m9 5 7 7-7 7\"/>","back":"<path d=\"M20 12H4m7-7-7 7 7 7\"/>","check":"<path d=\"m4.5 12 5 5L19.5 7\"/>","close":"<path d=\"m5 5 14 14M19 5 5 19\"/>","lock":"<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3M12 14v3\"/>","fullscreen":"<path d=\"M9 3H3v6m12-6h6v6m0 6v6h-6m-6 0H3v-6\"/>","bookmark":"<path d=\"M6 3.5h12v17l-6-4-6 4Z\"/>","bell":"<path d=\"M5 9a7 7 0 0 1 14 0v5l2 3H3l2-3Zm4 11a3 3 0 0 0 6 0\"/>","more":"<circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/>","search":"<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m15.2 15.2 5.3 5.3\"/>","sunrise":"<path d=\"M3 16h18M5 20h14M7 16a5 5 0 0 1 10 0M12 4v5m-6-3 2 2m10-2-2 2M3 11l2 1m16-1-2 1\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1m0-13.4-2.1 2.1m-9.2 9.2-2.1 2.1\"/>","sunset":"<path d=\"M3 16h18M5 20h14M7 16a5 5 0 0 1 10 0M12 4v6m-3-3 3 3 3-3M4 10l2 2m14-2-2 2\"/>","moon":"<path d=\"M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z\"/>"};
@@ -30,23 +29,15 @@ const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keys=Object.keys(P), periods=['Matin','Après-midi','Soirée','Nuit'], labels=['Affinité','Confiance','Attirance','Complicité','Engagement'];const defaults=()=>({version:2,narrative:N?.E.createNarrativeState()??null,arrivalResume:null,started:false,name:'Camille',gender:'f',hair:'Brun',tone:2,eye:'Noisette',preference:'Tous',focus:'esteban',day:1,period:0,coins:N?.ECONOMY.initial??300,sleptDay:0,workCount:0,stats:Object.fromEntries(keys.map(k=>[k,[0,0,0,0,0]])),flags:{},messages:{},memories:[],appointments:[],room:'Cuivre',outfit:'Quotidien',wallpaper:'default',inventory:{'room-copper':1},settings:{music:80,sound:80,skip:false,textSpeed:2,auto:false,skipRead:false,textSize:0,calm:false}});
 let s=defaults();let route='title',trail=[],draft={},dialogStep=0,dialogText='',sceneContext=null,memoryIndex=0,photoFrame=0,photoMode='friendly',albumPage=0,toastTimer,returnRoute='companion';
-const $=id=>document.getElementById(id);let storageWarning=false,loadWarning=false;const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));try{localStorage.setItem(MM_AUTO_AT,new Date().toISOString())}catch(e){}mmSlotCache=null;storageWarning=false;loadWarning=false;return true}catch(e){storageWarning=true;return false}};const person=()=>P[s.focus]||P.esteban;const timedScenes={cafe:['assets/scenes/cafe-morning.png','assets/scenes/cafe-afternoon.png','assets/scenes/cafe-evening.png','assets/scenes/cafe-night.png'],restaurant:['assets/scenes/raven-morning.png','assets/scenes/raven-afternoon.png','assets/scenes/raven-evening.png','assets/scenes/raven-night.png'],books:['assets/scenes/books-morning.png','assets/scenes/books-afternoon.png','assets/scenes/books-evening.png','assets/scenes/books-night.png'],atelier:['assets/scenes/atelier-morning.png','assets/scenes/atelier-afternoon.png','assets/scenes/atelier-evening.png','assets/scenes/atelier-night.png'],beach:['assets/scenes/beach-morning.png','assets/scenes/beach-afternoon.png','assets/scenes/beach-evening.png','assets/scenes/beach-night.png']};const ARTWORK_ENABLED=false; // Dev layout review: no character/scene artwork requests.
-document.body.classList.toggle('wireframe-art',!ARTWORK_ENABLED);
-const assetUrl=path=>new URL(path,document.baseURI).href;
+const $=id=>document.getElementById(id);let storageWarning=false,loadWarning=false;const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));try{localStorage.setItem(MM_AUTO_AT,new Date().toISOString())}catch(e){}mmSlotCache=null;storageWarning=false;loadWarning=false;return true}catch(e){storageWarning=true;return false}};const person=()=>P[s.focus]||P.esteban;
 const mediaKind=key=>Object.hasOwn(P,key)?'Portrait':key==='avatarM'||key==='avatarF'?'Avatar':'Décor';
-const mediaPlaceholder=(kind,key,w,h)=>{
- const tiny=kind==='Miniature';
- const spriteSlot=kind==='Sprite';
- const label=esc(kind.toUpperCase());
- const name=esc(key);
- const fs=Math.min(w,h)*.085;
- const sub=fs*.78;
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="8" fill="'+(spriteSlot?'#302e30':'#302e31')+'" fill-opacity="'+(spriteSlot?'.46':'1')+'" stroke="#8c8580" stroke-dasharray="10 8" stroke-width="2"/><path d="M12 12L'+(w-12)+' '+(h-12)+'M'+(w-12)+' 12L12 '+(h-12)+'" stroke="#77716d" stroke-opacity=".23" stroke-width="2"/>'+(tiny?'':'<rect x="'+(w*.08)+'" y="'+(h*.5-fs*1.1)+'" width="'+(w*.84)+'" height="'+(fs*2.7)+'" rx="7" fill="#242225" fill-opacity=".92"/><g fill="#e1dcd6" font-family="system-ui,sans-serif" text-anchor="middle"><text x="'+w/2+'" y="'+(h*.5)+'" font-size="'+fs+'">'+label+'</text><text x="'+w/2+'" y="'+(h*.5+sub*1.4)+'" font-size="'+sub+'">'+name+'</text></g>')+'</svg>';
- return 'data:image/svg+xml,'+encodeURIComponent(svg);
-};
-const mediaSrc=(key,kind,path)=>ARTWORK_ENABLED?path:mediaPlaceholder(kind,key,kind==='Sprite'?1024:kind==='Portrait'||kind==='Avatar'?400:kind==='Miniature'?64:800,kind==='Sprite'?1536:kind==='Portrait'||kind==='Avatar'?600:kind==='Miniature'?64:450);
-const mediaBackground=(key,path)=>ARTWORK_ENABLED?'url(&quot;'+esc(assetUrl(path))+'&quot;)':'none';
-const roomTimedScenes={'Cuivre':["assets/scenes/apartment-copper-morning.png","assets/scenes/apartment-copper-afternoon.png","assets/scenes/apartment-copper-evening.png","assets/scenes/apartment-copper-night.png"],'Lavande':["assets/scenes/apartment-lavender-morning.png","assets/scenes/apartment-lavender-afternoon.png","assets/scenes/apartment-lavender-evening.png","assets/scenes/apartment-lavender-night.png"]};const sceneAsset=(key,period=s.period)=>((key==='room'||key==='apartment')?roomTimedScenes[s.room]?.[period]:null)||timedScenes[key]?.[period]||A[key]||A.city;const img=(key,cls='',alt='')=>pxImg(key,cls,alt)||imgWire(key,cls,alt);const imgWire=(key,cls='',alt='')=>{const path=sceneAsset(key),kind=cls.split(' ').includes('face')?'Miniature':mediaKind(key);return `<img class="${cls}" data-media-slot="${kind}" data-media-key="${esc(key)}" data-media-asset="${esc(path)}" src="${mediaSrc(key,kind,path)}" alt="${esc(alt)}">`};const btn=(t,a,cls='',i='')=>`<button class="btn ${cls}" data-act="${esc(a)}">${i?ico(i):''}${esc(t)}</button>`;const tile=(t,d,a,i)=>`<button class="tile" data-act="${esc(a)}"><span class="icon">${ico(i)}</span><span><strong>${esc(t)}</strong><span class="desc">${esc(d)}</span></span><span class="tail">›</span></button>`;const title=(t,d='',back=true)=>`<div class="heading"><div>${back?`<button class="back" data-act="back">‹ Retour</button>`:''}<h1>${esc(t)}</h1>${d?`<p>${esc(d)}</p>`:''}</div></div>`;const panel=(t,body)=>`<section class="panel stack"><h2>${esc(t)}</h2>${body}</section>`;const sprite=(key,alt='',placeholder=key)=>`<img class="cast-sprite" data-media-slot="Sprite" data-media-key="${esc(key)}" data-media-asset="${esc(SPRITES[key])}" src="${ARTWORK_ENABLED?SPRITES[key]:mediaPlaceholder('Sprite',placeholder,1024,1536)}" alt="${esc(alt)}" decoding="async">`;const stage=(key,kind,loc=P[key].loc,displayName=P[key].name,placeholder=key)=>{const location=loc,path=sceneAsset(location);return `<div class="sprite-stage ${kind}" data-media-slot="Décor" data-media-key="${esc(location)}" data-media-asset="${esc(path)}" style="background-image:${mediaBackground(location,path)}">${sprite(key,displayName,placeholder)}</div>`};const personHero=()=>`<div class="hero sprite-hero">${stage(s.focus,'hero-stage')}<div class="hero-info"><span class="pill">${esc(person().tag)}</span><h1>${esc(person().short)}</h1><p>${esc(person().job)} · ${person().age} ans</p></div></div>`;const bars=(limit=5)=>labels.slice(0,limit).map((label,i)=>{
+// Les cadres ne contiennent aucune ressource graphique. Leurs dimensions relèvent du CSS.
+function emptySlot(key,cls,kind=mediaKind(key)){
+ return '<span class="media-slot '+esc(cls)+'" data-media-slot="'+esc(kind)+'" data-media-key="'+esc(key)+'" aria-hidden="true"></span>';
+}
+const img=(key,cls='')=>emptySlot(key,cls,cls.split(' ').includes('face')?'Miniature':mediaKind(key));
+const stage=(key,kind,loc=P[key].loc)=>'<div class="sprite-stage '+kind+'" data-media-slot="Décor" data-media-key="'+esc(loc)+'">'+emptySlot(key,'cast-sprite','Sprite')+'</div>';
+const btn=(t,a,cls='',i='')=>`<button class="btn ${cls}" data-act="${esc(a)}">${i?ico(i):''}${esc(t)}</button>`;const tile=(t,d,a,i)=>`<button class="tile" data-act="${esc(a)}"><span class="icon">${ico(i)}</span><span><strong>${esc(t)}</strong><span class="desc">${esc(d)}</span></span><span class="tail">›</span></button>`;const title=(t,d='',back=true)=>`<div class="heading"><div>${back?`<button class="back" data-act="back">‹ Retour</button>`:''}<h1>${esc(t)}</h1>${d?`<p>${esc(d)}</p>`:''}</div></div>`;const panel=(t,body)=>`<section class="panel stack"><h2>${esc(t)}</h2>${body}</section>`;const personHero=()=>`<div class="hero sprite-hero">${stage(s.focus,'hero-stage')}<div class="hero-info"><span class="pill">${esc(person().tag)}</span><h1>${esc(person().short)}</h1><p>${esc(person().job)} · ${person().age} ans</p></div></div>`;const bars=(limit=5)=>labels.slice(0,limit).map((label,i)=>{
  const value=s.stats[s.focus][i];
  return `<div class="stat"><div class="row between"><span>${label}</span><span class="sub">${value}/100</span></div><div class="meter" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width:${value}%"></span></div></div>`;
 }).join('');const scene=(key,label,a)=>`<button class="memory" data-act="${esc(a)}">${img(key,'',label)}<span>${esc(label)} ›</span></button>`;const messageList=()=>N.M.thread(s.narrative,s.focus).map(m=>({...m,mine:m.from==='player'}));
@@ -67,7 +58,6 @@ const agreementNotice=k=>{
 const relationNoticeHTML=k=>{const message=relationNotice(k),agreement=agreementNotice(k);return (message?'<p class="sub relation-notice">'+esc(message)+'</p>':'')+(agreement?'<p class="sub agreement-notice">'+esc(agreement)+'</p>':'')};
 function choose(k,r='companion'){s.focus=k;save();go(r)}
 const navs=[['companion','Compagnon','heart'],['encounters','Rencontres','users'],['phone','Téléphone','phone'],['memories','Souvenirs','image'],['me','Moi','user']];const phoneRoutes=['phone','messages','agenda','contacts','notes','guide','destination','shop','wallpapers','settings'], memoryRoutes=['memories','memory','photo'], meRoutes=['me','apartment','wardrobe','inventory'];
-
 // Browser fullscreen is requested only within a genuine user gesture.
 const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
 const installedMode=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||(matchMedia('(display-mode: fullscreen)').matches&&!fullscreenElement());
@@ -143,7 +133,6 @@ function mobilePaginate(){
  function show(){pages.forEach((p,i)=>{p.hidden=i!==mobileIndex;p.setAttribute('aria-hidden',String(i!==mobileIndex))});pager.hidden=pages.length===1;pager.querySelector('.count').textContent=`${mobileIndex+1} / ${pages.length}`;pager.firstElementChild.disabled=mobileIndex===0;pager.lastElementChild.disabled=mobileIndex===pages.length-1}
  main.mobileTurn=delta=>{mobileIndex=Math.max(0,Math.min(pages.length-1,mobileIndex+delta));show();pager.querySelector('.count').focus?.()};show();
 }
-
 let profileTab='relation',dateIndex=0,albumFilter='all',journalFilter='all';
 const orb=(t,a,i,primary=false,count=0)=>`<button class="orb ${primary?'primary':''}" data-act="${esc(a)}">${ico(i)}<span>${esc(t)}</span>${count?`<b class="unread" aria-label="${count} non lus">${count}</b>`:''}</button>`;
 const dateKeys=()=>N.A.activityList().filter(a=>a.partner===s.focus).map(a=>a.loc);
@@ -174,7 +163,7 @@ const photoData=m=>{
 };
 const photoPrint=(key,frame,gender,name,participants=[key],loc,period)=>{
  const avatar=gender==='m'?'avatarM':'avatarF',cast=participants.length===1?[key,avatar,avatar,key]:participants.length===2?[avatar,...participants,avatar]:[avatar,...participants];
- return `<div class="photo-print" style="--paper:${photoFrames[frame].color}"><div class="grid photo-cells">${cast.map(k=>{const dec=window.AG_PIXEL_HD?pxDecorFor(loc||P[key].loc,Number.isInteger(period)?period:s.period):null;return P[k]?(pxPortrait(k,'',P[k].short,dec)||img(k,'',P[k].short)):dec?pxSilhouette('',name,outfitColor(),dec):img(k,'',name)}).join('')}</div><p class="photo-label">${esc(participants.map(k=>P[k].short).join(' · ')+' & '+name)}</p></div>`;
+ return `<div class="photo-print" style="--paper:${photoFrames[frame].color}"><div class="grid photo-cells">${cast.map(k=>img(k)).join('')}</div><p class="photo-label">${esc(participants.map(k=>P[k].short).join(' · ')+' & '+name)}</p></div>`;
 };
 function photoHTML(){
  const offer=N.photoOffer(s,photoMode);
@@ -188,19 +177,16 @@ const outfitStyles=['Quotidien','Élégant','Décontracté','Soirée','Sport','N
 const togetherActivities=[['Regarder un film','film'],['Cuisiner ensemble','home'],['Lire ensemble','book'],['Admirer les étoiles','moon'],['Boire un café','heart'],['Discuter tranquillement','message']];
 const storyArt=(line,loc,place)=>`<div class="dialogue story-art" style="--cast:${person().color}">${stage(s.focus,'dialog-stage',loc)}<span class="story-place">${esc(place)}</span><div class="speech" aria-live="polite"><div class="speaker">${esc(person().short)}</div><p>${esc(line)}</p></div></div>`;
 const dateCard=k=>`<button class="date-card" data-act="schedule:${k}">${img(k,'',locations[k])}<span class="date-card-label">${esc(locations[k])}<span aria-hidden="true">›</span></span></button>`;
-
 /* Guide Urbain — approved temporal raster maps, schematic only on load failure. */
 const GU={"version":3,"status":"runtime-dev-commerce-09","map":{"region":"lunea","orientation":"portrait","reference":"Carte isométrique validée en conversation le 02/12/2026","imageTransfer":"verified","anchorStatus":"reviewed-proposed","periods":["morning","afternoon","evening","night"],"sameGeometry":true,"name":"Guide Urbain","sources":["assets/gps/maps/lunea-morning.webp","assets/gps/maps/lunea-afternoon.webp","assets/gps/maps/lunea-evening.webp","assets/gps/maps/lunea-night.webp"],"width":1086,"height":1448,"zoom":{"min":1,"max":4},"checksums":{"morning":"78ee93d3f5e531000047f452ea72bda648b1cea3","afternoon":"cf0520309ebdcbd61e9b0ac88a317ed960e6c5b4","evening":"dbbfe18fd1cb7656288e7ad36c416729a9b62d35","night":"9a8ba5802145a1047df53e8f3b51c500578ae99a"}},"destinations":[{"id":"cafe","label":"Café Littoral","district":"littoral","category":"rencontre","anchor":{"xPercent":72,"yPercent":55},"companion":"noah","proposedAction":"visit:cafe","recommendedPeriods":[0,1],"status":"existing","description":"Un café chaleureux face à la mer, le refuge quotidien de Noah.","activity":{"label":"Prendre un moment pour soi","result":"Le bruit des tasses se mêle au murmure de la mer.","periodCost":1},"visitMode":"companion","dateEnabled":true},{"id":"restaurant","label":"The Raven","district":"lanternes","category":"rencontre","anchor":{"xPercent":67,"yPercent":32},"companion":"raven","proposedAction":"visit:restaurant","recommendedPeriods":[2,3],"status":"existing","description":"Un bar intimiste où les Lanternes prennent vie après le coucher du soleil.","activity":{"label":"Profiter de l'ambiance","result":"Les lumières du quartier donnent à la soirée une douceur particulière.","periodCost":1},"visitMode":"companion","dateEnabled":true},{"id":"atelier","label":"L’Atelier Valdés","district":"ateliers","category":"rencontre","anchor":{"xPercent":19,"yPercent":29},"companion":"esteban","proposedAction":"visit:atelier","recommendedPeriods":[0,1,2],"status":"existing","description":"Les anciens entrepôts du port abritent l'espace de création d'Esteban.","activity":{"label":"Observer le quartier","result":"Les façades des ateliers racontent une ville qui se réinvente.","periodCost":1},"visitMode":"companion","dateEnabled":true},{"id":"books","label":"L’Encre de Lune","district":"vieille-ville","category":"rencontre","anchor":{"xPercent":44,"yPercent":32},"companion":"lily","proposedAction":"visit:books","recommendedPeriods":[0,1,2],"status":"existing","description":"Une librairie indépendante au cœur des ruelles historiques.","activity":{"label":"Flâner près de la librairie","result":"Quelques titres en vitrine donnent envie de s'attarder.","periodCost":1},"visitMode":"companion","dateEnabled":true},{"id":"beach","label":"Plage des Silences","district":"littoral","category":"rdv","anchor":{"xPercent":57,"yPercent":69},"companion":null,"proposedAction":"visit:beach","recommendedPeriods":[0,1,2,3],"status":"existing","description":"Une plage paisible au bord de la promenade maritime.","activity":{"label":"Se promener sur la plage","result":"Les vagues effacent doucement les traces de pas.","periodCost":1},"visitMode":"public","dateEnabled":true},{"id":"roof","label":"Rooftop de Lunéa","district":"lanternes","category":"rdv","anchor":{"xPercent":85,"yPercent":41},"companion":null,"proposedAction":"visit:roof","recommendedPeriods":[2,3],"status":"existing","description":"Un point de vue sur les toits et les lumières de Lunéa.","activity":{"label":"Admirer la ville","result":"La baie s'étend à l'horizon, loin du rythme quotidien.","periodCost":1},"visitMode":"public","dateEnabled":true},{"id":"apartment","label":"Appartement","district":"littoral","category":"personnel","anchor":{"xPercent":30,"yPercent":59},"companion":null,"proposedAction":"visit:apartment","recommendedPeriods":[0,1,2,3],"status":"existing","description":"Votre espace personnel, à la lisière du Littoral et de la Vieille Ville.","activity":null,"visitMode":"home","dateEnabled":false},{"id":"market","label":"Marché couvert","district":"vieille-ville","category":"decouverte","anchor":{"xPercent":81,"yPercent":36},"companion":null,"proposedAction":"visit:market","recommendedPeriods":[0,1],"status":"existing","description":"Le marché couvert rassemble les commerçants indépendants de Lunéa.","activity":{"label":"Flâner autour du marché","result":"Les étals et les façades animent la place historique.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"garden","label":"Jardin des Camélias","district":"hauts","category":"decouverte","anchor":{"xPercent":20,"yPercent":17},"companion":null,"proposedAction":"visit:garden","recommendedPeriods":[0,1,2],"status":"existing","description":"Un jardin discret dans les hauteurs résidentielles.","activity":{"label":"Se promener dans le jardin","result":"Les camélias et les allées invitent à ralentir.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"belvedere","label":"Belvédère des Étoiles","district":"hauts","category":"decouverte","anchor":{"xPercent":42,"yPercent":12},"companion":null,"proposedAction":"visit:belvedere","recommendedPeriods":[0,1,2,3],"status":"existing","description":"Un panorama sur les collines et la baie.","activity":{"label":"Contempler la baie","result":"La vue plongeante donne une autre perspective sur Lunéa.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"lighthouse","label":"Vieux phare","district":"pointe","category":"decouverte","anchor":{"xPercent":89,"yPercent":10},"companion":null,"proposedAction":"visit:lighthouse","recommendedPeriods":[0,1,2,3],"status":"existing","description":"L'ancien phare domine les falaises de la Pointe des Veilleurs.","activity":{"label":"Observer le phare","result":"Au bout du sentier, le phare rappelle les anciennes histoires de marins.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"jetty","label":"Jetée des Souvenirs","district":"ateliers","category":"decouverte","anchor":{"xPercent":19,"yPercent":49},"companion":null,"proposedAction":"visit:jetty","recommendedPeriods":[0,1,2,3],"status":"existing","description":"Une jetée de l'ancien port, propice aux souvenirs.","activity":{"label":"Marcher sur la jetée","result":"Le clapotis de l'eau accompagne chaque pas.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"gallery","label":"Galerie Horizon","district":"ateliers","category":"decouverte","anchor":{"xPercent":32,"yPercent":30},"companion":null,"proposedAction":"visit:gallery","recommendedPeriods":[0,1,2],"status":"existing","description":"Un espace d'exposition au cœur du quartier artistique.","activity":{"label":"Découvrir les vitrines","result":"Les créations exposées témoignent du renouveau des Ateliers.","periodCost":1},"visitMode":"public","dateEnabled":false},{"id":"fashion","label":"Boutique de mode","district":"vieille-ville","category":"commerce","anchor":{"xPercent":42,"yPercent":44},"companion":null,"proposedAction":"visit:fashion","recommendedPeriods":[0,1,2],"status":"existing","visitMode":"shop","description":"Des pièces pour toutes les occasions.","dateEnabled":false},{"id":"gifts","label":"Boutique de cadeaux","district":"vieille-ville","category":"commerce","anchor":{"xPercent":54,"yPercent":39},"companion":null,"proposedAction":"visit:gifts","recommendedPeriods":[0,1,2],"status":"existing","visitMode":"shop","description":"De petites attentions à choisir avec soin.","dateEnabled":false},{"id":"decor","label":"Boutique de décoration","district":"vieille-ville","category":"commerce","anchor":{"xPercent":50,"yPercent":51},"companion":null,"proposedAction":"visit:decor","recommendedPeriods":[0,1,2],"status":"existing","visitMode":"shop","description":"Des ambiances pour se sentir chez soi.","dateEnabled":false},{"id":"digital","label":"Boutique numérique","district":"vieille-ville","category":"commerce","anchor":{"xPercent":60,"yPercent":44},"companion":null,"proposedAction":"visit:digital","recommendedPeriods":[0,1,2],"status":"existing","visitMode":"shop","description":"Des couleurs et paysages pour votre téléphone.","dateEnabled":false},{"id":"station","label":"Gare de Lunéa","district":"gare","category":"voyage","anchor":{"xPercent":19,"yPercent":78},"companion":null,"proposedAction":null,"recommendedPeriods":[0,1,2,3],"status":"future"}]};
 const GU_CAT={all:'Tous',rencontre:'Rencontres',rdv:'Rendez-vous',commerce:'Commerces',personnel:'Personnel',decouverte:'Découvertes',voyage:'Voyages'};
 const GU_DIST={littoral:'Le Littoral',lanternes:'Les Lanternes',ateliers:'Les Ateliers','vieille-ville':'La Vieille Ville',hauts:'Les Hauts de Lunéa',pointe:'La Pointe des Veilleurs',gare:'Entrée de ville'};
 const GU_ICON={rencontre:'heart',rdv:'calendar',commerce:'gift',personnel:'home',decouverte:'places',voyage:'arrow'};
-let guFilter='all',guSelected='cafe',guPage=0,guList=false,guDetails=false;
+let guFilter='all',guSelected='cafe',guPage=0,guList=true,guDetails=false;
 const guItems=()=>GU.destinations.filter(d=>guFilter==='all'?d.status==='existing':d.category===guFilter);
 const guPick=()=>guItems().find(d=>d.id===guSelected)||guItems()[0];
-
 let guZoom=1,guCenter={x:.5,y:.5};
 const guPageSize=()=>innerHeight<=650?2:4;
-
 let destinationId='cafe',destinationPartner=null;
 const destinationById=id=>GU.destinations.find(d=>d.id===id);
 const visitable=id=>destinationById(id)?.status==='existing';
@@ -211,7 +197,6 @@ const nextDateSlot=(id,day=s.day,period=s.period)=>{
  for(let offset=1;offset<=4;offset++){const total=period+offset,slot=total%4;if(recommended.includes(slot))return {day:day+Math.floor(total/4),period:slot};}
  return {day:day+1,period:2};
 };
-
 /* Commerce V1 — single currency, durable ownership, consumable gifts.
    Existing wardrobe access is never revoked. Catalog prices are provisional. */
 const SHOP_CATALOG={"version":2,"currency":"Glow","shops":{"fashion":{"name":"Boutique de mode","desc":"Des pièces pour toutes les occasions.","icon":"shirt"},"gifts":{"name":"Boutique de cadeaux","desc":"De petites attentions à choisir avec soin.","icon":"gift"},"decor":{"name":"Boutique de décoration","desc":"Des ambiances pour se sentir chez soi.","icon":"home"},"digital":{"name":"Boutique numérique","desc":"Des couleurs et paysages pour votre téléphone.","icon":"phone"}},"items":[{"id":"linen","shop":"fashion","name":"Lin du littoral","price":140,"description":"Une tenue légère aux nuances de sable.","consumable":false,"outfit":"Lin du littoral","previewColor":"#c9b797","visualStatus":"palette-preview"},{"id":"urban","shop":"fashion","name":"Escapade urbaine","price":180,"description":"Une silhouette moderne et décontractée.","consumable":false,"outfit":"Escapade urbaine","previewColor":"#728394","visualStatus":"palette-preview"},{"id":"velvet","shop":"fashion","name":"Velours des Lanternes","price":260,"description":"Une tenue habillée aux nuances profondes.","consumable":false,"outfit":"Velours des Lanternes","previewColor":"#765269","visualStatus":"palette-preview"},{"id":"artist","shop":"fashion","name":"Atelier créatif","price":160,"description":"Un ensemble inspiré des artistes du port.","consumable":false,"outfit":"Atelier créatif","previewColor":"#a37d64","visualStatus":"palette-preview"},{"id":"winter","shop":"fashion","name":"Maille douce","price":200,"description":"Une tenue confortable pour les soirées fraîches.","consumable":false,"outfit":"Maille douce","previewColor":"#b3a5aa","visualStatus":"palette-preview"},{"id":"flowers","shop":"gifts","name":"Bouquet de fleurs","price":60,"description":"Une attention délicate.","consumable":true},{"id":"chocolate","shop":"gifts","name":"Chocolats artisanaux","price":50,"description":"Une petite douceur à partager.","consumable":true},{"id":"novel","shop":"gifts","name":"Roman de poche","price":80,"description":"Une histoire à découvrir.","consumable":true},{"id":"vinyl","shop":"gifts","name":"Disque vinyle","price":120,"description":"Une parenthèse musicale.","consumable":true},{"id":"photo-book","shop":"gifts","name":"Carnet photographique","price":100,"description":"Un recueil d'images inspirantes.","consumable":true},{"id":"tea","shop":"gifts","name":"Thé du littoral","price":70,"description":"Une invitation à prendre son temps.","consumable":true},{"id":"room-copper","shop":"decor","name":"Cuivre","price":80,"description":"Ambiance chaleureuse existante.","consumable":false,"room":"Cuivre","previewColor":"#9A7059","visualStatus":"palette-preview"},{"id":"room-lavender","shop":"decor","name":"Lavande","price":80,"description":"Ambiance douce existante.","consumable":false,"room":"Lavande","previewColor":"#9482B0","visualStatus":"palette-preview"},{"id":"room-midnight","shop":"decor","name":"Minuit","price":80,"description":"Ambiance nocturne existante.","consumable":false,"room":"Minuit","previewColor":"#526987","visualStatus":"palette-preview"},{"id":"room-coast","shop":"decor","name":"Maison du littoral","price":220,"description":"Une ambiance inspirée de la baie.","consumable":false,"room":"Maison du littoral","previewColor":"#699EAD","visualStatus":"palette-preview"},{"id":"room-studio","shop":"decor","name":"Atelier bohème","price":240,"description":"Une ambiance créative.","consumable":false,"room":"Atelier bohème","previewColor":"#9C8468","visualStatus":"palette-preview"},{"id":"wall-morning","shop":"digital","name":"Lunéa · Matin","price":60,"description":"La carte de Lunéa aux premières lueurs.","consumable":false,"asset":"assets/gps/maps/lunea-morning.webp","visualStatus":"approved-map"},{"id":"wall-day","shop":"digital","name":"Lunéa · Après-midi","price":60,"description":"La carte de Lunéa en pleine lumière.","consumable":false,"asset":"assets/gps/maps/lunea-afternoon.webp","visualStatus":"approved-map"},{"id":"wall-evening","shop":"digital","name":"Lunéa · Soirée","price":60,"description":"La carte de Lunéa au crépuscule.","consumable":false,"asset":"assets/gps/maps/lunea-evening.webp","visualStatus":"approved-map"},{"id":"wall-night","shop":"digital","name":"Lunéa · Nuit","price":60,"description":"La carte de Lunéa sous les étoiles.","consumable":false,"asset":"assets/gps/maps/lunea-night.webp","visualStatus":"approved-map"}]};
@@ -224,7 +209,6 @@ function normalizeInventory(value,room){
  return next;
 }
 const owned=id=>normalizeInventory(s.inventory,s.room)[id]||0;
-
 const starterOutfits=outfitStyles.slice();
 const outfitItem=name=>SHOP_CATALOG.items.find(x=>x.outfit===name);
 const baseRoomNames=['Cuivre','Lavande','Minuit'];
@@ -256,13 +240,13 @@ const inventoryIcon=item=>SHOP_CATALOG.shops[item.shop].icon;
 function inventoryHTML(){
  const rows=inventoryRows(),size=personalPageSize(),pages=Math.max(1,Math.ceil(rows.length/size));
  inventoryPage=Math.max(0,Math.min(inventoryPage,pages-1));
- return title('Inventaire')+`<div class="personal-collection"><div class="collection-filter"><label for="inventory-filter">Catégorie</label><select id="inventory-filter">${Object.entries(INV_LABELS).map(([id,label])=>`<option value="${id}" ${inventoryFilter===id?'selected':''}>${esc(label)}</option>`).join('')}</select><span>${rows.length}</span></div><div class="collection-items">${rows.slice(inventoryPage*size,(inventoryPage+1)*size).map(item=>`<article class="panel collection-item"><div class="collection-thumb" ${item.previewColor?'style="--item-color:'+item.previewColor+'"':''}>${item.asset?`<img src="${esc(item.asset)}" alt="">`:ico(inventoryIcon(item))}</div><div class="collection-info"><h2>${esc(item.name)}</h2><p>${item.consumable?'Quantité : '+owned(item.id):equipped(item)?'Actuellement utilisé':item.starter?'Tenue de départ':item.visualStatus==='palette-preview'?'Aperçu de couleur':'Possédé'}</p></div><button class="btn ${equipped(item)?'ghost':'primary'}" data-act="${item.consumable?'inventoryGift:'+item.id:item.starter?'outfit:'+esc(item.outfit):'equipItem:'+item.id}" ${equipped(item)?'disabled':''}>${item.consumable?'Offrir':equipped(item)?'Équipé':'Utiliser'}</button></article>`).join('')||'<section class="panel collection-empty"><p>Aucun objet dans cette catégorie.</p></section>'}</div><div class="shop-pager"><button class="btn ghost" data-act="inventoryPage:-1" ${inventoryPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${inventoryPage+1} / ${pages}</span><button class="btn ghost" data-act="inventoryPage:1" ${inventoryPage+1>=pages?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les objets permanents restent disponibles après utilisation.</p></div>`;
+ return title('Inventaire')+`<div class="personal-collection"><div class="collection-filter"><label for="inventory-filter">Catégorie</label><select id="inventory-filter">${Object.entries(INV_LABELS).map(([id,label])=>`<option value="${id}" ${inventoryFilter===id?'selected':''}>${esc(label)}</option>`).join('')}</select><span>${rows.length}</span></div><div class="collection-items">${rows.slice(inventoryPage*size,(inventoryPage+1)*size).map(item=>`<article class="panel collection-item"><div class="collection-thumb" ${item.previewColor?'style="--item-color:'+item.previewColor+'"':''}>${item.asset?emptySlot(item.id,"","Fond"):ico(inventoryIcon(item))}</div><div class="collection-info"><h2>${esc(item.name)}</h2><p>${item.consumable?'Quantité : '+owned(item.id):equipped(item)?'Actuellement utilisé':item.starter?'Tenue de départ':item.visualStatus==='palette-preview'?'Aperçu de couleur':'Possédé'}</p></div><button class="btn ${equipped(item)?'ghost':'primary'}" data-act="${item.consumable?'inventoryGift:'+item.id:item.starter?'outfit:'+esc(item.outfit):'equipItem:'+item.id}" ${equipped(item)?'disabled':''}>${item.consumable?'Offrir':equipped(item)?'Équipé':'Utiliser'}</button></article>`).join('')||'<section class="panel collection-empty"><p>Aucun objet dans cette catégorie.</p></section>'}</div><div class="shop-pager"><button class="btn ghost" data-act="inventoryPage:-1" ${inventoryPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${inventoryPage+1} / ${pages}</span><button class="btn ghost" data-act="inventoryPage:1" ${inventoryPage+1>=pages?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les objets permanents restent disponibles après utilisation.</p></div>`;
 }
 let wallpaperPage=0;
 function wallpapersHTML(){
  const options=[{id:'default',name:'Fond d’origine'},...SHOP_CATALOG.items.filter(x=>x.shop==='digital'&&owned(x.id))],size=personalPageSize(),pages=Math.max(1,Math.ceil(options.length/size));
  wallpaperPage=Math.max(0,Math.min(wallpaperPage,pages-1));
- return title('Fond d’écran')+`<div class="personal-collection"><div class="panel collection-current"><strong>Actuel : ${esc(selectedWall()?.name||'Fond d’origine')}</strong></div><div class="collection-items">${options.slice(wallpaperPage*size,(wallpaperPage+1)*size).map(item=>`<article class="panel collection-item"><div class="collection-thumb wallpaper-thumb">${item.asset?`<img src="${esc(item.asset)}" alt="">`:window.AG_PIXEL_HD?`<img class="px-decor" src="${esc(pxDecorFor('city').file)}" alt="">`:ico('phone')}</div><div class="collection-info"><h2>${esc(item.name)}</h2><p>${s.wallpaper===item.id?'Actuel':'Disponible'}</p></div><button class="btn ${s.wallpaper===item.id?'ghost':'primary'}" data-act="${item.id==='default'?'wallpaperDefault':'equipItem:'+item.id}" ${s.wallpaper===item.id?'disabled':''}>Choisir</button></article>`).join('')}</div><div class="shop-pager"><button class="btn ghost" data-act="wallpaperPage:-1" ${wallpaperPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${wallpaperPage+1} / ${pages}</span><button class="btn ghost" data-act="wallpaperPage:1" ${wallpaperPage+1>=pages?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les fonds achetés restent disponibles sans frais.</p></div>`;
+ return title('Fond d’écran')+`<div class="personal-collection"><div class="panel collection-current"><strong>Actuel : ${esc(selectedWall()?.name||'Fond d’origine')}</strong></div><div class="collection-items">${options.slice(wallpaperPage*size,(wallpaperPage+1)*size).map(item=>`<article class="panel collection-item"><div class="collection-thumb wallpaper-thumb">${emptySlot(item.id,'','Fond')}</div><div class="collection-info"><h2>${esc(item.name)}</h2><p>${s.wallpaper===item.id?'Actuel':'Disponible'}</p></div><button class="btn ${s.wallpaper===item.id?'ghost':'primary'}" data-act="${item.id==='default'?'wallpaperDefault':'equipItem:'+item.id}" ${s.wallpaper===item.id?'disabled':''}>Choisir</button></article>`).join('')}</div><div class="shop-pager"><button class="btn ghost" data-act="wallpaperPage:-1" ${wallpaperPage===0?'disabled':''} aria-label="Page précédente">‹</button><span>${wallpaperPage+1} / ${pages}</span><button class="btn ghost" data-act="wallpaperPage:1" ${wallpaperPage+1>=pages?'disabled':''} aria-label="Page suivante">›</button></div><p class="shop-note">Les fonds achetés restent disponibles sans frais.</p></div>`;
 }
 function equipOwnedItem(id){
  const item=shopItem(id);if(!s.started||!item||item.consumable||!owned(id))return false;
@@ -317,7 +301,7 @@ function destinationHTML(){
  const d=currentDestination(),recommended=d.recommendedPeriods.includes(s.period),partners=destinationPartners(d.id),partner=partners.includes(destinationPartner)?destinationPartner:partners.includes(s.focus)?s.focus:partners[0];
  destinationPartner=partner||null;
  if(d.visitMode==='shop')return title(d.label,GU_DIST[d.district]||d.district)+`<div class="stack destination-layout"><section class="panel destination-summary"><p>${esc(d.description)}</p><p class="sub">${shopOpen(d.id)?'Ouvert · matin, après-midi et soirée':'Fermé pour la nuit. Réouverture le matin.'}</p></section>${btn(shopOpen(d.id)?'Découvrir le catalogue':'Consulter le catalogue','shopEnter:'+d.id,'primary',SHOP_CATALOG.shops[d.id].icon)}${btn('Retour à Guide Urbain','destinationReturn','ghost','places')}</div>`;
- return title(d.label,GU_DIST[d.district]||d.district)+`<div class="stack destination-layout">${Object.hasOwn(A,d.id)&&d.id!=='apartment'?`<div class="destination-scene">${img(d.id,'',d.label)}</div>`:''}
+ return title(d.label,GU_DIST[d.district]||d.district)+`<div class="stack destination-layout">${sceneSlots.has(d.id)&&d.id!=='apartment'?`<div class="destination-scene">${img(d.id,'',d.label)}</div>`:''}
  <section class="panel destination-summary"><p class="destination-location">${ico('places')} Vous êtes ici · ${esc(periods[s.period])}</p><p>${esc(d.description||'Destination à découvrir.')}</p><p class="sub">${recommended?'Moment conseillé pour cette visite.':'Autre période conseillée, visite libre possible.'}</p></section>
  <div class="stack destination-actions">${sceneButtons(d.id)}${d.id==='apartment'?btn('Entrer dans mon appartement','go:apartment','primary','home'):''}${d.activity?paidButton(d.activity.label,'destinationActivity:'+d.id,N.ECONOMY.solo,'','sun') : ''}</div>
  ${destinationDateReady(d.id)?`<section class="panel stack destination-invite"><h2>Rendez-vous</h2>${partners.length?`<label for="destination-partner">Avec qui ?</label><select id="destination-partner">${partners.map(k=>`<option value="${k}" ${k===partner?'selected':''}>${esc(P[k].name)}</option>`).join('')}</select><p class="sub">Les créneaux seront vérifiés lors de la préparation.</p>${btn('Préparer ce rendez-vous','destinationDate:'+d.id,'ghost','calendar')}`:'<p class="sub">Aucun contact avec lequel une sortie est prévue dans ce lieu pour le moment.</p>'}</section>`:''}
@@ -330,7 +314,7 @@ function guideHTML(){
  return `<div class="gu-layout" data-details="${guDetails}" data-list="${guList}">
  <div class="gu-top"><button class="btn ghost" data-act="back" aria-label="Retour au téléphone">‹</button><h1>Guide Urbain</h1><div class="gu-filters"><select id="gu-category" aria-label="Catégorie de destination">${Object.entries(GU_CAT).map(([k,t])=>`<option value="${k}" ${k===guFilter?'selected':''}>${t}</option>`).join('')}</select></div><button class="btn ghost" data-act="guView" aria-pressed="${guList}">${guList?'Carte':'Liste'}</button></div>
  <div class="gu-body">${guList?'':`<div class="gu-map-area"><div class="gu-map" data-period="${period}" tabindex="0" role="group" aria-label="Carte interactive de Lunéa. Flèches pour déplacer, plus ou moins pour zoomer.">
- <div class="gu-plane"><img class="gu-raster" draggable="false" src="${GU.map.sources[s.period]||GU.map.sources[3]}" alt="Carte de Lunéa"></div><div class="gu-pins"></div><p class="gu-map-loading" role="status">Chargement de la carte…</p></div>
+ <div class="gu-plane" data-media-slot="Carte"></div><div class="gu-pins"></div></div>
  <div class="gu-map-controls" role="group" aria-label="Zoom de la carte"><button class="btn ghost" data-act="guZoom:-1" aria-label="Dézoomer">−</button><button class="btn ghost" data-act="guReset" aria-label="Recentrer la carte">100 %</button><button class="btn ghost" data-act="guZoom:1" aria-label="Zoomer">+</button></div></div>`}
  <div class="gu-list" ${guList?'':'hidden'}>${items.slice(guPage*perPage,(guPage+1)*perPage).map(x=>`<button class="btn ghost" data-act="guSelect:${x.id}" aria-pressed="${d?.id===x.id}">${ico(GU_ICON[x.category])}${esc(x.label)}</button>`).join('')}<div class="gu-pages"><button class="btn ghost" data-act="guPage:-1" aria-label="Page précédente" ${guPage===0?'disabled':''}>‹</button><span>${guPage+1} / ${Math.max(1,Math.ceil(items.length/perPage))}</span><button class="btn ghost" data-act="guPage:1" aria-label="Page suivante" ${(guPage+1)*perPage>=items.length?'disabled':''}>›</button></div></div>
  <section class="gu-card" aria-live="polite" ${guList||guDetails?'':'hidden'}>${d?`<div class="gu-name"><h2>${esc(d.label)}</h2><span class="gu-muted">${esc(GU_DIST[d.district]||d.district)}</span>${guList?'':'<button class="gu-close" data-act="guClose" aria-label="Fermer la fiche">×</button>'}</div><div class="gu-status"><span class="gu-muted">${d.status==='future'?'Destination à venir':current?'Moment conseillé':'Autre période conseillée'}</span><div class="gu-times" aria-label="Périodes conseillées">${['sunrise','sun','sunset','moon'].map((i,n)=>`<span class="${d.recommendedPeriods.includes(n)?'recommended':''}" title="${esc(periods[n])}" aria-label="${esc(periods[n])}${d.recommendedPeriods.includes(n)?' conseillée':''}">${ico(i)}</span>`).join('')}</div></div>${d.status!=='existing'?'':`<button class="btn primary" data-act="guVisit:${d.id}">S’y rendre</button>`}`:'<p>Aucune destination.</p>'}</section></div></div>`;
@@ -366,11 +350,7 @@ function guPan(dx,dy){const map=document.querySelector('.gu-map');if(!map)return
 function guBind(){
  const select=document.querySelector('#gu-category');if(select)select.onchange=()=>act('guFilter:'+select.value);
  const map=document.querySelector('.gu-map');if(!map||guList)return;
- const raster=map.querySelector('.gu-raster');
- const ready=()=>{if(!map.isConnected)return;map.classList.add('gu-has-map');guDraw()};
- const missing=()=>{if(!map.isConnected)return;guList=true;guDetails=false;guPage=Math.max(0,Math.floor(guItems().findIndex(d=>d.id===guSelected)/guPageSize()));render();toast('Carte indisponible · liste des destinations')};
- raster.addEventListener('load',ready,{once:true});raster.addEventListener('error',missing,{once:true});
- if(raster.complete){if(raster.naturalWidth)ready();else {missing();return}}
+ map.classList.add('gu-has-map');
  guDraw();
  let pointers=new Map(),drag=false,blockClick=false;
  map.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>1)drag=true;});
@@ -386,8 +366,6 @@ function guBind(){
  map.addEventListener('keydown',e=>{const shifts={ArrowLeft:[35,0],ArrowRight:[-35,0],ArrowUp:[0,35],ArrowDown:[0,-35]};if(shifts[e.key]){e.preventDefault();guPan(...shifts[e.key])}else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home'){guZoom=1;guCenter={x:.5,y:.5};guDraw()}else guSetZoom(guZoom*(e.key==='-'?1/1.35:1.35));}});
  requestAnimationFrame(()=>{if(map.isConnected)guDraw()});
 }
-
-
 const timeNow=()=>N.now(s),rel=k=>N.R.relationView(s.narrative,k),contact=k=>rel(k).contact;
 const locationName=id=>destinationById(id)?.label||locations[id]||'Lunéa';
 const humanTime=(day,period)=>N.C.formatCivilTime(day,period,{capitalize:true});
@@ -448,7 +426,6 @@ function appointmentJoin(a,label){
  const price=N.ECONOMY[a.purpose==='romantic'?'romantic':'friendly'];
  return btn(paidLabel(label,price),'nAttend:'+a.id,'primary','calendar');
 }
-
 let datePurpose='friendly',dateSlotIndex=0;
 function guarded(fn){try{fn()}catch(e){console.warn('Afterglow narrative:',e.message);toast('Action indisponible : '+e.message)}}
 function applyNarrative(n){s=N.sync({...s,narrative:n});save()}
@@ -457,80 +434,10 @@ function arrivalRoute(){return s.arrivalResume==='cafe'?'destination':s.arrivalR
 function leaveArrival(next){const target=arrivalRoute();if(target&&route===target&&(next!==target||(target==='destination'&&destinationId!=='cafe'))){s.arrivalResume=null;save()}}
 function resumeGame(){if(s.narrative.active){if(s.narrative.active.context.partner)s.focus=s.narrative.active.context.partner;go(s.narrative.active.context.appointmentId?'scene':'dialog',true);return}const target=arrivalRoute();if(target==='destination'){destinationId='cafe';destinationPartner=s.focus;}go(target||'companion',true)}
 function cancelNarrative(){const ctx=s.narrative.active?.context;if(!ctx||N.openingInProgress(s.narrative))return;applyNarrative(N.E.cancelScene(s.narrative));if(ctx.appointmentId)go('agenda',true);else if(visitable(ctx.loc)){destinationId=ctx.loc;destinationPartner=s.focus;go('destination',true)}else go('companion',true)}
-// Revamp RV-01 — moteur de scène pixel art HD (décor plein cadre, personnages, éclairage, dialogue intégré).
-const PX_PERIODS=['morning','afternoon','evening','night'];
 const PX_DISTRICTS={littoral:'Le Littoral','vieille-ville':'La Vieille Ville',lanternes:'Les Lanternes',ateliers:'Les Ateliers',hauts:'Les Hauts de Lunéa',pointe:'La Pointe des Veilleurs',gare:'La Gare'};
 const PX_DIMS={affinity:'Affinité',trust:'Confiance',attraction:'Attirance',complicity:'Complicité',commitment:'Engagement'};
 let vnSplit=false;const vnMemo={beat:'',actors:'',scene:'',sceneAt:0};
-function vnDecor(loc,period){
- const D=window.AG_PIXEL_HD?.decor;if(!D)return null;
- const key=loc==='apartment'||loc==='room'?'apartment-'+({Lavande:'lavender',Minuit:'midnight'}[s.room]||'copper'):loc;
- const set=D[key]||D.bay;return set[PX_PERIODS[period]]||set.all||null;
-}
-/* Revamp RV-04 — expressions dérivées (rougeur, yeux clos) et clignement ; plans d'événement. */
-const pxExpr=(k,e)=>{const ch=window.AG_PIXEL_HD?.characters?.[k];return (e&&ch?.expressions?.[e]?.file)||ch?.file||''};
 const pxEventScene=sc=>!!sc&&(sc.kind==='date'||sc.kind==='event'||/^(first|memory|date)\./.test(sc.id));
-function vnMoods(effects,cast){const up=new Set();for(const e of effects||[])if(e.type==='relation'&&e.action==='score'&&e.delta>0&&cast.includes(e.actor))up.add(e.actor);return up}
-const pxBlinkAt=new WeakMap(),pxBlinkPre=new Map();
-function pxBlinkPreload(root){for(const el of root.querySelectorAll('img[data-blink]')){const f=el.dataset.blink;if(!pxBlinkPre.has(f)){const im=new Image();im.decoding='async';im.src=f;pxBlinkPre.set(f,im)}}}
-setInterval(()=>{
- if(document.hidden||mmCalm())return;
- const t=performance.now();
- for(const el of document.querySelectorAll('img[data-blink]')){
-  const pre=pxBlinkPre.get(el.dataset.blink);if(!pre?.complete||!pre.naturalWidth)continue;
-  let n=pxBlinkAt.get(el);if(n===undefined){pxBlinkAt.set(el,t+1200+Math.random()*3200);continue}
-  if(t<n)continue;
-  const open=el.getAttribute('src');pxShow(el,el.dataset.blink);
-  setTimeout(()=>{if(el.getAttribute('src')===el.dataset.blink)pxShow(el,open)},130);
-  pxBlinkAt.set(el,t+2600+Math.random()*4400);
- }
-},110);
-/* Netteté des personnages. Leur échelle d'affichage (--px, object-fit, densité de l'écran) tombe rarement
-   sur un nombre entier de pixels d'écran : en plus proche voisin, des rangées de pixels sautent ou doublent,
-   ce qui abîme surtout les yeux. Échelle entière : pixels nets tels quels. Réduction : lissage du navigateur.
-   Entre deux entiers : copie agrandie d'un facteur entier, pixels nets, que le navigateur réduit en lissant
-   (aucun pixel perdu ni doublé, bord d'un pixel d'écran au plus). L'attribut src et la mise en page ne changent pas. */
-const pxSharpURL=new Map(),pxSharpJob=new Map(),pxNat=new Map(),pxPending=new Set();
-/* Attendre la fin des copies nettes en cours (contrôles automatiques). */
-window.pxSettled=async()=>{while(pxPending.size)await Promise.allSettled([...pxPending])};
-function pxSharpen(f,k){
- const key=f+'|'+k;if(pxSharpURL.has(key))return Promise.resolve(pxSharpURL.get(key));
- if(!pxSharpJob.has(key))pxSharpJob.set(key,new Promise(res=>{const done=u=>{pxSharpURL.set(key,u);res(u)},im=new Image();im.decoding='async';
-  im.onload=()=>{try{pxNat.set(f,[im.naturalWidth,im.naturalHeight]);const c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,c.width,c.height);
-   c.toBlob(b=>{if(!b)return done('');const u=URL.createObjectURL(b),d=new Image();d.src=u;d.decode().catch(()=>{}).then(()=>done(u))},'image/png')}catch{done('')}};
-  im.onerror=()=>done('');im.src=f}));
- return pxSharpJob.get(key);
-}
-/* Affiche f dans el ; en mode net, la copie agrandie remplace l'image (srcset, mêmes dimensions) et le lissage
-   ne s'active qu'une fois la copie chargée, pour ne jamais montrer l'image d'origine lissée. */
-function pxShow(el,f){
- el.setAttribute('src',f);const k=+el.dataset.pxk||0,u=k>1&&pxSharpURL.get(f+'|'+k);
- if(!u){el.removeAttribute('srcset');el.style.imageRendering=k===0?'auto':'';return}
- if(el.getAttribute('srcset')?.startsWith(u+' '))return;
- const was=el.currentSrc.startsWith('blob:');el.sizes=el.dataset.pxw+'px';el.srcset=u+' '+el.dataset.pxw*k+'w';
- if(!was)el.addEventListener('load',()=>{if(el.currentSrc.startsWith('blob:'))el.style.imageRendering='auto'},{once:true});
-}
-function pxCrisp(root){
- const dpr=window.devicePixelRatio||1;
- for(const el of (root||document).querySelectorAll('img.vn-actor,img.px-actor,img.px-bust:not(.px-sil),img.px-face,img.px-crisp')){
-  const f=el.getAttribute('src');
-  if(!el.dataset.pxw){
-   const nat=el.complete&&el.naturalWidth&&!el.getAttribute('srcset')?[el.naturalWidth,el.naturalHeight]:pxNat.get(f);
-   if(!nat){el.addEventListener('load',()=>{if(el.isConnected&&!el.dataset.pxw)pxCrisp(el.parentNode)},{once:true});continue}
-   pxNat.set(f,nat);el.dataset.pxw=nat[0];el.dataset.pxh=nat[1];
-  }
-  const nw=+el.dataset.pxw,nh=+el.dataset.pxh,W=el.offsetWidth,H=el.offsetHeight;if(!W||!H)continue;
-  const fit=getComputedStyle(el).objectFit,sx=W/nw,sy=H/nh,sc=(fit==='contain'?Math.min(sx,sy):fit==='cover'?Math.max(sx,sy):sx)*dpr,n=Math.round(sc);
-  const k=n>=1&&Math.abs(sc-n)<.008?1:sc<1?0:Math.min(4,Math.ceil(sc));
-  if(el.dataset.pxk!==undefined&&+el.dataset.pxk===k)continue;
-  el.dataset.pxk=k;
-  if(k<=1){el.removeAttribute('srcset');el.style.imageRendering=k?'':'auto';continue}
-  const files=[f,el.dataset.blink].filter(Boolean);
-  if(files.every(x=>pxSharpURL.has(x+'|'+k))){pxShow(el,f);continue}
-  const job=Promise.all(files.map(x=>pxSharpen(x,k))).then(()=>{if(el.isConnected&&+el.dataset.pxk===k)pxShow(el,el.getAttribute('src'))}).finally(()=>pxPending.delete(job));
-  pxPending.add(job);
- }
-}
 function vnHearts(k){const v=s.stats?.[k]?.[0]??0,n=Math.max(0,Math.min(5,Math.ceil(v/20)));return '<span class="vn-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
 function vnEffects(effects,cast,slots,name){
  const ups={},downs={},remember=[];
@@ -592,7 +499,6 @@ function openTranscript(){
  for(const id of ['header','main','nav'])$(id).inert=true;
  resume.focus();
 }
-
 function sceneHTML(){
  if(!s.narrative.active)return title('Rencontre')+btn('Retour','nav:companion','primary');
  const b=N.E.currentBeat(N.catalog,s.narrative),a=s.narrative.active,c=a.context;
@@ -601,17 +507,14 @@ function sceneHTML(){
  const known=k=>N.identityRevealed(s.narrative,k),name=k=>known(k)?P[k].short:(k==='lily'||k==='raven'?'Inconnue':'Inconnu');
  const kind=b.speaker==='narrator'?'narrator':b.speaker==='player'?'player':'actor';
  const speaker=kind==='narrator'?'Narration':kind==='player'?s.name:keys.includes(b.speaker)?name(b.speaker):'';
- const period=c.period??s.period,d=vnDecor(c.loc,period),now=Date.now()/1000;
+ const period=c.period??s.period;
  const beatKey=b.scene+':'+a.node+':'+(a.choices?.length??0)+':'+c.day+':'+c.period,fresh=vnMemo.beat!==beatKey;
  const sceneKey=b.scene+':'+c.day+':'+c.period;if(vnMemo.scene!==sceneKey){vnMemo.scene=sceneKey;vnMemo.sceneAt=Date.now()}
- const prev=fresh?vnMemo.actors.split(','):cast;vnMemo.actors=cast.join(',');vnMemo.beat=beatKey;
+ vnMemo.beat=beatKey;
  const since=(Date.now()-vnMemo.sceneAt)/1000,slots=cast.length===1?[50]:cast.length===2?[31,69]:[21,50,79];
- const panT=d&&d.w>d.h?64:42;
- const world=d?'<div class="vn-world" style="--dw:'+d.w+';--dh:'+d.h+';--pan-t:'+panT+'s;--pan-d:-'+(now%(panT*2)).toFixed(2)+'s"><img class="px" src="'+esc(d.file)+'" alt="" decoding="async" data-media-slot="Décor" data-media-key="'+esc(c.loc)+'" data-media-asset="'+esc(d.file)+'">'+(d.lights||[]).map((l,i)=>'<i class="vn-light" style="left:'+l.x+'%;top:'+l.y+'%;--c:'+l.c+';--s:'+(l.s*.8).toFixed(2)+';--r:'+(64+i*7)+';--d:-'+((now*.7+i*1.3)%3.6).toFixed(2)+'s"></i>').join('')+'</div>':'';
- const motes=Array.from({length:18},(_,i)=>'<i style="left:'+((i*53)%97+1)+'%;top:'+(34+(i*37)%52)+'%;--m:'+(i%4?1:2)+';--x:'+((i*17)%40-20)+'px;--t:'+(6+(i*7)%6)+'s;--d:-'+((now+i*2.3)%12).toFixed(2)+'s"></i>').join('');
- const C=window.AG_PIXEL_HD?.characters||{};
- const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],sc=N.catalog.find(x=>x.id===a.scene),cg=!!b.terminal&&pxEventScene(sc),moods=vnMoods(node?.effects,cast);
- const actors=cast.map((k,i)=>{const ch=C[k];if(!ch)return '';const ex=cg&&k===lead?'glow':moods.has(k)?'blush':'',file=pxExpr(k,ex);return '<img class="vn-actor cast-sprite px '+(k===lead?'is-speaking':'is-idle')+(prev.includes(k)?'':' is-new')+'" data-k="'+k+'" data-expr="'+(ex||'neutral')+'"'+(ex!=='glow'&&ch.expressions?.blink?' data-blink="'+esc(pxExpr(k,ex==='blush'?'glow':'blink'))+'"':'')+' src="'+esc(file)+'" alt="'+esc(name(k))+'" style="--w:'+ch.w+';--h:'+ch.h+';--ax:'+slots[i]+'%" decoding="async" data-media-slot="Sprite" data-media-key="'+k+'" data-media-asset="'+esc(ch.file)+'">'}).join('');
+ const world=emptySlot(c.loc,'vn-world','Décor');
+ const actors=cast.map(k=>emptySlot(k,'cast-sprite','Sprite')).join('');
+ const node=N.catalog.find(x=>x.id===a.scene)?.nodes?.[a.node],sc=N.catalog.find(x=>x.id===a.scene),cg=!!b.terminal&&pxEventScene(sc);
  const dest=destinationById(c.loc),district=PX_DISTRICTS[dest?.district]||'Lunéa',place=locationName(c.loc),intro=since<5;
  const heading='<div class="heading vn-heading"><h1>'+esc(b.title)+'</h1><p>'+esc(cast.filter(known).map(k=>P[k].short).join(' · '))+'</p></div>';
  const tools='<button class="vn-tool" data-act="nTranscript" aria-label="Relire la scène" title="Relire la scène">'+ico('book')+'</button>'+
@@ -624,21 +527,10 @@ function sceneHTML(){
  const choices=b.terminal?['<button class="btn primary" data-act="nFinish" style="--i:0;--cd:'+cd+'ms"><span class="vn-ic">✓</span>'+esc(c.kind==='prologue'?'Terminer':paidLabel('Terminer',N.sceneCost(c)))+'</button>',N.photoOffer(s)?'<button class="btn ghost" data-act="nPhotoAsk" style="--i:1;--cd:'+cd+'ms"><span class="vn-ic">◎</span>Proposer une photo</button>':''].join(''):b.choices.map((x,i)=>'<button class="btn choice" data-act="nChoice:'+esc(x.id)+'" data-key="'+(i+1)+'" style="--i:'+i+';--cd:'+cd+'ms"><span class="vn-ic">'+(i+1)+'</span>'+esc(x.text)+'</button>').join('');
  const group=choices?'<div class="stack story-choices vn-choices" role="group" aria-label="Choix de dialogue">'+choices+'</div>':'';
  const fx=fresh&&node?.effects?vnEffects(node.effects,cast,slots,name):'';
- return '<div class="vn'+(fresh&&reveal?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'+actors+(cg?'<div class="vn-bloom" aria-hidden="true"></div>':'')+'<div class="vn-shade"></div>'+(cg?'<div class="vn-bars" aria-hidden="true"></div>':'')+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
+ return '<div class="vn'+(fresh&&reveal?'':' is-instant')+(vnSplit?' vn-split':'')+(cg?' vn-cg':'')+'" data-period="'+period+'" data-loc="'+esc(c.loc)+'" data-density="0" data-reveal="'+(fresh?reveal:0)+'">'+world+actors+top+'<div class="vn-panel">'+box+(vnSplit?'':group)+'</div><div class="vn-fx" aria-hidden="true">'+fx+'</div></div>'+(vnSplit?group:'');
 }
 function vnLayout(vn){
  if(!vn)return;const W=vn.clientWidth,H=vn.clientHeight;if(!W||!H)return;
- const world=vn.querySelector('.vn-world'),dw=+(world?.style.getPropertyValue('--dw')||600),dh=+(world?.style.getPropertyValue('--dh')||900);
- const px=Math.max(W/dw,H/dh)*1.04;vn.style.setProperty('--px',px.toFixed(4));
- if(world)world.style.setProperty('--pan',Math.max(0,Math.min((dw*px-W)/2-1,W*.16)).toFixed(1)+'px');
- const actors=vn.querySelectorAll('.vn-actor');
- for(const a of actors){
-  const solo=actors.length===1&&H>420;
-  const height=Number(a.style.getPropertyValue('--h'));
-  const scale=solo?Math.min(W*3.1,H*1.45)/height:px;
-  a.style.setProperty('--px',scale);
-  a.style.top=Math.round(solo?Math.max(66,H*.12):Math.max(H*.05,H*.97-height*scale))+'px';
- }
  const reveal=+vn.dataset.reveal||0;if(reveal)setTimeout(()=>vn.classList.add('is-instant'),reveal+250);
  vn.onclick=e=>{if(e.target.closest('[data-act]'))return;if(!vn.classList.contains('is-instant')){vn.classList.add('is-instant');return}vn.querySelector('[data-act="nNext"]')?.click()};
 }
@@ -654,117 +546,41 @@ document.addEventListener('keydown',e=>{
  if(/^[1-4]$/.test(e.key)){const b=$('main').querySelector('[data-key="'+e.key+'"]');if(b&&b.getClientRects().length){e.preventDefault();b.click()}}
  else if((e.key===' '||e.key==='Enter')&&!e.target.closest?.('button')){e.preventDefault();vn.click()}
 });
-/* RV-02 — Compagnon, Rencontres et Profil en pixel art HD.
-   Même moteur que les scènes : décor du lieu du personnage à la période courante,
-   sprite ou buste à la densité des scènes (aucun rééchantillonnage des bustes). */
-const pxRO=typeof ResizeObserver==='function'?new ResizeObserver(es=>{for(const e of es){pxFit(e.target);pxCrisp(e.target)}}):null;
-const pxChar=k=>window.AG_PIXEL_HD?.characters?.[k]||null;
-function pxLights(d,now){return (d.lights||[]).map((l,i)=>'<i class="vn-light" style="left:'+l.x+'%;top:'+l.y+'%;--c:'+l.c+';--s:'+(l.s*.8).toFixed(2)+';--r:'+(64+i*7)+';--d:-'+((now*.7+i*1.3)%3.6).toFixed(2)+'s"></i>').join('')}
-function pxStage(k,cls){
- const loc=P[k].loc,d=vnDecor(loc,s.period),ch=pxChar(k);
- if(!d||!ch)return stage(k,cls);
- const now=Date.now()/1000,panT=d.w>d.h?64:46;
- const motes=Array.from({length:14},(_,i)=>'<i style="left:'+((i*53)%97+1)+'%;top:'+(30+(i*37)%46)+'%;--m:'+(i%4?1:2)+';--x:'+((i*17)%40-20)+'px;--t:'+(6+(i*7)%6)+'s;--d:-'+((now+i*2.3)%12).toFixed(2)+'s"></i>').join('');
- return '<div class="px-scene '+cls+'" data-period="'+s.period+'" data-media-slot="Décor" data-media-key="'+esc(loc)+'" data-media-asset="'+esc(d.file)+'">'
-  +'<div class="vn-world" style="--dw:'+d.w+';--dh:'+d.h+';--pan-t:'+panT+'s;--pan-d:-'+(now%(panT*2)).toFixed(2)+'s"><img class="px" src="'+esc(d.file)+'" alt="" decoding="async">'+pxLights(d,now)+'</div>'
-  +'<div class="vn-grade"></div><div class="vn-motes" aria-hidden="true">'+motes+'</div>'
-  +(()=>{const ex=(s.stats?.[k]?.[0]??0)>=70?'blush':'';return '<img class="px-actor px" src="'+esc(pxExpr(k,ex))+'" data-expr="'+(ex||'neutral')+'"'+(ch.expressions?.blink?' data-blink="'+esc(pxExpr(k,ex==='blush'?'glow':'blink'))+'"':'')+' alt="'+esc(P[k].name)+'" decoding="async" style="--w:'+ch.w+';--h:'+ch.h+'">'})()+'</div>';
-}
-function pxBackdrop(k){
- const d=vnDecor(P[k].loc,s.period);if(!d)return '';
- return '<span class="px-bg" aria-hidden="true" data-period="'+s.period+'" style="background-image:url(&quot;'+esc(d.file)+'&quot;);--dw:'+d.w+';--dh:'+d.h+'"></span>';
-}
-function pxBust(k,cls,alt){
- const b=pxChar(k)?.bust;if(!b)return img(k,cls,alt);
- return '<img class="'+cls+' px-bust px" data-media-slot="Portrait" data-media-key="'+esc(k)+'" data-media-asset="'+esc(b.file)+'" src="'+esc(b.file)+'" alt="'+esc(alt)+'" decoding="async" style="--bw:'+b.w+';--bh:'+b.h+'">';
-}
 function pxCard(k){
- const d=vnDecor(P[k].loc,s.period);
- if(!d||!pxChar(k)?.bust)return '<div class="sprite-stage encounter-stage">'+img(k,'official-portrait',P[k].name)+'</div>';
- return '<div class="px-window encounter-stage" data-media-slot="Décor" data-media-key="'+esc(P[k].loc)+'" data-media-asset="'+esc(d.file)+'">'+pxBackdrop(k)+pxBust(k,'official-portrait',P[k].name)+'</div>';
+ return '<div class="px-window encounter-stage" data-media-slot="Décor" data-media-key="'+esc(P[k].loc)+'">'+img(k,'official-portrait')+'</div>';
 }
-/* RV-03 — images pixel HD dans les écrans du téléphone, des souvenirs et de l'espace personnel.
-   Un personnage s'affiche en buste devant un décor, à la même échelle de pixels (px-fit) ;
-   les miniatures utilisent son visage ; l'avatar du joueur reste une silhouette jusqu'à RV-04. */
 const PX_UI_ROUTES=['saves','companion','encounters','profile','dates','phone','messages','agenda','contacts','notes','destination','shop','wallpapers','settings','memories','memory','photo','me','apartment','wardrobe','inventory'];
-function pxRoomDecor(period=s.period){const D=window.AG_PIXEL_HD?.decor;const set=D?.['apartment-'+({Lavande:'lavender',Minuit:'midnight'}[s.room]||'copper')];return set?.[PX_PERIODS[period]]||null}
-function pxDecorFor(key,period=s.period){return key==='room'||key==='apartment'?pxRoomDecor(period):vnDecor(key,period)}
-const pxUrl=d=>'url(&quot;'+esc(assetUrl(d.file))+'&quot;)';
-function pxFitAttrs(dec,w,h){return ' data-bw="'+w+'" data-bh="'+h+'" data-dw="'+dec.w+'" data-dh="'+dec.h+'" style="background-image:url(&quot;'+esc(dec.file)+'&quot;)"'}
-function pxPortrait(k,cls,alt,dec,ex){
- const b=pxChar(k)?.bust;if(!b)return null;dec=dec===undefined?pxDecorFor(P[k].loc):dec;const f=ex==='blush'&&b.blush?b.blush:b.file;
- return '<img class="'+(cls?cls+' ':'')+'px px-bust'+(dec?' px-fit':'')+'" data-media-slot="Portrait" data-media-key="'+esc(k)+'" data-media-asset="'+esc(f)+'" src="'+esc(f)+'" alt="'+esc(alt)+'" decoding="async"'+(dec?pxFitAttrs(dec,b.w,b.h):'')+'>';
-}
-/* Silhouette à la densité des bustes (226 × 271, bords nets) : place réservée à l'avatar du joueur jusqu'aux avatars dessinés (RV-04, seconde partie). */
-function pxSilhouette(cls,alt,color,dec){
- const body='M113 30c-25 0-41 21-41 49 0 22 10 39 24 46v16c-30 5-56 18-70 40C14 196 8 232 6 271h214c-2-39-8-75-20-90-14-22-40-35-70-40v-16c14-7 24-24 24-46 0-28-16-49-41-49z';
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="226" height="271" viewBox="0 0 226 271" shape-rendering="crispEdges"><path d="'+body+'" fill="#0b0610" opacity=".45" transform="translate(4 3)"/><path d="'+body+'" fill="'+color+'"/><path d="'+body+'" fill="#000" opacity=".22" clip-path="inset(62% 0 0 0)"/><path d="M78 62c4-14 16-24 30-26" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none"/><path d="M24 214c6-18 20-30 40-37" stroke="#fff" stroke-opacity=".22" stroke-width="4" fill="none"/></svg>';
- return '<img class="'+(cls?cls+' ':'')+'px px-bust px-sil'+(dec?' px-fit':'')+'" data-media-slot="Avatar" data-media-key="'+(s.gender==='m'?'avatarM':'avatarF')+'" data-media-asset="silhouette" src="data:image/svg+xml,'+encodeURIComponent(svg)+'" alt="'+esc(alt)+'"'+(dec?pxFitAttrs(dec,226,271):'')+'>';
-}
-/* Interface 2.1 — décor voilé derrière les écrans de jeu (hors scènes et écrans déjà illustrés).
-   Le profil montre le lieu du personnage ; les autres écrans, un lieu fixe et réel du jeu (aucun lieu inventé). */
-const PX_BACKDROP={companion:null,scene:null,dialog:null,photo:null,encounters:'cafe',dates:'restaurant',destination:'restaurant',guide:'beach',memories:'books',memory:'books',shop:'atelier',wallpapers:'atelier'};
-function pxBackdropFor(root,route){
- const key=route==='profile'?(P[s.focus]?.loc||'room'):Object.hasOwn(PX_BACKDROP,route)?PX_BACKDROP[route]:'room';
- const d=root.classList.contains('px-ui')&&key?pxDecorFor(key):null;
- root.classList.toggle('has-backdrop',!!d);
- if(d)root.style.setProperty('--px-backdrop','url("'+assetUrl(d.file).replace(/"/g,'%22')+'")');else root.style.removeProperty('--px-backdrop');
-}
-function pxImg(key,cls='',alt=''){
- if(!window.AG_PIXEL_HD)return null;
- if(Object.hasOwn(P,key)){
-  if(!cls.split(' ').includes('face'))return pxPortrait(key,cls,alt);
-  const f=pxChar(key)?.face;
-  return f?'<img class="'+cls+' px px-face" data-media-slot="Miniature" data-media-key="'+esc(key)+'" data-media-asset="'+esc(f.file)+'" src="'+esc(f.file)+'" alt="'+esc(alt)+'" decoding="async">':null;
+function pxMemoryImg(m){return img(m.key)}
+function playerPortrait(){return img(s.gender==='m'?'avatarM':'avatarF','player-face')}
+function bindMobile(main){
+ const previous=main.dataset.route;
+ main.dataset.route=route;
+ if(!mmCalm()&&main.animate&&previous!==route){
+  main.animate([{opacity:.55},{opacity:1}],{duration:190,easing:'ease-out'});
  }
- if(key==='avatarM'||key==='avatarF')return null;
- const d=pxDecorFor(key);if(!d)return null;
- return '<img class="'+(cls?cls+' ':'')+'px-decor" data-media-slot="Décor" data-media-key="'+esc(key)+'" data-media-asset="'+esc(d.file)+'" src="'+esc(d.file)+'" alt="'+esc(alt)+'" decoding="async">';
-}
-/* Lieu et période d'un souvenir : photo (métadonnées) ou scène du catalogue. */
-function pxMemoryDecor(m){
- if(m?.photo?.loc)return pxDecorFor(m.photo.loc,Number.isInteger(m.photo.period)?m.photo.period:s.period);
- const sc=N.catalog.find(x=>x.id===String(m?.id||'').slice(String(m?.key||'').length+1));
- const loc=sc?.locations?.[0]||P[m?.key]?.loc,pr=sc?.periods?.includes(2)?2:sc?.periods?.[0]??s.period;
- return loc?pxDecorFor(loc,pr):null;
-}
-function pxMemoryImg(m,cls,alt){return pxPortrait(m.key,cls,alt,pxMemoryDecor(m),m.photo?'':'blush')||img(m.key,cls,alt)}
-function playerPortrait(){
- const g=s.gender==='m'?'m':'f',A=window.AG_PIXEL_HD?.avatars?.[g];
- if(!A)return '<span class="px-mono" aria-hidden="true">'+esc((s.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>';
- const layers=[Object.hasOwn(A.eyes,s.eye)?A.eyes[s.eye]:A.eyes.Noisette,
-  Object.hasOwn(A.hair,s.hair)?A.hair[s.hair]:A.hair.Brun,
-  Number.isInteger(s.tone)&&A.tones[s.tone]||A.tones[2],A.file];
- const portrait=layers.map(file=>pxUrl({file})).join(',');
- return `<span class="player-face" aria-hidden="true" data-media-slot="Avatar" data-media-key="${g==='m'?'avatarM':'avatarF'}" data-media-asset="${esc(A.file)}" style="--portrait:${portrait}"></span>`;
-}
-/* Calage : la scène couvre le cadre (même règle que RV-01) ; dans une fenêtre,
-   le décor prend l'échelle du buste pour que les pixels gardent la même taille. */
-function pxFit(el){
- if(!el?.isConnected)return;const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
- if(el.classList.contains('px-fit')){const bw=+el.dataset.bw,bh=+el.dataset.bh,dw=+el.dataset.dw,dh=+el.dataset.dh;if(!bw||!bh||!dw||!dh)return;const sc=Math.max(Math.min(W/bw,H/bh),W/dw,H/dh);el.style.backgroundSize=(dw*sc).toFixed(1)+'px '+(dh*sc).toFixed(1)+'px';return}
- if(el.classList.contains('px-scene')){
-  const world=el.querySelector('.vn-world'),dw=+(world?.style.getPropertyValue('--dw')||600),dh=+(world?.style.getPropertyValue('--dh')||900);
-  const px=Math.max(W/dw,H/dh)*1.04;el.style.setProperty('--px',px.toFixed(4));
-  if(world)world.style.setProperty('--pan',Math.max(0,Math.min((dw*px-W)/2-1,W*.12)).toFixed(1)+'px');
-  const actor=el.querySelector('.px-actor');
-  if(actor){
-   // Plan taille, avec un cadrage plus large dans la fenêtre paysage.
-   const h=Math.min(W*3.12,H*1.57);
-   actor.style.setProperty('--px',h/Number(actor.style.getPropertyValue('--h')));
-   actor.style.top=Math.round(H<350?44:Math.max(58,H*.1))+'px';
-  }
-  return;
+ const hub=main.querySelector('.cinematic .cast-picker');
+ if(!hub)return;
+ const scene=hub.closest('.cinematic');
+ const current=keys.indexOf(s.focus);
+ const last=Number(main.dataset.castIndex);
+ main.dataset.castIndex=current;
+ hub.style.setProperty('--pos',current);
+ if(previous===route&&Number.isInteger(last)&&last!==current&&!mmCalm()){
+  hub.style.setProperty('--from',last);
+  hub.classList.add('changing');
+  scene.querySelector('.hub-dock')?.animate?.([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});
  }
- const bust=el.querySelector('.px-bust'),bg=el.querySelector('.px-bg');if(!bust||!bg)return;
- const bw=+bust.style.getPropertyValue('--bw'),bh=+bust.style.getPropertyValue('--bh'),iw=bust.clientWidth,ih=bust.clientHeight;if(!bw||!bh||!iw||!ih)return;
- const dw=+bg.style.getPropertyValue('--dw'),dh=+bg.style.getPropertyValue('--dh');
- const sc=Math.max(Math.min(iw/bw,ih/bh),W/dw,H/dh);el.style.setProperty('--s',sc.toFixed(4));
-}
-function pxMount(root){
- pxRO?.disconnect();pxBackdropFor(root,route);
- for(const el of root.querySelectorAll('.px-scene,.px-window,.px-fit')){pxFit(el);pxRO?.observe(el)}
- pxBlinkPreload(root);pxCrisp(root);
+ let touch=null;
+ scene.addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&!e.target.closest('button'))touch={x:e.clientX,y:e.clientY,id:e.pointerId};
+ });
+ scene.addEventListener('pointercancel',()=>touch=null);
+ scene.addEventListener('pointerup',e=>{
+  if(touch?.id!==e.pointerId)return;
+  const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+  touch=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)act('choose:'+keys[(current+(dx<0?1:-1)+keys.length)%keys.length]);
+ });
 }
 function availableScenes(loc){return N.W.worldCandidates(N.catalog,s.narrative,{loc,...timeNow()})}
 function openEncounter(){
@@ -808,7 +624,6 @@ function agendaHTML(){
  const events=N.City.eventCalendar(s.day,365).filter(x=>N.W.worldSlot(x.day,x.period)>=current).slice(0,6);
  return title('Agenda')+'<div class="stack agenda-layout">'+panel('Votre journée','<p>'+esc(humanTime(s.day,s.period))+'</p>'+'<p class="sub">'+(s.sleptDay===s.day?'Repos effectué aujourd’hui.':N.sleepRequired(s)?'Sommeil obligatoire maintenant.':'Prévoyez une période de sommeil.')+'</p>')+panel('Rendez-vous',rows||'<p>Aucun rendez-vous prévu.</p>')+panel('Événements de Lunéa',events.map(e=>'<div class="panel stack"><strong>'+esc(e.title)+'</strong><span class="sub">'+esc(humanTime(e.day,e.period)+' · '+locationName(e.loc))+'</span>'+(e.day===s.day&&e.period===s.period?btn('Y aller','guVisit:'+e.loc,'primary'):'')+'</div>').join(''))+btn('Planifier un rendez-vous','go:dates','primary','calendar')+'</div>';
 }
-
 /* Menu principal 2.1 — pixel art HD : écran titre, nouvelle partie en un écran, emplacements de sauvegarde,
    options à onglets et confort de lecture (vitesse, avance automatique, texte déjà lu, taille, animations). */
 const MM_HAIR={Brun:'#5b3a26',Noir:'#24202c',Blond:'#d0ac6c',Roux:'#bb5424'},MM_EYES={Noisette:'#8a5a2b',Bleu:'#3d6ea3',Vert:'#3c7343',Marron:'#4e2e1d'};
@@ -837,32 +652,24 @@ const mmAt=iso=>{const d=new Date(iso||'');return Number.isNaN(+d)?'':d.toLocale
 function mmAutoAt(){try{return localStorage.getItem(MM_AUTO_AT)||''}catch(e){return ''}}
 function mmInfo(st){const k=keys.includes(st.focus)?st.focus:keys[0],v=st.stats?.[k]?.[0]??0;return {k,v,when:N.C.formatCivilTime(st.day,st.period,{capitalize:true}),hearts:Math.max(0,Math.min(5,Math.ceil(v/20)))}}
 function mmHearts(n,v){return '<span class="mm-hearts" role="img" aria-label="Affinité '+v+' sur 100">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>'}
-function mmFace(k){const f=pxChar(k)?.face;return f?'<img class="px px-face" src="'+esc(f.file)+'" alt="" decoding="async" data-media-slot="Miniature" data-media-key="'+esc(k)+'" data-media-asset="'+esc(f.file)+'">':''}
-function mmThumb(st){const k=keys.includes(st.focus)?st.focus:keys[0],d=vnDecor(P[k].loc,st.period);return '<span class="mm-thumb" aria-hidden="true"'+(d?' style="background-image:'+pxUrl(d)+'"':'')+'>'+mmFace(k)+'</span>'}
+function mmFace(k){return emptySlot(k,'px-face','Miniature')}
+function mmThumb(st){return '<span class="mm-thumb" aria-hidden="true">'+mmFace(st.focus)+'</span>'}
 const mmSeg=(items,group)=>'<div class="mm-seg" role="radiogroup" aria-label="'+esc(group)+'">'+items.map(([t,a,on])=>'<button type="button" role="radio" aria-checked="'+on+'" data-act="'+esc(a)+'">'+esc(t)+'</button>').join('')+'</div>';
 const mmTabs=(items,label)=>'<div class="mm-tabs" role="tablist" aria-label="'+esc(label)+'">'+items.map(([t,a,on])=>'<button type="button" role="tab" aria-selected="'+on+'" data-act="'+esc(a)+'">'+esc(t)+'</button>').join('')+'</div>';
 const mmSwitch=(k,t,d,on=!!s.settings[k],act='setting:'+k)=>'<button type="button" class="mm-row mm-toggle" role="switch" aria-checked="'+on+'" data-act="'+esc(act)+'"><span class="mm-row-text"><strong>'+esc(t)+'</strong>'+(d?'<span class="desc">'+esc(d)+'</span>':'')+'</span><span class="mm-switch" aria-hidden="true"><i></i></span></button>';
 const mmRange=(id,t,value,min,max,step,out)=>'<div class="mm-row mm-range"><label for="'+id+'"><strong>'+esc(t)+'</strong><output for="'+id+'" id="'+id+'-out">'+esc(out)+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" aria-valuetext="'+esc(out)+'" style="--fill:'+((value-min)/(max-min)*100).toFixed(1)+'%"></div>';
-
 function titleHTML(){
- const M=window.AG_PIXEL_HD||{},t=M.title,ui=M.ui||{},cur=s.started?mmInfo(s):null;
- const art=t?'<img class="mm-key px-crisp" src="'+esc(t.file)+'" alt="Les quatre protagonistes sur une terrasse de Lunéa au crépuscule" fetchpriority="high" data-media-slot="Décor" data-media-key="title" data-media-asset="'+esc(t.file)+'">':'<img class="mm-key" src="assets/scenes/title-lunea.webp" alt="Les quatre protagonistes sur une terrasse de Lunéa au crépuscule" fetchpriority="high">';
- const motes=Array.from({length:16},(_,i)=>'<i style="left:'+((i*53)%97+1)+'%;--m:'+(i%4?1:2)+';--x:'+((i*17)%40-20)+'px;--t:'+(10+(i*7)%8)+'s;--d:-'+((i*2.3)%14).toFixed(1)+'s"></i>').join('');
- const brand='<div class="mm-brand">'+(ui.emblem?'<img class="mm-emblem" src="'+esc(ui.emblem.file)+'" alt="" width="'+ui.emblem.w+'" height="'+ui.emblem.h+'">':'')+'<h1>'+(ui.logo?'<img class="mm-logo" src="'+esc(ui.logo.file)+'" alt="Afterglow" width="'+ui.logo.w+'" height="'+ui.logo.h+'">':'Afterglow')+'</h1><p>Beyond Midnight</p></div>';
+ const cur=s.started?mmInfo(s):null;
+ const art=emptySlot('title','mm-key','Décor');
+ const brand='<div class="mm-brand"><div class="orbit" aria-hidden="true"><i></i></div><h1>Afterglow</h1><p>Beyond Midnight</p></div>';
  const resume=cur?'<button class="mm-resume" data-act="continue"><span class="mm-resume-face" aria-hidden="true">'+mmFace(cur.k)+'</span><span class="mm-resume-text"><strong>Continuer</strong><small>'+esc(cur.when+' · '+P[cur.k].short)+'</small></span>'+ico('heart')+'</button>':'';
  const item=(t,a,i)=>'<button class="mm-item" data-act="'+a+'">'+ico(i)+'<span>'+esc(t)+'</span></button>';
- return '<div class="mm mm-title">'+art+'<div class="mm-sky" aria-hidden="true"></div><div class="mm-motes" aria-hidden="true">'+motes+'</div><div class="mm-shade" aria-hidden="true"></div>'+brand+'<div class="mm-menu" role="group" aria-label="Menu principal">'+resume+item('Nouvelle partie','new','spark')+item('Charger','slots:load','book')+item('Options','go:settings','settings')+'</div><div class="mm-foot"><span>Version 2.1</span><span>Noctiloom Studio</span></div></div>';
-}
-
-function avatarLayers(g,A,hair,eye,tone){
- const layer=(f,cls)=>'<img class="px-crisp mm-av-'+cls+'" src="'+esc(f)+'" alt="" decoding="async" data-media-slot="Avatar" data-media-key="'+(g==='m'?'avatarM':'avatarF')+'" data-media-asset="'+esc(f)+'">';
- const look='Aperçu : '+(g==='m'?'homme':'femme')+', cheveux '+hair.toLowerCase()+', yeux '+eye.toLowerCase()+', teint '+(tone+1);
- return A?'<div class="mm-av" role="img" aria-label="'+esc(look)+'" style="--w:'+A.w+';--h:'+A.h+'">'+layer(A.file,'base')+layer(A.tones[tone],'skin')+layer(A.hair[hair],'hair')+layer(A.eyes[eye],'eyes')+'</div>':img(g==='m'?'avatarM':'avatarF','','Aperçu de l’avatar');
+ return '<div class="mm mm-title">'+art+brand+'<div class="mm-menu" role="group" aria-label="Menu principal">'+resume+item('Nouvelle partie','new','spark')+item('Charger','slots:load','book')+item('Options','go:settings','settings')+'</div><div class="mm-foot"><span>Version 2.3</span><span>Noctiloom Studio</span></div></div>';
 }
 function createHTML(){
- const g=draft.gender==='m'?'m':'f',A=window.AG_PIXEL_HD?.avatars?.[g];
+ const g=draft.gender==='m'?'m':'f';
  const hair=MM_HAIR[draft.hair]?draft.hair:'Brun',eye=MM_EYES[draft.eye]?draft.eye:'Noisette',tone=Number.isInteger(draft.tone)&&draft.tone>=0&&draft.tone<MM_TONES.length?draft.tone:2,pref=MM_PREFS.includes(draft.preference)?draft.preference:'Tous';
- const avatar=avatarLayers(g,A,hair,eye,tone);
+ const avatar=emptySlot(g==='m'?'avatarM':'avatarF','mm-av','Avatar');
  const sw=(label,items,cur,act)=>'<div class="mm-swrow"><span class="mm-swlabel" id="sw-'+act+'">'+esc(label)+'</span><div class="mm-sws" role="radiogroup" aria-labelledby="sw-'+act+'">'+items.map(([v,c,name])=>'<button type="button" class="mm-sw" role="radio" aria-checked="'+(v===cur)+'" aria-label="'+esc(name)+'" data-act="'+act+':'+esc(v)+'" style="--c:'+c+'"></button>').join('')+'</div></div>';
  const tabs=mmTabs([['Identité','createTab:identity',createTab==='identity'],['Apparence','createTab:look',createTab==='look'],['Rencontres','createTab:meet',createTab==='meet']],'Personnalisation');
  const body=createTab==='identity'?'<label class="mm-field">Prénom<input id="name" maxlength="24" autocomplete="off" value="'+esc(draft.name||'Camille')+'"></label><p class="sub">Les habitants de Lunéa vous appelleront ainsi. Votre tenue se change ensuite dans Garde-robe.</p>'
@@ -870,7 +677,6 @@ function createHTML(){
   :sw('Cheveux',Object.entries(MM_HAIR).map(([v,c])=>[v,c,'Cheveux '+v.toLowerCase()]),hair,'hair')+sw('Yeux',Object.entries(MM_EYES).map(([v,c])=>[v,c,'Yeux '+v.toLowerCase()]),eye,'eye')+sw('Teint',MM_TONES.map((c,i)=>[i,c,'Teint '+(i+1)]),tone,'tone');
  return title('Nouvelle partie','Votre personnage à Lunéa')+'<div class="cols mm-create"><div class="hero mm-stage">'+mmSeg([['Homme','gender:m',g==='m'],['Femme','gender:f',g==='f']],'Personnage joué')+'<div class="mm-av-wrap">'+avatar+'</div></div><section class="panel stack mm-panel">'+tabs+'<div class="mm-tabpanel" role="tabpanel">'+body+'</div>'+btn('Commencer à Lunéa','start','primary','spark')+'</section></div>';
 }
-
 function savesHTML(){
  mmSlotCache=null;const slots=mmSlots(),saving=slotMode==='save'&&s.started;
  const filled=MM_SLOTS.filter(n=>slots[n]?.state);
@@ -885,7 +691,6 @@ function savesHTML(){
  const files='<div class="mm-files">'+btn('Importer un fichier','import','ghost','book')+(s.started?btn('Exporter','export','ghost','book'):'')+'</div>';
  return title(saving?'Sauvegarder':'Charger une partie',saving?'Choisissez un emplacement':'Sur cet appareil')+'<div class="stack mm-slots" role="radiogroup" aria-label="Emplacements de sauvegarde">'+list+'</div><div class="stack mm-slot-actions">'+cta+(saving?'':files)+'</div>'+rel;
 }
-
 function settingsHTML(){
  const st=s.settings,tabs=mmTabs([['Lecture','settingsTab:read',settingsTab==='read'],['Son','settingsTab:sound',settingsTab==='sound'],['Affichage','settingsTab:display',settingsTab==='display'],['Partie','settingsTab:game',settingsTab==='game']],'Rubriques des options');
  let body='';
@@ -924,15 +729,14 @@ function mmWriteSlot(n){try{localStorage.setItem(mmSlotKey(n),JSON.stringify({at
 /* Le sélecteur ne modifie que le personnage suivi, comme Rencontres. */
 function companionHTML(){
  const p=person(),unread=N.M.unreadCount(s.narrative),due=appointmentDue();
- const cast=keys.map(k=>`<button data-act="choose:${k}" aria-label="Suivre ${esc(P[k].name)}" aria-pressed="${s.focus===k}">${mmFace(k)}</button>`).join('');
+ const cast=keys.map(k=>`<button data-act="choose:${k}" aria-label="Suivre ${esc(P[k].name)}" aria-pressed="${s.focus===k}">${esc(P[k].short)}</button>`).join('');
  const message=orb('Messages','go:messages','message',false,unread);
  const sleep=orb(sleepLabel(),'sleep','moon',N.sleepRequired(s));
  const event=due?`<button class="due" data-act="go:agenda">${ico('calendar')}${esc(P[due.partner].short)} · Voir le rendez-vous</button>`:'';
- return `<div class="hub-layout revamp-hub px-ui" style="--cast:${p.color}">
+ return `<div class="hub-layout revamp-hub px-ui" data-focus="${s.focus}" style="--cast:${p.color}">
   <section class="cinematic" aria-label="Compagnon">
-   ${pxStage(s.focus,'hub-visual')}
+   ${stage(s.focus,'hub-visual')}
    <div class="revamp-top">
-    <button class="identity-chip" data-act="go:me" aria-label="Moi · ${esc(s.name)}">${playerPortrait()}<strong>${esc(s.name)}</strong></button>
     <div class="cast-picker" role="group" aria-label="Personnage suivi">${cast}</div>
    </div>
    <div class="rail">${message}${orb('Profil','go:profile','user')}${sleep}</div>
@@ -947,7 +751,6 @@ function companionHTML(){
   </section>
  </div>`;
 }
-
 function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['title','create','custom'].includes(route)?(['morning','afternoon','evening','night'][s.period]||'night'):'night';document.body.dataset.ghPeriod=$('app').dataset.ghPeriod;const p=person();const bare=['title','create','custom','dialog','scene'].includes(route)||(route==='photo'&&!!s.narrative.active);const notice=$('toast');notice.remove();$('header').dataset.titleOnly=String(route==='title');$('header').classList.toggle('hidden',route==='title'&&notice.classList.contains('hidden'));$('header').innerHTML=`<div class="meta">${s.started&&!['create','custom'].includes(route)?`<span class="civil-date">${esc(N.C.formatCivilDate(s.day,{capitalize:true}))}</span><span class="period">${ico(['sunrise','sun','sunset','moon'][s.period])}${periods[s.period]}</span><span title="${s.coins} Glow" aria-label="${s.coins} Glow">◈ ${s.coins}</span>`:'<span>Nouvelle histoire</span>'}</div>`;$('header').append(notice);$('nav').classList.toggle('hidden',bare||!s.started);let active=phoneRoutes.includes(route)?'phone':memoryRoutes.includes(route)?'memories':meRoutes.includes(route)?'me':route==='encounters'?'encounters':'companion';if(['agenda','profile'].includes(route)){const root=[...trail].reverse().find(r=>navs.some(n=>n[0]===r));if(root)active=root;}$('nav').classList.add('gh-nav-bar');$('nav').innerHTML=navs.map(([r,t,i])=>`<button class="gh-nav-item ${active===r?'active':''}" data-act="nav:${r}" ${active===r?'aria-current="page"':''}>${ico(i)}<span class="gh-nav-label">${t}</span>${r==='phone'&&N.M.unreadCount(s.narrative)?'<i class="nav-unread" aria-label="Messages non lus"></i>':''}</button>`).join('');let html='';
  switch(route){
  case 'title':html=titleHTML();break;
@@ -955,11 +758,11 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
  case 'saves':html=savesHTML();break;
  case 'companion':html=companionHTML();break;
  case 'encounters':html=title('Rencontres','',false)+`<div class="grid encounter-grid px-ui">${keys.map(k=>`<button class="character encounter-card" style="--cast:${P[k].color}" data-act="choose:${k}"><span class="cast-label ${s.focus===k?'current':''}">${s.focus===k?'Compagnon actuel':esc(P[k].place)}</span>${pxCard(k)}<div class="info"><strong>${esc(P[k].name)}</strong><span class="cast-tag">${esc(P[k].tag)}</span><div class="encounter-status"><span class="pill">${status(k)}</span><span aria-hidden="true">›</span></div></div></button>`).join('')}</div>`;break;
- case 'profile':html=title(p.name)+`<div class="profile-layout px-ui" style="--cast:${p.color}"><div class="cinematic profile-portrait${pxChar(s.focus)?.bust?' px-window':''}">${pxChar(s.focus)?.bust?pxBackdrop(s.focus):''}${pxBust(s.focus,'profile-official',p.name)}<div class="portrait-caption"><span class="pill">${status(s.focus)}</span><p>${esc(p.job)} · ${p.age} ans</p></div></div><div class="profile-body"><div class="profile-tabs">${[['relation','Relation'],['about','Portrait'],['memories','Souvenirs']].map(([k,t])=>`<button class="btn ${profileTab===k?'primary':'ghost'}" data-act="profileTab:${k}" aria-pressed="${profileTab===k}">${t}</button>`).join('')}</div>${profileTab==='relation'?panel('Votre relation',relationNoticeHTML(s.focus)+bars()+btn('Discuter','dialog','primary','message')):profileTab==='about'?panel('À propos',`<p>${esc(rel(s.focus).met?(s.focus==='lily'&&!s.narrative.knowledge.player.includes('arc.lily.project')?'Libraire curieuse, imaginative et sensible.':p.desc):'Vous ne connaissez pas encore cette personne.')}</p><span class="sub">${esc(p.place)}</span>${(()=>{const a=N.P.visibleArc(s.narrative,s.focus,s.day);return a?'<p>'+esc(a.title+' · '+a.label)+'</p>':''})()}`+btn('Inviter','go:dates','primary','calendar')):panel('Moments partagés',s.memories.filter(m=>m.key===s.focus).map(m=>tile(m.name,N.C.formatCivilDate(m.day||1),'memory:'+s.memories.indexOf(m),'image')).join('')||'<p>Les premiers souvenirs viendront avec vos rencontres.</p>')}</div></div>`;break;
+ case 'profile':html=title(p.name)+`<div class="profile-layout px-ui" style="--cast:${p.color}"><div class="cinematic profile-portrait px-window">${img(s.focus,'profile-official')}<div class="portrait-caption"><span class="pill">${status(s.focus)}</span><p>${esc(p.job)} · ${p.age} ans</p></div></div><div class="profile-body"><div class="profile-tabs">${[['relation','Relation'],['about','Portrait'],['memories','Souvenirs']].map(([k,t])=>`<button class="btn ${profileTab===k?'primary':'ghost'}" data-act="profileTab:${k}" aria-pressed="${profileTab===k}">${t}</button>`).join('')}</div>${profileTab==='relation'?panel('Votre relation',relationNoticeHTML(s.focus)+bars()+btn('Discuter','dialog','primary','message')):profileTab==='about'?panel('À propos',`<p>${esc(rel(s.focus).met?(s.focus==='lily'&&!s.narrative.knowledge.player.includes('arc.lily.project')?'Libraire curieuse, imaginative et sensible.':p.desc):'Vous ne connaissez pas encore cette personne.')}</p><span class="sub">${esc(p.place)}</span>${(()=>{const a=N.P.visibleArc(s.narrative,s.focus,s.day);return a?'<p>'+esc(a.title+' · '+a.label)+'</p>':''})()}`+btn('Inviter','go:dates','primary','calendar')):panel('Moments partagés',s.memories.filter(m=>m.key===s.focus).map(m=>tile(m.name,N.C.formatCivilDate(m.day||1),'memory:'+s.memories.indexOf(m),'image')).join('')||'<p>Les premiers souvenirs viendront avec vos rencontres.</p>')}</div></div>`;break;
   case 'dialog':html=sceneHTML();break;
   case 'dates':html=dateHTML();break;
   case 'scene':html=sceneHTML();break;
- case 'phone':html=title('Téléphone','',false)+`<div class="phone-launcher ${selectedWall()?'has-custom-wallpaper':''}" data-media-slot="Décor" data-media-key="city" data-media-asset="${esc(selectedWall()?.asset||(window.AG_PIXEL_HD?pxDecorFor('city').file:A.city))}" style="--wallpaper:${selectedWall()?'url(&quot;'+esc(assetUrl(selectedWall().asset))+'&quot;)':window.AG_PIXEL_HD?pxUrl(pxDecorFor('city')):mediaBackground('city',A.city)}"><div class="phone-clock"><strong>${['08:30','14:15','20:45','23:40'][s.period]}</strong><small>LUNÉA</small></div><div class="apps phone-apps" role="group" aria-label="Applications du téléphone">${[['Messages','messages','message'],['Agenda','agenda','calendar'],['Contacts','contacts','users'],['Journal','notes','book'],['Réglages','settings','settings'],['Guide Urbain','guide','places']].map(([t,r,i])=>`<button class="appicon" data-act="go:${r}">${ico(i)}<span>${t}${r==='messages'&&N.M.unreadCount(s.narrative)?' ('+N.M.unreadCount(s.narrative)+')':''}</span></button>`).join('')}</div></div>`;break;
+ case 'phone':html=title('Téléphone','',false)+`<div class="phone-launcher ${selectedWall()?'has-custom-wallpaper':''}" data-media-slot="Décor" data-media-key="city"><div class="phone-clock"><strong>${['08:30','14:15','20:45','23:40'][s.period]}</strong><small>LUNÉA</small></div><div class="apps phone-apps" role="group" aria-label="Applications du téléphone">${[['Messages','messages','message'],['Agenda','agenda','calendar'],['Contacts','contacts','users'],['Journal','notes','book'],['Réglages','settings','settings'],['Guide Urbain','guide','places']].map(([t,r,i])=>`<button class="appicon" data-act="go:${r}">${ico(i)}<span>${t}${r==='messages'&&N.M.unreadCount(s.narrative)?' ('+N.M.unreadCount(s.narrative)+')':''}</span></button>`).join('')}</div></div>`;break;
  case 'guide':html=guideHTML();break;
  case 'destination':html=destinationHTML();break;
  case 'shop':html=shopHTML();break;
@@ -969,17 +772,15 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
   case 'agenda':html=agendaHTML();break;
  case 'contacts':html=title('Contacts')+`<div class="list contact-list contact-directory">${keys.filter(contact).map(k=>`<section class="panel contact-entry" style="--cast:${P[k].color}"><button class="contact-profile" data-act="profile:${k}">${img(k,'face',P[k].short)}<span><strong>${esc(P[k].name)}</strong><span class="desc">${esc(P[k].job)}</span></span><span class="tail">›</span></button><button class="btn ghost contact-message" data-act="msg:${k}" aria-label="Écrire à ${esc(P[k].short)}">${ico('message')}</button></section>`).join('')}</div>`;break;
  case 'notes':{const entries=journalEntries().filter(e=>journalFilter==='all'||(e.participants||[e.key]).includes(journalFilter));html=title('Journal')+`<div class="journal-filter" role="group" aria-label="Filtrer le journal">${[['all','Tous'],...keys.map(k=>[k,P[k].short])].map(([k,t])=>`<button class="btn ${journalFilter===k?'primary':'ghost'}" data-act="journalFilter:${k}" aria-pressed="${journalFilter===k}">${esc(t)}</button>`).join('')}</div><div class="list journal-entries">${entries.map(e=>`<article class="note-entry" style="--cast:${P[e.key].color}"><strong>${esc((e.participants||[e.key]).map(k=>P[k].short).join(' · '))} · ${esc(e.title)}</strong><p>${esc(e.detail)}</p></article>`).join('')||`<div class="empty-note">${ico('book')}Aucun souvenir écrit pour le moment.</div>`}</div>`;break;}
- case 'memories':{const locked=keys.filter(k=>!s.memories.some(m=>m.key===k));const open=s.memories.map((m,i)=>({m,i})).reverse();const cards=(albumFilter!=='locked'?open.map(({m,i})=>`<button class="memory album-card" data-act="memory:${i}">${pxMemoryImg(m,'',m.name)}<span class="album-caption"><strong>${esc(m.name)}</strong><small>${esc(N.C.formatCivilDate(m.day||1))}</small></span></button>`).join(''):'')+(albumFilter!=='open'?locked.map(k=>`<div class="memory album-card"><div class="locked" data-media-slot="Portrait verrouillé" data-media-key="${esc(k)}" data-media-asset="${esc(A[k])}" style="--lock-bg:${window.AG_PIXEL_HD&&pxDecorFor(P[k].loc)?pxUrl(pxDecorFor(P[k].loc)):mediaBackground('',A[k])}">${ico('lock')}</div><span class="album-caption"><strong>${esc(P[k].short)}</strong><small>À découvrir</small></span></div>`).join(''):'');html=title('Souvenirs','',false)+`<div class="album-toolbar"><div class="album-header"><span class="pill">${s.memories.length} souvenir${s.memories.length===1?'':'s'}</span>${btn('Photomaton','go:photo','small primary','camera')}</div><div class="album-tabs" role="group" aria-label="Filtrer les souvenirs">${[['all','Tous'],['open','Découverts'],['locked','À découvrir']].map(([k,t])=>`<button class="btn ${albumFilter===k?'primary':'ghost'}" data-act="albumFilter:${k}" aria-pressed="${albumFilter===k}">${t}</button>`).join('')}</div></div><div class="gallery album-gallery">${cards||'<p class="empty-note wide">Aucun souvenir dans cette catégorie.</p>'}</div>`;break;}
+ case 'memories':{const locked=keys.filter(k=>!s.memories.some(m=>m.key===k));const open=s.memories.map((m,i)=>({m,i})).reverse();const cards=(albumFilter!=='locked'?open.map(({m,i})=>`<button class="memory album-card" data-act="memory:${i}">${pxMemoryImg(m,'',m.name)}<span class="album-caption"><strong>${esc(m.name)}</strong><small>${esc(N.C.formatCivilDate(m.day||1))}</small></span></button>`).join(''):'')+(albumFilter!=='open'?locked.map(k=>`<div class="memory album-card"><div class="locked" data-media-slot="Portrait verrouillé" data-media-key="${esc(k)}">${ico('lock')}</div><span class="album-caption"><strong>${esc(P[k].short)}</strong><small>À découvrir</small></span></div>`).join(''):'');html=title('Souvenirs','',false)+`<div class="album-toolbar"><div class="album-header"><span class="pill">${s.memories.length} souvenir${s.memories.length===1?'':'s'}</span>${btn('Photomaton','go:photo','small primary','camera')}</div><div class="album-tabs" role="group" aria-label="Filtrer les souvenirs">${[['all','Tous'],['open','Découverts'],['locked','À découvrir']].map(([k,t])=>`<button class="btn ${albumFilter===k?'primary':'ghost'}" data-act="albumFilter:${k}" aria-pressed="${albumFilter===k}">${t}</button>`).join('')}</div></div><div class="gallery album-gallery">${cards||'<p class="empty-note wide">Aucun souvenir dans cette catégorie.</p>'}</div>`;break;}
  case 'memory':{const m=s.memories[memoryIndex],photo=photoData(m);html=title(m?.name||'Souvenir')+`<div class="cols memory-layout">${m?(photo?photoPrint(photo.key,photo.frame,photo.gender,photo.name,photo.participants,photo.loc,photo.period):`<div class="hero memory-visual">${pxMemoryImg(m,'',m.name)}</div>`):'<div class="empty-note">Ce souvenir n’est pas disponible.</div>'}${panel('Détails',m?`<p>${esc(P[m.key]?.name||'Souvenir')} · ${esc(N.C.formatCivilDate(m.day||1))}</p>${photo?`<span class="sub">Cadre ${photoFrames[photo.frame].name}${photo.loc?' · '+esc(locationName(photo.loc))+' · '+esc(periods[photo.period]):' · Souvenir ancien'}</span>`:''}`:btn('Album','nav:memories','primary','image'))}</div>`;break;}
  case 'photo':html=photoHTML();break;
- case 'me':html=title('Moi','',false)+`<div class="stack personal-layout">${(()=>{const d=window.AG_PIXEL_HD?pxRoomDecor():null;return `<div class="me-card" data-media-slot="Décor" data-media-key="room" data-media-asset="${esc(d?.file||sceneAsset('room'))}" style="--wallpaper:${d?pxUrl(d):mediaBackground('room',sceneAsset('room'))}">${d?playerPortrait():img(s.gender==='m'?'avatarM':'avatarF','face',s.name)}`})()}<div><h2>${esc(s.name)}</h2></div></div><div class="me-menu" role="group" aria-label="Mon espace personnel">${tile('Appartement',s.room,'go:apartment','home')}${tile('Garde-robe',s.outfit,'go:wardrobe','shirt')}${tile('Inventaire','Mes objets','inventoryOpen:all','gift')}${tile('Travail',N.sleepRequired(s)?'Sommeil obligatoire':N.workCount(s)>=N.ECONOMY.workLimit?'2/2 · Reprise demain':'+'+N.workReward(s)+' Glow · '+N.workCount(s)+'/2','work','coin')}</div></div>`;break;
-
+ case 'me':html=title('Moi','',false)+`<div class="stack personal-layout"><div class="me-card" data-media-slot="Décor" data-media-key="room">${playerPortrait()}<div><h2>${esc(s.name)}</h2></div></div><div class="me-menu" role="group" aria-label="Mon espace personnel">${tile('Appartement',s.room,'go:apartment','home')}${tile('Garde-robe',s.outfit,'go:wardrobe','shirt')}${tile('Inventaire','Mes objets','inventoryOpen:all','gift')}${tile('Travail',N.sleepRequired(s)?'Sommeil obligatoire':N.workCount(s)>=N.ECONOMY.workLimit?'2/2 · Reprise demain':'+'+N.workReward(s)+' Glow · '+N.workCount(s)+'/2','work','coin')}</div></div>`;break;
  case 'apartment':html=title('Appartement')+`<div class="cols life-layout apartment-layout" style="--personal-color:${roomColor()}"><div class="life-scene personal-room">${img('room','','Appartement')}<div class="personal-caption"><span class="personal-swatch"></span><strong>${esc(s.room)}</strong><small>Aperçu d’ambiance</small></div></div>${panel('Choisir une ambiance',`<div class="grid room-options" role="group" aria-label="Ambiances">${[...baseRoomNames,...SHOP_CATALOG.items.filter(x=>x.shop==='decor'&&!baseRoomNames.includes(x.room)&&owned(x.id)).map(x=>x.room)].map(x=>`<button class="style-card" data-act="room:${esc(x)}" aria-pressed="${s.room===x}">${ico('home')}<strong>${esc(x)}</strong><small>${s.room===x?'Actuelle':owned(roomItem(x)?.id)?'Possédée':'80 Glow'}</small></button>`).join('')}</div>${btn('Mes ambiances','inventoryOpen:decor','ghost','home')}`)}</div>`;break;
- case 'wardrobe':html=title('Garde-robe')+`<div class="cols life-layout wardrobe-layout" style="--personal-color:${outfitColor()}"><div class="life-scene wardrobe-preview personal-outfit">${window.AG_PIXEL_HD&&pxRoomDecor()?pxSilhouette('',s.name,outfitColor(),pxRoomDecor()):img(s.gender==='m'?'avatarM':'avatarF','',s.name)}<div class="personal-caption"><span class="personal-swatch"></span><strong>${esc(s.outfit)}</strong><small>Aperçu de couleur</small></div></div>${panel('Mes tenues',`<div class="grid outfit-options" role="group" aria-label="Choisir une tenue">${[...starterOutfits,...SHOP_CATALOG.items.filter(x=>x.shop==='fashion'&&owned(x.id)).map(x=>x.outfit)].map(x=>`<button class="style-card" data-act="outfit:${esc(x)}" aria-pressed="${s.outfit===x}">${ico('shirt')}<strong>${esc(x)}</strong><small>${s.outfit===x?'Équipée':'Disponible'}</small></button>`).join('')}</div>${btn('Mes acquisitions','inventoryOpen:fashion','ghost','shirt')}`)}</div>`;break;
-
+ case 'wardrobe':html=title('Garde-robe')+`<div class="cols life-layout wardrobe-layout" style="--personal-color:${outfitColor()}"><div class="life-scene wardrobe-preview personal-outfit">${img(s.gender==='m'?'avatarM':'avatarF','',s.name)}<div class="personal-caption"><span class="personal-swatch"></span><strong>${esc(s.outfit)}</strong><small>Aperçu de couleur</small></div></div>${panel('Mes tenues',`<div class="grid outfit-options" role="group" aria-label="Choisir une tenue">${[...starterOutfits,...SHOP_CATALOG.items.filter(x=>x.shop==='fashion'&&owned(x.id)).map(x=>x.outfit)].map(x=>`<button class="style-card" data-act="outfit:${esc(x)}" aria-pressed="${s.outfit===x}">${ico('shirt')}<strong>${esc(x)}</strong><small>${s.outfit===x?'Équipée':'Disponible'}</small></button>`).join('')}</div>${btn('Mes acquisitions','inventoryOpen:fashion','ghost','shirt')}`)}</div>`;break;
  case 'settings':html=settingsHTML();break;
  default:html=title('Écran indisponible')+btn('Accueil','nav:companion');
- } $('main').className=route==='companion'?'hub screen-companion':route==='dialog'||route==='scene'?'screen-story screen-'+route:'screen-'+route;$('main').classList.toggle('px-ui',PX_UI_ROUTES.includes(route)&&!!window.AG_PIXEL_HD);$('main').innerHTML=html;$('main').scrollTop=0;
+ } $('main').className=route==='companion'?'hub screen-companion':route==='dialog'||route==='scene'?'screen-story screen-'+route:'screen-'+route;$('main').classList.toggle('px-ui',PX_UI_ROUTES.includes(route));$('main').innerHTML=html;$('main').scrollTop=0;
  const main=$('main'),signature=['create','custom','saves','companion','encounters','dialog','scene','dates','profile','phone','photo','wardrobe','settings'].includes(route);
  const vnEl=(route==='dialog'||route==='scene')?main.querySelector(':scope > .vn'):null;if(vnEl)main.classList.add('vn-main');
  if(vnEl&&vnSplit){mobilePaginate();const v=main.querySelector('.vn');vnLayout(v);v?.style.setProperty('--panel-h',(v.querySelector('.vn-panel')?.offsetHeight||0)+'px')}
@@ -989,7 +790,7 @@ function render(){mmApplySettings();$('app').dataset.ghPeriod=s.started&&!['titl
   const bounds=[...main.querySelectorAll('button,.panel,.hero,.character,.info,.hub-dock,.daystrip,.stat,.story-art,.speech,.date-controls,.date-showcase,.profile-body,.photo-print')].filter(e=>e.getClientRects().length);
   const clipped=main.scrollHeight>main.clientHeight+1||main.scrollWidth>main.clientWidth+1||bounds.some(e=>{const b=e.getBoundingClientRect();return b.bottom>rect.bottom+1||b.right>rect.right+1||b.left<rect.left-1||e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2||b.top<rect.top-1});
   if(clipped||((route==='dialog'||route==='scene')&&main.querySelector('.dialog-stage')?.getBoundingClientRect().height<130)||(route==='profile'&&innerHeight>=501&&main.querySelector('.profile-official')?.getBoundingClientRect().height<130)){main.classList.add('is-paginated');mobilePaginate()}else{mobileRoute=route;mobileIndex=0;main.mobileTurn=null}
- }else if(!['guide','shop','inventory','wallpapers'].includes(route))mobilePaginate();else {main.mobileTurn=null;if(route==='guide')guBind()}if(route==='inventory'){const filter=document.querySelector('#inventory-filter');if(filter)filter.onchange=()=>act('inventoryFilter:'+filter.value)}if(route==='destination'){const picker=document.querySelector('#destination-partner');if(picker)picker.onchange=()=>{if(destinationPartners(destinationId).includes(picker.value))destinationPartner=picker.value};}pxMount(main);if(route==='settings')mmBindSettings();mmSceneTimers();document.title='Afterglow — Beyond Midnight';}
+ }else if(!['guide','shop','inventory','wallpapers'].includes(route))mobilePaginate();else {main.mobileTurn=null;if(route==='guide')guBind()}if(route==='inventory'){const filter=document.querySelector('#inventory-filter');if(filter)filter.onchange=()=>act('inventoryFilter:'+filter.value)}if(route==='destination'){const picker=document.querySelector('#destination-partner');if(picker)picker.onchange=()=>{if(destinationPartners(destinationId).includes(picker.value))destinationPartner=picker.value};}bindMobile(main);if(route==='settings')mmBindSettings();mmSceneTimers();document.title='Afterglow — Beyond Midnight';}
 function captureDraft(){if((route==='create'||route==='custom')&&$('name'))draft.name=$('name').value}let modalReturn=null,pendingImport=null;
 function confirmBox(title,description,action,acceptLabel='Confirmer',cancelLabel='Annuler'){
  modalReturn=document.activeElement;
@@ -1008,7 +809,6 @@ function parseSave(raw){
  N.validateNarrative(x.narrative,x.day,x.period);return N.sync(normalizePersonalization({...defaults(),...x,arrivalResume:N.normalizeArrivalResume(x),settings,inventory:x.inventory}));
 }
 function previewImport(raw){const next=parseSave(raw);pendingImport=next;confirmBox('Importer cette sauvegarde ?', (next.started?next.name+' · '+N.C.formatCivilDate(next.day):'Partie non commencée')+' · '+next.coins+' Glow. La progression actuelle sera remplacée.','importConfirm')}
-
 function act(action){
  if(!N)return;
  if($('modal').querySelector('.transcript')){if(action==='closeModal')closeModal();return}
@@ -1088,14 +888,11 @@ case 'choose':if(P[v]){
 }break;case 'profile':if(P[v])choose(v,'profile');break;case 'msg':if(P[v]&&contact(v)){mobileRoute='';mobileLastReply=true;choose(v,'messages')}break;
  case 'dialog':openEncounter();break;
  case 'encounterGuide':case 'encounterAgenda':if(!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();go(a==='encounterGuide'?'guide':'agenda')}break;
-
-
 case 'gift':if(route==='companion')giftMenu();break;
 case 'giftGeneric':if(route==='companion'&&modalHas('giftGeneric')){closeModal();confirmGift()}break;
 case 'giftPick':{const item=shopItem(v);if(route==='companion'&&modalHas(action)&&item?.consumable&&owned(v)){closeModal();confirmGift(item)}break}
 case 'giftStockConfirm':{const [id,k]=v.split(':');if(!['companion','inventory'].includes(route)||k!==s.focus||!modalHas(action))break;closeModal();guarded(()=>completeGift(k,id));break}
 case 'giftConfirm':if(route==='companion'&&v===s.focus&&modalHas(action)){closeModal();guarded(()=>completeGift(v))}break;
-
 case 'sleep':case 'work':requestAdvance(a);break;
  case 'advanceConfirm':if(['sleep','work'].includes(v)&&!$('modal').classList.contains('hidden')&&[...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act===action)){closeModal();advanceTimeAction(v)}break;
 case 'memory':if(Number.isInteger(i)&&s.memories[i]){if(route==='memories')albumPage=mobileIndex;memoryIndex=i;go('memory')}break;
@@ -1107,7 +904,6 @@ case 'photoSave':if(route==='photo'&&s.narrative.active)guarded(()=>{const befor
 case 'room':{if(route!=='apartment')break;const item=roomItem(v);if(!item||s.room===v)break;if(owned(item.id)){s.room=v;save();render();toast('Ambiance sélectionnée');break}if(!baseRoomNames.includes(v)||!canBuyItem(item)){toast('Achat indisponible');break}confirmBox('Acquérir cette ambiance','Choisir '+v+' pour '+item.price+' Glow ? Cet achat est permanent.','roomConfirm:'+v);break}
 case 'roomConfirm':{if(route!=='apartment'||$('modal').classList.contains('hidden')||![...$('modal').querySelectorAll('[data-act]')].some(b=>b.dataset.act==='roomConfirm:'+v))break;closeModal();const item=roomItem(v);if(!item||!roomStyles.includes(v)||s.room===v)break;if(!owned(item.id)&&!purchaseItem(item)){toast('Solde insuffisant');break}s.room=v;save();render();toast('Ambiance enregistrée');break}
 case 'outfit':if(starterOutfits.includes(v)||(outfitItem(v)&&owned(outfitItem(v).id))){s.outfit=v;save();render();toast('Tenue sélectionnée')}break;
-
 case 'fullscreen':void toggleFullscreen();break;
 case 'setting':if(['skip','auto','skipRead','calm'].includes(v)){s.settings[v]=!s.settings[v];save();render()}break;
 case 'export':{const b=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),link=document.createElement('a');link.href=url;link.download='afterglow-save.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Export demandé');break}

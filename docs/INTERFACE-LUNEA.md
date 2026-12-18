@@ -1,36 +1,38 @@
-# Afterglow · Lunéa
+# Afterglow · Interface mobile 2.3
 
-[Planche des huit écrans en taille réelle](interface-lunea.png)
+[Voir les huit écrans en taille réelle](interface-lunea.png)
 
-![Titre, compagnon, rencontres, rendez-vous, création, relation, téléphone et messages](interface-lunea.png)
+![Accueil, compagnon, rencontres, rendez-vous, création, relation, téléphone et messages](interface-lunea.png)
 
-Captures de la version de développement en 390 × 844. La partie de test fournit des contacts, un rendez-vous, des messages et un solde de démonstration. Une partie neuve commence toujours avec 300 Glow.
+La planche montre une partie de test en 390 × 844 pixels. Les contacts, les rendez-vous et les 1 200 Glow servent à présenter des écrans déjà débloqués. Une partie neuve commence avec 300 Glow.
 
-## Parcours à essayer
+## Parcours mobile
 
-- **Accueil.** Démarrez une partie ou reprenez la sauvegarde automatique. Les choix d’apparence se retrouvent dans le portrait du joueur sur Compagnon et Moi.
-- **Compagnon.** Touchez un portrait en haut pour suivre Esteban, Raven, Noah ou Lily. Le changement est enregistré sans avancer l’heure. Les rendez-vous acceptés disposent d’un accès à l’agenda pendant le créneau concerné.
-- **Dialogue.** Le livre suspend la lecture et ouvre le fil de la scène, y compris les réponses choisies. Avant et Après parcourent les répliques. Reprendre ou Échap rend la main à la scène. Auto s’arrête aux choix et aux conclusions. Le réglage est partagé avec les options de lecture.
-- **Téléphone.** Le point rose signale un message non lu. Les derniers SMS accompagnent les réponses dès que la place le permet. La pagination conserve le reste du fil.
+- Depuis **Compagnon**, touchez un prénom ou balayez la zone libre horizontalement. Le jeu mémorise le personnage choisi sans faire avancer l’heure. Les actions Parler, Rendez-vous et Cadeau restent juste au-dessus des cinq onglets.
+- Pendant un **dialogue**, le bouton livre ouvre l’historique et suspend la lecture automatique. Fermez le panneau pour reprendre la scène. Les choix restent manuels.
+- Dans **Téléphone**, ouvrez le Guide Urbain pour sélectionner une destination dans la liste. La vue carte conserve ses repères sur fond vide.
+- Dans **Options**, les réglages de lecture et la réduction des animations restent disponibles. La préférence de mouvement du système est également respectée.
 
-## Intégration
+## Présentation sans illustrations
 
-La feuille [lunea.css](../assets/pixel-hd/lunea.css) complète le [format téléphone](CHANTIER-INTERFACE-2.1.md). Les quatre dessins de référence, les décors par période et les calques d’avatar proviennent des ressources Pixel HD existantes. Les polices latines Cormorant Garamond 600 et DM Sans variable proviennent de Fontsource 5.3.1. Les [licences OFL](../assets/pixel-hd/fonts/) accompagnent les fichiers locaux. Le cache PWA v59 inclut les polices et la feuille de style.
+Les cadres des portraits, avatars, décors, cartes, photos, souvenirs et fonds d’écran restent vides. Les données de personnalisation et les choix d’équipement persistent dans les sauvegardes V2. Les sources graphiques sont conservées dans le dépôt. Le jeu ne les charge pas. Le cache hors ligne v61 contient le code, les styles, les polices et le manifeste. Les pictogrammes interactifs restent en SVG intégré et les icônes d’installation sont déclarées dans le manifeste.
 
-Le journal reconstitue la scène depuis le nœud initial jusqu’à la réplique courante en suivant les choix enregistrés. Cette lecture utilise les variantes du moteur et respecte le moment où chaque identité est révélée. Elle n’applique aucun effet narratif. Le format de sauvegarde V2 reste inchangé.
+Les styles de [l’interface mobile](../assets/pixel-hd/mobile.css) complètent [la typographie de Lunéa](../assets/pixel-hd/lunea.css). Les polices locales Cormorant Garamond et DM Sans sont livrées avec leurs [licences OFL](../assets/pixel-hd/fonts/).
 
-## Recette
+## Vérification
 
-Avec le dépôt servi sur le port 8080, Node, Playwright et Chromium installés, exécuter les contrôles suivants.
+Servir le dépôt à la racine sur le port 8080. Avec Node, Playwright et Chromium installés, lancer les contrôles depuis la racine du dépôt.
 
 ```sh
-node tests/lunea-browser.mjs http://127.0.0.1:8080/
+node tests/mobile-ui.mjs http://127.0.0.1:8080/
 node tests/full-ux-audit.mjs http://127.0.0.1:8080/
-node tests/portrait-smoke.mjs http://127.0.0.1:8080/
-node tests/active-story-viewport.mjs
-node tests/midnight-signature.mjs
-node tests/menu-browser.mjs
+node tests/lunea-browser.mjs http://127.0.0.1:8080/
 node tests/pwa.mjs http://127.0.0.1:8080/
+node tests/portrait-smoke.mjs http://127.0.0.1:8080/
+node tests/menu-browser.mjs
+node tests/midnight-signature.mjs
+node tests/narrative-browser.mjs
+node tests/active-story-viewport.mjs
 ```
 
-Sous Chromium, le parcours de 26 routes et de leurs variantes sur les neuf formats de référence a validé la géométrie des contrôles, la parité des actions et l’aller-retour du fichier de sauvegarde. Les tests de scènes ont couvert 27 répliques et une modale par format. Un essai complémentaire a simulé la réduction du viewport pendant la saisie du prénom. La recette tactile sur appareils physiques et la validation artistique par le studio restent ouvertes. Les tenues spécifiques à chaque scène et les décors encore provisoires conservent les limites de la version Pixel HD existante.
+L’audit Chromium couvre 26 écrans et leurs variantes sur neuf formats, dont 320 × 568 et 844 × 390. Il vérifie la géométrie des contrôles, les dimensions des cadres et le cycle d’export, d’import et de reprise. Le test mobile vérifie les cinq onglets, les dialogues et l’absence de requêtes d’illustrations. La réduction de l’espace disponible pendant la saisie du prénom a été simulée. La validation sur appareils physiques reste à faire.

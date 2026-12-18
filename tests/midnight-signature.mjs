@@ -25,8 +25,8 @@ try {
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const label=width+'x'+height, errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
-  // Hors scènes, les masters restent coupés ; les dérivés pixel HD de RV-01 (assets/pixel-hd) ne servent qu'aux scènes de dialogue.
-  page.on('request',r=>{if(/\/assets\/(characters|scenes)\//.test(new URL(r.url()).pathname)&&!new URL(r.url()).pathname.endsWith('/assets/scenes/title-lunea.webp'))errors.push('Artwork requested during wireframe: '+r.url())});
+  // Aucun écran ne raccorde les illustrations du jeu.
+  page.on('request',r=>{if(r.resourceType()==='image'||/\.(?:webp|png|jpe?g|avif|gif|svg)$/i.test(new URL(r.url()).pathname))errors.push('Artwork requested during wireframe: '+r.url())});
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url())});
   async function check(route,actions){
    await page.waitForFunction(r=>document.querySelector('main')?.classList.contains('screen-'+r),route);
@@ -43,14 +43,14 @@ try {
       actions:visible.map(el=>el.dataset.act),
       overflow:[app,main,area].filter(el=>el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2||el.dataset.overflow).map(el=>el.className||el.id),
       clipped:visible.filter(el=>{const b=el.getBoundingClientRect();return b.top<a.top-2||b.bottom>a.bottom+2||b.left<a.left-2||b.right>a.right+2}).map(el=>el.dataset.act),
-      broken:[...area.querySelectorAll('img')].filter(el=>!el.complete||!el.naturalWidth).map(el=>el.getAttribute('src'))
+      unexpectedMedia:[...area.querySelectorAll('img[src],img[srcset],picture source[srcset],.media-slot:not(:empty)')].map(el=>el.outerHTML)
      }
     });
     data.actions.forEach(x=>seen.add(x));
     if(label==='390x844')await page.screenshot({path:resolve(captureDir,route+'-'+index+'.png')});
     const navActions=await page.locator('nav:not(.hidden) button[data-act]').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>e.dataset.act));
     navActions.forEach(x=>seen.add(x));
-    if(data.overflow.length||data.clipped.length||data.broken.length)issues.push({label,route,index,...data});
+    if(data.overflow.length||data.clipped.length||data.unexpectedMedia.length)issues.push({label,route,index,...data});
     const next=page.locator('.mobile-pager:not([hidden]) [data-act="page:1"]');
     if(!(await next.count())||!(await next.isEnabled()))break;
     await next.click();if(++index>30)throw Error('Pagination loop');
@@ -72,18 +72,21 @@ try {
    assert.equal(frame.hasWrapper,false);assert.equal(frame.mobile,true);
 
    await check('title',['new','slots:load','go:settings']);
-   const artwork=await page.locator('.mm-title').evaluate(async el=>{
-     const img=el.querySelector('.mm-key');await window.pxSettled?.();await img.decode().catch(()=>{});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await img.decode().catch(()=>{});
-     const a=img.getBoundingClientRect(),frame=el.getBoundingClientRect(),menu=el.querySelector('.mm-menu').getBoundingClientRect(),heading=el.querySelector('.mm-brand').getBoundingClientRect();
-     return {src:img.getAttribute('src'),w:img.naturalWidth,h:img.naturalHeight,fit:getComputedStyle(img).objectFit,fills:[a.left-frame.left,a.top-frame.top,a.right-frame.right,a.bottom-frame.bottom].every(x=>Math.abs(x)<=1),menuHeight:menu.height,frameHeight:frame.height,menuBottom:menu.bottom,frameBottom:frame.bottom,headingTop:heading.top,frameTop:frame.top,fullscreen:!!el.querySelector('[data-act="fullscreen"]')};
+   const title=await page.locator('.mm-title').evaluate(el=>{
+     const slot=el.querySelector('.mm-key'),frame=el.getBoundingClientRect();
+     const rect=selector=>el.querySelector(selector).getBoundingClientRect();
+     const a=slot.getBoundingClientRect(),menu=rect('.mm-menu'),brand=rect('.mm-brand'),subtitle=rect('.mm-brand p'),foot=rect('.mm-foot');
+     return {
+      empty:slot.matches('.media-slot:empty:not([src])')&&slot.dataset.mediaKey==='title',
+      fills:[a.left-frame.left,a.top-frame.top,a.right-frame.right,a.bottom-frame.bottom].every(x=>Math.abs(x)<=1),
+      anchored:Math.abs(brand.top-frame.top)<=1&&menu.top>frame.top+frame.height*.4&&Math.abs(foot.bottom-frame.bottom)<=1,
+      separate:subtitle.bottom<=menu.top+1&&menu.bottom<=foot.top+1,
+      fullscreen:!!el.querySelector('[data-act="fullscreen"]')
+     };
    });
-   assert.equal(artwork.src,'assets/pixel-hd/scenes/title-lunea.webp');
-   assert.deepEqual([artwork.w,artwork.h],[507,900]);
-   assert.equal(artwork.fit,'cover');
-   assert.ok(artwork.fills,'artwork fills title frame '+label);
-   assert.ok(artwork.menuHeight<=artwork.frameHeight*.25,'compact bottom menu '+label);
-   assert.ok(artwork.menuBottom<=artwork.frameBottom&&artwork.frameBottom-artwork.menuBottom<=36&&Math.abs(artwork.headingTop-artwork.frameTop)<=1,'controls anchored to edges '+label);
-   assert.equal(artwork.fullscreen,false,'no fullscreen button on title');
+   assert.ok(title.empty&&title.fills,'empty artwork fills title frame '+label);
+   assert.ok(title.anchored&&title.separate,'title controls anchored and separate '+label);
+   assert.equal(title.fullscreen,false,'no fullscreen button on title');
 
    assert.equal(await page.locator('[data-act="continue"]').count(),0,'no duplicate new game action on empty save');
    await page.locator('[data-act="new"]').click();
@@ -146,13 +149,12 @@ try {
    await page.waitForFunction(()=>document.querySelector('main')?.classList.contains('screen-companion'));
    await page.evaluate(()=>act('profile:raven'));
    await check('profile',['profileTab:relation','profileTab:about','profileTab:memories','dialog']);
-   // RV-02 : le portrait du Profil est le buste pixel HD (dérivé du master), jamais le master lui-même.
-   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/pixel-hd/characters/raven-bust.webp');
-   assert.match(await page.locator('.profile-official').getAttribute('src'),/assets\/pixel-hd\/characters\/raven-bust\.webp$/);
+   // Le cadre du profil suit le personnage sans charger de portrait.
+   const portrait=page.locator('.profile-official.media-slot:empty:not([src]):not([data-media-asset])');
+   assert.equal(await portrait.getAttribute('data-media-key'),'raven');
    assert.equal(await page.locator('.profile-body .stat, .mobile-page .stat').count(),5);
    await page.evaluate(()=>act('profile:esteban'));
-   assert.equal(await page.locator('.profile-official').getAttribute('data-media-asset'),'assets/pixel-hd/characters/esteban-bust.webp');
-   assert.match(await page.locator('.profile-official').getAttribute('src'),/assets\/pixel-hd\/characters\/esteban-bust\.webp$/);
+   assert.equal(await portrait.getAttribute('data-media-key'),'esteban');
    await page.evaluate(()=>act('profileTab:about'));
    await check('profile',['go:dates']);
    // Regressions reported on real Android: every tab must use the full card width.
@@ -164,9 +166,9 @@ try {
      const geometry=await page.locator('.profile-portrait').evaluate(card=>{
       const image=card.querySelector('.profile-official'),caption=card.querySelector('.portrait-caption');
       const b=card.getBoundingClientRect(),r=image.getBoundingClientRect(),c=caption.getBoundingClientRect();
-      return {card:b.width,image:r.width,caption:c.width,inner:card.clientWidth,offset:Math.abs((b.left+b.right-r.left-r.right)/2),captionOffset:Math.abs((b.left+b.right-c.left-c.right)/2),inside:r.top>=b.top-1&&r.bottom<=c.top+1&&c.bottom<=b.bottom+1,visible:r.height>0,height:r.height,fit:getComputedStyle(image).objectFit};
+      return {card:b.width,image:r.width,caption:c.width,inner:card.clientWidth,offset:Math.abs((b.left+b.right-r.left-r.right)/2),captionOffset:Math.abs((b.left+b.right-c.left-c.right)/2),inside:r.top>=b.top-1&&r.bottom<=c.top+1&&c.bottom<=b.bottom+1,visible:r.height>0,height:r.height};
      });
-     if(Math.abs(geometry.inner-geometry.image)>2||Math.abs(geometry.inner-geometry.caption)>2||geometry.offset>2||geometry.captionOffset>2||!geometry.inside||!geometry.visible||geometry.fit!=='contain')issues.push({label,route:'profile',key,tab,geometry});
+     if(Math.abs(geometry.inner-geometry.image)>2||Math.abs(geometry.inner-geometry.caption)>2||geometry.offset>2||geometry.captionOffset>2||!geometry.inside||!geometry.visible)issues.push({label,route:'profile',key,tab,geometry});
      if(label==='390x844'&&key==='raven')await page.screenshot({path:resolve(captureDir,'profile-raven-'+tab+'.png')});
     }
    }

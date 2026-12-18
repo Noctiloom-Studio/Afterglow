@@ -16,7 +16,6 @@
 }
 @media(min-width:501px) and (forced-colors:none){
  body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none}
- body:before{background:url(scenes/lunea-bay.webp) center 92%/cover;filter:saturate(.88) brightness(.84);image-rendering:pixelated}
  body:after{background:radial-gradient(ellipse at 50% 46%,transparent 14%,#10112452 62%,#080b1bdb),linear-gradient(180deg,#0b0e2355,transparent 58%,#070917aa),color-mix(in srgb,var(--gh-outer) 24%,transparent)}
  #app.lunea{position:relative;z-index:1;border:1px solid #f8d7af80;border-radius:20px;box-shadow:0 0 0 5px #0e102157,0 16px 70px 16px #080718a3}
 }
